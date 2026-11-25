@@ -1,0 +1,17 @@
+# Orden de las lecciones del Aula. Cada lección desbloquea el átomo de LECCION_ATOMO.
+# Las que todavía no tienen archivo en aula/lecciones/ se muestran como "en preparación".
+comodines
+crear-copiar
+enlaces
+find-tamano
+flujos-redireccion
+tee-entrada
+tar-empaquetar
+integridad-sha256
+diff-parche
+grep-regex
+sort-uniq
+cut-tr
+sed-edicion
+awk-campos
+binarios

@@ -1,0 +1,104 @@
+# Hoja de ruta · cómo usar el lab todos los días
+
+## El armado
+
+```
+┌─ Windows Terminal ─────────────────────┐   ┌─ App de Claude · pestaña Code ──────────┐
+│ ssh feeder@192.168.40.131              │   │ carpeta D:\Lab-linux-bidimension        │
+│ ~/aula/sandbox$   ← acá estudiás       │   │ /aula · /kata · "listo" · "no entiendo" │
+│ ~/rogue/sala$     ← acá te desafían    │   │                                         │
+└────────────────────────────────────────┘   └─────────────────────────────────────────┘
+      la VM "feeder" (VMware, Ubuntu 26.04) corre los dos motores y guarda tu progreso
+```
+
+## Arranque diario (2 minutos)
+
+1. **Encendé la VM** en VMware. Después del arranque podés minimizarla.
+2. **Abrí Windows Terminal** y conectate:
+   ```powershell
+   ssh feeder@192.168.40.131
+   ```
+3. **Abrí la app de Claude** → pestaña Code → **sesión nueva** con la carpeta `D:\Lab-linux-bidimension`.
+   - Una sesión por día: cada mensaje sale más barato que en una conversación larga.
+   - Modelo: Sonnet con razonamiento medio alcanza para estudiar y jugar. Para escribir lecciones o átomos nuevos, usá el modelo más fuerte.
+4. Escribí **`/kata`** y después **`/aula`** (ver la rutina).
+
+> Si `ssh` no conecta, puede que la IP haya cambiado (VMware la asigna por DHCP). En la consola de la VM corré `ip -br a`, buscá la IP de `ens33` y cambiala en `lab/destino.conf` (`SSH_HOST=feeder@IP_NUEVA`).
+
+## La rutina (más de 1 hora)
+
+| Orden | Bloque | Tiempo | Qué hacés |
+| :-- | :-- | :-- | :-- |
+| 1 | **Kata** | 20–30 min | `/kata`: los repasos que vencen hoy. Arrancás con esto porque recordar en frío es lo que fija |
+| 2 | **Aula** | 30–40 min | `/aula`: una lección nueva, o terminar la de ayer |
+| 3 | **Bitácora** | 5–10 min | `bitacora/AAAA-MM-DD.md` en la VM: la trampa del día, **escrita sin mirar** |
+| 4 | **Respaldo** | 1 min | `git add progreso bitacora && git commit -m "día AAAA-MM-DD" && git push` desde el repo de la VM |
+
+¿Por qué ese orden? Si hacés la lección primero, la kata te encuentra con todo fresco y deja de ser un repaso de verdad.
+
+**Una lección por día alcanza.** Al aprobarla se desbloquea su desafío, que va a aparecer en la kata de los días siguientes, cada vez con otra forma y menos tiempo.
+
+## El ciclo de una lección (Aula)
+
+| Paso | Dónde | Qué hacés |
+| :-- | :-- | :-- |
+| 1 | Claude | `/aula empezar`: leés la teoría con calma |
+| 2 | Claude | corrés 1 o 2 demos (`/aula demo 3`): ves la trampa funcionando de verdad |
+| 3 | VM | `cd ~/aula/sandbox` y resolvés el paso. Acá **sí** podés preguntar todo |
+| 4 | Claude | "listo" (si el paso es una pregunta, decile tu respuesta). Si pasa, leé el "qué pasó" |
+| 5 | Claude | si te trabás: preguntá, `/aula pista` (explicación) o `/aula ver` (la solución, que después **tipeás vos**) |
+| 6 | Claude | al terminar los pasos: `/aula cerrar` y respondés dos preguntas de "por qué" |
+
+Si rompiste el sandbox: `/aula reset`. Lo regenera con los pasos que ya hiciste.
+
+## El ciclo de una sala (Desafíos)
+
+| Paso | Dónde | Qué hacés |
+| :-- | :-- | :-- |
+| 1 | Claude | `/kata`: leés la consigna |
+| 2 | VM | `cd ~/rogue/sala` y resolvés **solo con `man`, `--help` y `apropos`**, como en el examen |
+| 3 | Claude | "listo". Si falla, te digo qué criterio no se cumple (nunca cómo arreglarlo) |
+| 4 | Claude | si pasa, el **después**: tus comandos, una pregunta de "por qué", banderas nuevas |
+| 5 | Claude | yo paso a la sala siguiente. **Vos nunca corras `rogue siguiente`** |
+
+¿Trabado más de 5 minutos? `/kata pista`: 1 es una pregunta, 2 te dice dónde leer en `man`, 3 te muestra el párrafo. Cuesta nivel, pero mucho menos que rendirse. Y si una sala te muestra que no entendiste el tema, volvé a su lección: `aula empezar <tema>`.
+
+## Qué significa tu progreso
+
+```
+Aula:      ○ pendiente   ▶ en curso (paso 4/10)   ✔ aprobada → desbloquea el desafío
+
+Desafíos:  nivel 0 ○○○○○ nuevo        → lo ves mañana
+           nivel 1 ●○○○○ resuelto     → con ayuda o lento
+           nivel 2 ●●○○○ sin ayuda    → desde acá el tiempo objetivo empieza a contar
+           nivel 3 ●●●○○ en tiempo    → vuelve en 7 días
+           nivel 4 ●●●●○ retenido     → vuelve en 21 días
+           nivel 5 ●●●●● dominado     → vuelve en 60 días
+```
+
+Un tema está **automatizado** cuando su desafío llega a 3 o más sin pistas: lo resolvés en tiempo, con trampas, una semana después de la última vez.
+
+## Mapa del viaje
+
+| Etapa | Duración aprox. | Meta | Cómo sabés que terminaste |
+| :-- | :-- | :-- | :-- |
+| **1 · Acto I: archivos y flujos** | semanas 1–3 | lecciones 1–9 y sus desafíos | las 9 lecciones aprobadas y sus desafíos en nivel ≥ 3 |
+| **2 · Acto II: texto y datos** | semanas 3–6 | lecciones 10–15: grep, sort/uniq, cut/tr, sed, awk, binarios | todo en nivel ≥ 3 |
+| **3 · Identidad y permisos** (próxima versión) | semanas 6–9 | usuarios, grupos, chmod/umask, ACL, sudoers | lecciones y desafíos con root en la VM |
+| **4 · Sistema** (próxima versión) | semanas 9–14 | procesos, systemd, paquetes, discos y LVM, red | ídem, más TechNova v2 |
+| **5 · Simulacros LFCS** | semanas 14–16 | 2 simulacros por semana | aprobar 3 seguidos con ≥ 75 % |
+| **6 · Hacia ciberseguridad** | después | hardening, logs y forense, OverTheWire Bandit | — |
+
+Hoy están listas las lecciones 1–6. Las 7–15 se escriben a medida que avances: cuando llegues a la 6, pedile a Claude las siguientes.
+
+## Si algo falla
+
+| Síntoma | Qué hacer |
+| :-- | :-- |
+| "sin acceso SSH" | ¿VM encendida? ¿cambió la IP? (ver arriba) |
+| Un paso "de uso" dice que tu historial está vacío | abrí una terminal SSH nueva: el registro se carga al iniciar la terminal |
+| `/kata` dice "Todavía no hay desafíos para vos" | todavía no aprobaste ninguna lección: arrancá con `/aula` |
+| Rompiste el sandbox del Aula | `/aula reset` |
+| La sala quedó rara o vacía | `cd ~/rogue/sala` otra vez (cada sala nueva vacía la carpeta) |
+| Creés que un check se equivoca | decilo: Claude lo revisa y, si es un falso negativo, corrige el verificador |
+| Después de actualizar el lab en Windows | en la VM: `cd ~/lab-linux-bidimension && git pull` |

@@ -1,0 +1,119 @@
+# lab-linux-bidimension · Aula + Desafíos
+
+Un laboratorio de terminal para aprender Linux **y** que los comandos te salgan sin pensar, rumbo a la LFCS. Tiene dos dimensiones que trabajan juntas:
+
+```
+        AULA  (estudiar)                           DESAFÍOS  (formalizar)
+  teoría → demos → pasos guiados            salas al azar, sin ayuda, con repaso espaciado
+  ~/aula/sandbox · se puede romper           ~/rogue/sala · nunca dos salas iguales
+  Claude explica: /aula                      Claude no explica hasta que resolvés: /kata
+                 │                                          ▲
+                 └──── aprobar la lección DESBLOQUEA ───────┘
+                       su átomo en los Desafíos
+```
+
+**¿Por qué dos?** Para un tema nuevo, lo que más rinde es ver ejemplos resueltos y practicar con ayuda inmediata. Una vez que el tema se entiende, lo que lo fija es recuperarlo sin ayuda, en variantes distintas y espaciado en el tiempo. El Aula hace lo primero y los Desafíos lo segundo. Y el candado garantiza que nunca te toque en un desafío algo que no estudiaste.
+
+## Instalación (una vez)
+
+En tu VM (o WSL2), con el repo clonado:
+
+```bash
+cd ~/lab-linux-bidimension
+bash install.sh
+```
+
+Después **abrí una terminal nueva** (para que cargue el registro de comandos) y probá `aula mapa`.
+
+El instalador crea `~/.local/bin/aula` y `~/.local/bin/rogue`, las carpetas `~/aula/sandbox` y `~/rogue/sala`, y una línea en tu `~/.bashrc`. Esa línea guarda los comandos que tipeás **solo mientras hay una lección o una kata activa**, en `~/.rogue/historial.log`, dentro de tu Linux: no se sube a ningún lado.
+
+## El Aula · estudio y práctica guiada
+
+Cada lección dura de 25 a 35 minutos y tiene cuatro partes:
+
+1. **Teoría:** el concepto, las opciones clave con ejemplos, las trampas y dónde leerlo en `man`.
+2. **Demos:** `aula demo 3` corre los comandos de verdad, en una copia aparte, y te explica qué mirar.
+3. **Pasos:** de 9 a 11 ejercicios cortos en `~/aula/sandbox`, cada uno verificado en el momento. Al superarlo, el motor te dice qué pasó y por qué.
+4. **Cierre:** preguntas de "por qué" y, al aprobar, el desafío desbloqueado.
+
+| Le decís a Claude | Pasa |
+| :-- | :-- |
+| `/aula` | retoma tu lección o te muestra el mapa |
+| `/aula empezar` | arranca la próxima lección |
+| `/aula demo 2` | corre el demo 2 y te lo explica |
+| "listo" | verifica el paso (si es una pregunta, decile tu respuesta) |
+| "no entiendo…" | te explica con ejemplos, sobre lo que tipeaste |
+| `/aula pista` · `/aula ver` | la explicación del paso · una solución (después la tipeás vos) |
+| `/aula reset` | regenera el sandbox si lo rompiste |
+| `/aula cerrar` | aprueba la lección y desbloquea su desafío |
+
+Sin Claude, directo en la terminal: `aula mapa`, `aula empezar`, `aula demo N`, `aula check`, `aula responder X`, `aula pista`, `aula ver`, `aula reset`, `aula cerrar`.
+
+## Los Desafíos · la mazmorra procedural
+
+Cada sala se genera al azar a partir de un "átomo" (una habilidad chica). Un verificador revisa el estado final y el repaso espaciado decide qué te toca cada día. Claude hace de Dungeon Master: las pistas terminan en `man`, no en la respuesta, y recién después de que resolvés te muestra lo que tipeaste, te hace una pregunta de "por qué" y te enseña banderas nuevas.
+
+```
+nuevo ○○○○○ → resuelto ●○○○○ → sin ayuda ●●○○○ → en tiempo ●●●○○ → … → dominado ●●●●●
+   repaso:      mañana           en 3 días          en 7 días           21 · 60 días
+```
+
+| Le decís a Claude | Pasa |
+| :-- | :-- |
+| `/kata` | arma la kata de hoy y te presenta la sala |
+| "listo" | verifica. Si pasa: tus comandos, una pregunta de por qué y banderas nuevas |
+| `/kata pista` | pista 1 (pregunta) → 2 (dónde leer en `man`) → 3 (el párrafo de `man`) |
+| `/kata rendirse` | la solución; el átomo vuelve a nivel 0 |
+| `/kata estado` · `/kata banderas find` | tu mapa de átomos · qué banderas de `find` usaste de verdad |
+
+| Cómo resolviste la sala | Nivel | Próximo repaso |
+| :-- | :-- | :-- |
+| sin pistas y dentro del tiempo objetivo | +1 | según el nivel nuevo: 1 · 1 · 3 · 7 · 21 · 60 días |
+| sin pistas, fuera de tiempo | +1 hasta el nivel 2; después se queda | mañana |
+| pista 1 | se queda (mínimo 1) | mañana |
+| pista 2 | −1 (mínimo 1) | mañana |
+| pista 3 | −2 | mañana |
+| te rendiste | 0 | mañana |
+
+Cada kata tiene 5 salas: primero lo que vence hoy y hasta 3 átomos nuevos (desbloqueados) por día; el resto es **práctica** intercalada, que no sube tu nivel. Sin internet durante la sala: `man`, `--help` y `apropos`, como en el examen LFCS.
+
+## Rutina diaria (más de 1 hora)
+
+| Bloque | Tiempo | Qué |
+| :-- | :-- | :-- |
+| 1 · **Kata** | 20–30 min | `/kata`: los repasos que vencen hoy, sin ayuda |
+| 2 · **Aula** | 30–40 min | `/aula`: una lección nueva (o terminar la de ayer) |
+| 3 · **Bitácora** | 5–10 min | la trampa del día, escrita sin mirar |
+
+La guía completa, con el arranque paso a paso y qué hacer si algo falla, está en [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md).
+
+## Contenido
+
+| # | Tema | Lección del Aula | Desafío |
+| :-- | :-- | :-- | :-- |
+| 1 | Comodines `*` `?` `[ ]` | ✅ | `comodines` |
+| 2 | Crear, mover, copiar y borrar | ✅ | `crear-copiar` |
+| 3 | Inodos y enlaces | ✅ | `enlaces` |
+| 4 | `find`: tipo, nombre, tamaño, `-exec` | ✅ | `find-tamano` |
+| 5 | Redirecciones y pipes | ✅ | `flujos-redireccion` |
+| 6 | `tee` y la entrada estándar | ✅ | `tee-entrada` |
+| 7 | `tar` | en preparación | `tar-empaquetar` |
+| 8 | Integridad con `sha256sum` | en preparación | `integridad-sha256` |
+| 9 | `diff` y `patch` | en preparación | `diff-parche` |
+| 10 | `grep` y regex | en preparación | `grep-regex` |
+| 11 | `sort` y `uniq` | en preparación | `sort-uniq` |
+| 12 | `cut` y `tr` | en preparación | `cut-tr` |
+| 13 | `sed` | en preparación | `sed-edicion` |
+| 14 | `awk` | en preparación | `awk-campos` |
+| 15 | Binarios y codificación | en preparación | `binarios` |
+
+Los 15 desafíos ya existen; los que todavía no tienen lección quedan con candado hasta que la tengan.
+
+## Para desarrolladores
+
+- `bash pruebas/aula.sh [lección]`: cada paso tiene que fallar antes de su solución y pasar después; los demos y la teoría corren sin errores.
+- `bash pruebas/e2e-aula.sh`: estudia una lección completa con el motor real y prueba el candado.
+- `bash pruebas/autojuego.sh [átomo] [semillas]`: juega cada átomo en los 6 niveles (la sala nueva falla, la referencia pasa, el error típico se detecta).
+- `bash pruebas/e2e.sh`: juega una kata completa.
+
+Los contratos de las lecciones y de los átomos están en [CLAUDE.md](CLAUDE.md).

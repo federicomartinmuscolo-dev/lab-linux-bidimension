@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# e2e-aula.sh — estudia una lección completa con el motor real y prueba el candado
+# lección → desafío, en un entorno temporal (no toca tu progreso).
+# Uso: bash pruebas/e2e-aula.sh
+set -uo pipefail
+
+RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+TMP=$(mktemp -d /tmp/aula-e2e.XXXXXX)
+export ROGUE_SALA=$TMP/sala ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home AULA_DIR=$TMP/aula
+trap 'rm -rf "$TMP"' EXIT
+AU="$RAIZ/bin/aula"; RG="$RAIZ/bin/rogue"
+P=$TMP/datos/aula.json; E=$TMP/datos/estado.json
+SB=$TMP/aula/sandbox
+mal=0
+ok()  { echo "  ✔ $*"; }
+mal() { echo "  ✘ $*"; mal=$(( mal + 1 )); }
+espera() { local desc=$1; shift; if "$@"; then ok "$desc"; else mal "$desc"; fi; }
+sol() { ( source "$RAIZ/aula/lecciones/comodines.sh"; printf '%s' "${PASO_SOL[$1]}" ); }
+tipear() {   # ejecuta la solución del paso en el sandbox y la anota en el historial, como el hook
+    local s; s=$(sol "$1")
+    ( cd "$SB" && eval "$s" ) >/dev/null 2>&1
+    mkdir -p "$TMP/home"
+    while IFS= read -r l; do printf '%s\t0\t%s\t%s\n' "$(date +%s)" "$SB" "$l" >> "$TMP/home/historial.log"; done <<< "$s"
+}
+
+echo "══ candado: sin lecciones no hay desafíos"
+out=$(bash "$RG" kata 2>&1)
+espera "rogue kata manda al Aula" grep -q "aula empezar" <<< "$out"
+espera "no se armó una kata" [ "$(jq -r '.kata' "$E")" = null ]
+out=$(bash "$RG" estado 2>&1)
+espera "rogue estado muestra los átomos con candado" grep -q "falta su lección" <<< "$out"
+
+echo "══ aula: mapa y empezar"
+out=$(bash "$AU" mapa 2>&1)
+espera "el mapa lista la primera lección" grep -q "Comodines" <<< "$out"
+espera "el mapa marca las lecciones que faltan escribir" grep -q "en preparación" <<< "$out"
+out=$(bash "$AU" empezar 2>&1)
+espera "empezar arranca la primera lección (comodines)" [ "$(jq -r '.actual.leccion' "$P")" = comodines ]
+espera "empezar muestra la teoría y el paso 1" bash -c "grep -q 'Pathname Expansion' <<< \"\$1\" && grep -q 'Paso 1/' <<< \"\$1\"" _ "$out"
+espera "el sandbox tiene el escenario" [ -f "$SB/fotos/img10.jpg" ]
+espera "se prendió el registro de comandos" [ -e "$TMP/home/aula-activa" ]
+out=$(bash "$AU" demo 3 2>&1)
+espera "un demo corre y muestra el comando" grep -q '\$ echo logs/app-1\[0-2\].log' <<< "$out"
+espera "el demo no tocó el sandbox" [ ! -e "$SB/arbol" ] && [ -d "$TMP/aula/demo/logs" ]
+
+echo "══ pasos"
+bash "$AU" check >/dev/null 2>&1; rc=$?
+espera "paso 1 (uso): check falla sin el comando (rc=1)" [ $rc = 1 ]
+tipear 1
+espera "paso 1: check pasa después de tipearlo" bash "$AU" check >/dev/null 2>&1
+espera "avanzó al paso 2" [ "$(jq '.actual.paso' "$P")" = 2 ]
+espera "paso 2 (respuesta): check se niega a verificar una pregunta" bash -c "! bash '$AU' check >/dev/null 2>&1"
+espera "paso 2: una respuesta mala no pasa" bash -c "! bash '$AU' responder 7 >/dev/null 2>&1"
+espera "paso 2: la respuesta correcta pasa" bash "$AU" responder 3 >/dev/null 2>&1
+out=$(bash "$AU" pista 2>&1)
+espera "pista explica el paso 3" grep -q "un carácter" <<< "$out"
+out=$(bash "$AU" ver 2>&1)
+espera "ver muestra la solución del paso 3" grep -q 'img?' <<< "$out"
+espera "pista y ver quedan anotadas" [ "$(jq -c '[.actual.pistas, .actual.vistos]' "$P")" = '[[3],[3]]' ]
+bash "$AU" responder " 3 " >/dev/null 2>&1
+espera "las respuestas se normalizan (espacios)" [ "$(jq '.actual.paso' "$P")" = 4 ]
+
+echo "══ paso 4 (estado), reset y tutor"
+bash "$AU" check >/dev/null 2>&1; rc=$?
+espera "paso 4: check falla sin resolver" [ $rc = 1 ]
+out=$(bash "$AU" tutor 2>&1)
+espera "tutor muestra enunciado, solución y verificador" bash -c "grep -q '## Enunciado' <<< \"\$1\" && grep -q 'mkdir fotos/png' <<< \"\$1\" && grep -q 'FAIL' <<< \"\$1\"" _ "$out"
+rm -rf "$SB/fotos"
+bash "$AU" reset >/dev/null 2>&1
+espera "reset regenera el sandbox roto" [ -f "$SB/fotos/img1.jpg" ]
+tipear 4
+espera "paso 4: check pasa" bash "$AU" check >/dev/null 2>&1
+espera "cerrar se niega con pasos pendientes" bash -c "! bash '$AU' cerrar >/dev/null 2>&1"
+
+echo "══ el resto de los pasos y cerrar"
+for k in 5 6 7 8 9 10; do
+    tipo=$( (source "$RAIZ/aula/lecciones/comodines.sh"; printf '%s' "${PASO_TIPO[k]:-estado}") )
+    if [ "$tipo" = respuesta ]; then
+        r=$( (source "$RAIZ/aula/lecciones/comodines.sh"; printf '%s' "${PASO_RESP[k]}") )
+        bash "$AU" responder "$r" >/dev/null 2>&1 || mal "paso $k: la respuesta $r no pasó"
+    else
+        tipear "$k"
+        bash "$AU" check >/dev/null 2>&1 || mal "paso $k: check no pasó"
+    fi
+done
+out=$(bash "$AU" paso 2>&1)
+espera "después del último paso pide cerrar" grep -q "aula cerrar" <<< "$out"
+out=$(bash "$AU" cerrar 2>&1)
+espera "cerrar aprueba la lección" [ "$(jq -r '.lecciones.comodines.estado' "$P")" = aprobada ]
+espera "cerrar anota qué desbloquea" [ "$(jq -r '.lecciones.comodines.desbloquea' "$P")" = comodines ]
+espera "cerrar muestra las preguntas de cierre" grep -q '\[10-12\]' <<< "$out"
+espera "cerrar apaga el registro" [ ! -e "$TMP/home/aula-activa" ]
+espera "no queda lección en curso" [ "$(jq -r '.actual' "$P")" = null ]
+out=$(bash "$AU" mapa 2>&1)
+espera "el mapa marca la lección aprobada y propone la siguiente" bash -c "grep -q 'aprobada el' <<< \"\$1\" && grep -q 'crear-copiar' <<< \"\$1\"" _ "$out"
+
+echo "══ candado abierto: la kata trae el átomo desbloqueado"
+out=$(bash "$RG" kata 2>&1)
+espera "la kata cuenta solo el átomo desbloqueado" [ "$(jq -c '[.kata.cola[] | select(.cuenta) | .atomo]' "$E")" = '["comodines"]' ]
+espera "las salas de relleno son del mismo átomo (lo único que estudiaste)" [ "$(jq -c '[.kata.cola[].atomo] | unique' "$E")" = '["comodines"]' ]
+espera "la kata avisa cuál es el próximo átomo con candado" grep -q "Próximo átomo nuevo: crear-copiar" <<< "$out"
+bash "$RG" abandonar >/dev/null 2>&1
+
+echo "══ un átomo ya jugado sigue en el repaso aunque no tenga lección"
+jq --arg h "$(TZ=America/Argentina/Buenos_Aires date +%F)" '.atomos.enlaces = {nivel:1, proximo:$h, ultimo:$h, repeticiones:1, registros:[{fecha:"2026-01-01"}]} | .kata = null' "$E" > "$TMP/e" && cat "$TMP/e" > "$E"
+bash "$RG" kata >/dev/null 2>&1
+espera "enlaces (vence hoy) entra a la kata sin lección aprobada" bash -c "jq -e '[.kata.cola[] | select(.cuenta) | .atomo] | index(\"enlaces\")' '$E' >/dev/null"
+bash "$RG" abandonar >/dev/null 2>&1
+
+echo
+echo "Problemas: $mal"
+[ "$mal" -eq 0 ]

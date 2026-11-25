@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "atomos": {
+    "comodines": {
+      "nivel": 1,
+      "repeticiones": 2,
+      "registros": [
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: ext uno · .gif · trimestre 3",
+          "segundos": 120,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: ext rango · .gif · trimestre 3",
+          "segundos": 401,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "lento",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        }
+      ],
+      "proximo": "2026-11-25",
+      "ultimo": "2026-11-24"
+    },
+    "crear-copiar": {
+      "nivel": 1,
+      "repeticiones": 2,
+      "registros": [
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: estructura renombrar",
+          "segundos": 340,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: estructura copia_rec",
+          "segundos": 231,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        }
+      ],
+      "proximo": "2026-11-25",
+      "ultimo": "2026-11-24"
+    },
+    "enlaces": {
+      "nivel": 1,
+      "repeticiones": 1,
+      "registros": [
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: inodo duro · 2 duros escondidos · 2 rotos",
+          "segundos": 251,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-11-25",
+      "ultimo": "2026-11-24"
+    }
+  },
+  "kata": {
+    "fecha": "2026-11-24",
+    "inicio": 1795566555,
+    "cola": [
+      {
+        "atomo": "comodines",
+        "cuenta": true
+      },
+      {
+        "atomo": "crear-copiar",
+        "cuenta": true
+      },
+      {
+        "atomo": "enlaces",
+        "cuenta": true
+      },
+      {
+        "atomo": "comodines",
+        "cuenta": false
+      },
+      {
+        "atomo": "crear-copiar",
+        "cuenta": false
+      }
+    ],
+    "pos": 4,
+    "fin": true,
+    "resultados": [
+      {
+        "fecha": "2026-11-24",
+        "variante": "tareas: ext uno · .gif · trimestre 3",
+        "segundos": 120,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio",
+        "nivel_antes": 0,
+        "nivel_despues": 1,
+        "cuenta": true,
+        "atomo": "comodines"
+      },
+      {
+        "fecha": "2026-11-24",
+        "variante": "tareas: estructura renombrar",
+        "segundos": 340,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio",
+        "nivel_antes": 0,
+        "nivel_despues": 1,
+        "cuenta": true,
+        "atomo": "crear-copiar"
+      },
+      {
+        "fecha": "2026-11-24",
+        "variante": "tareas: inodo duro · 2 duros escondidos · 2 rotos",
+        "segundos": 251,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio",
+        "nivel_antes": 0,
+        "nivel_despues": 1,
+        "cuenta": true,
+        "atomo": "enlaces"
+      },
+      {
+        "fecha": "2026-11-24",
+        "variante": "tareas: ext rango · .gif · trimestre 3",
+        "segundos": 401,
+        "pista": 0,
+        "checks": 3,
+        "resultado": "lento",
+        "nivel_antes": 1,
+        "nivel_despues": 1,
+        "cuenta": false,
+        "atomo": "comodines"
+      },
+      {
+        "fecha": "2026-11-24",
+        "variante": "tareas: estructura copia_rec",
+        "segundos": 231,
+        "pista": 0,
+        "checks": 2,
+        "resultado": "limpio",
+        "nivel_antes": 1,
+        "nivel_despues": 1,
+        "cuenta": false,
+        "atomo": "crear-copiar"
+      }
+    ],
+    "sala": {
+      "atomo": "crear-copiar",
+      "nivel": 1,
+      "semilla": 58534519,
+      "variante": "tareas: estructura copia_rec",
+      "cuenta": false,
+      "inicio": 1795568210,
+      "estado": "superada",
+      "pista": 0,
+      "checks": 2,
+      "segundos": 231
+    }
+  },
+  "katas": [
+    {
+      "fecha": "2026-11-24",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: ext uno · .gif · trimestre 3",
+          "segundos": 120,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "comodines"
+        },
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: estructura renombrar",
+          "segundos": 340,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "crear-copiar"
+        },
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: inodo duro · 2 duros escondidos · 2 rotos",
+          "segundos": 251,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "enlaces"
+        },
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: ext rango · .gif · trimestre 3",
+          "segundos": 401,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "lento",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "comodines"
+        },
+        {
+          "fecha": "2026-11-24",
+          "variante": "tareas: estructura copia_rec",
+          "segundos": 231,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "crear-copiar"
+        }
+      ]
+    }
+  ]
+}
