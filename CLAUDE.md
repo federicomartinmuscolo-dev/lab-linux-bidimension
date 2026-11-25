@@ -85,10 +85,9 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 
 ## Próximos pasos
 
-1. ✅ Desafíos del Acto I–II: 15 átomos. ✅ Motor del Aula y lecciones 1–6 (Acto I hasta tee).
-2. Lecciones 7–15: tar, sha256, diff/patch, grep, sort/uniq, cut/tr, sed, awk, binarios. Hasta que existan, sus átomos quedan con candado.
-3. Modos extra de Desafíos: `/partida` (8 salas, 3 vidas, jefe que combina átomos), `/cazar` (bandera nunca vista, 3 minutos con `man`), `/inverso` (salida → comando).
-4. Acto III en adelante (usuarios, permisos, ACL, sudoers, procesos, systemd, discos/LVM, red): lección + átomo con root en la VM feeder, con un snapshot de VMware antes de cada sesión.
+1. ✅ Acto I–II completo en las dos dimensiones: 15 lecciones del Aula (147 pasos) y 15 átomos de Desafíos.
+2. Modos extra de Desafíos: `/partida` (8 salas, 3 vidas, jefe que combina átomos), `/cazar` (bandera nunca vista, 3 minutos con `man`), `/inverso` (salida → comando).
+3. Acto III en adelante (usuarios, permisos, ACL, sudoers, procesos, systemd, discos/LVM, red): lección + átomo con root en la VM feeder, con un snapshot de VMware antes de cada sesión.
 
 ## Convenciones
 

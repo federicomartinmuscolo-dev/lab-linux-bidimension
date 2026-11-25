@@ -360,7 +360,7 @@ cmd_reset() {
     preparar_dir "$SANDBOX" "$id"
     ( source "$(leccion_archivo "$id")"
       cd "$SANDBOX" || exit 99
-      for (( k = 1; k < paso; k++ )); do eval "${PASO_SOL[k]}" >/dev/null 2>&1; done )
+      for (( k = 1; k < paso; k++ )); do ( eval "${PASO_SOL[k]}" ) >/dev/null 2>&1; done )
     echo "${V}Sandbox regenerado${N} ${D}(con los pasos 1 a $(( paso - 1 )) ya aplicados)${N}"
     echo
     mostrar_paso

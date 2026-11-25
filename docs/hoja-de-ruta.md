@@ -1,5 +1,22 @@
 # Hoja de ruta · cómo usar el lab todos los días
 
+## Tus primeras dos semanas
+
+Comodines, crear-copiar y enlaces ya los jugaste en v3: están en nivel 1 y vuelven a la kata. Sus lecciones van a ir rápido, pero hacelas igual, porque llenan los huecos que te dejó haberlos aprendido "a ciegas".
+
+| Día | Kata (primero) | Aula (después) |
+| :-- | :-- | :-- |
+| 1 | repaso de comodines, crear-copiar y enlaces | lección 1 · comodines (rápida) y lección 2 · crear y copiar |
+| 2 | lo que venza | lección 3 · enlaces y lección 4 · find |
+| 3 | lo que venza + **find** (desbloqueado ayer) | lección 5 · redirecciones |
+| 4 | … + redirecciones | lección 6 · tee y stdin |
+| 5 | … + tee | lección 7 · tar |
+| 6 | … + tar | lección 8 · sha256 |
+| 7 | día liviano: solo la kata y releer la bitácora de la semana | — |
+| 8–14 | lo que venza + lo desbloqueado | lecciones 9 a 15, una por día |
+
+Si un día la kata te dice que un tema no lo entendiste (te rendiste o pediste la pista 3), al día siguiente, en vez de una lección nueva, repetí esa: `aula empezar <tema>`.
+
 ## El armado
 
 ```
@@ -89,7 +106,7 @@ Un tema está **automatizado** cuando su desafío llega a 3 o más sin pistas: l
 | **5 · Simulacros LFCS** | semanas 14–16 | 2 simulacros por semana | aprobar 3 seguidos con ≥ 75 % |
 | **6 · Hacia ciberseguridad** | después | hardening, logs y forense, OverTheWire Bandit | — |
 
-Hoy están listas las lecciones 1–6. Las 7–15 se escriben a medida que avances: cuando llegues a la 6, pedile a Claude las siguientes.
+Las etapas 1 y 2 están completas: 15 lecciones y 15 desafíos. Las etapas 3 y 4 piden root y se construyen cuando termines la 2 (con un snapshot de la VM antes de cada sesión).
 
 ## Si algo falla
 

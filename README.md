@@ -97,17 +97,17 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 | 4 | `find`: tipo, nombre, tamaño, `-exec` | ✅ | `find-tamano` |
 | 5 | Redirecciones y pipes | ✅ | `flujos-redireccion` |
 | 6 | `tee` y la entrada estándar | ✅ | `tee-entrada` |
-| 7 | `tar` | en preparación | `tar-empaquetar` |
-| 8 | Integridad con `sha256sum` | en preparación | `integridad-sha256` |
-| 9 | `diff` y `patch` | en preparación | `diff-parche` |
-| 10 | `grep` y regex | en preparación | `grep-regex` |
-| 11 | `sort` y `uniq` | en preparación | `sort-uniq` |
-| 12 | `cut` y `tr` | en preparación | `cut-tr` |
-| 13 | `sed` | en preparación | `sed-edicion` |
-| 14 | `awk` | en preparación | `awk-campos` |
-| 15 | Binarios y codificación | en preparación | `binarios` |
+| 7 | `tar` | ✅ | `tar-empaquetar` |
+| 8 | Integridad con `sha256sum` | ✅ | `integridad-sha256` |
+| 9 | `diff` y `patch` | ✅ | `diff-parche` |
+| 10 | `grep` y regex | ✅ | `grep-regex` |
+| 11 | `sort` y `uniq` | ✅ | `sort-uniq` |
+| 12 | `cut` y `tr` | ✅ | `cut-tr` |
+| 13 | `sed` | ✅ | `sed-edicion` |
+| 14 | `awk` | ✅ | `awk-campos` |
+| 15 | Binarios y codificación | ✅ | `binarios` |
 
-Los 15 desafíos ya existen; los que todavía no tienen lección quedan con candado hasta que la tengan.
+Cada desafío se desbloquea cuando aprobás su lección: 15 lecciones (147 pasos guiados) y 15 desafíos procedurales.
 
 ## Para desarrolladores
 

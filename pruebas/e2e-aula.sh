@@ -33,7 +33,7 @@ espera "rogue estado muestra los átomos con candado" grep -q "falta su lección
 echo "══ aula: mapa y empezar"
 out=$(bash "$AU" mapa 2>&1)
 espera "el mapa lista la primera lección" grep -q "Comodines" <<< "$out"
-espera "el mapa marca las lecciones que faltan escribir" grep -q "en preparación" <<< "$out"
+espera "el mapa lista las 15 lecciones, todas escritas" bash -c "[ \"\$(grep -cE '^ +[0-9]+\. ○' <<< \"\$1\")\" = 15 ] && ! grep -q 'en preparación' <<< \"\$1\"" _ "$out"
 out=$(bash "$AU" empezar 2>&1)
 espera "empezar arranca la primera lección (comodines)" [ "$(jq -r '.actual.leccion' "$P")" = comodines ]
 espera "empezar muestra la teoría y el paso 1" bash -c "grep -q 'Pathname Expansion' <<< \"\$1\" && grep -q 'Paso 1/' <<< \"\$1\"" _ "$out"
