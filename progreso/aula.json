@@ -20,6 +20,26 @@
       "pistas": 0,
       "vistos": 0,
       "minutos": 10
+    },
+    "enlaces": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-25",
+      "desbloquea": "enlaces",
+      "pasos": 11,
+      "pistas": 0,
+      "vistos": 0,
+      "minutos": 11
+    },
+    "find-tamano": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-25",
+      "desbloquea": "find-tamano",
+      "pasos": 10,
+      "pistas": 1,
+      "vistos": 0,
+      "minutos": 75
     }
   },
   "actual": null
