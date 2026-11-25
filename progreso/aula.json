@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "lecciones": {
+    "comodines": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-25",
+      "desbloquea": "comodines",
+      "pasos": 10,
+      "pistas": 1,
+      "vistos": 0,
+      "minutos": 19
+    },
+    "crear-copiar": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-25",
+      "desbloquea": "crear-copiar",
+      "pasos": 11,
+      "pistas": 0,
+      "vistos": 0,
+      "minutos": 10
+    }
+  },
+  "actual": null
+}
