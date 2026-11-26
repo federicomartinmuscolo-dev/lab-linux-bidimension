@@ -123,6 +123,17 @@ espera "pista 1 vuelve al nivel 1" grep -q 'Explicación del paso 1' <<< "$out"
 out=$(bash "$AU" tutor 2>&1)
 espera "tutor muestra la pista de nivel 2 y la teoría leída" bash -c "grep -q 'Por dentro (pista nivel 2)' <<< \"\$1\" && grep -q 'teoría leída: 5 de 5' <<< \"\$1\"" _ "$out"
 
+echo "══ salir sin aprobar"
+out=$(bash "$AU" cerrar 2>&1)
+espera "cerrar con pasos pendientes sugiere aula salir" grep -q 'aula salir' <<< "$out"
+out=$(bash "$AU" salir 2>&1)
+espera "salir deja la lección sin aprobar" bash -c "[ \"\$(jq -r '.actual' '$P')\" = null ] && [ \"\$(jq -r '.lecciones[\"tee-entrada\"].estado // \"\"' '$P')\" = '' ]"
+espera "salir apaga el registro y avisa que sigue pendiente" bash -c "[ ! -e '$TMP/home/aula-activa' ] && grep -q 'Sigue pendiente' <<< \"\$1\"" _ "$out"
+bash "$AU" empezar comodines >/dev/null 2>&1
+out=$(bash "$AU" salir 2>&1)
+espera "salir de una lección ya aprobada la deja aprobada" bash -c "[ \"\$(jq -r '.lecciones.comodines.estado' '$P')\" = aprobada ] && grep -q 'sigue aprobada' <<< \"\$1\"" _ "$out"
+espera "salir sin lección en curso no falla" bash "$AU" salir
+
 echo "══ candado abierto: la kata trae el átomo desbloqueado"
 out=$(bash "$RG" kata 2>&1)
 espera "la kata cuenta solo el átomo desbloqueado" [ "$(jq -c '[.kata.cola[] | select(.cuenta) | .atomo]' "$E")" = '["comodines"]' ]

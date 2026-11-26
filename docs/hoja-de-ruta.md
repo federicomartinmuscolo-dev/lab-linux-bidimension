@@ -68,6 +68,8 @@ Si un día la kata te dice que un tema no lo entendiste (te rendiste o pediste l
 
 Si rompiste el sandbox: `/aula reset`. Lo regenera con los pasos que ya hiciste.
 
+Si querés dejar una lección sin terminarla (para cambiar de tema, o porque la abriste solo para repasar la teoría): `/aula salir`. No la aprueba ni le quita la aprobación: queda como estaba.
+
 ## El ciclo de una sala (Desafíos)
 
 | Paso | Dónde | Qué hacés |

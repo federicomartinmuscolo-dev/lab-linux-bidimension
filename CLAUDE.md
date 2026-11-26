@@ -25,7 +25,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 
 | Ruta | Qué es |
 | :-- | :-- |
-| `bin/aula` | motor del Aula: mapa, empezar, teoria, demo, paso, check, responder, pista, ver, reset, cerrar, pausa, historial, tutor |
+| `bin/aula` | motor del Aula: mapa, empezar, teoria, demo, paso, check, responder, pista, ver, reset, cerrar, salir, pausa, historial, tutor |
 | `bin/rogue` | motor de los Desafíos: kata, sala, check, pista, rendirse, siguiente, estado, banderas, historial, dm |
 | `motor/lib.sh` | azar determinístico y helpers de verificación (`pass`, `fail`, `check_eq`, `check_contenido`, `check_conjunto`, `check_numero`, `check_existe`, `check_falta`) |
 | `motor/hook.bash` | registra comandos en `~/.rogue/historial.log`, solo con una kata (`~/.rogue/activo`) o una lección (`~/.rogue/aula-activa`) en curso |

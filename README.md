@@ -47,8 +47,9 @@ Cada lección dura de 40 a 55 minutos y tiene cuatro partes:
 | `/aula pista` · `/aula ver` | la explicación del paso (pedila otra vez y te muestra cómo funciona por dentro) · una solución (después la tipeás vos) |
 | `/aula reset` | regenera el sandbox si lo rompiste |
 | `/aula cerrar` | aprueba la lección y desbloquea su desafío |
+| `/aula salir` | deja la lección sin aprobarla, hayas hecho los pasos o no (no cambia su estado) |
 
-Sin Claude, directo en la terminal: `aula mapa`, `aula empezar`, `aula teoria [N]`, `aula demo N`, `aula check`, `aula responder X`, `aula pista`, `aula ver`, `aula reset`, `aula cerrar`.
+Sin Claude, directo en la terminal: `aula mapa`, `aula empezar`, `aula teoria [N]`, `aula demo N`, `aula check`, `aula responder X`, `aula pista`, `aula ver`, `aula reset`, `aula cerrar`, `aula salir`.
 
 ## Los Desafíos · la mazmorra procedural
 

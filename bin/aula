@@ -476,7 +476,7 @@ cmd_cerrar() {
     requiere_leccion
     local id paso total
     id=$(act leccion); paso=$(act paso); total=$(act total)
-    (( paso > total )) || die "te faltan pasos: vas por el $paso de $total (aula paso)"
+    (( paso > total )) || die "te faltan pasos: vas por el $paso de $total (aula paso). Para salir sin aprobarla: aula salir"
     local atomo; atomo=$(leccion_meta "$id" LECCION_ATOMO)
     jqw --arg id "$id" --arg h "$(hoy)" --arg a "$atomo" --argjson t "$(ahora)" '
         .actual as $act
@@ -502,6 +502,33 @@ cmd_pausa() {
     estado_init
     rm -f "$MARCA"
     echo "Registro de comandos en pausa. Tu lección queda donde estaba: retomá con aula paso."
+}
+
+# salir → deja la lección en curso SIN aprobarla. No cambia su estado: si ya estaba
+# aprobada sigue aprobada, y si no, sigue pendiente. Apaga el registro de comandos.
+cmd_salir() {
+    estado_init
+    rm -f "$MARCA"
+    if [ "$(jqr '.actual != null')" != true ]; then
+        echo "No hay ninguna lección en curso. Las lecciones: aula mapa"
+        return 0
+    fi
+    local id paso total titulo est
+    id=$(act leccion); paso=$(act paso); total=$(act total)
+    titulo=$(leccion_meta "$id" LECCION_TITULO)
+    est=$(jqr --arg id "$id" '.lecciones[$id].estado // ""')
+    jqw '.actual = null'
+    if (( paso > total )); then
+        echo "Saliste de «$titulo» sin cerrarla, con todos los pasos hechos."
+    else
+        echo "Saliste de «$titulo» en el paso $paso de $total, sin aprobarla."
+    fi
+    if [ "$est" = aprobada ]; then
+        echo "${D}La tenías aprobada de antes: sigue aprobada, y su desafío sigue desbloqueado.${N}"
+    else
+        echo "${D}Sigue pendiente: su desafío todavía no entra en la kata.${N}"
+    fi
+    echo "${D}Para hacerla otra vez (arranca de cero): aula empezar $id · el mapa: aula mapa${N}"
 }
 
 cmd_historial() {
@@ -561,7 +588,8 @@ ${B}aula${N} — la dimensión de estudio: teoría, demos y práctica guiada en 
   aula ver              muestra una solución del paso (tipeala vos después)
   aula reset            regenera el sandbox si lo rompiste (conserva los pasos hechos)
   aula cerrar           aprueba la lección y desbloquea su desafío
-  aula pausa            apaga el registro de comandos hasta que vuelvas
+  aula salir            deja la lección en curso SIN aprobarla (no cambia su estado)
+  aula pausa            apaga el registro de comandos hasta que vuelvas (la lección sigue abierta)
   aula historial        los comandos que tipeaste en esta lección
 
 Sandbox: ${SANDBOX/#$HOME/\~} · progreso: $PROG
@@ -588,6 +616,7 @@ main() {
         reset|regenerar) cmd_reset ;;
         cerrar|aprobar) cmd_cerrar ;;
         pausa) cmd_pausa ;;
+        salir|abandonar|dejar) cmd_salir ;;
         historial) cmd_historial "$@" ;;
         tutor) cmd_tutor ;;
         ayuda|help|-h|--help) cmd_ayuda ;;
