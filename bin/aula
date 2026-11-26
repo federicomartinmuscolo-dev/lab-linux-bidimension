@@ -136,9 +136,9 @@ cmd_mapa() {
         titulo=$(leccion_meta "$id" LECCION_TITULO)
         minutos=$(leccion_meta "$id" LECCION_MINUTOS)
         est=$(jqr --arg id "$id" '.lecciones[$id].estado // ""')
-        if [ "$id" = "$cur" ]; then marca="${A}▶ ${B}$titulo${N}  ${A}en curso: paso $(act paso)/$(act total)${N}"
-        elif [ "$est" = aprobada ]; then marca="${V}✔${N} $titulo  ${D}aprobada el $(jqr --arg id "$id" '.lecciones[$id].fecha')${N}"
-        else marca="○ $titulo  ${D}~${minutos} min${N}"
+        if [ "$id" = "$cur" ]; then marca="${A}▶ ${B}$titulo${N}  ${C}$id${N}  ${A}en curso: paso $(act paso)/$(act total)${N}"
+        elif [ "$est" = aprobada ]; then marca="${V}✔${N} $titulo  ${C}$id${N}  ${D}aprobada el $(jqr --arg id "$id" '.lecciones[$id].fecha')${N}"
+        else marca="○ $titulo  ${C}$id${N}  ${D}~${minutos} min${N}"
         fi
         printf '  %2d. %s\n' "$n" "$marca"
     done < <(lecciones_orden)
@@ -147,6 +147,19 @@ cmd_mapa() {
     if [ -n "$cur" ]; then echo "Seguí con: ${C}aula paso${N}"
     elif [ -n "$sig" ]; then echo "La que sigue: ${C}aula empezar${N} ${D}($sig)${N}"
     else echo "Aprobaste todas las lecciones disponibles."
+    fi
+    echo "${D}Para hacer o rehacer cualquiera: aula empezar <id o número>  (ej.: aula empezar enlaces · aula empezar 3)${N}"
+}
+
+# acepta el id o el número de la lección en el mapa
+resolver_leccion() {
+    local x=$1
+    if [[ $x =~ ^[0-9]+$ ]]; then
+        local id; id=$(lecciones_orden | sed -n "${x}p")
+        [ -n "$id" ] || die "no hay lección número $x (ver: aula mapa)"
+        printf '%s' "$id"
+    else
+        printf '%s' "$x"
     fi
 }
 
@@ -163,8 +176,8 @@ siguiente_leccion() {
 cmd_empezar() {
     estado_init
     local id=${1:-}
-    [ -z "$id" ] && id=$(siguiente_leccion)
-    [ -n "$id" ] || die "no quedan lecciones sin aprobar. Para repasar una: aula empezar <id> (ver: aula mapa)"
+    if [ -z "$id" ]; then id=$(siguiente_leccion); else id=$(resolver_leccion "$id") || exit 1; fi
+    [ -n "$id" ] || die "no quedan lecciones sin aprobar. Para repasar una: aula empezar <id o número> (ver: aula mapa)"
     leccion_archivo "$id" >/dev/null
     local cur; cur=$(jqr '.actual.leccion // ""')
     [ -n "$cur" ] && [ "$cur" != "$id" ] && echo "${A}Dejás la lección $cur en el paso $(act paso) (podés volver con: aula empezar $cur).${N}"
@@ -441,7 +454,7 @@ cmd_ayuda() {
 ${B}aula${N} — la dimensión de estudio: teoría, demos y práctica guiada en un sandbox
 
   aula mapa             las lecciones y cuál sigue
-  aula empezar [id]     empieza la próxima lección (o la que digas); prepara el sandbox
+  aula empezar [id|n]   empieza la próxima lección, o la que digas por id o número del mapa (también para rehacer una aprobada)
   aula teoria           vuelve a mostrar la teoría
   aula demo [n]         lista los demos o corre el demo n (en una copia aparte)
   aula paso             muestra el paso actual

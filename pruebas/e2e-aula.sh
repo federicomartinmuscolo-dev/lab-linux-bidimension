@@ -93,6 +93,12 @@ espera "cerrar apaga el registro" [ ! -e "$TMP/home/aula-activa" ]
 espera "no queda lección en curso" [ "$(jq -r '.actual' "$P")" = null ]
 out=$(bash "$AU" mapa 2>&1)
 espera "el mapa marca la lección aprobada y propone la siguiente" bash -c "grep -q 'aprobada el' <<< \"\$1\" && grep -q 'crear-copiar' <<< \"\$1\"" _ "$out"
+espera "el mapa muestra el id de cada lección" bash -c "grep -qE '^ +14\. ○ .*awk-campos' <<< \"\$1\" && grep -qE '✔ .*comodines .*aprobada el' <<< \"\$1\"" _ "$(sed 's/\x1b\[[0-9;]*m//g' <<< "$out")"
+bash "$AU" empezar 3 >/dev/null 2>&1
+espera "empezar acepta el número del mapa (3 = enlaces)" [ "$(jq -r '.actual.leccion' "$P")" = enlaces ]
+espera "empezar con un número inexistente falla sin cambiar la lección" bash -c "! bash '$AU' empezar 99 >/dev/null 2>&1 && [ \"\$(jq -r '.actual.leccion' '$P')\" = enlaces ]"
+bash "$AU" empezar comodines >/dev/null 2>&1
+espera "se puede rehacer una lección aprobada por su id" bash -c "[ \"\$(jq -r '.actual.leccion' '$P')\" = comodines ] && [ \"\$(jq -r '.lecciones.comodines.estado' '$P')\" = aprobada ]"
 
 echo "══ candado abierto: la kata trae el átomo desbloqueado"
 out=$(bash "$RG" kata 2>&1)

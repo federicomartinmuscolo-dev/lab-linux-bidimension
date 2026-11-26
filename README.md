@@ -39,7 +39,7 @@ Cada lección dura de 25 a 35 minutos y tiene cuatro partes:
 | Le decís a Claude | Pasa |
 | :-- | :-- |
 | `/aula` | retoma tu lección o te muestra el mapa |
-| `/aula empezar` | arranca la próxima lección |
+| `/aula empezar` | arranca la próxima lección (`/aula empezar enlaces` o `/aula empezar 3`: una en particular, también para rehacerla) |
 | `/aula demo 2` | corre el demo 2 y te lo explica |
 | "listo" | verifica el paso (si es una pregunta, decile tu respuesta) |
 | "no entiendo…" | te explica con ejemplos, sobre lo que tipeaste |

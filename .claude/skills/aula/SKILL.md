@@ -26,7 +26,7 @@ bash lab/aula.sh <comando> [args]
 
 ## Flujo
 
-### `/aula` (sin argumentos) o `/aula empezar [id]`
+### `/aula` (sin argumentos) o `/aula empezar [id o número]`
 1. Sin argumentos: `bash lab/aula.sh`. Si hay una lección en curso muestra el paso; si no, el mapa. Para empezar: `bash lab/aula.sh empezar [id]`.
 2. Al empezar una lección, el motor imprime la teoría, la lista de demos y el paso 1. Mostrá la **teoría tal cual** en un bloque de código y, debajo, en 2 o 3 líneas, la idea central en tus palabras. Sugerí 1 o 2 demos clave ("corré `/aula demo 3`: es la trampa de esta lección").
 3. Presentá el paso 1 en un bloque de código y recordá dónde trabajar: en su terminal, `cd ~/aula/sandbox`. Terminá el turno.
