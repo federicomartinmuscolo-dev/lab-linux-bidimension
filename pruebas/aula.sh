@@ -40,11 +40,31 @@ while read -r id; do
     [ -f "$RAIZ/desafios/atomos/$a.sh" ] || reportar "LECCION_ATOMO=$a no es un átomo de desafios/atomos"
 
     preparar_dir "$SANDBOX" "$id" 2>"$TMP/err" || reportar "preparar falló: $(cat "$TMP/err")"
-    for fn in teoria cierre; do
+    version=$(leccion_meta "$id" LECCION_VERSION); version=${version:-1}
+    nparts=$(teoria_partes "$id")
+    fns=(cierre)
+    if [ "$nparts" -gt 0 ]; then for (( p = 1; p <= nparts; p++ )); do fns+=("teoria_$p"); done; else fns+=(teoria); fi
+    for fn in "${fns[@]}"; do
         err=$(en_leccion "$id" "$SANDBOX" "$fn" 2>&1 >/dev/null); rc=$?
         { [ $rc -ne 0 ] || [ -n "$err" ]; } && reportar "$fn terminó con rc=$rc ${err:+· $err}"
     done
-    [ "$(en_leccion "$id" "$SANDBOX" teoria | grep -c .)" -ge 10 ] || reportar "la teoría es demasiado corta"
+    if [ "$nparts" -gt 0 ]; then
+        tot=0
+        for (( p = 1; p <= nparts; p++ )); do
+            nl=$(en_leccion "$id" "$SANDBOX" "teoria_$p" | grep -c .)
+            [ "$nl" -ge 8 ] || reportar "la parte $p de la teoría es demasiado corta ($nl líneas)"
+            [ -n "$( (source "$LECCIONES/$id.sh"; printf '%s' "${TEORIA_TIT[p]:-}") )" ] || reportar "la parte $p no tiene título (TEORIA_TIT)"
+            tot=$(( tot + nl ))
+        done
+    else
+        tot=$(en_leccion "$id" "$SANDBOX" teoria | grep -c .)
+        [ "$tot" -ge 10 ] || reportar "la teoría es demasiado corta"
+    fi
+    if [ "$version" = 2 ]; then   # el estándar de las lecciones completas
+        [ "$nparts" -ge 3 ] || reportar "v2: la teoría tiene $nparts partes (mínimo 3)"
+        [ "$tot" -ge 100 ] || reportar "v2: la teoría tiene $tot líneas (mínimo 100)"
+        en_leccion "$id" "$SANDBOX" "teoria_$nparts" | grep -q 'man ' || reportar "v2: la última parte de la teoría no dice dónde leerlo en man"
+    fi
 
     # demos: cada uno en una copia fresca, sin "command not found"
     ndemos=$( (source "$LECCIONES/$id.sh"; echo "${#DEMO_CMD[@]}") )
@@ -69,6 +89,12 @@ while read -r id; do
         rclibre=${rclibre%$'\n'}
         tag="paso $k ($tipo)"
         { [ -n "$txt" ] && [ -n "$ayuda" ] && [ -n "$sol" ]; } || { reportar "$tag: falta enunciado, explicación o solución"; continue; }
+        if [ "$version" = 2 ]; then
+            v2=$( (source "$LECCIONES/$id.sh"; printf '%s\x1f%s' "${PASO_AYUDA2[k]:-}" "$(printf '%s\n' "${PASO_OK[k]:-}" | grep -c .)") )
+            IFS=$'\x1f' read -r -d '' ayuda2 lineas_ok <<< "$v2"; lineas_ok=${lineas_ok%$'\n'}
+            [ -n "$ayuda2" ] || reportar "$tag: v2 sin PASO_AYUDA2 (la pista de 'por dentro')"
+            [ "${lineas_ok:-0}" -ge 3 ] || reportar "$tag: v2 con un PASO_OK de ${lineas_ok:-0} líneas (mínimo 3: qué pasó, por qué y qué habría pasado si no)"
+        fi
 
         res=$( (source "$LECCIONES/$id.sh"; cd "$SANDBOX"; AULA_DESDE=0 RESPUESTA="respuesta-incorrecta-xyz"; _evaluar "$k") 2>&1 )
         f=$(fallas_de "$res")

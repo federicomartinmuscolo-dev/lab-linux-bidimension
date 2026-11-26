@@ -100,6 +100,26 @@ espera "empezar con un número inexistente falla sin cambiar la lección" bash -
 bash "$AU" empezar comodines >/dev/null 2>&1
 espera "se puede rehacer una lección aprobada por su id" bash -c "[ \"\$(jq -r '.actual.leccion' '$P')\" = comodines ] && [ \"\$(jq -r '.lecciones.comodines.estado' '$P')\" = aprobada ]"
 
+echo "══ lección v2: teoría por partes y pista en dos niveles"
+out=$(bash "$AU" empezar tee-entrada 2>&1)
+espera "empezar v2 muestra el índice y la parte 1, sin el paso todavía" bash -c "grep -q 'La teoría tiene 5 partes' <<< \"\$1\" && grep -q 'Teoría 1/5' <<< \"\$1\" && ! grep -q 'Paso 1/' <<< \"\$1\"" _ "$out"
+espera "queda anotada la parte 1 como leída" [ "$(jq '.actual.teoria' "$P")" = 1 ]
+out=$(bash "$AU" teoria 2>&1)
+espera "teoria sin número muestra la parte siguiente" grep -q 'Teoría 2/5' <<< "$out"
+bash "$AU" teoria 1 >/dev/null 2>&1
+espera "releer una parte anterior no retrocede lo leído" [ "$(jq '.actual.teoria' "$P")" = 2 ]
+espera "una parte inexistente da error" bash -c "! bash '$AU' teoria 9 >/dev/null 2>&1"
+out=$(bash "$AU" teoria 5 2>&1)
+espera "la última parte lleva a los demos y al paso 1" bash -c "grep -q 'Terminaste la teoría' <<< \"\$1\" && grep -q 'Paso 1/10' <<< \"\$1\"" _ "$out"
+out=$(bash "$AU" pista 2>&1)
+espera "la primera pista es el nivel 1 y ofrece el 2" bash -c "grep -q 'Explicación del paso 1' <<< \"\$1\" && grep -q 'por dentro' <<< \"\$1\"" _ "$out"
+out=$(bash "$AU" pista 2>&1)
+espera "la segunda pista es el nivel 2 (por dentro)" grep -q 'Por dentro · paso 1' <<< "$out"
+out=$(bash "$AU" pista 1 2>&1)
+espera "pista 1 vuelve al nivel 1" grep -q 'Explicación del paso 1' <<< "$out"
+out=$(bash "$AU" tutor 2>&1)
+espera "tutor muestra la pista de nivel 2 y la teoría leída" bash -c "grep -q 'Por dentro (pista nivel 2)' <<< \"\$1\" && grep -q 'teoría leída: 5 de 5' <<< \"\$1\"" _ "$out"
+
 echo "══ candado abierto: la kata trae el átomo desbloqueado"
 out=$(bash "$RG" kata 2>&1)
 espera "la kata cuenta solo el átomo desbloqueado" [ "$(jq -c '[.kata.cola[] | select(.cuenta) | .atomo]' "$E")" = '["comodines"]' ]

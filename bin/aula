@@ -53,6 +53,8 @@ leccion_archivo() {
     printf '%s' "$f"
 }
 leccion_meta() { ( source "$(leccion_archivo "$1")"; eval "printf '%s' \"\${$2:-}\"" ); }
+# teoría por partes (lecciones v2): TEORIA_TIT[k] + función teoria_k. 0 = una sola función teoria
+teoria_partes() { ( source "$(leccion_archivo "$1")"; if declare -p TEORIA_TIT >/dev/null 2>&1; then echo "${#TEORIA_TIT[@]}"; else echo 0; fi ); }
 total_pasos() { ( source "$(leccion_archivo "$1")"; local k=(${!PASO_TXT[@]}); echo "${k[-1]}" ); }
 
 # en_leccion ID DIR FUNCIÓN… → corre funciones de la lección en una subshell, dentro de DIR
@@ -183,12 +185,19 @@ cmd_empezar() {
     [ -n "$cur" ] && [ "$cur" != "$id" ] && echo "${A}Dejás la lección $cur en el paso $(act paso) (podés volver con: aula empezar $cur).${N}"
     local total; total=$(total_pasos "$id")
     jqw --arg id "$id" --argjson t "$(ahora)" --argjson n "$total" \
-        '.actual = {leccion:$id, paso:1, total:$n, inicio:$t, inicio_paso:$t, checks:0, pistas:[], vistos:[]}'
+        '.actual = {leccion:$id, paso:1, total:$n, inicio:$t, inicio_paso:$t, checks:0, pistas:[], vistos:[], teoria:0}'
     preparar_dir "$SANDBOX" "$id"
     : > "$MARCA"
     echo "${B}${C}══ Lección: $(leccion_meta "$id" LECCION_TITULO)${N}"
     echo "${D}~$(leccion_meta "$id" LECCION_MINUTOS) min · comandos: $(leccion_meta "$id" LECCION_COMANDOS) · desbloquea el desafío: $(leccion_meta "$id" LECCION_ATOMO)${N}"
     echo
+    if [ "$(teoria_partes "$id")" -gt 0 ]; then
+        # lección v2: la teoría se lee por partes; el paso 1 aparece al terminarla
+        indice_teoria "$id"
+        echo
+        cmd_teoria 1
+        return
+    fi
     cmd_teoria --sin-titulo
     echo
     listar_demos
@@ -198,11 +207,75 @@ cmd_empezar() {
     mostrar_paso
 }
 
+indice_teoria() {
+    local id=$1 leida; leida=$(jqr '.actual.teoria // 0')
+    echo "${B}La teoría tiene $(teoria_partes "$id") partes${N} ${D}(leelas en orden: cada una se apoya en la anterior)${N}"
+    ( source "$(leccion_archivo "$id")"
+      for k in "${!TEORIA_TIT[@]}"; do
+          if (( k <= leida )); then printf '  %s✔ %d. %s%s\n' "$D" "$k" "${TEORIA_TIT[k]}" "$N"
+          else printf '  ○ %d. %s\n' "$k" "${TEORIA_TIT[k]}"; fi
+      done )
+}
+
+# teoria [k|todo|indice] → en las lecciones v2, sin número muestra la próxima parte sin leer
 cmd_teoria() {
     requiere_leccion
-    local id; id=$(act leccion)
-    [ "${1:-}" = --sin-titulo ] || echo "${B}${C}══ Teoría: $(leccion_meta "$id" LECCION_TITULO)${N}"
-    en_leccion "$id" "$SANDBOX" teoria
+    local id arg=${1:-} n k; id=$(act leccion)
+    n=$(teoria_partes "$id")
+    if [ "$n" = 0 ]; then
+        [ "$arg" = --sin-titulo ] || echo "${B}${C}══ Teoría: $(leccion_meta "$id" LECCION_TITULO)${N}"
+        en_leccion "$id" "$SANDBOX" teoria
+        return
+    fi
+    case $arg in
+        ""|--sin-titulo|siguiente)
+            k=$(( $(jqr '.actual.teoria // 0') + 1 ))
+            if (( k > n )); then
+                indice_teoria "$id"; echo
+                echo "${D}Ya leíste toda la teoría. Para releer una parte: aula teoria <n> · todo junto: aula teoria todo${N}"
+                return
+            fi ;;
+        todo|toda)
+            for (( k = 1; k <= n; k++ )); do mostrar_parte "$id" "$k" "$n"; echo; done
+            jqw --argjson k "$n" '.actual.teoria = $k'
+            pie_teoria "$id" "$n" "$n"
+            return ;;
+        indice|índice|partes)
+            indice_teoria "$id"; return ;;
+        *)
+            [[ $arg =~ ^[0-9]+$ ]] && (( arg >= 1 && arg <= n )) || die "la teoría tiene las partes 1 a $n (o: aula teoria todo · aula teoria indice)"
+            k=$arg ;;
+    esac
+    mostrar_parte "$id" "$k" "$n"
+    jqw --argjson k "$k" '.actual.teoria = ([(.actual.teoria // 0), $k] | max)'
+    pie_teoria "$id" "$k" "$n"
+}
+
+mostrar_parte() {   # ID K N
+    ( source "$(leccion_archivo "$1")"
+      echo "${B}${C}══ Teoría $2/$3 · ${TEORIA_TIT[$2]}${N}"
+      echo
+      cd "$SANDBOX" || exit 99
+      "teoria_$2" )
+}
+
+pie_teoria() {   # ID K N
+    local id=$1 k=$2 n=$3
+    echo
+    if (( k < n )); then
+        local tit; tit=$( (source "$(leccion_archivo "$id")"; printf '%s' "${TEORIA_TIT[k+1]}") )
+        echo "${D}Sigue: ${N}${C}aula teoria${N}${D} → parte $(( k + 1 ))/$n: $tit · índice: aula teoria indice${N}"
+    elif [ "$(jqr '.actual.paso')" = 1 ] && [ "$(jqr '.actual.checks')" = 0 ]; then
+        echo "${V}${B}Terminaste la teoría.${N} Antes de practicar, mirá los demos: ahí lo ves funcionar de verdad."
+        echo
+        listar_demos
+        echo
+        echo "${B}Después abrí tu terminal:${N}  cd ${SANDBOX/#$HOME/\~}"
+        echo
+        mostrar_paso
+    else
+        echo "${D}Era la última parte. Seguí con tu paso: aula paso${N}"
+    fi
 }
 
 listar_demos() {
@@ -344,15 +417,35 @@ cmd_responder() {
     paso_aprobado
 }
 
+# pista [1|2] → nivel 1: la explicación del paso; nivel 2 (PASO_AYUDA2, lecciones v2): cómo
+# funciona por dentro. Sin número, la primera vez da el 1 y las siguientes el 2.
 cmd_pista() {
     requiere_leccion
-    local id paso; id=$(act leccion); paso=$(act paso)
+    local id paso nivel=${1:-} ya hay2; id=$(act leccion); paso=$(act paso)
     (( paso > $(act total) )) && { mostrar_paso; return; }
+    ya=$(jqr --argjson p "$paso" '.actual.pistas | index($p) != null')
+    hay2=$( (source "$(leccion_archivo "$id")"; [ -n "${PASO_AYUDA2[paso]:-}" ] && echo si) )
+    if [ -z "$nivel" ]; then
+        if [ "$ya" = true ] && [ "$hay2" = si ]; then nivel=2; else nivel=1; fi
+    fi
+    [ "$nivel" = 1 ] || [ "$nivel" = 2 ] || die "uso: aula pista [1|2]"
+    [ "$nivel" = 2 ] && [ "$hay2" != si ] && nivel=1
     jqw --argjson p "$paso" '.actual.pistas |= (. + [$p] | unique)'
-    echo "${B}Explicación del paso $paso${N}"
-    ( source "$(leccion_archivo "$id")"; printf '%s\n' "${PASO_AYUDA[paso]}" )
-    echo
-    echo "${D}En el Aula las pistas no te restan nada: son para entender. Si igual no sale: aula ver${N}"
+    if [ "$nivel" = 1 ]; then
+        echo "${B}Explicación del paso $paso${N}"
+        ( source "$(leccion_archivo "$id")"; printf '%s\n' "${PASO_AYUDA[paso]}" )
+        echo
+        if [ "$hay2" = si ]; then
+            echo "${D}¿Todavía no te cierra? ${N}${C}aula pista${N}${D} otra vez: cómo funciona por dentro. Si igual no sale: aula ver${N}"
+        else
+            echo "${D}En el Aula las pistas no te restan nada: son para entender. Si igual no sale: aula ver${N}"
+        fi
+    else
+        echo "${B}Por dentro · paso $paso${N}"
+        ( source "$(leccion_archivo "$id")"; printf '%s\n' "${PASO_AYUDA2[paso]}" )
+        echo
+        echo "${D}Las pistas no te restan nada. Si igual no sale: aula ver (y después la tipeás vos)${N}"
+    fi
 }
 
 cmd_ver() {
@@ -431,11 +524,14 @@ cmd_tutor() {
     local id paso; id=$(act leccion); paso=$(act paso)
     echo "## Lección: $id · paso $paso/$(act total) · checks en este paso: $(act checks)"
     echo "explicaciones pedidas en: $(jqr '.actual.pistas | map(tostring) | join(", ")') · soluciones vistas en: $(jqr '.actual.vistos | map(tostring) | join(", ")')"
+    local np; np=$(teoria_partes "$id")
+    [ "$np" -gt 0 ] && echo "teoría leída: $(jqr '.actual.teoria // 0') de $np partes"
     if (( paso <= $(act total) )); then
         ( source "$(leccion_archivo "$id")"
           echo; echo "## Enunciado"; printf '%s\n' "${PASO_TXT[paso]}"
           echo; echo "## Tipo: ${PASO_TIPO[paso]:-estado}"
           echo; echo "## Explicación del motor"; printf '%s\n' "${PASO_AYUDA[paso]}"
+          [ -n "${PASO_AYUDA2[paso]:-}" ] && { echo; echo "## Por dentro (pista nivel 2)"; printf '%s\n' "${PASO_AYUDA2[paso]}"; }
           echo; echo "## Solución de referencia (no la des de entrada: guiá)"; printf '%s\n' "${PASO_SOL[paso]}" )
     fi
     echo; echo "## Comandos que tipeó en este paso"
@@ -455,12 +551,13 @@ ${B}aula${N} — la dimensión de estudio: teoría, demos y práctica guiada en 
 
   aula mapa             las lecciones y cuál sigue
   aula empezar [id|n]   empieza la próxima lección, o la que digas por id o número del mapa (también para rehacer una aprobada)
-  aula teoria           vuelve a mostrar la teoría
+  aula teoria [n]       la teoría: sin número, la próxima parte sin leer · n: esa parte
+                        · todo: entera · indice: las partes y cuáles leíste
   aula demo [n]         lista los demos o corre el demo n (en una copia aparte)
   aula paso             muestra el paso actual
   aula check            verifica el paso actual
   aula responder <r>    responde un paso que es una pregunta
-  aula pista            explica el paso (no resta nada)
+  aula pista [1|2]      explica el paso; la segunda vez, cómo funciona por dentro (no resta nada)
   aula ver              muestra una solución del paso (tipeala vos después)
   aula reset            regenera el sandbox si lo rompiste (conserva los pasos hechos)
   aula cerrar           aprueba la lección y desbloquea su desafío
@@ -481,12 +578,12 @@ main() {
     case $cmd in
         mapa|lecciones) cmd_mapa ;;
         empezar|leccion) cmd_empezar "$@" ;;
-        teoria|teoría) cmd_teoria ;;
+        teoria|teoría) cmd_teoria "$@" ;;
         demo|demos) cmd_demo "$@" ;;
         paso) cmd_paso ;;
         check|verificar) cmd_check ;;
         responder|r) cmd_responder "$@" ;;
-        pista|explicar) cmd_pista ;;
+        pista|explicar) cmd_pista "$@" ;;
         ver|solucion|solución) cmd_ver ;;
         reset|regenerar) cmd_reset ;;
         cerrar|aprobar) cmd_cerrar ;;

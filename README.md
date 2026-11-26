@@ -40,14 +40,15 @@ Cada lección dura de 25 a 35 minutos y tiene cuatro partes:
 | :-- | :-- |
 | `/aula` | retoma tu lección o te muestra el mapa |
 | `/aula empezar` | arranca la próxima lección (`/aula empezar enlaces` o `/aula empezar 3`: una en particular, también para rehacerla) |
+| "seguí" | la próxima parte de la teoría (las lecciones nuevas se leen por partes) |
 | `/aula demo 2` | corre el demo 2 y te lo explica |
 | "listo" | verifica el paso (si es una pregunta, decile tu respuesta) |
 | "no entiendo…" | te explica con ejemplos, sobre lo que tipeaste |
-| `/aula pista` · `/aula ver` | la explicación del paso · una solución (después la tipeás vos) |
+| `/aula pista` · `/aula ver` | la explicación del paso (pedila otra vez y te muestra cómo funciona por dentro) · una solución (después la tipeás vos) |
 | `/aula reset` | regenera el sandbox si lo rompiste |
 | `/aula cerrar` | aprueba la lección y desbloquea su desafío |
 
-Sin Claude, directo en la terminal: `aula mapa`, `aula empezar`, `aula demo N`, `aula check`, `aula responder X`, `aula pista`, `aula ver`, `aula reset`, `aula cerrar`.
+Sin Claude, directo en la terminal: `aula mapa`, `aula empezar`, `aula teoria [N]`, `aula demo N`, `aula check`, `aula responder X`, `aula pista`, `aula ver`, `aula reset`, `aula cerrar`.
 
 ## Los Desafíos · la mazmorra procedural
 
@@ -107,7 +108,7 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 | 14 | `awk` | ✅ | `awk-campos` |
 | 15 | Binarios y codificación | ✅ | `binarios` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 15 lecciones (147 pasos guiados) y 15 desafíos procedurales.
+Cada desafío se desbloquea cuando aprobás su lección: 15 lecciones (148 pasos guiados) y 15 desafíos procedurales.
 
 ## Para desarrolladores
 

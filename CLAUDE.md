@@ -46,11 +46,23 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 
 ## Contrato de una lección (`aula/lecciones/<id>.sh`)
 
-Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desbloquea), `LECCION_MINUTOS`, `LECCION_COMANDOS`.
+Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desbloquea), `LECCION_MINUTOS`, `LECCION_COMANDOS` y `LECCION_VERSION=2` en las lecciones del estándar completo.
+
+**Versión 2 (el estándar desde 2026-11-26; el piloto es `tee-entrada`).** Las lecciones v1 son un machete: dan la regla pero no construyen el porqué, y el operador falla justo en el mecanismo (quién expande, quién abre el archivo, en qué orden). Una lección v2 agrega:
+
+| Pieza v2 | Regla |
+| :-- | :-- |
+| `TEORIA_TIT[k]` + `teoria_k` | La teoría **por partes** (3 a 6, de unas 20–45 líneas, ≤ 86 columnas), que se leen con `aula teoria`. El orden típico: **1)** el modelo mental, con una analogía y un dibujo ASCII · **2–4)** cada tema: el mecanismo (quién hace qué y en qué orden), las opciones con su **salida real** y el error típico explicado · **última)** errores típicos con su porqué, machete y "Dónde leerlo" en `man`. Reemplaza a `teoria`. Cada parte remite a sus demos. |
+| demos "por dentro" | Al menos uno que deje **ver** el mecanismo, no solo el resultado (`/proc/self/fd`, el prefijo de un mensaje de error, un archivo que se crea aunque el comando falle). Probados en la VM: Ubuntu 26.04 usa uutils y algunos mensajes cambian. |
+| `PASO_AYUDA2[n]` | La pista nivel 2, **por dentro**: el mecanismo del paso, hasta la forma del comando con un hueco. `aula pista` da el nivel 1 la primera vez y el 2 después. |
+| `PASO_OK[n]` | 3 a 6 líneas: **qué pasó**, **por qué**, y **qué habría pasado** con el error típico. |
+| un paso del error típico | Si el tema tiene un error que "funciona" sin avisar, un paso `respuesta` que lo haga correr y pregunte qué salió. |
+
+`pruebas/aula.sh` exige todo eso en las v2 (partes ≥ 3, teoría ≥ 100 líneas, `man` en la última parte, `PASO_AYUDA2` en cada paso, `PASO_OK` ≥ 3 líneas).
 
 | Pieza | Regla |
 | :-- | :-- |
-| `teoria` | El concepto, las 5 o 6 opciones clave con un ejemplo cada una, las trampas, y "Dónde leerlo" con la búsqueda exacta en `man`. Unas 30–40 líneas. |
+| `teoria` | (v1) El concepto, las 5 o 6 opciones clave con un ejemplo cada una, las trampas, y "Dónde leerlo" con la búsqueda exacta en `man`. Unas 30–40 líneas. |
 | `preparar` | Crea el escenario FIJO en el directorio actual (sandbox o copia del demo). Determinístico, sin azar: lo variado está en los Desafíos. |
 | `DEMO_TIT[n]` `DEMO_CMD[n]` `DEMO_TXT[n]` | Demos que el motor corre de verdad en `~/aula/demo` (una línea = un comando; `DEMO_UNO[n]=1` corre el bloque entero, para here-docs). Muestran la trampa, no solo el camino feliz. Mínimo 2. |
 | `PASO_TXT[n]` | El enunciado. Puede nombrar el comando si es lo que se está enseñando; la sintaxis exacta la descubre el operador. |
@@ -85,7 +97,8 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 
 ## Próximos pasos
 
-1. ✅ Acto I–II completo en las dos dimensiones: 15 lecciones del Aula (147 pasos) y 15 átomos de Desafíos.
+1. ✅ Acto I–II completo en las dos dimensiones: 15 lecciones del Aula (148 pasos) y 15 átomos de Desafíos.
+1b. Pasar las lecciones a la versión 2. ✅ `tee-entrada` (piloto). Si el operador aprueba el formato, siguen las 9–15 (las que todavía no hizo) y después las 1–8.
 2. Modos extra de Desafíos: `/partida` (8 salas, 3 vidas, jefe que combina átomos), `/cazar` (bandera nunca vista, 3 minutos con `man`), `/inverso` (salida → comando).
 3. Acto III en adelante (usuarios, permisos, ACL, sudoers, procesos, systemd, discos/LVM, red): lección + átomo con root en la VM feeder, con un snapshot de VMware antes de cada sesión.
 
