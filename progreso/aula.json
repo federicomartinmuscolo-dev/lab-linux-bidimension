@@ -40,6 +40,46 @@
       "pistas": 1,
       "vistos": 0,
       "minutos": 75
+    },
+    "flujos-redireccion": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-25",
+      "desbloquea": "flujos-redireccion",
+      "pasos": 10,
+      "pistas": 1,
+      "vistos": 0,
+      "minutos": 12
+    },
+    "tee-entrada": {
+      "veces": 3,
+      "estado": "aprobada",
+      "fecha": "2026-11-26",
+      "desbloquea": "tee-entrada",
+      "pasos": 10,
+      "pistas": 0,
+      "vistos": 0,
+      "minutos": 16
+    },
+    "tar-empaquetar": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-26",
+      "desbloquea": "tar-empaquetar",
+      "pasos": 10,
+      "pistas": 0,
+      "vistos": 0,
+      "minutos": 14
+    },
+    "integridad-sha256": {
+      "veces": 2,
+      "estado": "aprobada",
+      "fecha": "2026-11-26",
+      "desbloquea": "integridad-sha256",
+      "pasos": 9,
+      "pistas": 0,
+      "vistos": 2,
+      "minutos": 71
     }
   },
   "actual": null
