@@ -97,8 +97,8 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 
 ## Próximos pasos
 
-1. ✅ Acto I–II completo en las dos dimensiones: 15 lecciones del Aula (148 pasos) y 15 átomos de Desafíos.
-1b. Pasar las lecciones a la versión 2. ✅ `tee-entrada` (piloto). Si el operador aprueba el formato, siguen las 9–15 (las que todavía no hizo) y después las 1–8.
+1. ✅ Acto I–II completo en las dos dimensiones: 15 lecciones del Aula (153 pasos) y 15 átomos de Desafíos.
+1b. Pasar las lecciones a la versión 2. ✅ `tee-entrada` (piloto) y las 9–15. Faltan las 1–5, 7 y 8 (ya hechas por el operador: sirven para cuando las repita).
 2. Modos extra de Desafíos: `/partida` (8 salas, 3 vidas, jefe que combina átomos), `/cazar` (bandera nunca vista, 3 minutos con `man`), `/inverso` (salida → comando).
 3. Acto III en adelante (usuarios, permisos, ACL, sudoers, procesos, systemd, discos/LVM, red): lección + átomo con root en la VM feeder, con un snapshot de VMware antes de cada sesión.
 

@@ -108,7 +108,7 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 | 14 | `awk` | ✅ | `awk-campos` |
 | 15 | Binarios y codificación | ✅ | `binarios` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 15 lecciones (148 pasos guiados) y 15 desafíos procedurales.
+Cada desafío se desbloquea cuando aprobás su lección: 15 lecciones (153 pasos guiados) y 15 desafíos procedurales.
 
 ## Para desarrolladores
 
