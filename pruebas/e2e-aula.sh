@@ -36,7 +36,9 @@ espera "el mapa lista la primera lección" grep -q "Comodines" <<< "$out"
 espera "el mapa lista las 15 lecciones, todas escritas" bash -c "[ \"\$(grep -cE '^ +[0-9]+\. ○' <<< \"\$1\")\" = 15 ] && ! grep -q 'en preparación' <<< \"\$1\"" _ "$out"
 out=$(bash "$AU" empezar 2>&1)
 espera "empezar arranca la primera lección (comodines)" [ "$(jq -r '.actual.leccion' "$P")" = comodines ]
-espera "empezar muestra la teoría y el paso 1" bash -c "grep -q 'Pathname Expansion' <<< \"\$1\" && grep -q 'Paso 1/' <<< \"\$1\"" _ "$out"
+espera "empezar muestra el índice y la parte 1 de la teoría" bash -c "grep -q 'La teoría tiene' <<< \"\$1\" && grep -q 'Teoría 1/' <<< \"\$1\" && grep -q 'expansión de nombres' <<< \"\$1\"" _ "$out"
+out=$(bash "$AU" teoria todo 2>&1)
+espera "teoria todo muestra todas las partes y lleva al paso 1" bash -c "grep -q 'Pathname Expansion' <<< \"\$1\" && grep -q 'Paso 1/' <<< \"\$1\"" _ "$out"
 espera "el sandbox tiene el escenario" [ -f "$SB/fotos/img10.jpg" ]
 espera "se prendió el registro de comandos" [ -e "$TMP/home/aula-activa" ]
 out=$(bash "$AU" demo 3 2>&1)
@@ -73,10 +75,11 @@ espera "paso 4: check pasa" bash "$AU" check >/dev/null 2>&1
 espera "cerrar se niega con pasos pendientes" bash -c "! bash '$AU' cerrar >/dev/null 2>&1"
 
 echo "══ el resto de los pasos y cerrar"
-for k in 5 6 7 8 9 10; do
+total=$(jq '.actual.total' "$P")
+for (( k = 5; k <= total; k++ )); do
     tipo=$( (source "$RAIZ/aula/lecciones/comodines.sh"; printf '%s' "${PASO_TIPO[k]:-estado}") )
     if [ "$tipo" = respuesta ]; then
-        r=$( (source "$RAIZ/aula/lecciones/comodines.sh"; printf '%s' "${PASO_RESP[k]}") )
+        r=$( (source "$RAIZ/aula/lecciones/comodines.sh"; printf '%s' "${PASO_RESP[k]%%|*}") )
         bash "$AU" responder "$r" >/dev/null 2>&1 || mal "paso $k: la respuesta $r no pasó"
     else
         tipear "$k"

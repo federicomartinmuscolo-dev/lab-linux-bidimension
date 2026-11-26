@@ -29,11 +29,11 @@ El instalador crea `~/.local/bin/aula` y `~/.local/bin/rogue`, las carpetas `~/a
 
 ## El Aula · estudio y práctica guiada
 
-Cada lección dura de 25 a 35 minutos y tiene cuatro partes:
+Cada lección dura de 40 a 55 minutos y tiene cuatro partes:
 
-1. **Teoría:** el concepto, las opciones clave con ejemplos, las trampas y dónde leerlo en `man`.
+1. **Teoría:** en 5 o 6 partes que se leen de a una (`aula teoria`): el modelo mental con un dibujo, cómo funciona por dentro, las opciones con su salida real, los errores típicos con su porqué y dónde leerlo en `man`.
 2. **Demos:** `aula demo 3` corre los comandos de verdad, en una copia aparte, y te explica qué mirar.
-3. **Pasos:** de 9 a 11 ejercicios cortos en `~/aula/sandbox`, cada uno verificado en el momento. Al superarlo, el motor te dice qué pasó y por qué.
+3. **Pasos:** de 10 a 12 ejercicios cortos en `~/aula/sandbox`, cada uno verificado en el momento. Al superarlo, el motor te dice qué pasó y por qué.
 4. **Cierre:** preguntas de "por qué" y, al aprobar, el desafío desbloqueado.
 
 | Le decís a Claude | Pasa |
@@ -108,7 +108,7 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 | 14 | `awk` | ✅ | `awk-campos` |
 | 15 | Binarios y codificación | ✅ | `binarios` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 15 lecciones (153 pasos guiados) y 15 desafíos procedurales.
+Cada desafío se desbloquea cuando aprobás su lección: 15 lecciones (160 pasos guiados) y 15 desafíos procedurales.
 
 ## Para desarrolladores
 

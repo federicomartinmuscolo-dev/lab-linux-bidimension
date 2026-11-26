@@ -59,11 +59,11 @@ Si un día la kata te dice que un tema no lo entendiste (te rendiste o pediste l
 
 | Paso | Dónde | Qué hacés |
 | :-- | :-- | :-- |
-| 1 | Claude | `/aula empezar`: leés la teoría con calma |
+| 1 | Claude | `/aula empezar`: leés la teoría por partes, con calma. "seguí" para la próxima; preguntá entre parte y parte |
 | 2 | Claude | corrés 1 o 2 demos (`/aula demo 3`): ves la trampa funcionando de verdad |
 | 3 | VM | `cd ~/aula/sandbox` y resolvés el paso. Acá **sí** podés preguntar todo |
 | 4 | Claude | "listo" (si el paso es una pregunta, decile tu respuesta). Si pasa, leé el "qué pasó" |
-| 5 | Claude | si te trabás: preguntá, `/aula pista` (explicación) o `/aula ver` (la solución, que después **tipeás vos**) |
+| 5 | Claude | si te trabás: preguntá, `/aula pista` (la explicación; pedila otra vez y te muestra cómo funciona por dentro) o `/aula ver` (la solución, que después **tipeás vos**) |
 | 6 | Claude | al terminar los pasos: `/aula cerrar` y respondés dos preguntas de "por qué" |
 
 Si rompiste el sandbox: `/aula reset`. Lo regenera con los pasos que ya hiciste.
