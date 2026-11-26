@@ -59,6 +59,11 @@ Si pregunta algo ("¿por qué el * no ve los ocultos?", "¿qué es un inodo?"), 
 ### `/aula reset`
 Si rompió el sandbox: `bash lab/aula.sh reset` (regenera y vuelve a aplicar los pasos ya hechos).
 
+### `/aula bitacora` · "revisá mi bitácora"
+- **Escribirla la escribe él**, en la VM: `aula bitacora` crea `bitacora/AAAA-MM-DD.md` con preguntas de lo que hizo ese día (cierres de las lecciones aprobadas y las salas donde se trabó) y la abre en nano. Nunca la escribas vos ni le dictes respuestas: su valor es recuperar de memoria, sin mirar.
+- **Revisarla:** `bash lab/aula.sh bitacora ver [AAAA-MM-DD]` (sin fecha, la de hoy). Para cada respuesta: `correcta` / `parcial` / `incorrecta`, y lo que falta en una o dos líneas, apuntando al mecanismo. Celebrá la honestidad ("no me acuerdo" vale). Terminá con qué repasar mañana (qué lección o qué demo) y una sola mejora para la próxima bitácora. Máximo unas 20 líneas.
+- Si dejó secciones vacías, no lo retes: sugerí cuál llenar primero.
+
 ### `/aula cerrar` (cuando terminó todos los pasos)
 1. `bash lab/aula.sh cerrar`: aprueba la lección y muestra las preguntas de cierre.
 2. Hacele **dos** de esas preguntas (las más importantes) y esperá la respuesta.

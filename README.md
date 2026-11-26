@@ -48,8 +48,9 @@ Cada lección dura de 40 a 55 minutos y tiene cuatro partes:
 | `/aula reset` | regenera el sandbox si lo rompiste |
 | `/aula cerrar` | aprueba la lección y desbloquea su desafío |
 | `/aula salir` | deja la lección sin aprobarla, hayas hecho los pasos o no (no cambia su estado) |
+| `/aula bitacora` | en la VM: `aula bitacora` crea la bitácora del día con preguntas de lo que hiciste y la abre en nano · con Claude: "revisá mi bitácora" |
 
-Sin Claude, directo en la terminal: `aula mapa`, `aula empezar`, `aula teoria [N]`, `aula demo N`, `aula check`, `aula responder X`, `aula pista`, `aula ver`, `aula reset`, `aula cerrar`, `aula salir`.
+Sin Claude, directo en la terminal: `aula mapa`, `aula empezar`, `aula teoria [N]`, `aula demo N`, `aula check`, `aula responder X`, `aula pista`, `aula ver`, `aula reset`, `aula cerrar`, `aula salir`, `aula bitacora`.
 
 ## Los Desafíos · la mazmorra procedural
 
@@ -85,7 +86,7 @@ Cada kata tiene 5 salas: primero lo que vence hoy y hasta 3 átomos nuevos (desb
 | :-- | :-- | :-- |
 | 1 · **Kata** | 20–30 min | `/kata`: los repasos que vencen hoy, sin ayuda |
 | 2 · **Aula** | 30–40 min | `/aula`: una lección nueva (o terminar la de ayer) |
-| 3 · **Bitácora** | 5–10 min | la trampa del día, escrita sin mirar |
+| 3 · **Bitácora** | 5–10 min | `aula bitacora` en la VM: respondé sin mirar las preguntas de lo que hiciste hoy |
 
 La guía completa, con el arranque paso a paso y qué hacer si algo falla, está en [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md).
 

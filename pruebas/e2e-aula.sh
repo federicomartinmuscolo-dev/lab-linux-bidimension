@@ -147,6 +147,21 @@ bash "$RG" kata >/dev/null 2>&1
 espera "enlaces (vence hoy) entra a la kata sin lección aprobada" bash -c "jq -e '[.kata.cola[] | select(.cuenta) | .atomo] | index(\"enlaces\")' '$E' >/dev/null"
 bash "$RG" abandonar >/dev/null 2>&1
 
+echo "══ bitácora"
+export AULA_BITACORA=$TMP/bitacora
+HOY=$(TZ=America/Argentina/Buenos_Aires date +%F)
+out=$(bash "$AU" bitacora < /dev/null 2>&1)
+B=$AULA_BITACORA/$HOY.md
+espera "aula bitacora crea el archivo del día" [ -f "$B" ]
+espera "con la fecha puesta y la sección de preguntas" bash -c "grep -q '^# Bitácora · $HOY' '$B' && grep -q '^## Preguntas de hoy' '$B' && grep -q '^## La trampa del día' '$B'"
+espera "trae las preguntas de cierre de la lección aprobada hoy (comodines)" grep -q '\[10-12\]' "$B"
+espera "sin terminal no abre el editor y dice cómo abrirla" grep -q 'nano' <<< "$out"
+echo "mi respuesta" >> "$B"
+bash "$AU" bitacora < /dev/null >/dev/null 2>&1
+espera "si ya existe, no la pisa" grep -q 'mi respuesta' "$B"
+espera "bitacora ver la muestra" bash -c "bash '$AU' bitacora ver | grep -q 'mi respuesta'"
+espera "una fecha mal escrita da error" bash -c "! bash '$AU' bitacora 26-11-2026 >/dev/null 2>&1"
+
 echo
 echo "Problemas: $mal"
 [ "$mal" -eq 0 ]

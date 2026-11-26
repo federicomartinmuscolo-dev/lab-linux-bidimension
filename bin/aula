@@ -15,6 +15,8 @@ DEMO=$AULA_DIR/demo
 export TZ=${ROGUE_TZ:-America/Argentina/Buenos_Aires}
 
 PROG=$ROGUE_DATA/aula.json
+ESTADO_ROGUE=$ROGUE_DATA/estado.json
+BITACORA=${AULA_BITACORA:-$AULA_ROOT/bitacora}
 LOG=$ROGUE_HOME/historial.log
 MARCA=$ROGUE_HOME/aula-activa
 LECCIONES=$AULA_ROOT/aula/lecciones
@@ -504,6 +506,86 @@ cmd_pausa() {
     echo "Registro de comandos en pausa. Tu lección queda donde estaba: retomá con aula paso."
 }
 
+# bitacora [ver] [AAAA-MM-DD] → crea la bitácora del día desde la plantilla, con PREGUNTAS
+# sobre lo que hiciste hoy (nunca respuestas), y la abre en el editor. "ver" la imprime.
+preguntas_del_dia() {   # FECHA → el bloque de preguntas, en markdown
+    local f=$1 desde id t hubo=0
+    desde=$(date -d "$f 00:00" +%s 2>/dev/null) || desde=0
+    echo "## Preguntas de hoy"
+    echo "<!-- Armadas con lo que hiciste. Respondelas SIN mirar: lo que no te salga, es lo que repasás mañana. -->"
+    echo "No hace falta responder todo: elegí 3, empezando por los desafíos donde te trabaste."
+    echo
+    # primero, las salas de hoy donde te trabaste (pistas, rendiciones o más de un check):
+    # es lo que más rinde repasar
+    if [ -s "$ESTADO_ROGUE" ]; then
+        while IFS=$'\t' read -r id res pista checks; do
+            [ -n "$id" ] || continue
+            hubo=1
+            t=$( (set +u; source "$AULA_ROOT/desafios/atomos/$id.sh"; printf '%s' "${ATOMO_TITULO:-$id}") 2>/dev/null )
+            echo "**Desafío · ${t:-$id}** (hoy: $res$([ "$pista" -gt 0 ] && echo ", pista $pista")$([ "$checks" -gt 1 ] && echo ", $checks checks"))"
+            echo "1. ¿En qué te trabaste? ¿Qué creías que iba a pasar y qué pasó?"
+            echo "2. ¿Qué concepto te faltaba? Explicalo como si se lo contaras a otro."
+            echo "3. ¿Cómo la resolverías hoy, sin ayuda? Escribí el comando y explicá cada parte."
+            echo
+        done < <(jq -r --arg f "$f" '[.katas[]?.resultados[]?, (.kata.resultados // [])[]?] | unique_by([.atomo, .fecha, .segundos])
+                 | .[] | select(.fecha == $f and ((.pista // 0) > 0 or .resultado == "rendido" or (.checks // 1) > 1))
+                 | [.atomo, .resultado, (.pista // 0), (.checks // 1)] | @tsv' "$ESTADO_ROGUE" 2>/dev/null \
+                 | sort -u | awk -F'\t' '{ print ($2 == "rendido" ? 0 : ($3 > 0 ? 1 : 2)) "\t" $0 }' | sort -k1,1n | cut -f2-)
+    fi
+    # después, las preguntas de cierre de las lecciones aprobadas hoy
+    while read -r id; do
+        [ -n "$id" ] && [ -f "$LECCIONES/$id.sh" ] || continue
+        hubo=1
+        echo "**Aula · $(leccion_meta "$id" LECCION_TITULO)**"
+        ( source "$LECCIONES/$id.sh"; cierre ) 2>/dev/null | sed 's/^  //'
+        echo
+    done < <(jq -r --arg f "$f" '.lecciones | to_entries[] | select(.value.fecha == $f) | .key' "$PROG" 2>/dev/null)
+    # los comandos que más usaste hoy: un ayudamemoria para "el comando que mejor me salió"
+    if [ -s "$LOG" ]; then
+        local top
+        top=$(awk -F'\t' -v d="$desde" '$1 >= d && $1 < d + 86400 && $4 != "" { split($4, a, " "); if (a[1] !~ /^(aula|rogue|cd|ls|cat|clear|rmission|rcheck)$/) c[a[1]]++ }
+                 END { for (k in c) print c[k], k }' "$LOG" | sort -rn | head -n 6 | awk '{printf "%s%s (%s)", (NR>1?", ":""), $2, $1}')
+        [ -n "$top" ] && { hubo=1; echo "**Los comandos que más usaste hoy:** $top"; echo "Elegí uno para \"El comando que mejor me salió\"."; echo; }
+    fi
+    [ "$hubo" = 1 ] || { echo "Hoy no hay actividad registrada en el Aula ni en la kata: escribí sobre lo que estudiaste por tu cuenta."; echo; }
+}
+
+cmd_bitacora() {
+    estado_init
+    local ver=0 f
+    [ "${1:-}" = ver ] && { ver=1; shift; }
+    f=${1:-$(hoy)}
+    [[ $f =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || die "la fecha va como AAAA-MM-DD (ej.: aula bitacora 2026-11-26)"
+    local arch="$BITACORA/$f.md"
+    if [ "$ver" = 1 ]; then
+        [ -f "$arch" ] || die "no hay bitácora del $f (creala con: aula bitacora $f)"
+        cat "$arch"
+        return
+    fi
+    mkdir -p "$BITACORA"
+    if [ -f "$arch" ]; then
+        echo "${D}La bitácora del $f ya existe: la abro para que sigas. (Para leerla: aula bitacora ver $f)${N}"
+    else
+        local plantilla="$AULA_ROOT/bitacora/_plantilla.md" bloque
+        [ -f "$plantilla" ] || die "falta la plantilla $plantilla"
+        bloque=$(preguntas_del_dia "$f")
+        # el bloque va por el entorno: con -v, awk interpretaría las barras (\; \. …)
+        BLOQUE="$bloque" awk -v f="$f" '
+            { gsub(/AAAA-MM-DD/, f) }
+            { print }
+            /^> Escribila/ && !hecho { print ""; print ENVIRON["BLOQUE"]; hecho = 1 }' "$plantilla" > "$arch"
+        echo "${V}Creé ${arch/#$HOME/\~}${N} ${D}con las preguntas de hoy. Respondelas sin mirar nada.${N}"
+    fi
+    if [ -t 0 ] && [ -t 1 ]; then
+        echo "${D}Se abre en ${EDITOR:-nano}. En nano: Ctrl+O y Enter guarda, Ctrl+X sale.${N}"
+        sleep 1
+        "${EDITOR:-nano}" "$arch"
+        echo "Cuando termines el día:  ${C}cd ${AULA_ROOT/#$HOME/\~} && git add bitacora progreso && git commit -m \"día $f\" && git push${N}"
+    else
+        echo "${D}(Sin terminal interactiva: no abro el editor. Abrila con: nano ${arch/#$HOME/\~})${N}"
+    fi
+}
+
 # salir → deja la lección en curso SIN aprobarla. No cambia su estado: si ya estaba
 # aprobada sigue aprobada, y si no, sigue pendiente. Apaga el registro de comandos.
 cmd_salir() {
@@ -589,6 +671,8 @@ ${B}aula${N} — la dimensión de estudio: teoría, demos y práctica guiada en 
   aula reset            regenera el sandbox si lo rompiste (conserva los pasos hechos)
   aula cerrar           aprueba la lección y desbloquea su desafío
   aula salir            deja la lección en curso SIN aprobarla (no cambia su estado)
+  aula bitacora [fecha] crea (o abre) la bitácora del día, con preguntas sobre lo que hiciste
+  aula bitacora ver [f] muestra la bitácora de hoy (o de esa fecha)
   aula pausa            apaga el registro de comandos hasta que vuelvas (la lección sigue abierta)
   aula historial        los comandos que tipeaste en esta lección
 
@@ -617,6 +701,7 @@ main() {
         cerrar|aprobar) cmd_cerrar ;;
         pausa) cmd_pausa ;;
         salir|abandonar|dejar) cmd_salir ;;
+        bitacora|bitácora) cmd_bitacora "$@" ;;
         historial) cmd_historial "$@" ;;
         tutor) cmd_tutor ;;
         ayuda|help|-h|--help) cmd_ayuda ;;
