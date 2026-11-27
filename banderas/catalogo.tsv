@@ -185,3 +185,23 @@ zgrep	-c	-	contar líneas en un .gz
 zgrep	-i	-	sin mayúsculas, en un .gz
 dpkg	-S	-	de qué paquete es un archivo
 dpkg	-L	-	qué archivos instaló un paquete
+getfacl	-R	-	recursivo: la ACL de todo el árbol
+getfacl	-s	-	solo los archivos con ACL extendida
+getfacl	--omit-header	-	sin las tres líneas de cabecera
+setfacl	-m	-	agregar o cambiar entradas
+setfacl	-x	-	sacar una entrada (sin permisos)
+setfacl	-b	-	borrar toda la ACL extendida
+setfacl	-d	-	ACL por defecto (la heredan los nuevos)
+setfacl	-R	-	recursivo
+setfacl	-n	-	no recalcular la máscara
+setfacl	-k	-	borrar solo la ACL por defecto
+setfacl	--restore	-	restaurar un respaldo de getfacl -R
+getent	passwd	-	la base de cuentas (como la ve el sistema)
+getent	group	-	la base de grupos
+chage	-l	-	ver el vencimiento de la contraseña
+useradd	-m	-	crear el directorio personal
+useradd	-s	-	la shell de la cuenta
+useradd	-G	-	grupos secundarios (con coma)
+usermod	-a	-	sumar a los grupos en vez de reemplazar
+usermod	-L	-	bloquear la contraseña
+passwd	-S	-	estado de la contraseña

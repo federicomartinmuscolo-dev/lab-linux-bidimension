@@ -19,3 +19,6 @@ awk-campos
 binarios
 permisos
 umask-grupos
+bits-especiales
+acl
+usuarios-grupos

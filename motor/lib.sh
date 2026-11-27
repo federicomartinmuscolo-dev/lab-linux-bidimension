@@ -202,3 +202,47 @@ _que_es() {
     else echo "no existe"
     fi
 }
+
+# ── comandos de root, simulados ─────────────────────────────────────────────
+# simular SCRIPT CMD… → corre SCRIPT con esos comandos (y sudo) reemplazados por grabadoras,
+# sin PATH: nada real se ejecuta. Imprime una línea por llamada: cmd<TAB>arg1<TAB>arg2…
+simular() {
+    local s=$1 defs="" c n; shift
+    [ -f "$s" ] || return 0
+    for c in "$@"; do
+        for n in "$c" "/usr/sbin/$c" "/sbin/$c" "/usr/bin/$c" "/bin/$c"; do
+            defs+="function $n { local IFS=\$'\t'; printf '%s\t%s\n' $c \"\$*\"; }; "
+        done
+    done
+    env -i PATH=/nonexistent HOME=/nonexistent "$BASH" --noprofile --norc -c \
+        "function sudo { \"\$@\"; }; function /usr/bin/sudo { \"\$@\"; }; $defs source \"\$1\"" _ "$s" 2>/dev/null
+    return 0
+}
+# leer_opciones "a1<TAB>a2…" "CORTAS_CON_ARG" "largas con arg" → OPT[clave]=valor y POS=(posicionales)
+# Entiende -abc agrupadas, -sVALOR, --larga VALOR y --larga=VALOR.
+declare -gA OPT=(); declare -ga POS=()
+leer_opciones() {
+    local -a a; IFS=$'\t' read -r -a a <<< "$1"
+    local conarg=$2 largas=" $3 " i=0 x k l
+    OPT=(); POS=()
+    while (( i < ${#a[@]} )); do
+        x=${a[i]}
+        case $x in
+            --) POS+=("${a[@]:i+1}"); break ;;
+            --*=*) k=${x%%=*}; OPT[${k#--}]=${x#*=} ;;
+            --*) k=${x#--}; if [[ $largas == *" $k "* ]]; then i=$((i+1)); OPT[$k]=${a[i]-}; else OPT[$k]=1; fi ;;
+            -?*) l=${x#-}
+                 while [ -n "$l" ]; do
+                     k=${l:0:1}; l=${l:1}
+                     if [[ $conarg == *"$k"* ]]; then
+                         if [ -n "$l" ]; then OPT[$k]=$l; else i=$((i+1)); OPT[$k]=${a[i]-}; fi; break
+                     fi
+                     OPT[$k]=1
+                 done ;;
+            *) POS+=("$x") ;;
+        esac
+        i=$((i+1))
+    done
+}
+# conjunto_lista "a,b,c" → a, b y c ordenados, uno por línea (para comparar listas de grupos)
+conjunto_lista() { tr ',' '\n' <<< "$1" | sed '/^$/d' | sort -u; }

@@ -23,3 +23,6 @@ binarios
 # Acto III · identidad y permisos (sin root)
 permisos
 umask-grupos
+bits-especiales
+acl
+usuarios-grupos
