@@ -239,3 +239,18 @@ journalctl	--since	-	desde un momento
 journalctl	-p	-	por prioridad (err…)
 journalctl	-b	-	desde el arranque
 journalctl	-o	-	formato de salida (cat)
+dpkg	-l	-	listar paquetes (ii, rc, hi)
+dpkg	-s	-	la ficha de un paquete instalado
+dpkg-query	-W	-	consulta a medida (con -f)
+dpkg-deb	-c	-	listar el contenido de un .deb
+dpkg-deb	-x	-	extraer un .deb sin instalarlo
+dpkg-deb	-f	-	campos de la ficha de un .deb
+dpkg-deb	-I	-	la ficha completa de un .deb
+apt	show	-	la ficha en el repositorio
+apt	search	-	buscar en el catálogo
+apt	update	-	refrescar el catálogo
+apt	purge	-	quitar con la configuración
+apt	autoremove	-	quitar dependencias huérfanas
+apt	-y	-	no preguntar
+apt-cache	policy	-	versión instalada y candidata
+apt-mark	hold	-	retener un paquete

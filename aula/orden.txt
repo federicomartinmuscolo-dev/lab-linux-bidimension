@@ -25,3 +25,4 @@ usuarios-grupos
 # Acto IV · el sistema (sin root)
 procesos
 systemd
+paquetes
