@@ -169,3 +169,19 @@ od	-t	-	formato (x1 = hex por byte)
 od	-c	-	caracteres
 od	-N	-	cuántos bytes
 od	-A	-	formato de la posición
+man	-k	-	buscar por descripción (= apropos)
+man	-f	-	qué es, en una línea (= whatis)
+man	-a	-	todas las secciones, una tras otra
+man	-w	-	dónde está el archivo de la página
+man	-P	-	otro paginador (-P cat: texto plano)
+apropos	-s	-	solo algunas secciones
+apropos	-a	-	que estén todas las palabras
+whatis	-l	-	sin recortar las descripciones largas
+type	-t	-	una sola palabra: builtin, file…
+type	-a	-	todo lo que hay con ese nombre
+help	-d	-	la descripción de una línea
+help	-s	-	solo la sinopsis
+zgrep	-c	-	contar líneas en un .gz
+zgrep	-i	-	sin mayúsculas, en un .gz
+dpkg	-S	-	de qué paquete es un archivo
+dpkg	-L	-	qué archivos instaló un paquete

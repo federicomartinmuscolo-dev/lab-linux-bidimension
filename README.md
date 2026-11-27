@@ -94,23 +94,25 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 
 | # | Tema | Lección del Aula | Desafío |
 | :-- | :-- | :-- | :-- |
-| 1 | Comodines `*` `?` `[ ]` | ✅ | `comodines` |
-| 2 | Crear, mover, copiar y borrar | ✅ | `crear-copiar` |
-| 3 | Inodos y enlaces | ✅ | `enlaces` |
-| 4 | `find`: tipo, nombre, tamaño, `-exec` | ✅ | `find-tamano` |
-| 5 | Redirecciones y pipes | ✅ | `flujos-redireccion` |
-| 6 | `tee` y la entrada estándar | ✅ | `tee-entrada` |
-| 7 | `tar` | ✅ | `tar-empaquetar` |
-| 8 | Integridad con `sha256sum` | ✅ | `integridad-sha256` |
-| 9 | `diff` y `patch` | ✅ | `diff-parche` |
-| 10 | `grep` y regex | ✅ | `grep-regex` |
-| 11 | `sort` y `uniq` | ✅ | `sort-uniq` |
-| 12 | `cut` y `tr` | ✅ | `cut-tr` |
-| 13 | `sed` | ✅ | `sed-edicion` |
-| 14 | `awk` | ✅ | `awk-campos` |
-| 15 | Binarios y codificación | ✅ | `binarios` |
+| 1 | Buscar ayuda: `--help`, `man`, `whatis` y `apropos` | ✅ | `buscar-ayuda` |
+| 2 | Más allá de man: `type`, `help`, `info` y `/usr/share/doc` | ✅ | `mas-ayuda` |
+| 3 | Comodines `*` `?` `[ ]` | ✅ | `comodines` |
+| 4 | Crear, mover, copiar y borrar | ✅ | `crear-copiar` |
+| 5 | Inodos y enlaces | ✅ | `enlaces` |
+| 6 | `find`: tipo, nombre, tamaño, `-exec` | ✅ | `find-tamano` |
+| 7 | Redirecciones y pipes | ✅ | `flujos-redireccion` |
+| 8 | `tee` y la entrada estándar | ✅ | `tee-entrada` |
+| 9 | `tar` | ✅ | `tar-empaquetar` |
+| 10 | Integridad con `sha256sum` | ✅ | `integridad-sha256` |
+| 11 | `diff` y `patch` | ✅ | `diff-parche` |
+| 12 | `grep` y regex | ✅ | `grep-regex` |
+| 13 | `sort` y `uniq` | ✅ | `sort-uniq` |
+| 14 | `cut` y `tr` | ✅ | `cut-tr` |
+| 15 | `sed` | ✅ | `sed-edicion` |
+| 16 | `awk` | ✅ | `awk-campos` |
+| 17 | Binarios y codificación | ✅ | `binarios` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 15 lecciones (160 pasos guiados) y 15 desafíos procedurales.
+Cada desafío se desbloquea cuando aprobás su lección: 17 lecciones (183 pasos guiados) y 17 desafíos procedurales. Las dos primeras (el Acto 0) son sobre cómo buscar en la documentación del sistema: es lo único que vas a tener en el examen.
 
 ## Para desarrolladores
 

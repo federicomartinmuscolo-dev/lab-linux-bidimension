@@ -97,7 +97,7 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 
 ## Próximos pasos
 
-1. ✅ Acto I–II completo en las dos dimensiones: 15 lecciones del Aula (160 pasos) y 15 átomos de Desafíos.
+1. ✅ Acto 0 (la documentación: buscar-ayuda y mas-ayuda) y Acto I–II completos en las dos dimensiones: 17 lecciones del Aula (183 pasos) y 17 átomos de Desafíos.
 1b. ✅ Las 15 lecciones en la versión 2 (2026-11-26). Toda lección nueva (Acto III en adelante) se escribe directamente en v2.
 2. Modos extra de Desafíos: `/partida` (8 salas, 3 vidas, jefe que combina átomos), `/cazar` (bandera nunca vista, 3 minutos con `man`), `/inverso` (salida → comando).
 3. Acto III en adelante (usuarios, permisos, ACL, sudoers, procesos, systemd, discos/LVM, red): lección + átomo con root en la VM feeder, con un snapshot de VMware antes de cada sesión.

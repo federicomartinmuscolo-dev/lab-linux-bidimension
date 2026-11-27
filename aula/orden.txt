@@ -1,5 +1,7 @@
 # Orden de las lecciones del Aula. Cada lección desbloquea el átomo de LECCION_ATOMO.
 # Las que todavía no tienen archivo en aula/lecciones/ se muestran como "en preparación".
+buscar-ayuda
+mas-ayuda
 comodines
 crear-copiar
 enlaces

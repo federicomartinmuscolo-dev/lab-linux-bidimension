@@ -32,10 +32,13 @@ espera "rogue estado muestra los átomos con candado" grep -q "falta su lección
 
 echo "══ aula: mapa y empezar"
 out=$(bash "$AU" mapa 2>&1)
-espera "el mapa lista la primera lección" grep -q "Comodines" <<< "$out"
-espera "el mapa lista las 15 lecciones, todas escritas" bash -c "[ \"\$(grep -cE '^ +[0-9]+\. ○' <<< \"\$1\")\" = 15 ] && ! grep -q 'en preparación' <<< \"\$1\"" _ "$out"
+espera "el mapa empieza por la documentación y sigue con comodines" bash -c "grep -qE '^ +1\. ○ Buscar ayuda' <<< \"\$1\" && grep -qE '^ +3\. ○ Comodines' <<< \"\$1\"" _ "$out"
+espera "el mapa lista las 17 lecciones, todas escritas" bash -c "[ \"\$(grep -cE '^ +[0-9]+\. ○' <<< \"\$1\")\" = 17 ] && ! grep -q 'en preparación' <<< \"\$1\"" _ "$out"
 out=$(bash "$AU" empezar 2>&1)
-espera "empezar arranca la primera lección (comodines)" [ "$(jq -r '.actual.leccion' "$P")" = comodines ]
+espera "empezar sin id arranca la primera lección del mapa (buscar-ayuda)" [ "$(jq -r '.actual.leccion' "$P")" = buscar-ayuda ]
+bash "$AU" salir >/dev/null 2>&1
+out=$(bash "$AU" empezar comodines 2>&1)
+espera "empezar comodines arranca esa lección" [ "$(jq -r '.actual.leccion' "$P")" = comodines ]
 espera "empezar muestra el índice y la parte 1 de la teoría" bash -c "grep -q 'La teoría tiene' <<< \"\$1\" && grep -q 'Teoría 1/' <<< \"\$1\" && grep -q 'expansión de nombres' <<< \"\$1\"" _ "$out"
 out=$(bash "$AU" teoria todo 2>&1)
 espera "teoria todo muestra todas las partes y lleva al paso 1" bash -c "grep -q 'Pathname Expansion' <<< \"\$1\" && grep -q 'Paso 1/' <<< \"\$1\"" _ "$out"
@@ -96,9 +99,9 @@ espera "cerrar apaga el registro" [ ! -e "$TMP/home/aula-activa" ]
 espera "no queda lección en curso" [ "$(jq -r '.actual' "$P")" = null ]
 out=$(bash "$AU" mapa 2>&1)
 espera "el mapa marca la lección aprobada y propone la siguiente" bash -c "grep -q 'aprobada el' <<< \"\$1\" && grep -q 'crear-copiar' <<< \"\$1\"" _ "$out"
-espera "el mapa muestra el id de cada lección" bash -c "grep -qE '^ +14\. ○ .*awk-campos' <<< \"\$1\" && grep -qE '✔ .*comodines .*aprobada el' <<< \"\$1\"" _ "$(sed 's/\x1b\[[0-9;]*m//g' <<< "$out")"
-bash "$AU" empezar 3 >/dev/null 2>&1
-espera "empezar acepta el número del mapa (3 = enlaces)" [ "$(jq -r '.actual.leccion' "$P")" = enlaces ]
+espera "el mapa muestra el id de cada lección" bash -c "grep -qE '^ +16\. ○ .*awk-campos' <<< \"\$1\" && grep -qE '✔ .*comodines .*aprobada el' <<< \"\$1\"" _ "$(sed 's/\x1b\[[0-9;]*m//g' <<< "$out")"
+bash "$AU" empezar 5 >/dev/null 2>&1
+espera "empezar acepta el número del mapa (5 = enlaces)" [ "$(jq -r '.actual.leccion' "$P")" = enlaces ]
 espera "empezar con un número inexistente falla sin cambiar la lección" bash -c "! bash '$AU' empezar 99 >/dev/null 2>&1 && [ \"\$(jq -r '.actual.leccion' '$P')\" = enlaces ]"
 bash "$AU" empezar comodines >/dev/null 2>&1
 espera "se puede rehacer una lección aprobada por su id" bash -c "[ \"\$(jq -r '.actual.leccion' '$P')\" = comodines ] && [ \"\$(jq -r '.lecciones.comodines.estado' '$P')\" = aprobada ]"
@@ -138,7 +141,7 @@ echo "══ candado abierto: la kata trae el átomo desbloqueado"
 out=$(bash "$RG" kata 2>&1)
 espera "la kata cuenta solo el átomo desbloqueado" [ "$(jq -c '[.kata.cola[] | select(.cuenta) | .atomo]' "$E")" = '["comodines"]' ]
 espera "las salas de relleno son del mismo átomo (lo único que estudiaste)" [ "$(jq -c '[.kata.cola[].atomo] | unique' "$E")" = '["comodines"]' ]
-espera "la kata avisa cuál es el próximo átomo con candado" grep -q "Próximo átomo nuevo: crear-copiar" <<< "$out"
+espera "la kata avisa cuál es el próximo átomo con candado" grep -q "Próximo átomo nuevo: buscar-ayuda" <<< "$out"
 bash "$RG" abandonar >/dev/null 2>&1
 
 echo "══ un átomo ya jugado sigue en el repaso aunque no tenga lección"

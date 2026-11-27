@@ -2,6 +2,8 @@
 
 ## Tus primeras dos semanas
 
+> Desde el 2026-11-27 el mapa empieza con dos lecciones de documentación (1 y 2), así que los números de esta tabla se corren dos lugares: la "lección 9" de abajo es la 11 del mapa.
+
 Comodines, crear-copiar y enlaces ya los jugaste en v3: están en nivel 1 y vuelven a la kata. Sus lecciones van a ir rápido, pero hacelas igual, porque llenan los huecos que te dejó haberlos aprendido "a ciegas".
 
 | Día | Kata (primero) | Aula (después) |
@@ -101,14 +103,15 @@ Un tema está **automatizado** cuando su desafío llega a 3 o más sin pistas: l
 
 | Etapa | Duración aprox. | Meta | Cómo sabés que terminaste |
 | :-- | :-- | :-- | :-- |
-| **1 · Acto I: archivos y flujos** | semanas 1–3 | lecciones 1–9 y sus desafíos | las 9 lecciones aprobadas y sus desafíos en nivel ≥ 3 |
-| **2 · Acto II: texto y datos** | semanas 3–6 | lecciones 10–15: grep, sort/uniq, cut/tr, sed, awk, binarios | todo en nivel ≥ 3 |
+| **0 · Acto 0: la documentación** | ya | lecciones 1–2: --help, man, apropos, type, help, info | sus dos desafíos en nivel ≥ 3: encontrás cualquier opción en un minuto |
+| **1 · Acto I: archivos y flujos** | semanas 1–3 | lecciones 3–11 y sus desafíos | las 9 lecciones aprobadas y sus desafíos en nivel ≥ 3 |
+| **2 · Acto II: texto y datos** | semanas 3–6 | lecciones 12–17: grep, sort/uniq, cut/tr, sed, awk, binarios | todo en nivel ≥ 3 |
 | **3 · Identidad y permisos** (próxima versión) | semanas 6–9 | usuarios, grupos, chmod/umask, ACL, sudoers | lecciones y desafíos con root en la VM |
 | **4 · Sistema** (próxima versión) | semanas 9–14 | procesos, systemd, paquetes, discos y LVM, red | ídem, más TechNova v2 |
 | **5 · Simulacros LFCS** | semanas 14–16 | 2 simulacros por semana | aprobar 3 seguidos con ≥ 75 % |
 | **6 · Hacia ciberseguridad** | después | hardening, logs y forense, OverTheWire Bandit | — |
 
-Las etapas 1 y 2 están completas: 15 lecciones y 15 desafíos. Las etapas 3 y 4 piden root y se construyen cuando termines la 2 (con un snapshot de la VM antes de cada sesión).
+Las etapas 0, 1 y 2 están completas: 17 lecciones y 17 desafíos. Las etapas 3 y 4 piden root y se construyen cuando termines la 2 (con un snapshot de la VM antes de cada sesión).
 
 ## Si algo falla
 
