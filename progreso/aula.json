@@ -80,6 +80,22 @@
       "pistas": 0,
       "vistos": 2,
       "minutos": 71
+    },
+    "buscar-ayuda": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-27",
+      "desbloquea": "buscar-ayuda",
+      "pasos": 12,
+      "pistas": 3,
+      "vistos": 0,
+      "con_pista": [
+        7,
+        8,
+        12
+      ],
+      "con_solucion": [],
+      "minutos": 38
     }
   },
   "actual": null

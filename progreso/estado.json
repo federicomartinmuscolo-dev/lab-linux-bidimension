@@ -265,8 +265,8 @@
       "ultimo": "2026-11-26"
     },
     "flujos-redireccion": {
-      "nivel": 1,
-      "repeticiones": 3,
+      "nivel": 2,
+      "repeticiones": 4,
       "registros": [
         {
           "fecha": "2026-11-26",
@@ -300,14 +300,26 @@
           "nivel_antes": 1,
           "nivel_despues": 1,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: out ambos · 9 líneas (5 errores)",
+          "inicio": 1795813405,
+          "segundos": 98,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-11-27",
-      "ultimo": "2026-11-26"
+      "proximo": "2026-11-30",
+      "ultimo": "2026-11-27"
     },
     "tee-entrada": {
-      "nivel": 1,
-      "repeticiones": 3,
+      "nivel": 2,
+      "repeticiones": 4,
       "registros": [
         {
           "fecha": "2026-11-26",
@@ -341,14 +353,26 @@
           "nivel_antes": 1,
           "nivel_despues": 1,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: tee_a entrada · 8 lecturas",
+          "inicio": 1795813662,
+          "segundos": 89,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-11-27",
-      "ultimo": "2026-11-26"
+      "proximo": "2026-11-30",
+      "ultimo": "2026-11-27"
     },
     "tar-empaquetar": {
-      "nivel": 0,
-      "repeticiones": 3,
+      "nivel": 1,
+      "repeticiones": 5,
       "registros": [
         {
           "fecha": "2026-11-26",
@@ -382,34 +406,78 @@
           "nivel_antes": 0,
           "nivel_despues": 0,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel listar",
+          "inicio": 1795813508,
+          "segundos": 147,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795813816,
+          "segundos": 100,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-11-27",
-      "ultimo": "2026-11-26"
+      "proximo": "2026-11-28",
+      "ultimo": "2026-11-27"
+    },
+    "integridad-sha256": {
+      "nivel": 1,
+      "repeticiones": 1,
+      "registros": [
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar · 1 corruptos",
+          "inicio": 1795813756,
+          "segundos": 56,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-11-28",
+      "ultimo": "2026-11-27"
     }
   },
   "kata": {
-    "fecha": "2026-11-26",
-    "inicio": 1795735210,
+    "fecha": "2026-11-27",
+    "inicio": 1795813405,
     "cola": [
       {
-        "atomo": "tar-empaquetar",
-        "cuenta": false
+        "atomo": "flujos-redireccion",
+        "cuenta": true
       },
       {
-        "atomo": "flujos-redireccion",
-        "cuenta": false
+        "atomo": "tar-empaquetar",
+        "cuenta": true
       },
       {
         "atomo": "tee-entrada",
-        "cuenta": false
+        "cuenta": true
       },
       {
-        "atomo": "crear-copiar",
-        "cuenta": false
+        "atomo": "integridad-sha256",
+        "cuenta": true
       },
       {
-        "atomo": "enlaces",
+        "atomo": "tar-empaquetar",
         "cuenta": false
       }
     ],
@@ -417,77 +485,82 @@
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-11-26",
+        "fecha": "2026-11-27",
+        "variante": "tareas: out ambos · 9 líneas (5 errores)",
+        "inicio": 1795813405,
+        "segundos": 98,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio",
+        "nivel_antes": 1,
+        "nivel_despues": 2,
+        "cuenta": true,
+        "atomo": "flujos-redireccion"
+      },
+      {
+        "fecha": "2026-11-27",
         "variante": "tareas: crear_rel listar",
-        "segundos": 78,
+        "inicio": 1795813508,
+        "segundos": 147,
+        "pista": 0,
+        "checks": 3,
+        "resultado": "limpio",
+        "nivel_antes": 0,
+        "nivel_despues": 1,
+        "cuenta": true,
+        "atomo": "tar-empaquetar"
+      },
+      {
+        "fecha": "2026-11-27",
+        "variante": "tareas: tee_a entrada · 8 lecturas",
+        "inicio": 1795813662,
+        "segundos": 89,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio",
+        "nivel_antes": 1,
+        "nivel_despues": 2,
+        "cuenta": true,
+        "atomo": "tee-entrada"
+      },
+      {
+        "fecha": "2026-11-27",
+        "variante": "tareas: generar · 1 corruptos",
+        "inicio": 1795813756,
+        "segundos": 56,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio",
         "nivel_antes": 0,
-        "nivel_despues": 0,
+        "nivel_despues": 1,
+        "cuenta": true,
+        "atomo": "integridad-sha256"
+      },
+      {
+        "fecha": "2026-11-27",
+        "variante": "tareas: crear_rel extraer_uno",
+        "inicio": 1795813816,
+        "segundos": 100,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio",
+        "nivel_antes": 1,
+        "nivel_despues": 1,
         "cuenta": false,
         "atomo": "tar-empaquetar"
-      },
-      {
-        "fecha": "2026-11-26",
-        "variante": "tareas: out ambos · 8 líneas (5 errores)",
-        "segundos": 58,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio",
-        "nivel_antes": 1,
-        "nivel_despues": 1,
-        "cuenta": false,
-        "atomo": "flujos-redireccion"
-      },
-      {
-        "fecha": "2026-11-26",
-        "variante": "tareas: tee_a entrada · 7 lecturas",
-        "segundos": 48,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio",
-        "nivel_antes": 1,
-        "nivel_despues": 1,
-        "cuenta": false,
-        "atomo": "tee-entrada"
-      },
-      {
-        "fecha": "2026-11-26",
-        "variante": "tareas: estructura preservar borrar · nueva/ ya existe",
-        "segundos": 71,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio",
-        "nivel_antes": 2,
-        "nivel_despues": 2,
-        "cuenta": false,
-        "atomo": "crear-copiar"
-      },
-      {
-        "fecha": "2026-11-26",
-        "variante": "tareas: inodo duros rotos · 2 duros escondidos · 3 rotos",
-        "segundos": 120,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio",
-        "nivel_antes": 2,
-        "nivel_despues": 2,
-        "cuenta": false,
-        "atomo": "enlaces"
       }
     ],
     "sala": {
-      "atomo": "enlaces",
-      "nivel": 2,
-      "semilla": 173104901,
-      "variante": "tareas: inodo duros rotos · 2 duros escondidos · 3 rotos",
+      "atomo": "tar-empaquetar",
+      "nivel": 1,
+      "semilla": 647037463,
+      "variante": "tareas: crear_rel extraer_uno",
       "cuenta": false,
-      "inicio": 1795735483,
+      "inicio": 1795813816,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 120
+      "segundos": 100
     }
   },
   "katas": [
@@ -884,6 +957,77 @@
           "nivel_despues": 2,
           "cuenta": false,
           "atomo": "enlaces"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-27",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: out ambos · 9 líneas (5 errores)",
+          "inicio": 1795813405,
+          "segundos": 98,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "flujos-redireccion"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel listar",
+          "inicio": 1795813508,
+          "segundos": 147,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "tar-empaquetar"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: tee_a entrada · 8 lecturas",
+          "inicio": 1795813662,
+          "segundos": 89,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "tee-entrada"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar · 1 corruptos",
+          "inicio": 1795813756,
+          "segundos": 56,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795813816,
+          "segundos": 100,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "tar-empaquetar"
         }
       ]
     }
