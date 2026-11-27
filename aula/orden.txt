@@ -26,3 +26,4 @@ usuarios-grupos
 procesos
 systemd
 paquetes
+red

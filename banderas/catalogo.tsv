@@ -254,3 +254,18 @@ apt	autoremove	-	quitar dependencias huérfanas
 apt	-y	-	no preguntar
 apt-cache	policy	-	versión instalada y candidata
 apt-mark	hold	-	retener un paquete
+ip	-br	-	una línea por interfaz
+ip	-4	-	solo IPv4
+ip	route	-	la tabla de rutas
+ip	addr	-	direcciones de las interfaces
+ip	link	-	las interfaces
+ss	-t	-	TCP
+ss	-u	-	UDP
+ss	-l	-	solo los que escuchan
+ss	-n	-	números, sin traducir
+ss	-p	-	qué programa
+curl	-o	-	guardar en un archivo
+curl	-I	-	solo los encabezados
+curl	-s	-	sin barra de progreso
+curl	-w	-	formato de salida (%{http_code})
+curl	-v	-	todo el diálogo
