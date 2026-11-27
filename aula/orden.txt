@@ -22,3 +22,5 @@ umask-grupos
 bits-especiales
 acl
 usuarios-grupos
+# Acto IV · el sistema (sin root)
+procesos

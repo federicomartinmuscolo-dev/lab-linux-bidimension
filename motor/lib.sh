@@ -246,3 +246,49 @@ leer_opciones() {
 }
 # conjunto_lista "a,b,c" → a, b y c ordenados, uno por línea (para comparar listas de grupos)
 conjunto_lista() { tr ',' '\n' <<< "$1" | sed '/^$/d' | sort -u; }
+
+# ── procesos de práctica ────────────────────────────────────────────────────
+# programa_practica NOMBRE MINUTOS [CUERPO] → crea ./NOMBRE: un script que duerme en un lazo.
+# CUERPO se corre al empezar (por ejemplo, un trap). Al arrancar crea .listo-PID.
+# Un "guardia" aparte (se llama bash) lo termina con KILL si pasan MINUTOS, si su archivo
+# desaparece o se regenera (otra sala), aunque el programa esté detenido con STOP.
+programa_practica() {
+    local nom=$1 min=$2 cuerpo=${3:-:} tok
+    tok="ficha-$(date +%s%N)-$$-$RANDOM"
+    cat > "$nom" <<EOF
+#!/bin/bash
+# $tok
+exec </dev/null >/dev/null 2>&1
+cd "\${0%/*}" || exit 1
+$cuerpo
+G_P=\$\$ G_F="\$PWD/\${0##*/}" G_T="$tok" bash -c 'for (( i = 0; i < $(( min * 30 )); i++ )); do kill -0 "\$G_P" 2>/dev/null || exit 0; grep -q "\$G_T" "\$G_F" 2>/dev/null || break; sleep 2; done; kill -CONT "\$G_P"; kill -9 "\$G_P"' &
+: > ".listo-\$\$"
+while :; do sleep 1 & wait \$!; done
+EOF
+    chmod +x "$nom"
+}
+# vivos_aqui NOMBRE → los PID tuyos con ese nombre exacto cuya carpeta actual es esta
+vivos_aqui() {
+    local p d; d=$(pwd -P)
+    for p in $(pgrep -x -u "$(id -u)" "$1" 2>/dev/null); do
+        [ "$(readlink "/proc/$p/cwd" 2>/dev/null)" = "$d" ] && echo "$p"
+    done
+    return 0
+}
+# esperar_listos N → espera (hasta 5 s) a que N programas de práctica creen su .listo-PID
+esperar_listos() {
+    local k
+    for (( k = 0; k < 50; k++ )); do
+        [ "$(find . -maxdepth 1 -name '.listo-*' 2>/dev/null | grep -c .)" -ge "$1" ] && break
+        sleep 0.1
+    done
+    rm -f .listo-*
+}
+# limpiar_practica NOMBRE… → termina los programas de práctica de una sala anterior en esta carpeta
+limpiar_practica() {
+    local n p
+    for n in "$@"; do
+        for p in $(vivos_aqui "$n"); do kill -CONT "$p" 2>/dev/null; kill -9 "$p" 2>/dev/null; done
+    done
+    return 0
+}

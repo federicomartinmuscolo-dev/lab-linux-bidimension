@@ -205,3 +205,19 @@ useradd	-G	-	grupos secundarios (con coma)
 usermod	-a	-	sumar a los grupos en vez de reemplazar
 usermod	-L	-	bloquear la contraseña
 passwd	-S	-	estado de la contraseña
+ps	aux	-	todos los procesos (estilo BSD)
+ps	-ef	-	todos los procesos (estilo UNIX)
+ps	-o	-	elegir columnas
+ps	--sort	-	ordenar por una columna
+ps	-p	-	solo esos PID
+pgrep	-x	-	nombre exacto
+pgrep	-a	-	con la línea de comando
+pgrep	-f	-	buscar en la línea de comando completa
+pgrep	-u	-	de un usuario
+pkill	-x	-	nombre exacto
+kill	-9	-	KILL: no se puede atrapar
+kill	-STOP	-	pausar
+kill	-CONT	-	seguir
+kill	-l	-	listar las señales
+renice	-n	-	el nice nuevo
+nice	-n	-	lanzar con ese nice
