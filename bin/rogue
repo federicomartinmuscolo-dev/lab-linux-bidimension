@@ -77,6 +77,12 @@ atomo_archivo() {
     printf '%s' "$f"
 }
 atomo_meta() { ( source "$(atomo_archivo "$1")"; eval "printf '%s' \"\${$2}\"" ); }
+# atomo_faltan ID → los comandos de ATOMO_REQUIERE que no están instalados (vacío si están todos)
+atomo_faltan() {
+    local c out=""
+    for c in $(atomo_meta "$1" ATOMO_REQUIERE 2>/dev/null); do command -v "$c" >/dev/null 2>&1 || out+="$c "; done
+    printf '%s' "${out% }"
+}
 
 # en_atomo ID NIVEL SEMILLA FUNCIÓN… → corre funciones del átomo en una subshell,
 # dentro de la sala, con plan() ya ejecutado desde la semilla.
@@ -160,6 +166,8 @@ armar_cola() {
     h=$(hoy)
     local -a debidos=() nuevos=() vistos=()
     while read -r id; do
+        # un átomo que necesita algo que no está instalado no se sirve (rogue estado avisa qué falta)
+        [ -z "$(atomo_faltan "$id")" ] || continue
         prox=$(jqr --arg id "$id" '.atomos[$id].proximo // ""')
         if [ -z "$prox" ]; then
             desbloqueado "$id" && nuevos+=("$id")
@@ -387,7 +395,9 @@ cmd_estado() {
         nivel=$(jqr --arg id "$id" '.atomos[$id].nivel // 0')
         prox=$(jqr --arg id "$id" '.atomos[$id].proximo // ""')
         rep=$(jqr --arg id "$id" '.atomos[$id].repeticiones // 0')
-        if [ -z "$prox" ] && ! desbloqueado "$id"; then marca="${D}🔒 falta su lección en el Aula${N}"
+        local faltan; faltan=$(atomo_faltan "$id")
+        if [ -n "$faltan" ]; then marca="${A}⚠ falta instalar: $faltan ($(atomo_meta "$id" ATOMO_INSTALAR))${N}"
+        elif [ -z "$prox" ] && ! desbloqueado "$id"; then marca="${D}🔒 falta su lección en el Aula${N}"
         elif [ -z "$prox" ]; then marca="${C}nuevo · desbloqueado${N}"
         elif [[ ! "$prox" > "$h" ]]; then marca="${A}repasar hoy${N}"; debidos=$((debidos + 1))
         else marca="${D}próximo: $prox${N}"

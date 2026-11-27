@@ -11,7 +11,7 @@ set -uo pipefail
 RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 TMP=$(mktemp -d /tmp/rogue-qa.XXXXXX)
 export ROGUE_SALA=$TMP/sala ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home
-trap 'rm -rf "$TMP"' EXIT
+trap 'chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
 source "$RAIZ/bin/rogue"
 
 SOLO=${1:-}
@@ -23,6 +23,7 @@ fallas() { sed -n 's/^\[RESUMEN\] pass=[0-9]* fail=\([0-9]*\)$/\1/p' <<< "$1"; }
 
 while read -r id; do
     [ -n "$SOLO" ] && [ "$id" != "$SOLO" ] && continue
+    faltan=$(atomo_faltan "$id" 2>/dev/null); if [ -n "$faltan" ]; then echo "══ $id  (omitido en esta máquina: falta $faltan)"; continue; fi
     echo "══ $id"
     for nivel in 0 1 2 3 4 5; do
         for (( k = 1; k <= NSEM; k++ )); do

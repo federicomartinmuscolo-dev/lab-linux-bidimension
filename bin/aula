@@ -57,6 +57,12 @@ leccion_archivo() {
 leccion_meta() { ( source "$(leccion_archivo "$1")"; eval "printf '%s' \"\${$2:-}\"" ); }
 # teoría por partes (lecciones v2): TEORIA_TIT[k] + función teoria_k. 0 = una sola función teoria
 teoria_partes() { ( source "$(leccion_archivo "$1")"; if declare -p TEORIA_TIT >/dev/null 2>&1; then echo "${#TEORIA_TIT[@]}"; else echo 0; fi ); }
+# leccion_faltan ID → los comandos de LECCION_REQUIERE que no están instalados (vacío si están todos)
+leccion_faltan() {
+    local c out=""
+    for c in $(leccion_meta "$1" LECCION_REQUIERE); do command -v "$c" >/dev/null 2>&1 || out+="$c "; done
+    printf '%s' "${out% }"
+}
 total_pasos() { ( source "$(leccion_archivo "$1")"; local k=(${!PASO_TXT[@]}); echo "${k[-1]}" ); }
 
 # en_leccion ID DIR FUNCIÓN… → corre funciones de la lección en una subshell, dentro de DIR
@@ -144,6 +150,9 @@ cmd_mapa() {
         elif [ "$est" = aprobada ]; then marca="${V}✔${N} $titulo  ${C}$id${N}  ${D}aprobada el $(jqr --arg id "$id" '.lecciones[$id].fecha')${N}"
         else marca="○ $titulo  ${C}$id${N}  ${D}~${minutos} min${N}"
         fi
+        local faltan; faltan=$(leccion_faltan "$id")
+        if [ -n "$faltan" ]; then marca+="  ${A}⚠ falta instalar: $faltan ($(leccion_meta "$id" LECCION_INSTALAR))${N}"
+        fi
         printf '  %2d. %s\n' "$n" "$marca"
     done < <(lecciones_orden)
     echo
@@ -183,6 +192,8 @@ cmd_empezar() {
     if [ -z "$id" ]; then id=$(siguiente_leccion); else id=$(resolver_leccion "$id") || exit 1; fi
     [ -n "$id" ] || die "no quedan lecciones sin aprobar. Para repasar una: aula empezar <id o número> (ver: aula mapa)"
     leccion_archivo "$id" >/dev/null
+    local faltan; faltan=$(leccion_faltan "$id")
+    [ -z "$faltan" ] || die "esta lección necesita '$faltan', que no está instalado. Instalalo con: $(leccion_meta "$id" LECCION_INSTALAR)"
     local cur; cur=$(jqr '.actual.leccion // ""')
     [ -n "$cur" ] && [ "$cur" != "$id" ] && echo "${A}Dejás la lección $cur en el paso $(act paso) (podés volver con: aula empezar $cur).${N}"
     local total; total=$(total_pasos "$id")

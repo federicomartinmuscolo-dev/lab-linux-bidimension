@@ -20,3 +20,6 @@ cut-tr
 sed-edicion
 awk-campos
 binarios
+# Acto III · identidad y permisos (sin root)
+permisos
+umask-grupos

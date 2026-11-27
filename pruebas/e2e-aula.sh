@@ -7,7 +7,7 @@ set -uo pipefail
 RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 TMP=$(mktemp -d /tmp/aula-e2e.XXXXXX)
 export ROGUE_SALA=$TMP/sala ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home AULA_DIR=$TMP/aula
-trap 'rm -rf "$TMP"' EXIT
+trap 'chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
 AU="$RAIZ/bin/aula"; RG="$RAIZ/bin/rogue"
 P=$TMP/datos/aula.json; E=$TMP/datos/estado.json
 SB=$TMP/aula/sandbox
@@ -33,7 +33,7 @@ espera "rogue estado muestra los átomos con candado" grep -q "falta su lección
 echo "══ aula: mapa y empezar"
 out=$(bash "$AU" mapa 2>&1)
 espera "el mapa empieza por la documentación y sigue con comodines" bash -c "grep -qE '^ +1\. ○ Buscar ayuda' <<< \"\$1\" && grep -qE '^ +3\. ○ Comodines' <<< \"\$1\"" _ "$out"
-espera "el mapa lista las 17 lecciones, todas escritas" bash -c "[ \"\$(grep -cE '^ +[0-9]+\. ○' <<< \"\$1\")\" = 17 ] && ! grep -q 'en preparación' <<< \"\$1\"" _ "$out"
+espera "el mapa lista todas las lecciones de aula/orden.txt, todas escritas" bash -c "[ \"\$(grep -cE '^ +[0-9]+\. ○' <<< \"\$1\")\" = \"\$(grep -cv '^#' \"\$2\")\" ] && ! grep -q 'en preparación' <<< \"\$1\"" _ "$out" "$RAIZ/aula/orden.txt"
 out=$(bash "$AU" empezar 2>&1)
 espera "empezar sin id arranca la primera lección del mapa (buscar-ayuda)" [ "$(jq -r '.actual.leccion' "$P")" = buscar-ayuda ]
 bash "$AU" salir >/dev/null 2>&1

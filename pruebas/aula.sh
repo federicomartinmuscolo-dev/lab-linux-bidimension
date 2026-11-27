@@ -13,7 +13,7 @@ set -uo pipefail
 RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 TMP=$(mktemp -d /tmp/aula-qa.XXXXXX)
 export ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home AULA_DIR=$TMP/aula
-trap 'rm -rf "$TMP"' EXIT
+trap 'chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
 source "$RAIZ/bin/aula"
 mkdir -p "$ROGUE_HOME"
 LOG=$ROGUE_HOME/historial.log
@@ -31,6 +31,7 @@ registrar_log() {   # simula el hook: cada línea de la solución como comando t
 while read -r id; do
     [ -n "$SOLO" ] && [ "$id" != "$SOLO" ] && continue
     [ -f "$LECCIONES/$id.sh" ] || continue
+    faltan=$(leccion_faltan "$id"); if [ -n "$faltan" ]; then echo "══ $id  (omitida en esta máquina: falta $faltan)"; continue; fi
     echo "══ $id"
     : > "$LOG"
     for v in LECCION_TITULO LECCION_ATOMO LECCION_MINUTOS LECCION_COMANDOS; do

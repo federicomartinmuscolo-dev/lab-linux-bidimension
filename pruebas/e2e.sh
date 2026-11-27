@@ -7,7 +7,7 @@ RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 TMP=$(mktemp -d /tmp/rogue-e2e.XXXXXX)
 export ROGUE_SALA=$TMP/sala ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home ROGUE_KATA=5
 export ROGUE_LIBRE=1   # sin candado del Aula: el candado se prueba en e2e-aula.sh
-trap 'rm -rf "$TMP"' EXIT
+trap 'chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
 R="$RAIZ/bin/rogue"
 E=$TMP/datos/estado.json
 mal=0

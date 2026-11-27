@@ -17,3 +17,5 @@ cut-tr
 sed-edicion
 awk-campos
 binarios
+permisos
+umask-grupos
