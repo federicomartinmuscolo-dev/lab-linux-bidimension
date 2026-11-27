@@ -32,7 +32,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 | `aula/lecciones/<id>.sh` · `aula/orden.txt` | lecciones y su orden |
 | `desafios/atomos/<id>.sh` · `desafios/atomos/orden.txt` | átomos y su orden de aparición |
 | `banderas/catalogo.tsv` | banderas por comando para el mapa de cobertura (cuenta lo tipeado en las dos dimensiones) |
-| `progreso/estado.json` · `progreso/aula.json` | progreso de los Desafíos y del Aula (se versionan) |
+| `progreso/estado.json` · `progreso/aula.json` | progreso de los Desafíos y del Aula (se versionan). Cada sala guarda su hora de inicio y cada lección cerrada, en qué pasos hubo pista o solución: de ahí salen las preguntas de `aula bitacora` |
 | `lab/rogue.sh` · `lab/aula.sh` · `lab/destino.conf` | puente Windows → la VM por SSH (o WSL) |
 | `pruebas/aula.sh` · `pruebas/e2e-aula.sh` · `pruebas/autojuego.sh` · `pruebas/e2e.sh` | control de calidad |
 | `.claude/skills/aula/` · `.claude/skills/kata/` | el Tutor y el Custodio |

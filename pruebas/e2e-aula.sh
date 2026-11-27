@@ -154,7 +154,11 @@ out=$(bash "$AU" bitacora < /dev/null 2>&1)
 B=$AULA_BITACORA/$HOY.md
 espera "aula bitacora crea el archivo del día" [ -f "$B" ]
 espera "con la fecha puesta y la sección de preguntas" bash -c "grep -q '^# Bitácora · $HOY' '$B' && grep -q '^## Preguntas de hoy' '$B' && grep -q '^## La trampa del día' '$B'"
-espera "trae las preguntas de cierre de la lección aprobada hoy (comodines)" grep -q '\[10-12\]' "$B"
+espera "cerrar guardó en qué pasos pediste ayuda" [ "$(jq -c '.lecciones.comodines | [.con_pista, .con_solucion]' "$P")" = '[[3],[3]]' ]
+espera "pregunta por el paso donde miraste la solución, con su enunciado" bash -c "grep -q 'paso 3\*\*: miraste la solución' '$B' && grep -q 'img?' '$B'"
+espera "si sobra lugar, suma una pregunta de cierre de la lección" grep -q 'touch dia{1..3}.txt' "$B"
+espera "siempre cierra con explicar algo que salió bien" grep -q 'te salió BIEN' "$B"
+espera "como mucho 5 preguntas" [ "$(grep -cE '^[0-9]+\. ' "$B")" -le 5 ]
 espera "sin terminal no abre el editor y dice cómo abrirla" grep -q 'nano' <<< "$out"
 echo "mi respuesta" >> "$B"
 bash "$AU" bitacora < /dev/null >/dev/null 2>&1

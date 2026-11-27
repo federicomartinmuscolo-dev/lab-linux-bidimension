@@ -274,8 +274,8 @@ registrar() {
     local reg
     reg=$(jq -n --arg f "$h" --arg v "$(sala_campo variante)" --argjson s "$seg" --argjson p "$pista" \
         --arg r "$res" --argjson a "$nivel" --argjson d "$nuevo" --argjson c "$cuenta" \
-        --argjson k "$(sala_campo checks)" \
-        '{fecha:$f, variante:$v, segundos:$s, pista:$p, checks:$k, resultado:$r, nivel_antes:$a, nivel_despues:$d, cuenta:$c}')
+        --argjson k "$(sala_campo checks)" --argjson i "$(sala_campo inicio)" \
+        '{fecha:$f, variante:$v, inicio:$i, segundos:$s, pista:$p, checks:$k, resultado:$r, nivel_antes:$a, nivel_despues:$d, cuenta:$c}')
     jqw --arg id "$id" --argjson reg "$reg" --arg prox "$prox" --argjson n "$nuevo" --arg h "$h" \
         --arg est "$tipo" --argjson s "$seg" '
         .atomos[$id] = ((.atomos[$id] // {nivel:0, repeticiones:0, registros:[]})

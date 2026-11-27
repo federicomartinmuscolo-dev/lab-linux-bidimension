@@ -48,7 +48,7 @@ Si un día la kata te dice que un tema no lo entendiste (te rendiste o pediste l
 | :-- | :-- | :-- | :-- |
 | 1 | **Kata** | 20–30 min | `/kata`: los repasos que vencen hoy. Arrancás con esto porque recordar en frío es lo que fija |
 | 2 | **Aula** | 30–40 min | `/aula`: una lección nueva, o terminar la de ayer |
-| 3 | **Bitácora** | 5–10 min | `aula bitacora` en la VM: crea `bitacora/AAAA-MM-DD.md` con preguntas de lo que hiciste hoy y la abre en nano. Respondé 3, **sin mirar nada**. Después, si querés, "revisá mi bitácora" en Claude |
+| 3 | **Bitácora** | 5–10 min | `aula bitacora` en la VM: crea `bitacora/AAAA-MM-DD.md` con hasta 5 preguntas armadas con **tu** día (las salas donde te trabaste, con los comandos que te fallaron, y los pasos del Aula donde pediste ayuda) y la abre en nano. Respondelas **sin mirar nada**. Después, si querés, "revisá mi bitácora" en Claude |
 | 4 | **Respaldo** | 1 min | `git add progreso bitacora && git commit -m "día AAAA-MM-DD" && git push` desde el repo de la VM |
 
 ¿Por qué ese orden? Si hacés la lección primero, la kata te encuentra con todo fresco y deja de ser un repaso de verdad.

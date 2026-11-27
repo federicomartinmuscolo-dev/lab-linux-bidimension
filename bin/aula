@@ -486,6 +486,7 @@ cmd_cerrar() {
             | .estado = "aprobada" | .fecha = $h | .desbloquea = $a
             | .veces += 1 | .pasos = $act.total
             | .pistas = ($act.pistas | length) | .vistos = ($act.vistos | length)
+            | .con_pista = $act.pistas | .con_solucion = $act.vistos
             | .minutos = ((($t - $act.inicio) / 60) | floor))
         | .actual = null'
     rm -f "$MARCA"
@@ -508,46 +509,128 @@ cmd_pausa() {
 
 # bitacora [ver] [AAAA-MM-DD] → crea la bitácora del día desde la plantilla, con PREGUNTAS
 # sobre lo que hiciste hoy (nunca respuestas), y la abre en el editor. "ver" la imprime.
+# Las preguntas salen de TU día, como mucho 5: primero las salas donde te trabaste (con
+# los comandos que te fallaron ahí), después los pasos del Aula donde pediste ayuda, y
+# siempre una para explicar algo que te salió bien.
+
+_bit_cmds_fallidos() {   # INICIO FIN → hasta 4 comandos distintos de la sala que dieron error
+                         # (si hubo más, los 2 primeros intentos y los 2 últimos)
+    [ -s "$LOG" ] || return 0
+    awk -F'\t' -v a="$1" -v b="$2" '$1 >= a && $1 <= b && $2 != 0 && $2 != 130 && $3 ~ /rogue\/sala/ {
+            c = $4; sub(/[ \t]+$/, "", c); split(c, w, " ")
+            if (w[1] ~ /^(rogue|aula|rmission|rcheck|cd|ls|cat|clear)$/ || (c in visto)) next
+            visto[c] = 1; l[++n] = c }
+        END { for (i = 1; i <= n; i++) if (n <= 4 || i <= 2 || i > n - 2) print l[i] }' "$LOG"
+}
+
+_bit_pregunta_atomo() {  # ID COMANDOS → la pregunta del átomo más ligada a lo que tipeaste
+    ( set +u; source "$AULA_ROOT/desafios/atomos/$1.sh"; preguntas ) 2>/dev/null | awk -v cmds="$2" '
+        BEGIN { n = split(cmds, t, /[ \t\n|]+/) }
+        NF { s = 0; for (i = 1; i <= n; i++) if (length(t[i]) >= 2 && index($0, t[i])) s++
+             if (elegida == "" || s > mejor) { mejor = s; elegida = $0 } }
+        END { print elegida }'
+}
+
+_bit_top_comandos() {    # DESDE → los comandos que más usaste ese día
+    [ -s "$LOG" ] || return 0
+    awk -F'\t' -v d="$1" '$1 >= d && $1 < d + 86400 && $4 != "" { split($4, a, " ")
+            if (a[1] !~ /^(aula|rogue|cd|ls|cat|clear|rmission|rcheck)$/) c[a[1]]++ }
+        END { for (k in c) print c[k], k }' "$LOG" | sort -rn | head -n 6 | awk '{printf "%s%s (%s)", (NR>1?", ":""), $2, $1}'
+}
+
 preguntas_del_dia() {   # FECHA → el bloque de preguntas, en markdown
-    local f=$1 desde id t hubo=0
+    local f=$1 desde id t res pista checks ini seg cmds q lin p que tipo k enun n=0
+    local -a pri=() txt=()
     desde=$(date -d "$f 00:00" +%s 2>/dev/null) || desde=0
-    echo "## Preguntas de hoy"
-    echo "<!-- Armadas con lo que hiciste. Respondelas SIN mirar: lo que no te salga, es lo que repasás mañana. -->"
-    echo "No hace falta responder todo: elegí 3, empezando por los desafíos donde te trabaste."
-    echo
-    # primero, las salas de hoy donde te trabaste (pistas, rendiciones o más de un check):
-    # es lo que más rinde repasar
+
+    # 1) las salas de la kata donde te trabaste: rendiciones, pistas, más de un check
     if [ -s "$ESTADO_ROGUE" ]; then
-        while IFS=$'\t' read -r id res pista checks; do
+        # salas viejas sin hora de inicio: si te rendiste, tu "rogue rendirse" marca el final
+        local -a rend=(); local r=0
+        [ -s "$LOG" ] && mapfile -t rend < <(awk -F'\t' -v d="$desde" '$1 >= d && $1 < d + 86400 && $4 ~ /^rogue +rendirse/ { print $1 }' "$LOG")
+        while IFS=$'\t' read -r id res pista checks ini seg; do
+            if [ "$res" = rendido ] && ! [[ $ini =~ ^[0-9]+$ ]] && [ -n "${rend[r]:-}" ]; then
+                ini=$(( rend[r] - seg )); r=$(( r + 1 ))
+            fi
             [ -n "$id" ] || continue
-            hubo=1
             t=$( (set +u; source "$AULA_ROOT/desafios/atomos/$id.sh"; printf '%s' "${ATOMO_TITULO:-$id}") 2>/dev/null )
-            echo "**Desafío · ${t:-$id}** (hoy: $res$([ "$pista" -gt 0 ] && echo ", pista $pista")$([ "$checks" -gt 1 ] && echo ", $checks checks"))"
-            echo "1. ¿En qué te trabaste? ¿Qué creías que iba a pasar y qué pasó?"
-            echo "2. ¿Qué concepto te faltaba? Explicalo como si se lo contaras a otro."
-            echo "3. ¿Cómo la resolverías hoy, sin ayuda? Escribí el comando y explicá cada parte."
-            echo
-        done < <(jq -r --arg f "$f" '[.katas[]?.resultados[]?, (.kata.resultados // [])[]?] | unique_by([.atomo, .fecha, .segundos])
-                 | .[] | select(.fecha == $f and ((.pista // 0) > 0 or .resultado == "rendido" or (.checks // 1) > 1))
-                 | [.atomo, .resultado, (.pista // 0), (.checks // 1)] | @tsv' "$ESTADO_ROGUE" 2>/dev/null \
-                 | sort -u | awk -F'\t' '{ print ($2 == "rendido" ? 0 : ($3 > 0 ? 1 : 2)) "\t" $0 }' | sort -k1,1n | cut -f2-)
+            case $res in
+                rendido) p=1; que="te rendiste" ;;
+                pista*)  p=$(( 5 - ${res#pista} )); que="pediste la pista ${res#pista}" ;;
+                *)       p=7; que="necesitaste $checks checks" ;;
+            esac
+            cmds=""
+            [[ $ini =~ ^[0-9]+$ ]] && cmds=$(_bit_cmds_fallidos "$ini" $(( ini + seg + 60 )))
+            lin="**Desafío · ${t:-$id}**: hoy $que."
+            if [ -n "$cmds" ]; then
+                lin+=$'\n'"Estos comandos tuyos fallaron en esa sala:"$'\n'"$(sed 's/^/    /' <<< "$cmds")"
+                lin+=$'\n'"¿Por qué falló cada uno? ¿Qué concepto te faltaba?"
+            else
+                lin+=$'\n'"¿Qué concepto te faltaba? Explicalo como si se lo contaras a otro, y escribí cómo la resolverías hoy."
+            fi
+            q=$(_bit_pregunta_atomo "$id" "$cmds")
+            [ -n "$q" ] && lin+=$'\n'"Y la pregunta del desafío: $q"
+            pri[n]=$p; txt[n]=$lin; n=$(( n + 1 ))
+        done < <(jq -r --arg f "$f" '[.katas[]?.resultados[]?, (.kata.resultados // [])[]?]
+                 | unique_by([.atomo, .fecha, .segundos, .resultado])
+                 | .[] | select(.fecha == $f and (.resultado == "rendido" or (.resultado | startswith("pista")) or (.checks // 1) > 1))
+                 | [.atomo, .resultado, (.pista // 0), (.checks // 1), (.inicio // "-"), .segundos] | @tsv' "$ESTADO_ROGUE" 2>/dev/null)
     fi
-    # después, las preguntas de cierre de las lecciones aprobadas hoy
-    while read -r id; do
+
+    # 2) los pasos del Aula donde miraste la solución o pediste la explicación
+    #    (de las lecciones cerradas ese día y de la que esté en curso desde ese día)
+    while IFS=$'\t' read -r id tipo k; do
         [ -n "$id" ] && [ -f "$LECCIONES/$id.sh" ] || continue
-        hubo=1
-        echo "**Aula · $(leccion_meta "$id" LECCION_TITULO)**"
-        ( source "$LECCIONES/$id.sh"; cierre ) 2>/dev/null | sed 's/^  //'
-        echo
-    done < <(jq -r --arg f "$f" '.lecciones | to_entries[] | select(.value.fecha == $f) | .key' "$PROG" 2>/dev/null)
-    # los comandos que más usaste hoy: un ayudamemoria para "el comando que mejor me salió"
-    if [ -s "$LOG" ]; then
-        local top
-        top=$(awk -F'\t' -v d="$desde" '$1 >= d && $1 < d + 86400 && $4 != "" { split($4, a, " "); if (a[1] !~ /^(aula|rogue|cd|ls|cat|clear|rmission|rcheck)$/) c[a[1]]++ }
-                 END { for (k in c) print c[k], k }' "$LOG" | sort -rn | head -n 6 | awk '{printf "%s%s (%s)", (NR>1?", ":""), $2, $1}')
-        [ -n "$top" ] && { hubo=1; echo "**Los comandos que más usaste hoy:** $top"; echo "Elegí uno para \"El comando que mejor me salió\"."; echo; }
+        t=$(leccion_meta "$id" LECCION_TITULO)
+        enun=$( (source "$LECCIONES/$id.sh"; printf '%s\n' "${PASO_TXT[k]:-}") 2>/dev/null | head -n 3 | sed 's/^/> /')
+        if [ "$tipo" = solucion ]; then
+            p=5; lin="**Aula · $t, paso $k**: miraste la solución."$'\n'"$enun"
+            lin+=$'\n'"Sin mirarla: ¿qué pedía el paso, y por qué la solución funciona? Explicá cada pieza."
+        else
+            p=6; lin="**Aula · $t, paso $k**: pediste la explicación."$'\n'"$enun"
+            lin+=$'\n'"¿Qué era lo que no te cerraba? Explicá el mecanismo con tus palabras."
+        fi
+        pri[n]=$p; txt[n]=$lin; n=$(( n + 1 ))
+    done < <(jq -r --arg f "$f" --argjson d "$desde" '
+        ( [.lecciones | to_entries[] | select(.value.fecha == $f)
+             | {id: .key, sol: (.value.con_solucion // []), pis: (.value.con_pista // [])}]
+          + (if .actual != null and (.actual.inicio // 0) >= $d and (.actual.inicio // 0) < $d + 86400
+             then [{id: .actual.leccion, sol: (.actual.vistos // []), pis: (.actual.pistas // [])}] else [] end) )
+        | .[] | ((.sol[] as $k | [.id, "solucion", $k]), ((.pis - .sol)[] as $k | [.id, "pista", $k])) | @tsv' "$PROG" 2>/dev/null)
+
+    # 3) si sobra lugar, una pregunta de cierre de cada lección aprobada ese día
+    if (( n < 4 )); then
+        while read -r id; do
+            [ -n "$id" ] && [ -f "$LECCIONES/$id.sh" ] || continue
+            q=$( (source "$LECCIONES/$id.sh"; cierre) 2>/dev/null | awk '
+                /^ *[0-9]+\. / { sub(/^ *[0-9]+\. /, ""); cur = $0; next }
+                { sub(/^ +/, " "); cur = cur $0 }
+                END { print cur }')
+            [ -n "$q" ] && { pri[n]=8; txt[n]="**Aula · $(leccion_meta "$id" LECCION_TITULO)**: $q"; n=$(( n + 1 )); }
+        done < <(jq -r --arg f "$f" '.lecciones | to_entries[] | select(.value.fecha == $f) | .key' "$PROG" 2>/dev/null)
     fi
-    [ "$hubo" = 1 ] || { echo "Hoy no hay actividad registrada en el Aula ni en la kata: escribí sobre lo que estudiaste por tu cuenta."; echo; }
+
+    local top; top=$(_bit_top_comandos "$desde")
+    echo "## Preguntas de hoy"
+    echo "<!-- Armadas con TU día: donde te trabaste y donde pediste ayuda. Respondelas SIN mirar nada. -->"
+    echo
+    if (( n == 0 )) && [ -z "$top" ]; then
+        echo "Hoy no hay actividad registrada en el Aula ni en la kata: escribí sobre lo que estudiaste por tu cuenta."
+        echo
+        return
+    fi
+    local i num=0 orden
+    orden=$(for (( i = 0; i < n; i++ )); do echo "${pri[i]} $i"; done | sort -s -n -k1,1 | head -n 4 | cut -d' ' -f2)
+    for i in $orden; do
+        num=$(( num + 1 ))
+        printf '%d. %s\n\n' "$num" "${txt[i]//$'\n'/$'\n   '}"
+    done
+    num=$(( num + 1 ))
+    echo "$num. Elegí un comando que te salió BIEN hoy y explicá cada pieza: qué hace cada opción y cada símbolo."
+    [ -n "$top" ] && echo "   (los que más usaste: $top)"
+    echo
+    (( n > 4 )) && echo "<!-- Quedaron $(( n - 4 )) temas más afuera: con 5 preguntas alcanza. -->" && echo
+    return 0
 }
 
 cmd_bitacora() {

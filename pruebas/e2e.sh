@@ -42,6 +42,7 @@ espera "check pasa tras resolver" [ $rc = 0 ]
 out=$(bash "$R" dm 2>&1)
 espera "dm muestra el después con la sala cerrada" bash -c "grep -q 'Conceptos, banderas y trampas' <<< \"\$1\" && grep -q 'resultado: limpio' <<< \"\$1\"" _ "$out"
 espera "resultado limpio, nivel 0 → 1" [ "$(jq -r '.kata.resultados[0] | "\(.resultado) \(.nivel_antes) \(.nivel_despues)"' "$E")" = "limpio 0 1" ]
+espera "el registro guarda la hora de inicio de la sala" bash -c "jq -e '.kata.resultados[0].inicio | numbers' '$E' >/dev/null"
 id1=$(jq -r '.kata.cola[0].atomo' "$E")
 espera "próximo repaso de $id1 = mañana (intervalo nivel 1)" \
     [ "$(jq -r --arg id "$id1" '.atomos[$id].proximo' "$E")" = "$(TZ=America/Argentina/Buenos_Aires date -d tomorrow +%F)" ]
