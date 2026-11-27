@@ -221,3 +221,21 @@ kill	-CONT	-	seguir
 kill	-l	-	listar las señales
 renice	-n	-	el nice nuevo
 nice	-n	-	lanzar con ese nice
+systemctl	--user	-	la instancia de usuario
+systemctl	status	-	estado completo de una unidad
+systemctl	is-active	-	una palabra: active, inactive, failed
+systemctl	is-enabled	-	enabled, disabled, static…
+systemctl	enable	-	arrancar en el próximo inicio
+systemctl	--now	-	con enable/disable: también ahora
+systemctl	daemon-reload	-	releer los archivos de unidad
+systemctl	link	-	usar una unidad de otra carpeta
+systemctl	list-timers	-	los timers y cuándo tocan
+systemctl	show	-	propiedades sueltas (-p)
+systemctl	mask	-	que no se pueda arrancar
+journalctl	-u	-	una unidad
+journalctl	-f	-	seguir en vivo
+journalctl	-n	-	las últimas N líneas
+journalctl	--since	-	desde un momento
+journalctl	-p	-	por prioridad (err…)
+journalctl	-b	-	desde el arranque
+journalctl	-o	-	formato de salida (cat)

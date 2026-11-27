@@ -118,6 +118,16 @@ preparar_sala() {
     find "$SALA" -mindepth 1 -delete 2>/dev/null || die "no pude vaciar $SALA"
 }
 
+# limpiar_sala_anterior → si el átomo de la sala que se cierra declara limpiar(), lo corre
+# (saca lo que dejó fuera de la sala: unidades de systemd, procesos de práctica…)
+limpiar_sala_anterior() {
+    local id; id=$(jqr '.kata.sala.atomo // ""' 2>/dev/null)
+    [ -n "$id" ] && [ -f "$(atomo_archivo "$id")" ] || return 0
+    ( source "$(atomo_archivo "$id")"; declare -F limpiar >/dev/null || exit 0
+      cd "$SALA" 2>/dev/null || exit 0; limpiar ) >/dev/null 2>&1
+    return 0
+}
+
 generar_sala() {
     local pos id cuenta nivel semilla variante
     pos=$(jqr '.kata.pos')
@@ -125,6 +135,7 @@ generar_sala() {
     cuenta=$(jqr ".kata.cola[$pos].cuenta")
     nivel=$(jqr --arg id "$id" '.atomos[$id].nivel // 0')
     semilla=$(( ${SRANDOM:-$RANDOM$$} % 1000000000 ))
+    limpiar_sala_anterior
     preparar_sala
     en_atomo "$id" "$nivel" "$semilla" generar || die "falló la generación de $id"
     variante=$(en_atomo "$id" "$nivel" "$semilla" _variante)
@@ -226,6 +237,7 @@ cmd_kata() {
     fi
     if [ "$activa" = true ]; then
         echo "${A}La kata del $fecha quedó sin terminar: la archivo y armo la de hoy.${N}"
+        limpiar_sala_anterior
         jqw '.kata.fin = true | .katas += [{fecha:.kata.fecha, salas:(.kata.cola|length), resultados:(.kata.resultados // []), abandonada:true}]'
     fi
     local cola
@@ -363,6 +375,7 @@ cmd_siguiente() {
     [ "$estado" = abierta ] && die "esta sala sigue abierta: resolvela (rogue check) o rendite (rogue rendirse)"
     pos=$(jqr '.kata.pos'); total=$(jqr '.kata.cola | length')
     if (( pos + 1 >= total )); then
+        limpiar_sala_anterior
         jqw '.kata.fin = true | .katas += [{fecha:.kata.fecha, salas:(.kata.cola|length), resultados:.kata.resultados}]'
         rm -f "$ACTIVO"
         echo "${B}${V}🏁 Kata completa.${N}"
@@ -379,6 +392,7 @@ cmd_siguiente() {
 cmd_abandonar() {
     estado_init
     [ "$(jqr '.kata != null and (.kata.fin | not)')" = true ] || die "no hay kata en curso"
+    limpiar_sala_anterior
     jqw '.kata.fin = true | .katas += [{fecha:.kata.fecha, salas:(.kata.cola|length), resultados:.kata.resultados, abandonada:true}]'
     rm -f "$ACTIVO"
     echo "Kata abandonada. Las salas que no cerraste no cambian tu nivel."

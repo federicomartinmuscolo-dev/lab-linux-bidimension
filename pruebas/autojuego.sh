@@ -74,6 +74,8 @@ while read -r id; do
             done
         done
     done
+    # lo que el átomo deja fuera de la sala (unidades de systemd, procesos)
+    ( source "$(atomo_archivo "$id")"; declare -F limpiar >/dev/null && cd "$SALA" && limpiar ) >/dev/null 2>&1
 done < <(atomos_orden)
 
 echo

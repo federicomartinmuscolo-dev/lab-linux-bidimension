@@ -228,3 +228,6 @@ preguntas() {
 ¿Por qué sin root podés subir el nice de tus procesos pero no bajarlo?
 EOF
 }
+
+# los procesos de la sala: el motor lo llama al cerrar la sala (los guardias igual los cortan)
+limpiar() { limpiar_practica minero vigia minero-jefe terco ruidoso lento; }
