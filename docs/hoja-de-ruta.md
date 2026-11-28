@@ -2,7 +2,7 @@
 
 ## Tus primeras dos semanas
 
-> Desde el 2026-11-27 el mapa empieza con dos lecciones de documentación (1 y 2), así que los números de esta tabla se corren dos lugares: la "lección 9" de abajo es la 11 del mapa.
+> Desde el 2026-11-28 el mapa empieza con tres lecciones (buscar ayuda, más ayuda y la FHS), así que los números de esta tabla se corren tres lugares: la "lección 9" de abajo es la 12 del mapa.
 
 Comodines, crear-copiar y enlaces ya los jugaste en v3: están en nivel 1 y vuelven a la kata. Sus lecciones van a ir rápido, pero hacelas igual, porque llenan los huecos que te dejó haberlos aprendido "a ciegas".
 
@@ -103,16 +103,16 @@ Un tema está **automatizado** cuando su desafío llega a 3 o más sin pistas: l
 
 | Etapa | Duración aprox. | Meta | Cómo sabés que terminaste |
 | :-- | :-- | :-- | :-- |
-| **0 · Acto 0: la documentación** | ya | lecciones 1–2: --help, man, apropos, type, help, info | sus dos desafíos en nivel ≥ 3: encontrás cualquier opción en un minuto |
-| **1 · Acto I: archivos y flujos** | semanas 1–3 | lecciones 3–11 y sus desafíos | las 9 lecciones aprobadas y sus desafíos en nivel ≥ 3 |
-| **2 · Acto II: texto y datos** | semanas 3–6 | lecciones 12–17: grep, sort/uniq, cut/tr, sed, awk, binarios | todo en nivel ≥ 3 |
-| **3 · Acto III: identidad y permisos** | semanas 6–9 | lecciones 18–22: permisos, umask y grupos, bits especiales, ACL, cuentas | sus desafíos en nivel ≥ 3 |
-| **4 · Acto IV: el sistema** | semanas 9–13 | lecciones 23–27: procesos, systemd, paquetes, red, discos | ídem |
+| **0 · Acto 0: la documentación** | ya | lecciones 1–3: --help, man, apropos, type, help, info, y la FHS (para qué sirve cada carpeta) | sus tres desafíos en nivel ≥ 3: encontrás cualquier opción y cualquier archivo en un minuto |
+| **1 · Acto I: archivos y flujos** | semanas 1–3 | lecciones 4–12 y sus desafíos | las 9 lecciones aprobadas y sus desafíos en nivel ≥ 3 |
+| **2 · Acto II: texto y datos** | semanas 3–6 | lecciones 13–18: grep, sort/uniq, cut/tr, sed, awk, binarios | todo en nivel ≥ 3 |
+| **3 · Acto III: identidad y permisos** | semanas 6–9 | lecciones 19–23: permisos, umask y grupos, bits especiales, ACL, cuentas | sus desafíos en nivel ≥ 3 |
+| **4 · Acto IV: el sistema** | semanas 9–13 | lecciones 24–28: procesos, systemd, paquetes, red, discos | ídem |
 | **5 · Acto V: con root** (próxima versión) | semanas 13–15 | cuentas y sudoers de verdad, mount y fstab, LVM, systemd del sistema, firewall | lecciones y desafíos con root en la VM (snapshot antes de cada sesión) |
 | **6 · Simulacros LFCS** | semanas 15–17 | 2 simulacros por semana | aprobar 3 seguidos con ≥ 75 % |
 | **7 · Hacia ciberseguridad** | después | hardening, logs y forense, OverTheWire Bandit | — |
 
-Las etapas 0 a 4 están completas: 27 lecciones y 27 desafíos, todo sin root. Lo que en un servidor pide `sudo` (useradd, apt install, ip addr add, mount) lo escribís en un script y el motor lo revisa simulado; systemd lo practicás con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La etapa 5 hace lo mismo con root de verdad.
+Las etapas 0 a 4 están completas: 28 lecciones y 28 desafíos, todo sin root. Lo que en un servidor pide `sudo` (useradd, apt install, ip addr add, mount) lo escribís en un script y el motor lo revisa simulado; systemd lo practicás con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La etapa 5 hace lo mismo con root de verdad.
 
 **Antes del Acto III**, en la VM: `sudo apt install acl` (la lección de ACL lo pide). En WSL, si querés usar `sg` en la lección de grupos: `sudo apt install util-linux-extra`.
 

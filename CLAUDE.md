@@ -103,7 +103,7 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 
 1. ✅ Acto 0 (la documentación: buscar-ayuda y mas-ayuda) y Acto I–II completos en las dos dimensiones.
 1b. ✅ Las 15 lecciones en la versión 2 (2026-11-26). Toda lección nueva se escribe directamente en v2.
-1c. ✅ Acto III (permisos, umask-grupos, bits-especiales, acl, usuarios-grupos) y Acto IV (procesos, systemd, paquetes, red, discos), sin root (2026-11-27). En total: 27 lecciones (300 pasos) y 27 átomos.
+1c. ✅ Acto III (permisos, umask-grupos, bits-especiales, acl, usuarios-grupos) y Acto IV (procesos, systemd, paquetes, red, discos), sin root (2026-11-27). En total: 28 lecciones (311 pasos) y 28 átomos (con fhs, agregada al Acto 0 el 2026-11-28).
 2. ✅ Modos `/cazar` (bandera nunca vista, 3 minutos con `man`) e `/inverso` (salida → comando). Falta `/partida` (8 salas, 3 vidas, jefe que combina átomos).
 3. Acto V, con root de verdad en la VM feeder (useradd/usermod reales, sudoers, mount y fstab, LVM, systemd del sistema, firewall, SELinux/AppArmor): pide decidir con el operador cómo se da root (sudo con snapshot de VMware antes de cada sesión, o un contenedor LXD como caja de arena).
 

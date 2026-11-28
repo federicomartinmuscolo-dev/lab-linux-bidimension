@@ -31,8 +31,11 @@ out=$(bash "$RG" estado 2>&1)
 espera "rogue estado muestra los átomos con candado" grep -q "falta su lección" <<< "$out"
 
 echo "══ aula: mapa y empezar"
+# los números del mapa salen de aula/orden.txt (cambian si se agrega una lección)
+num_de() { grep -v "^#" "$RAIZ/aula/orden.txt" | grep -nx "$1" | cut -d: -f1; }
+NCOM=$(num_de comodines); NENL=$(num_de enlaces); NAWK=$(num_de awk-campos)
 out=$(bash "$AU" mapa 2>&1)
-espera "el mapa empieza por la documentación y sigue con comodines" bash -c "grep -qE '^ +1\. ○ Buscar ayuda' <<< \"\$1\" && grep -qE '^ +3\. ○ Comodines' <<< \"\$1\"" _ "$out"
+espera "el mapa empieza por la documentación y sigue con comodines" bash -c "grep -qE '^ +1\. ○ Buscar ayuda' <<< \"\$1\" && grep -qE '^ +$NCOM\. ○ Comodines' <<< \"\$1\"" _ "$out"
 espera "el mapa lista todas las lecciones de aula/orden.txt, todas escritas" bash -c "[ \"\$(grep -cE '^ +[0-9]+\. ○' <<< \"\$1\")\" = \"\$(grep -cv '^#' \"\$2\")\" ] && ! grep -q 'en preparación' <<< \"\$1\"" _ "$out" "$RAIZ/aula/orden.txt"
 out=$(bash "$AU" empezar 2>&1)
 espera "empezar sin id arranca la primera lección del mapa (buscar-ayuda)" [ "$(jq -r '.actual.leccion' "$P")" = buscar-ayuda ]
@@ -99,9 +102,9 @@ espera "cerrar apaga el registro" [ ! -e "$TMP/home/aula-activa" ]
 espera "no queda lección en curso" [ "$(jq -r '.actual' "$P")" = null ]
 out=$(bash "$AU" mapa 2>&1)
 espera "el mapa marca la lección aprobada y propone la siguiente" bash -c "grep -q 'aprobada el' <<< \"\$1\" && grep -q 'crear-copiar' <<< \"\$1\"" _ "$out"
-espera "el mapa muestra el id de cada lección" bash -c "grep -qE '^ +16\. ○ .*awk-campos' <<< \"\$1\" && grep -qE '✔ .*comodines .*aprobada el' <<< \"\$1\"" _ "$(sed 's/\x1b\[[0-9;]*m//g' <<< "$out")"
-bash "$AU" empezar 5 >/dev/null 2>&1
-espera "empezar acepta el número del mapa (5 = enlaces)" [ "$(jq -r '.actual.leccion' "$P")" = enlaces ]
+espera "el mapa muestra el id de cada lección" bash -c "grep -qE '^ +$NAWK\. ○ .*awk-campos' <<< \"\$1\" && grep -qE '✔ .*comodines .*aprobada el' <<< \"\$1\"" _ "$(sed 's/\x1b\[[0-9;]*m//g' <<< "$out")"
+bash "$AU" empezar "$NENL" >/dev/null 2>&1
+espera "empezar acepta el número del mapa ($NENL = enlaces)" [ "$(jq -r '.actual.leccion' "$P")" = enlaces ]
 espera "empezar con un número inexistente falla sin cambiar la lección" bash -c "! bash '$AU' empezar 99 >/dev/null 2>&1 && [ \"\$(jq -r '.actual.leccion' '$P')\" = enlaces ]"
 bash "$AU" empezar comodines >/dev/null 2>&1
 espera "se puede rehacer una lección aprobada por su id" bash -c "[ \"\$(jq -r '.actual.leccion' '$P')\" = comodines ] && [ \"\$(jq -r '.lecciones.comodines.estado' '$P')\" = aprobada ]"

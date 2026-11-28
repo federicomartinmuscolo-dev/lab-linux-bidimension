@@ -2,6 +2,7 @@
 # Las que todavía no tienen archivo en aula/lecciones/ se muestran como "en preparación".
 buscar-ayuda
 mas-ayuda
+fhs
 comodines
 crear-copiar
 enlaces

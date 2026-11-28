@@ -3,6 +3,7 @@
 # Acto 0 · la documentación
 buscar-ayuda
 mas-ayuda
+fhs
 # Acto I · archivos y flujos
 comodines
 crear-copiar

@@ -290,3 +290,6 @@ dumpe2fs	-h	-	solo el superbloque
 debugfs	-R	-	correr un comando
 debugfs	-w	-	abrir para escribir
 mount	-o	-	opciones (loop, ro…)
+findmnt	-T	-	el sistema de archivos que contiene a una carpeta
+findmnt	-t	-	filtrar por tipo
+readlink	-f	-	la ruta real, siguiendo los enlaces

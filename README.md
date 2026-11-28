@@ -96,35 +96,36 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 | :-- | :-- | :-- | :-- |
 | 1 | Buscar ayuda: `--help`, `man`, `whatis` y `apropos` | ✅ | `buscar-ayuda` |
 | 2 | Más allá de man: `type`, `help`, `info` y `/usr/share/doc` | ✅ | `mas-ayuda` |
-| 3 | Comodines `*` `?` `[ ]` | ✅ | `comodines` |
-| 4 | Crear, mover, copiar y borrar | ✅ | `crear-copiar` |
-| 5 | Inodos y enlaces | ✅ | `enlaces` |
-| 6 | `find`: tipo, nombre, tamaño, `-exec` | ✅ | `find-tamano` |
-| 7 | Redirecciones y pipes | ✅ | `flujos-redireccion` |
-| 8 | `tee` y la entrada estándar | ✅ | `tee-entrada` |
-| 9 | `tar` | ✅ | `tar-empaquetar` |
-| 10 | Integridad con `sha256sum` | ✅ | `integridad-sha256` |
-| 11 | `diff` y `patch` | ✅ | `diff-parche` |
-| 12 | `grep` y regex | ✅ | `grep-regex` |
-| 13 | `sort` y `uniq` | ✅ | `sort-uniq` |
-| 14 | `cut` y `tr` | ✅ | `cut-tr` |
-| 15 | `sed` | ✅ | `sed-edicion` |
-| 16 | `awk` | ✅ | `awk-campos` |
-| 17 | Binarios y codificación | ✅ | `binarios` |
+| 3 | La FHS: para qué sirve cada carpeta de `/` | ✅ | `fhs` |
+| 4 | Comodines `*` `?` `[ ]` | ✅ | `comodines` |
+| 5 | Crear, mover, copiar y borrar | ✅ | `crear-copiar` |
+| 6 | Inodos y enlaces | ✅ | `enlaces` |
+| 7 | `find`: tipo, nombre, tamaño, `-exec` | ✅ | `find-tamano` |
+| 8 | Redirecciones y pipes | ✅ | `flujos-redireccion` |
+| 9 | `tee` y la entrada estándar | ✅ | `tee-entrada` |
+| 10 | `tar` | ✅ | `tar-empaquetar` |
+| 11 | Integridad con `sha256sum` | ✅ | `integridad-sha256` |
+| 12 | `diff` y `patch` | ✅ | `diff-parche` |
+| 13 | `grep` y regex | ✅ | `grep-regex` |
+| 14 | `sort` y `uniq` | ✅ | `sort-uniq` |
+| 15 | `cut` y `tr` | ✅ | `cut-tr` |
+| 16 | `sed` | ✅ | `sed-edicion` |
+| 17 | `awk` | ✅ | `awk-campos` |
+| 18 | Binarios y codificación | ✅ | `binarios` |
 | **Acto III** | **Identidad y permisos** (sin root) | | |
-| 18 | Permisos: rwx, octal y simbólico | ✅ | `permisos` |
-| 19 | umask y grupos (`sg`) | ✅ | `umask-grupos` |
-| 20 | Bits especiales: setuid, setgid y sticky | ✅ | `bits-especiales` |
-| 21 | ACL: `getfacl` y `setfacl` (pide el paquete `acl`) | ✅ | `acl` |
-| 22 | Cuentas: passwd, shadow, group, `useradd`/`usermod` (simulados) | ✅ | `usuarios-grupos` |
+| 19 | Permisos: rwx, octal y simbólico | ✅ | `permisos` |
+| 20 | umask y grupos (`sg`) | ✅ | `umask-grupos` |
+| 21 | Bits especiales: setuid, setgid y sticky | ✅ | `bits-especiales` |
+| 22 | ACL: `getfacl` y `setfacl` (pide el paquete `acl`) | ✅ | `acl` |
+| 23 | Cuentas: passwd, shadow, group, `useradd`/`usermod` (simulados) | ✅ | `usuarios-grupos` |
 | **Acto IV** | **El sistema** (sin root) | | |
-| 23 | Procesos y señales: `ps`, `pgrep`, `kill`, trabajos, `nice` | ✅ | `procesos` |
-| 24 | systemd: servicios, timers y el journal (`systemctl --user`) | ✅ | `systemd` |
-| 25 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | ✅ | `paquetes` |
-| 26 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | ✅ | `red` |
-| 27 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | ✅ | `discos` |
+| 24 | Procesos y señales: `ps`, `pgrep`, `kill`, trabajos, `nice` | ✅ | `procesos` |
+| 25 | systemd: servicios, timers y el journal (`systemctl --user`) | ✅ | `systemd` |
+| 26 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | ✅ | `paquetes` |
+| 27 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | ✅ | `red` |
+| 28 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | ✅ | `discos` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 27 lecciones (300 pasos guiados) y 27 desafíos procedurales. Las dos primeras (el Acto 0) son sobre cómo buscar en la documentación del sistema: es lo único que vas a tener en el examen.
+Cada desafío se desbloquea cuando aprobás su lección: 28 lecciones (311 pasos guiados) y 28 desafíos procedurales. Las tres primeras (el Acto 0) son sobre cómo buscar en la documentación del sistema y cómo está ordenado: es lo único que vas a tener en el examen.
 
 Los actos III y IV se practican **sin root**: lo que en un servidor pide `sudo` (crear cuentas, instalar paquetes, configurar la red, montar) se escribe en un script y el motor lo revisa **simulado**, con esos comandos reemplazados por grabadoras: nada se ejecuta de verdad. systemd se practica con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La práctica con root de verdad va a ser un acto aparte.
 
