@@ -92,7 +92,7 @@ man bash: el manual de bash entero (miles de líneas, en inglés)
    redirecciones, comillas, variables. Lo citamos un montón en las lecciones:
 
    man bash   →  /^SHELL BUILTIN COMMANDS     los builtins
-              →  /^REDIRECTION                 lecciones 5 y 6
+              →  /^REDIRECTION                 lecciones de redirecciones y de tee
               →  /Pathname Expansion           lección de comodines
 
 Demos 1, 2, 3 y 9: type, por qué cd es un builtin, help, y which contra type.
@@ -341,7 +341,7 @@ bash trae su propio comando de ayuda para ellos, que funciona como un --help.
 La forma:  ____ cd"
 PASO_SOL[2]='help cd > /dev/null'
 PASO_OK[2]="help cd: la sinopsis, la explicación y las opciones de cd. Fijate -P y -L: dicen
-qué hacer con los enlaces simbólicos (lección 3).
+qué hacer con los enlaces simbólicos (lección de enlaces).
 help sin nada lista todos los builtins y keywords. help -d te da la línea de
 descripción de cada uno, como whatis.
 help está en inglés: es de bash, no de uutils."
@@ -484,8 +484,8 @@ PASO_RESP[11]='@zgrep -c -i regex /usr/share/doc/grep/NEWS.gz'
 PASO_AYUDA[11]="zgrep es grep para .gz, y acepta las mismas opciones: -c cuenta, -i ignora
 mayúsculas."
 PASO_AYUDA2[11]="zgrep descomprime al vuelo y busca, como zcat | grep pero en un solo comando.
-Las opciones son las de grep (lección 10): -c cuenta las LÍNEAS que coinciden y -i
-no distingue mayúsculas."
+Las opciones son las de grep (lección de grep): -c cuenta las LÍNEAS que coinciden
+y -i no distingue mayúsculas."
 PASO_SOL[11]='zgrep -c -i regex /usr/share/doc/grep/NEWS.gz'
 PASO_OK[11]="Esas son las líneas de las novedades de grep que hablan de regex, contadas sin
 descomprimir nada.

@@ -153,7 +153,7 @@ Varias claves: si la primera empata, decide la segunda.
    sort -n -o numeros.txt numeros.txt     ✔ ordena "en el lugar"
    sort -n numeros.txt > numeros.txt      ✘ lo deja VACÍO
 
-   ¿Por qué? Lección 5: la redirección la hace bash ANTES de arrancar sort, y > vacía
+   ¿Por qué? Lección de redirecciones: bash redirige ANTES de arrancar sort, y > vacía
    el archivo. Cuando sort va a leer numeros.txt, ya está vacío. Con -o, el archivo
    lo abre sort, y sort lo escribe recién al final, después de haberlo leído entero.
 
@@ -378,7 +378,7 @@ Corré estos dos comandos:
 ¿Cuántas líneas tiene ahora copia.txt? (un número)"
 PASO_RESP[3]='0|cero|ninguna'
 PASO_AYUDA[3]="Corrélos y contá con wc -l copia.txt. Después pensá: ¿quién abre copia.txt para
-escribir, y cuándo? (lección 5)"
+escribir, y cuándo? (lección de redirecciones)"
 PASO_AYUDA2[3]="Antes de arrancar sort, bash procesa  > copia.txt : abre el archivo para escribir
 y lo VACÍA (es lo que hace >). Recién después arranca sort, que abre copia.txt para
 leer... y lo encuentra vacío. Ordena cero líneas y escribe cero líneas."
@@ -386,7 +386,7 @@ PASO_SOL[3]='cp numeros.txt copia.txt; sort -n copia.txt > copia.txt; wc -l < co
 PASO_OK[3]="Cero. Ningún mensaje de error, y el archivo se perdió: bash lo vació con > antes de
 que sort llegara a leerlo.
 Pasa con cualquier comando que lea y escriba el mismo archivo (sort, grep, sed, cut…).
-La regla de la lección 5, otra vez: la redirección va primero.
+La regla de la lección de redirecciones, otra vez: la redirección va primero.
 Para sort la solución es -o:  sort -n -o copia.txt copia.txt . Ahí el archivo lo
 maneja sort, que lo lee entero antes de escribir (demo 8)."
 

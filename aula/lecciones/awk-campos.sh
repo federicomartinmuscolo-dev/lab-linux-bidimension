@@ -29,7 +29,7 @@ Ese programa siempre tiene la misma forma:
 
       CONDICIÓN { ACCIÓN }
 
-y awk lo corre con un ciclo fijo, parecido al de sed (lección 13):
+y awk lo corre con un ciclo fijo, parecido al de sed (lección de sed):
 
       BEGIN { … }          ← una vez, ANTES de leer nada
           │
@@ -81,7 +81,7 @@ Por defecto (sin -F): los ESPACIOS, pero con una regla inteligente
 
    "  1   ana     cordoba"     $1 = 1   $2 = ana   $3 = cordoba    NF = 3
 
-   Es justo lo que cut NO hace (lección 12): cut daba campos vacíos con varios
+   Es justo lo que cut NO hace (lección de cut y tr): daba campos vacíos con varios
    espacios seguidos. Para columnas alineadas con espacios (ls -l, ps, df), awk es la
    herramienta natural:   ls -l | awk '{ print $5, $9 }'   tamaño y nombre
 
@@ -177,7 +177,7 @@ comparar, y elige una según cómo se vean los dos valores:
 
    · si los dos "parecen números" → compara como NÚMEROS       9 < 10
    · si alguno NO parece número   → compara como TEXTO, carácter por carácter,
-                                    como sort sin -n (lección 11)
+                                    como sort sin -n (lección de sort)
 
    "N/A" no parece un número, así que awk compara "N/A" con "12000" como texto: el
    primer carácter de cada uno, 'N' contra '1'. En la tabla de caracteres las letras
@@ -240,7 +240,7 @@ Las variantes que más vas a usar:
    t[$2] += $4                   SUMAR por clave
    if ($4 > m[$2]) m[$2] = $4    el MÁXIMO de cada clave
 
-   El ranking de la lección 11, hecho con awk:
+   El ranking de la lección de sort, hecho con awk:
    awk '{ c[$1]++ } END { for (k in c) print c[k], k }' acceso.log | sort -rn | head
    (cuenta cuántas veces aparece cada IP; sort -rn y head hacen el top)
 

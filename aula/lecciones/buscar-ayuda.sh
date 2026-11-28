@@ -25,10 +25,10 @@ palabra escribir para llegar al párrafo justo en un minuto.
 
 Linux tiene la ayuda en capas, de la más corta a la más larga:
 
-   cmd --help          el resumen: las opciones en una pantalla       segundos
-   man cmd             la referencia completa de UN comando            minutos
-   info cmd            el manual entero, como un libro (GNU)          lección 2
-   /usr/share/doc/     README, ejemplos, novedades de cada paquete     lección 2
+   cmd --help          el resumen: las opciones en una pantalla  segundos
+   man cmd             la referencia completa de UN comando      minutos
+   info cmd            el manual entero, como un libro (GNU)     lección de más ayuda
+   /usr/share/doc/     README, ejemplos, novedades del paquete   lección de más ayuda
 
    y para cuando no sabés ni el NOMBRE del comando:
    apropos palabra     busca comandos por su descripción
@@ -63,8 +63,8 @@ Casi todo comando acepta --help: imprime el uso y la lista de opciones, y termin
    $ ls --help | wc -l
    170                         ← 170 líneas: no se lee, se filtra
 
-La salida de --help va a stdout (lección 5), así que se puede pasar por un pipe. El
-patrón de todos los días es buscar con grep la palabra de lo que querés hacer:
+La salida de --help va a stdout (lección de redirecciones): se puede pasar a un pipe.
+El patrón de todos los días es buscar con grep la palabra de lo que querés hacer:
 
    ls --help | grep -i tamaño          ¿cómo ordeno por tamaño?
    ls --help | grep -i size            lo mismo, en inglés
@@ -111,7 +111,7 @@ te deja saltar directo a la que necesitás:
    DESCRIPTION   qué hace, explicado
    OPTIONS       cada opción con su párrafo (a veces adentro de DESCRIPTION)
    EXAMPLES      ejemplos listos para copiar (¡no todas la tienen!)
-   EXIT STATUS   qué significa cada código de salida (lección 9)
+   EXIT STATUS   qué significa cada código de salida (lección de diff)
    FILES         archivos que usa (configuraciones, por ejemplo)
    SEE ALSO      páginas relacionadas: el siguiente lugar donde buscar
 
@@ -139,7 +139,7 @@ Varias líneas de SYNOPSIS son varias FORMAS de usar el comando:
    cp [OPTION]... SOURCE... DIRECTORY         copiar varios ADENTRO de una carpeta
    cp [OPTION]... -t DIRECTORY SOURCE...      lo mismo, con el destino primero (-t)
 
-   ¿Te suena? Es la regla del destino de la lección 2, escrita en la SYNOPSIS.
+   ¿Te suena? La regla del destino (lección de crear y copiar), en la SYNOPSIS.
 
 Las páginas de uutils son más cortas y no traen EXAMPLES. Las de GNU (find, grep,
 tar, sed) son largas y completas. Y las versiones GNU de coreutils también están
@@ -269,10 +269,10 @@ Los errores que más aparecen, y POR QUÉ pasan:
     La opción aparece muchas veces.   → /^ *-S   (la línea donde se define), o n
 
   ✘ man cd   y "No manual entry"
-    cd no es un programa: es parte de bash.   → help cd  (lección 2)
+    cd no es un programa: es parte de bash.   → help cd  (lección de más ayuda)
 
   ✘ una página de uutils sin ejemplos
-    → man gnuCMD (la versión GNU), info coreutils (lección 2), o el --help
+    → man gnuCMD (la versión GNU), info coreutils (lección de más ayuda), o el --help
 
 Machete:
 
@@ -373,14 +373,14 @@ info coreutils "tac invocation" | head -n 12'
 DEMO_TXT[8]="tac es la de uutils (la que corre por defecto) y gnutac la de GNU: las dos hacen lo
 mismo. La de uutils tiene la ayuda en español. Y el manual largo de GNU está en info
 coreutils: ahí, cada comando tiene su nodo 'X invocation' con todo explicado (la
-lección 2 te enseña a moverte en info)."
+lección de más ayuda te enseña a moverte en info)."
 
 DEMO_TIT[9]="la sección EXAMPLES"
 DEMO_CMD[9]='man -P cat find | col -b | sed -n "/^EXAMPLES/,/^[A-Z]/p" | head -n 18
 man -P cat tac | grep -c "^EXAMPLES"'
 DEMO_TXT[9]="find trae ejemplos explicados, cada uno con su comando listo ($ find …). La de tac
 (uutils) no tiene sección EXAMPLES: el grep cuenta 0. Cuando no hay ejemplos en man,
-los buscás en info o en /usr/share/doc (lección 2)."
+los buscás en info o en /usr/share/doc (lección de más ayuda)."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
 PASO_TIPO[1]=uso
@@ -479,8 +479,8 @@ inglés."
 PASO_SOL[6]='echo 7'
 PASO_OK[6]="Siete: 'with seven fields delimited by colons'. Abajo de esa frase, la página
 describe cada uno: usuario, contraseña (x), UID, GID, descripción, home y shell.
-Es el mismo /etc/passwd que cortaste con cut -d: en la lección 12: ahí lo usaste,
-acá está la fuente.
+Es el mismo /etc/passwd que cortaste con cut -d: en la lección de cut y tr: ahí lo
+usaste, acá está la fuente.
 Lo encontraste con una búsqueda de una palabra, sin leer la página."
 
 PASO_TXT[7]="Hay un comando que escribe las líneas de un archivo AL REVÉS: la última primero.
@@ -538,7 +538,7 @@ dicen 'se puede repetir'. DIRECTORY está en mayúsculas porque lo reemplazás p
 nombre de carpeta. ¿Cuántas veces se puede repetir?"
 PASO_SOL[9]='echo varios'
 PASO_OK[9]="Varios: los tres puntos dicen 'se puede repetir'. mkdir a b c crea las tres de
-una (como hiciste con las llaves en la lección 2).
+una (como hiciste con las llaves en la lección de crear y copiar).
 Y [OPTION]... dice dos cosas a la vez: las opciones son opcionales (los corchetes) y
 podés poner varias (los puntos).
 DIRECTORY no tiene corchetes: es obligatorio. Sin al menos un nombre, mkdir se queja."
@@ -571,12 +571,15 @@ PASO_AYUDA[11]="Adentro de man find:  /^EXAMPLES . El primer ejemplo tiene una e
 abajo, el comando. Podés copiarlo con el mouse, o sacarlo con man -P cat y grep."
 PASO_AYUDA2[11]="/^EXAMPLES salta al título (el ^ evita caer en las menciones de la palabra).
 Debajo hay un subtítulo, una explicación y una línea que empieza con \$ find: ese es
-el comando. Para no copiarlo a mano:  man -P cat find | col -b | grep -m1 '\$ find'
-te da la línea, y con sed le sacás el \$ y los espacios del principio."
+el comando. Lo más simple: copiarlo con el mouse y pegarlo en ejemplo.txt (con nano).
+Si querés hacerlo con comandos:  man -P cat find | col -b | grep -m1 '\$ find'
+(-P cat: man no abre el paginador; col -b: limpia las negritas del formato de man;
+grep -m1: solo la PRIMERA línea que coincide). Le falta sacar el \$ y los espacios del
+principio: eso es sed, que tiene su lección; acá podés borrarlos a mano en nano."
 PASO_SOL[11]="man -P cat find | col -b | grep -m1 '\\\$ find' | sed 's/^[[:space:]]*\\\$ //' > ejemplo.txt"
 PASO_OK[11]="Ese es el primer ejemplo: buscar los archivos core en /tmp y borrarlos con xargs.
 El segundo ejemplo es el mismo con -print0 y xargs -0, la versión segura que viste en
-la lección 4: la documentación ya te lo explicaba.
+la lección de find: la documentación ya te lo explicaba.
 Las secciones EXAMPLES son lo más útil de man cuando existen. /^EXAMPLES es una de
 las búsquedas que más vas a usar."
 verificar_11() {

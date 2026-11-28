@@ -119,8 +119,9 @@ while read -r id; do
         f=$(fallas_de "$res")
         [ -n "$f" ] && [ "$f" -gt 0 ] || reportar "$tag: ANTES de la solución el verificador no falla (fail=${f:-?})"
 
-        if [ "$eslxd" = 1 ]; then salida=$( (lxc exec "$LAB" -- bash -c "$sol") 2>"$TMP/err" )
-        else salida=$( (cd "$SANDBOX" && eval "$sol") 2>"$TMP/err" ); fi
+        # sin stdin: si no, lxc launch lee como YAML lo que quede en la entrada (la lista de lecciones)
+        if [ "$eslxd" = 1 ]; then salida=$( (lxc exec "$LAB" -- bash -c "$sol") </dev/null 2>"$TMP/err" )
+        else salida=$( (cd "$SANDBOX" && eval "$sol") </dev/null 2>"$TMP/err" ); fi
         if [ "$rclibre" != 1 ] && [ -s "$TMP/err" ]; then reportar "$tag: la solución escribió en stderr: $(head -2 "$TMP/err")"; fi
         registrar_log "$sol"
         resp=$(printf '%s' "$salida" | tr '\n' ' ')

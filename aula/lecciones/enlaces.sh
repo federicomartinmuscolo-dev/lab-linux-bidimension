@@ -50,9 +50,9 @@ Herramientas para mirar esto:
 Con este modelo hay tres formas de tener "un archivo en dos lugares", y cada una es
 otra cosa:
 
-   ENLACE DURO      otro NOMBRE para el mismo inodo           (parte 2)
-   ENLACE SIMBÓLICO un archivo nuevo que guarda una RUTA      (partes 3 y 4)
-   COPIA (cp)       otro INODO con el mismo contenido         (lección 2)
+   ENLACE DURO      otro NOMBRE para el mismo inodo        (parte 2)
+   ENLACE SIMBÓLICO un archivo nuevo que guarda una RUTA   (partes 3 y 4)
+   COPIA (cp)       otro INODO con el mismo contenido      (lección de crear y copiar)
 
 Demo 1: los inodos y el contador del sandbox.
 EOF
@@ -138,7 +138,7 @@ Herramientas:
                          BUSCANDO un enlace roto
    ln -sf NUEVO ENLACE   reemplaza el cartel por uno nuevo (-f fuerza)
    find . -type l        todos los enlaces simbólicos
-   find . -xtype l       los ROTOS (lección 4 lo explica por dentro)
+   find . -xtype l       los ROTOS (lección de find lo explica por dentro)
 
 La parte 4 es LA trampa de los simbólicos, y merece su propia parte.
 
@@ -362,7 +362,7 @@ PASO_SOL[1]='stat -c %i datos/informe.txt'
 PASO_OK[1]="Ese número es la identidad real del archivo. El nombre es solo una etiqueta que apunta
 a él, desde la lista de la carpeta.
 Si renombrás o movés informe.txt dentro de la misma partición, el número no cambia
-(lección 2, demo 6).
+(lección de crear y copiar, demo 6).
 Si lo copiás con cp, la copia tiene OTRO número: es otro archivo."
 
 PASO_TXT[2]="Creá un enlace DURO llamado datos/espejo.txt que sea otro nombre de

@@ -27,7 +27,7 @@ pertenecés a uno o más grupos, cada uno con su GID.
 Dónde está escrito:
 
    /etc/passwd   una línea por usuario. El campo 3 es el UID y el 4 el GID del grupo
-                 primario (lo viste en la lección 1:  man 5 passwd ).
+                 primario (lo viste en la lección de buscar ayuda:  man 5 passwd ).
    /etc/group    una línea por grupo:  nombre:x:GID:miembros
                  los miembros son los que lo tienen como grupo SECUNDARIO
 
@@ -231,7 +231,7 @@ Machete:
 
 Dónde leerlo:
 
-  help umask           (umask es un builtin: lección 2 del Acto 0)
+  help umask           (umask es un builtin: lección de más ayuda)
   man id · man chgrp · man chown        (o las gnu: man gnuchown, más completa)
   man sg · man newgrp
   man 5 group          el formato de /etc/group

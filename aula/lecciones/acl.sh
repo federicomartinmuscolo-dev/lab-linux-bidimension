@@ -180,7 +180,7 @@ teoria_5() {
     cat <<'EOF'
 La ACL vive en el inodo del archivo (como los rwx). Eso tiene consecuencias:
 
-   mv archivo otra/        se conserva: mover no crea un inodo nuevo (lección 2)
+   mv archivo otra/        se conserva: mismo inodo (lección de crear y copiar)
    cp archivo copia        ✘ se PIERDE: la copia es un archivo nuevo, sin ACL
    cp -p / cp -a           ✔ se conserva (cp -a: la opción de los respaldos)
    tar -cf x.tar …         ✘ por defecto no la guarda
@@ -193,7 +193,7 @@ Respaldar y restaurar solo las ACL, sin tocar el contenido:
 
    El archivo de respaldo es el mismo formato que muestra getfacl: se puede leer y
    editar. Y se restaura parado en el mismo lugar desde donde se hizo (las rutas son
-   relativas, como en la lista de sha256: lección 10).
+   relativas, como en la lista de sha256: lección de sha256).
 
 Ver qué archivos tienen ACL en un árbol:
 

@@ -11,8 +11,8 @@ LECCION_COMANDOS="chmod stat ls"
 TEORIA_TIT[1]="El modelo: dueño, grupo, otros, y UNA sola clase decide"
 teoria_1() {
     cat <<'EOF'
-Cada archivo y cada carpeta tiene, en su inodo (lección 5), tres datos de seguridad:
-un DUEÑO (un usuario), un GRUPO, y nueve permisos: tres para cada "clase".
+Cada archivo y cada carpeta tiene, en su inodo (lección de enlaces), tres datos de
+seguridad: un DUEÑO (un usuario), un GRUPO, y nueve permisos: tres para cada "clase".
 
    $ ls -l notas.txt
    -rw-r--r-- 1 feeder feeder 120 nov 27 10:00 notas.txt
@@ -64,8 +64,8 @@ En un ARCHIVO es lo intuitivo:
    w   cambiar el contenido                editar, >, >>
    x   ejecutarlo como programa            ./script.sh
 
-En una CARPETA hay que acordarse de la lección 2: una carpeta es una LISTA de nombres.
-Los permisos son sobre esa lista:
+En una CARPETA, acordate de la lección de crear y copiar: una carpeta es una LISTA de
+nombres. Los permisos son sobre esa lista:
 
    r   LEER la lista: ver qué nombres hay              ls
    w   CAMBIAR la lista: crear, borrar, renombrar      touch, rm, mv adentro

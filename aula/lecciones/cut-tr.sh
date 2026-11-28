@@ -55,13 +55,13 @@ tr: una tabla de traducción, carácter por carácter
    palabra gato: arma la tabla g→p, a→e, t→r, o→r (demo 7).
 
    Y tr tiene una particularidad: NO acepta nombres de archivo. Lee solo de stdin.
-   Le pasás un archivo con < (lección 6) o con un pipe:
+   Le pasás un archivo con < (lección de tee) o con un pipe:
 
    tr 'a-z' 'A-Z' < nombres.txt          ✔
    tr 'a-z' 'A-Z' nombres.txt            ✘ "operando adicional"
 
 Las dos trabajan línea por línea y escriben en stdout: no modifican el archivo. Para
-guardar el resultado, > a un archivo NUEVO (nunca al mismo: lección 11).
+guardar el resultado, > a un archivo NUEVO (nunca al mismo: lección de sort).
 EOF
 }
 
@@ -111,7 +111,7 @@ Las columnas separadas por espacios variables (como la salida de ls -l o ps):
    → primero  tr -s ' '  (deja un solo espacio en cada racha), después cut:
      tr -s ' ' < espacios.txt | cut -d' ' -f3
 
-   (awk, en la lección 14, trata los espacios variables solo.)
+   (awk, en la lección de awk, trata los espacios variables solo.)
 
 Demos 1, 2, 4 y 6: campos, caracteres, la trampa de los espacios y por qué pasa.
 EOF
@@ -159,7 +159,7 @@ Secuencias:             \n salto de línea · \t tab · \r retorno (el de Window
   $ echo 'Pérez ñandú' | tr 'a-z' 'A-Z'
   PéREZ ñANDú                       ← la é, la ñ y la ú quedaron en minúscula
 
-  Para texto con acentos hay otras herramientas (sed con \U, lección 13; o awk).
+  Para texto con acentos hay otras herramientas (sed con \U, lección de sed; o awk).
 
 Demos 3, 7, 9 y 10: traducir y borrar, por qué tr no conoce palabras, -c, y los
 acentos.
@@ -207,7 +207,7 @@ antes del \n. No se ve, pero está. Tres formas de verlo:
 La solución: borrar el \r.
 
    tr -d '\r' < windows.txt > unix.txt       con tr (a un archivo NUEVO)
-   sed -i 's/\r$//' archivo                  con sed, en el lugar (lección 13)
+   sed -i 's/\r$//' archivo                  con sed, en el lugar (lección de sed)
    dos2unix archivo                          si está instalado
 
 Y al revés, si tenés que mandar un archivo a Windows: unix2dos.
@@ -228,7 +228,7 @@ Los errores que más aparecen, y POR QUÉ pasan:
 
   ✘ cut -d' ' -f3   en columnas con varios espacios, y salen vacíos
     cut corta en CADA espacio: dos seguidos dejan un campo vacío entre ellos.
-    → tr -s ' ' < f | cut -d' ' -f3     (o awk '{print $3}', lección 14)
+    → tr -s ' ' < f | cut -d' ' -f3     (o awk '{print $3}', lección de awk)
 
   ✘ cut -d: -f6,1   esperando "home:usuario"
     cut siempre devuelve los campos en el orden en que están en la línea.
@@ -241,7 +241,7 @@ Los errores que más aparecen, y POR QUÉ pasan:
   ✘ tr 'error' 'aviso'   para reemplazar una palabra
     tr cambia caracteres: arma la tabla e→a, r→v, r→i, o→s, r→o, y la palabra se
     convierte en cualquier cosa.
-    → para palabras, sed 's/error/aviso/g' (lección 13)
+    → para palabras, sed 's/error/aviso/g' (lección de sed)
 
   ✘ tr -d '0-9-a'   y desaparecen cosas que no esperabas
     Un guion en el medio de la lista arma un rango: '9-a' son todos los caracteres
@@ -432,7 +432,7 @@ que mandás a mayus.txt con >."
 PASO_SOL[5]="tr '[:lower:]' '[:upper:]' < nombres.txt > mayus.txt"
 PASO_OK[5]="ANA, BETO y CARLA. tr tradujo cada minúscula por su mayúscula, letra por letra.
 tr … < archivo > otro: entra por un lado y sale por el otro, como ./mayus en la
-lección 6.
+lección de tee.
 Si le pasabas el archivo como argumento (tr a-z A-Z nombres.txt), tr se quejaba con
 'operando adicional': solo lee de stdin."
 verificar_5() { check_contenido "mayus.txt tiene los nombres en mayúsculas" mayus.txt $'ANA\nBETO\nCARLA\n'; }
@@ -467,8 +467,8 @@ PASO_OK[7]="cordoba, rosario y mendoza. tr -s ' ' dejó un solo espacio entre co
 y recién ahí cut -d' ' -f3 dio la tercera.
 Sin el tr, cut te daba campos vacíos en algunas líneas (las que tenían varios espacios
 seguidos), sin ningún error.
-En la lección 14 vas a ver que  awk '{print \$3}'  ya trata los espacios variables solo:
-para columnas así, awk es la herramienta natural."
+En la lección de awk vas a ver que  awk '{print \$3}'  ya trata solos los espacios
+variables: para columnas así, awk es la herramienta natural."
 verificar_7() { check_contenido "ciudades.txt tiene la tercera columna" ciudades.txt $'cordoba\nrosario\nmendoza\n'; }
 
 PASO_TXT[8]="windows.txt viene de Windows (cada línea termina en \\r\\n). Guardá en unix.txt el

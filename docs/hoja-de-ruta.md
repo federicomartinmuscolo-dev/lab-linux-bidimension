@@ -2,20 +2,20 @@
 
 ## Tus primeras dos semanas
 
-> Desde el 2026-11-28 el mapa empieza con tres lecciones (buscar ayuda, más ayuda y la FHS), así que los números de esta tabla se corren tres lugares: la "lección 9" de abajo es la 12 del mapa.
+Esta tabla es la del arranque (noviembre de 2026), por nombre de lección: el número de cada una lo da `aula mapa`, y cambia cuando se agregan actos. Hoy el mapa empieza con el Acto 0 (buscar ayuda, más ayuda y la FHS).
 
 Comodines, crear-copiar y enlaces ya los jugaste en v3: están en nivel 1 y vuelven a la kata. Sus lecciones van a ir rápido, pero hacelas igual, porque llenan los huecos que te dejó haberlos aprendido "a ciegas".
 
 | Día | Kata (primero) | Aula (después) |
 | :-- | :-- | :-- |
-| 1 | repaso de comodines, crear-copiar y enlaces | lección 1 · comodines (rápida) y lección 2 · crear y copiar |
-| 2 | lo que venza | lección 3 · enlaces y lección 4 · find |
-| 3 | lo que venza + **find** (desbloqueado ayer) | lección 5 · redirecciones |
-| 4 | … + redirecciones | lección 6 · tee y stdin |
-| 5 | … + tee | lección 7 · tar |
-| 6 | … + tar | lección 8 · sha256 |
+| 1 | repaso de comodines, crear-copiar y enlaces | comodines (rápida) y crear y copiar |
+| 2 | lo que venza | enlaces y find |
+| 3 | lo que venza + **find** (desbloqueado ayer) | redirecciones |
+| 4 | … + redirecciones | tee y stdin |
+| 5 | … + tee | tar |
+| 6 | … + tar | sha256 |
 | 7 | día liviano: solo la kata y releer la bitácora de la semana | — |
-| 8–14 | lo que venza + lo desbloqueado | lecciones 9 a 15, una por día |
+| 8–14 | lo que venza + lo desbloqueado | diff, grep, sort, cut y tr, sed, awk y binarios, una por día |
 
 Si un día la kata te dice que un tema no lo entendiste (te rendiste o pediste la pista 3), al día siguiente, en vez de una lección nueva, repetí esa: `aula empezar <tema>`.
 

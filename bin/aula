@@ -73,7 +73,8 @@ lugar_trabajo() {
 # mostrar_sol SOL → la solución como la tipearía el operador: $LAB pasa a ser el nombre real
 mostrar_sol() { local s=$1; s=${s//\$LAB/$LAB}; s=${s//\$DOCKER/$DOCKER}; printf '%s\n' "$s"; }
 # _correr_sol SOL → corre una solución de referencia donde corresponde (en la subshell de la lección)
-_correr_sol() { if [ "${LECCION_LXD:-0}" = 1 ]; then lxc exec "$LAB" -- bash -c "$1"; else eval "$1"; fi; }
+# sin stdin: lxc launch (y otros) leen la entrada cuando no es una terminal
+_correr_sol() { if [ "${LECCION_LXD:-0}" = 1 ]; then lxc exec "$LAB" -- bash -c "$1" </dev/null; else eval "$1" </dev/null; fi; }
 total_pasos() { ( source "$(leccion_archivo "$1")"; local k=(${!PASO_TXT[@]}); echo "${k[-1]}" ); }
 
 # en_leccion ID DIR FUNCIÓN… → corre funciones de la lección en una subshell, dentro de DIR

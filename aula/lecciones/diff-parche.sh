@@ -237,7 +237,7 @@ Muchos archivos contra uno: en vez de un diff por archivo, un bucle con cmp -s:
 
    for f in versiones/*.conf; do cmp -s "$f" base.conf && echo "$f igual"; done
 
-   (o sha256sum de todos y mirar qué huellas se repiten: lección 8)
+   (o sha256sum de todos y mirar qué huellas se repiten: lección de sha256)
 
 Demos 7 y 9: los códigos de salida y los invisibles.
 EOF
@@ -529,7 +529,8 @@ escribir iguales.txt a mano. Otra vía: sha256sum de todos, y mirás qué huella
 coinciden."
 PASO_AYUDA2[9]="Para 'idéntico' alcanza con el código de salida: cmp -s no imprime nada y
 devuelve 0 si son iguales byte por byte. Un bucle  for f in versiones/*.conf  más
-cmp -s y && te imprime solo los iguales. Ojo con uno que PARECE igual: mirá los
+cmp -s y && te imprime solo los iguales (basename RUTA te da solo el nombre, sin la
+carpeta: basename versiones/v2.conf → v2.conf). Ojo con uno que PARECE igual: mirá los
 cuatro con cat -A."
 PASO_SOL[9]='for f in versiones/*.conf; do cmp -s "$f" base.conf && basename "$f"; done > iguales.txt'
 PASO_OK[9]="v2 y v4. v3 PARECE igual, pero tiene espacios al final de una línea: para cmp

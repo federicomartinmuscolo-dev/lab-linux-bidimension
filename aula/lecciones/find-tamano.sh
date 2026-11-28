@@ -56,7 +56,7 @@ teoria_2() {
     cat <<'EOF'
 POR TIPO
    -type f      archivo regular        -type d    carpeta
-   -type l      enlace simbólico       (-xtype l: enlace roto, lección 3)
+   -type l      enlace simbólico       (-xtype l: enlace roto, lección de enlaces)
 
 POR NOMBRE
    -name 'PATRÓN'     con los comodines de siempre: * ? [ ]
@@ -496,7 +496,7 @@ siempre que hablás de archivos."
 PASO_SOL[11]='find almacen -type f -mtime +30 | wc -l'
 PASO_OK[11]="Dos: a.log y c.log, que tienen 90 días.
 -mtime cuenta días; -mmin cuenta minutos. Por eso importa conservar las fechas en un
-respaldo (lección 2): si no, todo parece de hoy.
+respaldo (lección de crear y copiar): si no, todo parece de hoy.
 Combinados con -delete limpian logs viejos:  find /var/log/app -name '*.log' -mtime
 +30 -delete  (probado antes sin -delete)."
 

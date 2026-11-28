@@ -118,6 +118,7 @@ ss (socket statistics) muestra las conexiones y los puertos abiertos:
    ss -tlnp         + qué programa (-p). Los de otros usuarios solo los ves con root
    ss -tn           las conexiones TCP establecidas
    ss -tln sport = :22     filtrar por puerto
+   ss -Htln         sin la línea de títulos (-H): mejor para pasarlo a awk o a sort
 
    Local Address:Port  dice dónde escucha:  0.0.0.0:22 en todas las IPv4 · [::]:22 en todas
    las IPv6 · 127.0.0.1:631 solo desde esta máquina.

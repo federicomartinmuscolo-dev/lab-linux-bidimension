@@ -111,7 +111,8 @@ teoria_3() {
 
    "Oculto" no es una protección: es solo una convención de bash y de ls. find, mv,
    cp sí los ven. La trampa clásica:  cp -r carpeta/* respaldo/  deja afuera los
-   ocultos del primer nivel. Lo seguro:  cp -r carpeta/. respaldo/  (lección 2).
+   ocultos del primer nivel. Lo seguro:  cp -r carpeta/. respaldo/
+   (lección de crear y copiar).
 
 2) Si NADA coincide, bash deja el patrón tal cual
 
@@ -136,14 +137,14 @@ teoria_3() {
       echo "*"      un asterisco (las dobles también la apagan)
 
    Esto es lo que hace funcionar  find -name '*.log'  y  grep 'a*' : las comillas
-   evitan que bash toque el patrón, y el que lo usa es el comando (lecciones 4 y 10).
+   evitan que bash toque el patrón: lo usa el comando (lecciones de find y de grep).
 
 4) Los comodines NO cruzan la barra /
 
       fotos/*.jpg       solo los .jpg que están directo en fotos/
       fotos/*/*.jpg     los .jpg de las subcarpetas de fotos/ (un nivel)
       fotos/**/*.jpg    todos los niveles, con  shopt -s globstar  (no está por
-                        defecto). Para buscar en profundidad, find (lección 4).
+                        defecto). Para buscar en profundidad, find (lección de find).
 
 Demos 4, 5 y 6: los ocultos, el patrón sin coincidencias, y nullglob y failglob.
 EOF
@@ -406,7 +407,7 @@ PASO_OK[5]="Cuatro: los 3 visibles más .oculta.jpg.
 El segundo patrón, con el punto escrito, encontró al oculto. bash expandió cada patrón
 por separado y le pasó a ls la lista completa.
 Ese punto inicial es la trampa número uno de los respaldos con *: cp -r carpeta/*
-deja afuera los ocultos (lección 2)."
+deja afuera los ocultos (lección de crear y copiar)."
 
 PASO_TXT[6]="Creá logs/q4 y mové ahí los logs del cuarto trimestre: app-10.log, app-11.log y
 app-12.log, con UN solo patrón (sin escribir los tres nombres)."

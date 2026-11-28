@@ -33,7 +33,7 @@ extensión UTF-8). Un archivo que dice "hola" y termina en salto de línea es es
       carácter          h    o    l    a   \n  (salto de línea, invisible)
 
       Las letras con acento y la ñ ocupan 2 bytes en UTF-8: por eso tr se confunde
-      con ellas (lección 12).
+      con ellas (lección de cut y tr).
 
 ¿Y la extensión, el .txt o el .png? Es solo parte del NOMBRE. Linux no la mira para
 nada: podés llamar "foto.jpg" a un programa, o "notas.txt" a una imagen, y el
@@ -155,7 +155,7 @@ Las opciones:
    echo 'hola'   | base64     aG9sYQo=      ← h o l a \n    (¡otro resultado!)
 
    Si tenés que codificar un texto EXACTO (una credencial, una clave), printf sin \n,
-   o echo -n. Lo mismo vale para <<< (lección 6), que también agrega el \n.
+   o echo -n. Lo mismo vale para <<< (lección de tee), que también agrega el \n.
 
 Demos 3, 6 y 7: ida y vuelta, los bits reagrupados, y el byte de más de echo.
 EOF
@@ -186,8 +186,8 @@ Las tres cosas "esconden" un texto, pero solo una lo protege:
          gpg -c archivo          cifra con una contraseña
          openssl enc -aes-256-cbc -pbkdf2 -in f -out f.enc
 
-   (Y un HASH, como sha256 en la lección 8, es otra cosa: no se puede volver atrás de
-   ninguna forma. No esconde el dato: lo resume para verificarlo.)
+   (Y un HASH, como el de la lección de sha256, es otra cosa: no se puede volver
+   atrás de ninguna forma. No esconde el dato: lo resume para verificarlo.)
 
 Por qué importa en la vida real:
 
@@ -232,7 +232,7 @@ Los errores que más aparecen, y POR QUÉ pasan:
     El texto tiene algo que no es del alfabeto, o le cortaste un pedazo.
 
   ✘ file /usr/bin/algo  dice "symbolic link"
-    Es un enlace (lección 3).   → file -L sigue el enlace hasta el archivo real
+    Es un enlace (lección de enlaces).   → file -L lo sigue hasta el archivo real
 
   ✘ comparar firmas en hex con mayúsculas y espacios
     xxd muestra '1f8b 0800'; una firma se escribe '1f8b0800'.
@@ -499,7 +499,7 @@ PASO_TXT[10]="secreto.rot13 está 'cifrado' con ROT13 (cada letra corrida 13 lug
 texto descifrado en secreto.txt"
 PASO_AYUDA[10]="tr con dos conjuntos: A-Za-z se traduce a N-ZA-Mn-za-m (la teoría lo tiene).
 Respetá mayúsculas y minúsculas."
-PASO_AYUDA2[10]="tr arma una tabla letra por letra (lección 12). La lista A-Za-z son las 52
+PASO_AYUDA2[10]="tr arma una tabla letra por letra (lección de cut y tr). La lista A-Za-z son las 52
 letras; N-ZA-Mn-za-m son las mismas, pero empezando 13 lugares más adelante y dando la
 vuelta. Como 13 + 13 = 26, la misma tabla que 'cifra' también 'descifra'. tr lee de
 stdin: el archivo entra con <."

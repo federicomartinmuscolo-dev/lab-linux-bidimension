@@ -128,9 +128,9 @@ también el bit, así que funciona en todo el árbol.
 ⚠ Lo que setgid NO hace:
 
    · no cambia el grupo de lo que ya estaba adentro (para eso, chgrp -R)
-   · mv NO cambia el grupo: mover es cambiar el nombre de lugar (lección 2), el inodo
-     es el mismo, con su grupo de siempre. Un archivo que traés con mv conserva su
-     grupo viejo. cp crea uno nuevo, que sí hereda el grupo de la carpeta (demo 4).
+   · mv NO cambia el grupo: mover es cambiar el nombre de lugar (lección de crear y
+     copiar), el inodo es el mismo, con su grupo de siempre. Un archivo que traés con
+     mv conserva su grupo viejo. cp crea uno nuevo, que sí hereda el grupo de la carpeta (demo 4).
    · no da permisos: si alguien crea un archivo 644, el grupo igual no lo puede
      escribir. Por eso la umask 002 es parte de la receta.
 
@@ -215,7 +215,7 @@ Buscar archivos por sus bits, con find -perm:
    -perm MODO    tiene EXACTAMENTE esos permisos, ni uno más
 
    El 2>/dev/null en find / es para tirar los "Permission denied" de las carpetas
-   que no podés leer (lección 5).
+   que no podés leer (lección de redirecciones).
 
 Demos 5, 6 y 9: la S mayúscula, el chmod que no saca el setgid, y find -perm.
 EOF
@@ -432,7 +432,7 @@ PASO_TXT[5]="El error típico. Mové traido.txt adentro de equipo/ con mv, y mir
 users? (si o no)"
 PASO_RESP[5]='no'
 PASO_AYUDA[5]="mv traido.txt equipo/ y después stat -c %G equipo/traido.txt. ¿Qué hace mv por
-dentro (lección 2)?"
+dentro (lección de crear y copiar)?"
 PASO_AYUDA2[5]="El setgid de la carpeta actúa cuando se CREA algo adentro. mv, en el mismo disco,
 no crea nada: cambia el nombre de lugar y el inodo es el mismo, con el grupo que ya
 tenía. cp sí crearía un archivo nuevo."

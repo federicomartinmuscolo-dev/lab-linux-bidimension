@@ -91,7 +91,7 @@ El comando que más vas a usar:
 
    sed 's/VIEJO/NUEVO/' f
 
-   VIEJO es una REGEX, igual que en grep (lección 10): . * [ ] ^ $ funcionan igual.
+   VIEJO es una REGEX, como en grep (lección de grep): . * [ ] ^ $ funcionan igual.
    NUEVO es texto (con dos comodines, abajo).
 
 En cada línea, s busca la PRIMERA coincidencia de VIEJO, de izquierda a derecha, y
@@ -111,7 +111,7 @@ Lo que va en NUEVO, además de texto:
               ([^,]+)  grupo 1: todo hasta la coma        (.+)  grupo 2: el resto
    \U \L    (GNU sed) lo que sigue, en MAYÚSCULAS / minúsculas:
             sed 's/.*/\U&/'      "pérez ñandú" → "PÉREZ ÑANDÚ"
-            A diferencia de tr (lección 12), sed sí entiende los acentos y la ñ.
+            A diferencia de tr (lección de cut y tr), sed entiende acentos y la ñ.
 
 La trampa del "adentro de":
 
@@ -177,7 +177,7 @@ La trampa de las direcciones por patrón: el patrón busca en TODA la línea, co
 
    sed '/DEBUG/d'     borra LAS DOS
    sed '/\[DEBUG\]/d' borra solo la primera: el nivel va entre corchetes, y eso es la
-                      estructura del log (lección 10, "anclar a la estructura")
+                      estructura del log (lección de grep, "anclar a la estructura")
 
 Demo 3: p, -n y d, con la trampa del DEBUG.
 EOF
@@ -191,8 +191,8 @@ Hasta acá sed solo IMPRIMIÓ. Para cambiar el archivo de verdad:
    sed -i 's/viejo/nuevo/' f         edita f "en el lugar"
    sed -i.bak 's/viejo/nuevo/' f     igual, y deja una copia de cómo estaba: f.bak
 
-¿Por qué no  sed 's/…/' f > f ?  Por lo mismo que en sort (lección 11): bash vacía
-f con el > ANTES de que sed lo lea. Queda vacío, sin ningún error.
+¿Por qué no  sed 's/…/' f > f ?  Por lo mismo que en sort (lección de sort): bash
+vacía f con el > ANTES de que sed lo lea. Queda vacío, sin ningún error.
 
 Lo que hace -i por dentro (y por qué importa)
 
@@ -201,8 +201,8 @@ Lo que hace -i por dentro (y por qué importa)
       1. lee f y va escribiendo el resultado en un archivo TEMPORAL nuevo
       2. al terminar, renombra el temporal con el nombre f
 
-   El nombre f pasa a apuntar a un archivo NUEVO, con OTRO inodo (lección 3). El
-   archivo viejo sigue existiendo si alguien más lo nombra. Con un enlace duro:
+   El nombre f pasa a apuntar a un archivo NUEVO, con OTRO inodo (lección de enlaces).
+   El archivo viejo sigue existiendo si alguien más lo nombra. Con un enlace duro:
 
       $ ln f.txt duro.txt          dos nombres, el mismo inodo
       $ sed -i 's/hola/chau/' f.txt
@@ -216,7 +216,7 @@ Lo que hace -i por dentro (y por qué importa)
 El método seguro, siempre:
 
    1. la misma línea SIN -i, y mirás la salida
-   2. mejor todavía: comparala con el original usando diff (lección 9)
+   2. mejor todavía: comparala con el original usando diff (lección de diff)
          sed 's#http://#https://#g' sitio.conf | diff sitio.conf -
          (el - le dice a diff "el segundo archivo es lo que te llega por stdin")
    3. recién ahí, -i  (o -i.bak si es un archivo importante)
@@ -228,7 +228,7 @@ Dos usos clásicos en la vida real:
    sed -i 's/^#PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
       descomenta y fija una opción de seguridad (con sudo, en la VM del Acto III)
    sed -i 's/\r$//' script.sh
-      saca los finales de línea de Windows (lección 12): \r al final ($) de la línea
+      saca los finales de línea de Windows (lección de cut y tr): \r al final ($)
 
 Demos 8 y 9: el inodo que cambia con -i, y probar antes con diff.
 EOF
@@ -539,7 +539,7 @@ PASO_TIPO[11]=respuesta
 PASO_TXT[11]="Por dentro de -i. Corré estos dos comandos:
     ln -f app.log copia-dura.log
     sed -i 's/arranque/inicio/' app.log
-(el primero crea un ENLACE DURO: dos nombres para el mismo archivo, lección 3).
+(el primero crea un ENLACE DURO: dos nombres para un archivo, lección de enlaces).
 ¿copia-dura.log dice 'arranque' o 'inicio'?"
 PASO_RESP[11]='arranque'
 PASO_AYUDA[11]="Corrélos y mirá con  grep arranque copia-dura.log . Después compará los inodos
@@ -553,7 +553,7 @@ sed -i escribió el resultado en un archivo nuevo y le puso el nombre app.log, a
 app.log ahora es OTRO inodo (ls -i lo muestra). copia-dura.log sigue nombrando al
 inodo de antes, que nadie tocó.
 Si esperabas que un cambio con sed -i se viera por todos los nombres de un archivo,
-no pasa: el enlace duro se 'separa'. Lección 3 y lección 13, juntas."
+no pasa: el enlace duro se 'separa'. La lección de enlaces y esta, juntas."
 
 cierre() {
     cat <<'EOF'

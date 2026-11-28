@@ -55,7 +55,7 @@ hay una pantalla, un archivo o un caño hacia otro programa.
 Esta frase explica las tres sorpresas de la lección:
    · por qué  >  vacía un archivo aunque el comando falle (parte 2)
    · por qué el orden de  > f 2>&1  importa (parte 3)
-   · por qué  sudo echo x > /etc/f  no funciona (lección 6)
+   · por qué  sudo echo x > /etc/f  no funciona (lección de tee)
 
 Para verlo con tus ojos, sin creerme:  aula demo 6  le pregunta a un programa adónde
 apunta cada una de sus mangueras.
@@ -81,7 +81,7 @@ teoria_2() {
    · Aunque el comando no escriba nada, el archivo se crea (o se vacía).
         > vacio.txt   (sin comando) es una forma de crear o vaciar un archivo
    · Si el comando lee el MISMO archivo, lo encuentra vacío:
-        sort f > f   deja f vacío (lección 11)
+        sort f > f   deja f vacío (lección de sort)
 
    Con >> no pasa: abre el archivo para agregar al final, sin truncar. Para un log que
    va creciendo, siempre >>.

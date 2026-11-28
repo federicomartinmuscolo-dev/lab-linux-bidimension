@@ -28,8 +28,8 @@ Tres propiedades la hacen útil, y conviene entender cada una:
 
    2. SOLO el contenido: el nombre, la fecha, los permisos o la carpeta no entran en la
       cuenta. Una copia con otro nombre y otra fecha tiene la MISMA huella (demo 5).
-      Pero los bytes, todos: un salto de línea de más (el de echo, lección 15) ya es
-      otro contenido.
+      Pero los bytes, todos: un salto de línea extra (el de echo, lección de binarios)
+      ya es otro contenido.
 
    3. EFECTO AVALANCHA: si cambia UN solo bit, la huella cambia por completo, sin
       parecido con la anterior. No hay "casi igual": o coincide entera, o no.
@@ -48,7 +48,7 @@ Para qué se usa:
      huellas de ayer, lo sabés en un segundo)
 
 ¿Y cifrar? No: una huella no esconde nada ni se puede "descifrar". Es otra cosa
-(lección 15: codificar, cifrar y resumir no son lo mismo).
+(lección de binarios: codificar, cifrar y resumir no son lo mismo).
 
 Demos 1 y 5: el efecto avalancha, y la huella que no mira el nombre ni la fecha.
 EOF
@@ -72,8 +72,8 @@ La lista no tiene nada de mágico: es TEXTO, una línea por archivo.
 
 ⚠ La trampa: la ruta se guarda como TEXTO, y -c la lee desde donde estés AHORA
 
-   Es la misma idea que el cartel del enlace simbólico (lección 3): una ruta relativa
-   se interpreta desde el lugar donde se usa.
+   Es la misma idea que el cartel del enlace simbólico (lección de enlaces): una ruta
+   relativa se interpreta desde el lugar donde se usa.
 
    parado en el sandbox:           sha256sum descargas/ubuntu.iso > afuera.sha256
       la lista dice:  "descargas/ubuntu.iso"
@@ -146,7 +146,7 @@ TEORIA_TIT[4]="Para scripts: --status y el código de salida"
 teoria_4() {
     cat <<'EOF'
 En un script no querés LEER "OK" y "FAILED": querés que el script DECIDA solo. Para
-eso está el código de salida, que todo comando deja al terminar (lección 9):
+eso está el código de salida, que todo comando deja al terminar (lección de diff):
 
    0       todo bien: todos los archivos dieron OK
    ≠ 0     algo falló (1 con sha256sum)
@@ -423,7 +423,7 @@ PASO_SOL[3]="sha256sum descargas/ubuntu.iso > afuera.sha256; cd descargas && sha
 PASO_OK[3]="FAILED open or read, y el archivo está perfecto.
 La lista guardó la ruta 'descargas/ubuntu.iso' como texto, y -c la leyó desde
 descargas/: buscó descargas/descargas/ubuntu.iso. Es el cartel del enlace simbólico
-otra vez (lección 3): una ruta relativa se lee desde donde se usa.
+otra vez (lección de enlaces): una ruta relativa se lee desde donde se usa.
 La regla: verificá desde el mismo lugar donde calculaste."
 
 PASO_TIPO[4]=uso

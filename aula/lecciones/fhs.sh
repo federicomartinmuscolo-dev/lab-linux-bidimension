@@ -54,6 +54,11 @@ Con qué vas a mirar en esta lección (nada pide root):
    grep 'texto' ARCHIVO     las líneas del archivo que tienen ese texto
    findmnt -T RUTA          qué sistema de archivos tiene esa carpeta (lo ves en la parte 4)
 
+   En el paso 8 vas a encadenar dos filtros que tienen su propia lección más adelante:
+   grep -E '^/[^/]+$'       deja las líneas con UNA sola barra y un nombre: /proc sí,
+                            /run/user no (^ principio, [^/]+ sin barras, $ final)
+   tr -d /                  borra las barras: /proc → proc
+
    which y whereis NO sirven acá: buscan COMANDOS (which ls → /usr/bin/ls), no carpetas
    ni archivos de configuración. Para una carpeta, ls; para un archivo que no sabés dónde
    está, primero pensá en qué carpeta de la FHS tendría que ir, y después ls ahí.

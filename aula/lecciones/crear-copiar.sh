@@ -12,7 +12,7 @@ TEORIA_TIT[1]="El modelo: una carpeta es una lista de nombres"
 teoria_1() {
     cat <<'EOF'
 Para entender qué hacen de verdad mkdir, mv, cp y rm (y por qué unos son instantáneos y
-otros tardan), hace falta una idea que la lección 3 desarrolla entera:
+otros tardan), hace falta una idea que la lección de enlaces desarrolla entera:
 
    Un archivo tiene dos partes separadas:
      · sus DATOS (el contenido, en el disco) más su ficha: tamaño, dueño, fechas.
@@ -70,7 +70,7 @@ touch ARCHIVO…        crea archivos vacíos
    le pone la fecha de modificación de ahora (para eso se inventó, en realidad).
    touch -d '2020-01-15' f    le pone esa fecha (útil para probar respaldos)
 
-Las llaves: generar muchos nombres de una (lección 1)
+Las llaves: generar muchos nombres de una (lección de comodines)
 
    bash las expande ANTES de ejecutar, así que el comando recibe todas las rutas:
 
@@ -121,7 +121,7 @@ La barra final, como protección: escribí  destino/  cuando querés que sea una
 Copiar el CONTENIDO de una carpeta a otra que ya existe:
    cp -r proyecto/. destino/   "." es la carpeta misma: entra todo, ocultos incluidos,
                                sin que aparezca destino/proyecto
-   cp -r proyecto/* destino/   ✘ el * no ve los ocultos (lección 1): .config afuera
+   cp -r proyecto/* destino/   ✘ el * no ve los ocultos (lección de comodines)
 
 ⚠ mv y cp PISAN sin avisar. Si el destino es un archivo que existe, lo reemplazan:
    $ echo nuevo > y; mv y informe.txt      el informe viejo desapareció, sin aviso
@@ -136,7 +136,7 @@ Qué conserva una copia:
                  COMO enlaces. Es la opción de los respaldos.
 
    ¿Por qué importan las fechas? Sin ellas, todo parece "modificado hoy": un respaldo
-   incremental vuelve a copiar todo, y find -mtime (lección 4) te miente.
+   incremental vuelve a copiar todo, y find -mtime (lección de find) te miente.
 
 Demos 3, 4, 7 y 8: cp -r dos veces, la fecha, -a con un enlace, y el pisado.
 EOF
@@ -155,8 +155,8 @@ rm ARCHIVO…          saca el nombre de la carpeta. Si era el último nombre de
    rm -f f                 no pregunta nunca y no se queja si no existe
    rm -rf carpeta          las dos: borra todo sin preguntar. La más peligrosa.
 
-Por qué rm con comodines es peligroso: rm no ve el comodín (lección 1). Recibe la
-lista que armó bash y borra todo lo que esté en ella, sin preguntar.
+Por qué rm con comodines es peligroso: rm no ve el comodín (lección de comodines).
+Recibe la lista que armó bash y borra todo lo que esté en ella, sin preguntar.
 
    rm -r temp*             temp1, temp2… y también temp-guardar/ si existe
    rm -r basura *          ← un ESPACIO de más: "basura" y "*" son dos argumentos.
@@ -527,7 +527,7 @@ PASO_OK[10]="fotos_respaldo tiene los archivos con su fecha de 2020.
 cp -a = recursivo + conservar todo (fechas, permisos, dueño si sos root, enlaces como
 enlaces).
 Con cp -r, todos quedaban con la fecha de hoy: un respaldo incremental los vería como
-'nuevos', y find -mtime (lección 4) te diría que se modificaron hoy."
+'nuevos', y find -mtime (lección de find) te diría que se modificaron hoy."
 verificar_10() {
     local f
     for f in viaje.jpg mapa.png; do

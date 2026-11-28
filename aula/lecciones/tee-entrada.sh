@@ -22,7 +22,8 @@ HISTORICO='== chequeos anteriores =='
 TEORIA_TIT[1]="El modelo: cada programa tiene tres mangueras"
 teoria_1() {
     cat <<'EOF'
-Todo lo de hoy se apoya en una sola idea de la lección 5. Vale la pena tenerla clara.
+Todo lo de hoy se apoya en una sola idea de la lección de redirecciones. Vale la pena
+tenerla clara.
 
 Cada programa que corre tiene TRES canales numerados (descriptores de archivo).
 Pensalos como tres mangueras enchufadas al programa:
@@ -209,7 +210,7 @@ Tres formas de llenar stdin sin el teclado:
    - Bash le agrega un salto de línea al final:
          $ wc -c <<< "hola"          →  5      (h o l a \n)
          $ printf 'hola' | wc -c     →  4
-     Casi nunca importa. Cuando calculás un hash o un base64, sí (lección 15).
+     Casi nunca importa. Con un hash o un base64, sí (lección de binarios).
 
 3) cmd << EOF … EOF       here-document: VARIAS líneas, hasta la palabra de cierre
 
@@ -519,7 +520,7 @@ PASO_OK[6]="<<< le pasó \"hola mundo\" a mayus por stdin, sin echo, sin pipe y 
 intermedio.
 Bash le agregó un salto de línea al final: por eso saludo.txt termina en una línea
 completa. Casi siempre es lo que querés, pero acordate cuando calcules un hash o un
-base64 (lección 15).
+base64 (lección de binarios).
 Brilla con variables:  ./mayus <<< \"\$nombre\"  le pasa el valor de la variable directo."
 verificar_6() {
     check_contenido "saludo.txt dice HOLA MUNDO" saludo.txt $'HOLA MUNDO\n'

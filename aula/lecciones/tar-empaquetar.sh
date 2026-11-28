@@ -79,7 +79,7 @@ Compresión (se elige al CREAR):
    -a    según la extensión:  tar -caf x.tar.xz proyecto  elige xz solo
 
 Al LISTAR y EXTRAER, GNU tar mira los primeros bytes del archivo (los números
-mágicos, lección 15) y detecta solo con qué se comprimió. No mira la extensión: un
+mágicos, lección de binarios) y detecta la compresión. No mira la extensión: un
 .tar.gz renombrado a .tar se abre igual (demo 6). Igual podés poner la letra.
 
 Las opciones de todos los días:
@@ -166,7 +166,7 @@ armó. Dos cosas pueden salir mal.
 2) Extraer PISA sin avisar
 
    Si ya existe un archivo con el mismo nombre, tar lo reemplaza por el del tar, sin
-   preguntar. Es lo mismo que mv y cp (lección 2).
+   preguntar. Es lo mismo que mv y cp (lección de crear y copiar).
 
       $ echo "mi cambio" > proyecto/README.md
       $ tar -xf respaldo.tar
@@ -176,7 +176,7 @@ armó. Dos cosas pueden salir mal.
    A veces es justo lo que querés (restaurar un respaldo). Si no:
       -k                       no pisa archivos que ya existen ("File exists")
       --keep-newer-files       no pisa los que son más nuevos que los del tar
-      extraer en una carpeta aparte (-C) y comparar con diff (lección 9)
+      extraer en una carpeta aparte (-C) y comparar con diff (lección de diff)
 
 Lo que vuelve con los archivos:
 
@@ -323,8 +323,8 @@ cp de-verdad.tar.gz disfrazado.tar
 file disfrazado.tar
 tar -tf disfrazado.tar'
 DEMO_TXT[6]="disfrazado.tar se llama .tar, pero es un gzip (file lo dice). tar -tf, sin la z, lo
-abrió igual: GNU tar leyó los primeros bytes (1f 8b, la firma de gzip, lección 15) y
-detectó la compresión solo. La extensión es para los humanos."
+abrió igual: GNU tar leyó los primeros bytes (1f 8b, la firma de gzip, lección de
+binarios) y detectó la compresión solo. La extensión es para los humanos."
 
 DEMO_TIT[7]="por dentro: las rutas absolutas pierden la /"
 DEMO_CMD[7]='tar -cf abs.tar "$PWD/proyecto/README.md"
@@ -561,7 +561,7 @@ PASO_OK[11]="'# Proyecto': tu cambio se perdió, y tar no preguntó nada.
 Al extraer, tar reemplazó el README.md que existía por el del respaldo. Es lo que
 querés cuando restaurás, y lo que NO querés cuando tenías cambios.
 Para que no pase: -k (no pisa nada que exista), o extraer en una carpeta aparte con -C
-y comparar con diff (lección 9)."
+y comparar con diff (lección de diff)."
 
 cierre() {
     cat <<'EOF'
