@@ -27,3 +27,4 @@ procesos
 systemd
 paquetes
 red
+discos

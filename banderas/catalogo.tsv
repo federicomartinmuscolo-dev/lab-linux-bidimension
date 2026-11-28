@@ -269,3 +269,24 @@ curl	-I	-	solo los encabezados
 curl	-s	-	sin barra de progreso
 curl	-w	-	formato de salida (%{http_code})
 curl	-v	-	todo el diálogo
+lsblk	-f	-	con sistema de archivos, etiqueta y UUID
+lsblk	-d	-	solo los dispositivos
+lsblk	-o	-	elegir columnas
+findmnt	-n	-	sin títulos
+findmnt	-o	-	elegir columnas
+df	-h	-	unidades legibles
+df	-i	-	inodos
+du	-s	-	solo el total
+du	-h	-	unidades legibles
+truncate	-s	-	el tamaño
+sfdisk	-l	-	ver la tabla
+sfdisk	-d	-	la tabla como guion (respaldo)
+sfdisk	-J	-	la tabla en JSON
+mkfs.ext4	-L	-	la etiqueta
+blkid	-s	-	una etiqueta (UUID, LABEL, TYPE)
+blkid	-o	-	formato de salida (value)
+tune2fs	-L	-	cambiar la etiqueta
+dumpe2fs	-h	-	solo el superbloque
+debugfs	-R	-	correr un comando
+debugfs	-w	-	abrir para escribir
+mount	-o	-	opciones (loop, ro…)
