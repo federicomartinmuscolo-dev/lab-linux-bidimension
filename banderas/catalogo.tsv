@@ -293,3 +293,33 @@ mount	-o	-	opciones (loop, ro…)
 findmnt	-T	-	el sistema de archivos que contiene a una carpeta
 findmnt	-t	-	filtrar por tipo
 readlink	-f	-	la ruta real, siguiendo los enlaces
+lxc	launch	-	crear y arrancar un contenedor
+lxc	exec	-	correr un comando adentro
+lxc	list	-	los contenedores
+lxc	snapshot	-	sacar una foto
+lxc	restore	-	volver a una foto
+lxc	file	-	push/pull de archivos
+lxc	delete	-	borrar un contenedor o una foto
+useradd	-r	-	cuenta de sistema
+useradd	-M	-	sin carpeta personal
+usermod	-G	-	reemplazar los grupos secundarios
+usermod	-s	-	cambiar la shell
+passwd	-l	-	bloquear la contraseña
+chage	-M	-	máximo de días
+chage	-W	-	días de aviso
+gpasswd	-a	-	sumar a un grupo
+gpasswd	-d	-	sacar de un grupo
+groupadd	-g	-	con GID elegido
+userdel	-r	-	con su carpeta personal
+chown	-R	-	recursivo
+chown	-h	-	el enlace, no el destino
+chgrp	-R	-	recursivo
+find	-nouser	-	sin dueño existente
+find	-nogroup	-	sin grupo existente
+find	-xdev	-	sin cruzar a otros sistemas de archivos
+visudo	-f	-	editar un archivo de sudoers.d
+visudo	-c	-	revisar la sintaxis
+sudo	-l	-	qué te permite
+sudo	-U	-	de otro usuario (con -l)
+sudo	-u	-	como otro usuario
+sudo	-i	-	una shell de root

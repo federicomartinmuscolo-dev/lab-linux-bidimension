@@ -36,3 +36,5 @@ discos
 # Acto V · con root, en el contenedor lab (LXD)
 lxd
 cuentas
+duenos
+sudoers

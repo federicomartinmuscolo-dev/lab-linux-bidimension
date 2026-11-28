@@ -339,14 +339,18 @@ PASO_OK[8]="root: el usuario ubuntu tiene sudo (en las imágenes de Ubuntu, sin 
 archivo en /etc/sudoers.d/). En el Acto V vas a usar las dos entradas: como root directo
 para administrar, y como un usuario con sudo para practicar sudo y visudo de verdad."
 
-PASO_TXT[9]="Sacale a lab un snapshot llamado limpio. (Es el que van a usar las lecciones con root.)"
+PASO_TXT[9]="Sacale a lab un snapshot llamado limpio. (Es el que van a usar las lecciones con root.) Antes,
+asegurate de que terminó su primer arranque: lxc exec lab -- cloud-init status --wait"
 PASO_AYUDA[9]="lxc tiene un subcomando para sacar la foto, con nombre."
 PASO_AYUDA2[9]="lxc snapshot CONTENEDOR NOMBRE. Después, lxc info lab lo muestra al final, en Snapshots.
-La forma: lxc snapshot lab limpio"
-PASO_SOL[9]='lxc snapshot $LAB limpio'
+La forma: lxc snapshot lab limpio. (cloud-init status --wait espera a que cloud-init, el que
+arma la máquina en el primer arranque, termine: crea el usuario ubuntu, entre otras cosas.)"
+PASO_SOL[9]='lxc exec $LAB -- cloud-init status --wait >/dev/null; lxc snapshot $LAB limpio'
 PASO_OK[9]="lab tiene su snapshot limpio: una foto con hola.txt y nota.txt adentro.
 Cada lección y cada sala del Acto V empiezan volviendo a esta foto, así que lo que hagas
-adentro nunca se acumula. Si alguna vez lo querés rehacer: lxc delete lab/limpio y otra vez."
+adentro nunca se acumula. Si alguna vez lo querés rehacer: lxc delete lab/limpio y otra vez.
+¿Por qué esperar a cloud-init? Si la foto se saca antes de que cree al usuario ubuntu, lo
+crea de nuevo en CADA restauración, con el primer UID libre: los UID cambian solos."
 verificar_9() { if [ -z "$(lab_falta)" ]; then pass "lab tiene el snapshot limpio"; else fail "lab tiene el snapshot limpio" "un snapshot llamado limpio" "$(lab_falta)"; fi; }
 
 PASO_TXT[10]="Ahora rompé algo a propósito: borrá /root/hola.txt adentro de lab."

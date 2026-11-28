@@ -307,12 +307,14 @@ lab_restaurar() {
     lxc restore "$LAB" limpio >/dev/null 2>&1 || return 1
     lxc start "$LAB" >/dev/null 2>&1
     local k
-    for (( k = 0; k < 50; k++ )); do en_lab 'test -e /etc/passwd' >/dev/null 2>&1 && return 0; sleep 0.2; done
-    return 1
+    for (( k = 0; k < 50; k++ )); do en_lab 'test -e /etc/passwd' >/dev/null 2>&1 && break; sleep 0.2; done
+    # cloud-init crea el usuario ubuntu al primer arranque: si no terminó, los UID cambian
+    en_lab 'cloud-init status --wait' >/dev/null 2>&1
+    return 0
 }
 # lab_falta → texto de lo que falta para usar el contenedor (vacío si está todo)
 lab_falta() {
     command -v lxc >/dev/null 2>&1 || { echo "lxc (LXD)"; return; }
     lxc info "$LAB" >/dev/null 2>&1 || { echo "el contenedor $LAB"; return; }
-    lxc info "$LAB" 2>/dev/null | grep -qw limpio || echo "el snapshot limpio de $LAB"
+    local i; i=$(lxc info "$LAB" 2>/dev/null); grep -qw limpio <<< "$i" || echo "el snapshot limpio de $LAB"
 }
