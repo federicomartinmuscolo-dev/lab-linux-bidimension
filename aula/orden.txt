@@ -18,6 +18,10 @@ cut-tr
 sed-edicion
 awk-campos
 binarios
+# Acto II½ · automatizar (sin root)
+entorno
+scripts
+bucles
 # Acto III · identidad y permisos (sin root)
 permisos
 umask-grupos

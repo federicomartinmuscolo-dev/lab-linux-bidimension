@@ -8,7 +8,6 @@ LECCION_TITULO="Cuentas con root: useradd, usermod, passwd, chage, groupadd, use
 LECCION_ATOMO=cuentas
 LECCION_MINUTOS=50
 LECCION_COMANDOS="useradd usermod passwd chpasswd chage groupadd gpasswd userdel id getent"
-LECCION_REQUIERE="lxc"
 LECCION_INSTALAR="hacé primero la lección lxd (aula empezar lxd)"
 
 # ── teoría ──────────────────────────────────────────────────────────────────

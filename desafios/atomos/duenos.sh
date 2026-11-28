@@ -7,7 +7,6 @@ ATOMO_TITULO="Dueños con root: chown, chgrp y huérfanos"
 ATOMO_ACTO="V"
 ATOMO_COMANDOS="chown chgrp chmod find"
 ATOMO_TIEMPO_BASE=420
-ATOMO_REQUIERE="lxc"
 ATOMO_INSTALAR="(hacé la lección lxd: aula empezar lxd)"
 ATOMO_LXD=1
 

@@ -335,3 +335,13 @@ docker	images	-	las imágenes
 docker	rm	-	borrar un contenedor
 docker	inspect	-	el detalle en JSON
 docker	port	-	los puertos publicados
+export	-p	-	listar las exportadas
+type	-t	-	una palabra: alias, function, builtin…
+type	-a	-	todas las coincidencias
+alias	-p	-	listar los alias
+read	-r	-	no interpretar las barras
+set	-e	-	cortar al primer error
+set	-u	-	error con variables inexistentes
+set	-o	-	opciones largas (pipefail)
+bash	-x	-	ver cada línea al correr
+bash	-n	-	revisar la sintaxis sin correr

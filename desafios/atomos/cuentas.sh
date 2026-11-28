@@ -7,7 +7,6 @@ ATOMO_TITULO="Cuentas con root: usuarios y grupos de verdad"
 ATOMO_ACTO="V"
 ATOMO_COMANDOS="useradd usermod chage gpasswd groupadd userdel"
 ATOMO_TIEMPO_BASE=420
-ATOMO_REQUIERE="lxc"
 ATOMO_INSTALAR="(hacé la lección lxd: aula empezar lxd)"
 ATOMO_LXD=1
 

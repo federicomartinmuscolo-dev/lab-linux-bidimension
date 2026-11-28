@@ -7,7 +7,6 @@ ATOMO_TITULO="sudo y sudoers con visudo"
 ATOMO_ACTO="V"
 ATOMO_COMANDOS="visudo sudo gpasswd usermod"
 ATOMO_TIEMPO_BASE=480
-ATOMO_REQUIERE="lxc"
 ATOMO_INSTALAR="(hacé la lección lxd: aula empezar lxd)"
 ATOMO_LXD=1
 

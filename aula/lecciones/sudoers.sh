@@ -8,7 +8,6 @@ LECCION_TITULO="sudo y sudoers: visudo, sudoers.d, reglas por comando y NOPASSWD
 LECCION_ATOMO=sudoers
 LECCION_MINUTOS=50
 LECCION_COMANDOS="sudo visudo su"
-LECCION_REQUIERE="lxc"
 LECCION_INSTALAR="hacé primero la lección lxd (aula empezar lxd)"
 
 # ── teoría ──────────────────────────────────────────────────────────────────

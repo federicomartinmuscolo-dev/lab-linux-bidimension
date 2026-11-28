@@ -8,7 +8,6 @@ LECCION_TITULO="Dueños con root: chown, chgrp, -R, enlaces y archivos huérfano
 LECCION_ATOMO=duenos
 LECCION_MINUTOS=40
 LECCION_COMANDOS="chown chgrp chmod find stat su"
-LECCION_REQUIERE="lxc"
 LECCION_INSTALAR="hacé primero la lección lxd (aula empezar lxd)"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
