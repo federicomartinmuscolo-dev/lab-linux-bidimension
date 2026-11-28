@@ -61,8 +61,19 @@ teoria_partes() { ( source "$(leccion_archivo "$1")"; if declare -p TEORIA_TIT >
 leccion_faltan() {
     local c out=""
     for c in $(leccion_meta "$1" LECCION_REQUIERE); do command -v "$c" >/dev/null 2>&1 || out+="$c "; done
-    printf '%s' "${out% }"
+    [ "$(leccion_meta "$1" LECCION_LXD)" = 1 ] && out+="$(lab_falta) "
+    out=${out% }; printf '%s' "${out% }"
 }
+es_lxd() { [ "$(leccion_meta "$1" LECCION_LXD)" = 1 ]; }
+# lugar_trabajo ID → dónde se hacen los pasos: el sandbox, o adentro del contenedor del lab
+lugar_trabajo() {
+    if es_lxd "$1"; then printf 'lxc exec %s -- bash   (adentro del contenedor, como root)' "$LAB"
+    else printf 'cd %s' "${SANDBOX/#$HOME/\~}"; fi
+}
+# mostrar_sol SOL → la solución como la tipearía el operador: $LAB pasa a ser el nombre real
+mostrar_sol() { local s=$1; printf '%s\n' "${s//\$LAB/$LAB}"; }
+# _correr_sol SOL → corre una solución de referencia donde corresponde (en la subshell de la lección)
+_correr_sol() { if [ "${LECCION_LXD:-0}" = 1 ]; then lxc exec "$LAB" -- bash -c "$1"; else eval "$1"; fi; }
 total_pasos() { ( source "$(leccion_archivo "$1")"; local k=(${!PASO_TXT[@]}); echo "${k[-1]}" ); }
 
 # en_leccion ID DIR FUNCIÓN… → corre funciones de la lección en una subshell, dentro de DIR
@@ -129,7 +140,7 @@ mostrar_paso() {
         respuesta) echo "${D}Respondé con: aula responder <tu respuesta> · explicación: aula pista · la solución: aula ver${N}" ;;
         *)         echo "${D}Cuando lo hayas hecho: aula check · explicación: aula pista · la solución: aula ver${N}" ;;
     esac
-    echo "${D}Trabajás en: ${SANDBOX/#$HOME/\~}${N}"
+    echo "${D}Trabajás en: $(lugar_trabajo "$id")${N}"
 }
 
 cmd_mapa() {
@@ -215,7 +226,7 @@ cmd_empezar() {
     echo
     listar_demos
     echo
-    echo "${B}Cuando termines de leer y mirar los demos, abrí tu terminal:${N}  cd ${SANDBOX/#$HOME/\~}"
+    echo "${B}Cuando termines de leer y mirar los demos, abrí tu terminal:${N}  $(lugar_trabajo "$id")"
     echo
     mostrar_paso
 }
@@ -283,7 +294,7 @@ pie_teoria() {   # ID K N
         echo
         listar_demos
         echo
-        echo "${B}Después abrí tu terminal:${N}  cd ${SANDBOX/#$HOME/\~}"
+        echo "${B}Después abrí tu terminal:${N}  $(lugar_trabajo "$(jqr .actual.leccion)")"
         echo
         mostrar_paso
     else
@@ -312,12 +323,12 @@ cmd_demo() {
         local linea
         if [ "${DEMO_UNO[n]:-0}" = 1 ]; then
             # un solo comando de varias líneas (here-doc): se muestra y se corre entero
-            printf '%s\n' "${DEMO_CMD[n]}" | sed "s/^/${B}\$ /; s/\$/${N}/"
+            mostrar_sol "${DEMO_CMD[n]}" | sed "s/^/${B}\$ /; s/\$/${N}/"
             bash -c "${DEMO_CMD[n]}" 2>&1 | head -n 40
         else
             while IFS= read -r linea; do
                 [ -z "$linea" ] && continue
-                echo "${B}\$ $linea${N}"
+                echo "${B}\$ $(mostrar_sol "$linea")${N}"
                 bash -c "$linea" 2>&1 | head -n 40
             done <<< "${DEMO_CMD[n]}"
         fi
@@ -467,7 +478,7 @@ cmd_ver() {
     (( paso > $(act total) )) && { mostrar_paso; return; }
     jqw --argjson p "$paso" '.actual.vistos |= (. + [$p] | unique)'
     echo "${B}Una solución del paso $paso${N}"
-    ( source "$(leccion_archivo "$id")"; printf '%s\n' "${PASO_SOL[paso]}" | sed 's/^/  $ /' )
+    ( source "$(leccion_archivo "$id")"; mostrar_sol "${PASO_SOL[paso]}" | sed 's/^/  $ /' )
     echo
     echo "${A}Ahora tipeala vos en el sandbox${N} (no la copies y pegues: escribirla con las manos es lo que la fija), y después aula check."
 }
@@ -479,7 +490,7 @@ cmd_reset() {
     preparar_dir "$SANDBOX" "$id"
     ( source "$(leccion_archivo "$id")"
       cd "$SANDBOX" || exit 99
-      for (( k = 1; k < paso; k++ )); do ( eval "${PASO_SOL[k]}" ) >/dev/null 2>&1; done )
+      for (( k = 1; k < paso; k++ )); do ( _correr_sol "${PASO_SOL[k]}" ) >/dev/null 2>&1; done )
     echo "${V}Sandbox regenerado${N} ${D}(con los pasos 1 a $(( paso - 1 )) ya aplicados)${N}"
     echo
     mostrar_paso

@@ -11,6 +11,7 @@
 set -uo pipefail
 
 RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+export LAB_CONTENEDOR=${LAB_CONTENEDOR:-lab-qa-aula}   # las pruebas nunca tocan tu contenedor lab
 TMP=$(mktemp -d /tmp/aula-qa.XXXXXX)
 export ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home AULA_DIR=$TMP/aula
 trap 'chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
@@ -82,6 +83,9 @@ while read -r id; do
 
     total=$(total_pasos "$id")
     [ "$total" -ge 6 ] || reportar "tiene $total pasos (mínimo 6)"
+    eslxd=$(leccion_meta "$id" LECCION_LXD)
+    # la lección lxd arma el contenedor desde cero: en las pruebas, uno descartable
+    [ "$id" = lxd ] && [[ $LAB == lab-qa* ]] && lxc delete -f "$LAB" >/dev/null 2>&1
     preparar_dir "$SANDBOX" "$id"
     for (( k = 1; k <= total; k++ )); do
         datos=$( (source "$LECCIONES/$id.sh"
@@ -101,7 +105,8 @@ while read -r id; do
         f=$(fallas_de "$res")
         [ -n "$f" ] && [ "$f" -gt 0 ] || reportar "$tag: ANTES de la solución el verificador no falla (fail=${f:-?})"
 
-        salida=$( (cd "$SANDBOX" && eval "$sol") 2>"$TMP/err" )
+        if [ "$eslxd" = 1 ]; then salida=$( (lxc exec "$LAB" -- bash -c "$sol") 2>"$TMP/err" )
+        else salida=$( (cd "$SANDBOX" && eval "$sol") 2>"$TMP/err" ); fi
         if [ "$rclibre" != 1 ] && [ -s "$TMP/err" ]; then reportar "$tag: la solución escribió en stderr: $(head -2 "$TMP/err")"; fi
         registrar_log "$sol"
         resp=$(printf '%s' "$salida" | tr '\n' ' ')

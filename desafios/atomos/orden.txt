@@ -33,3 +33,6 @@ systemd
 paquetes
 red
 discos
+# Acto V · con root, en el contenedor lab (LXD)
+lxd
+cuentas

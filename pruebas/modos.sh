@@ -8,6 +8,7 @@
 set -uo pipefail
 
 RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+export LAB_CONTENEDOR=${LAB_CONTENEDOR:-lab-qa}   # las pruebas nunca tocan tu contenedor lab
 TMP=$(mktemp -d /tmp/rogue-modos.XXXXXX)
 trap 'chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
 export ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home ROGUE_INVERSO=$TMP/inverso ROGUE_LIBRE=1

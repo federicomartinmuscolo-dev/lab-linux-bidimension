@@ -292,3 +292,27 @@ limpiar_practica() {
     done
     return 0
 }
+
+# ── el contenedor del lab (LXD) ─────────────────────────────────────────────
+# Las lecciones y los desafíos con root (LECCION_LXD=1 / ATOMO_LXD=1) se hacen adentro de un
+# contenedor LXD, donde el operador es root sin poner en riesgo la VM. Se arma en la lección lxd.
+LAB=${LAB_CONTENEDOR:-lab}; export LAB
+lab_existe() { command -v lxc >/dev/null 2>&1 && lxc info "$LAB" >/dev/null 2>&1; }
+# en_lab COMANDO → lo corre adentro del contenedor, como root, con bash -c
+en_lab() { lxc exec "$LAB" -- bash -c "$*"; }
+# en_lab_como USUARIO COMANDO → lo corre como ese usuario (con su entorno de login)
+en_lab_como() { local u=$1; shift; lxc exec "$LAB" -- su - "$u" -c "$*"; }
+# lab_restaurar → vuelve el contenedor al snapshot "limpio" y espera a que arranque
+lab_restaurar() {
+    lxc restore "$LAB" limpio >/dev/null 2>&1 || return 1
+    lxc start "$LAB" >/dev/null 2>&1
+    local k
+    for (( k = 0; k < 50; k++ )); do en_lab 'test -e /etc/passwd' >/dev/null 2>&1 && return 0; sleep 0.2; done
+    return 1
+}
+# lab_falta → texto de lo que falta para usar el contenedor (vacío si está todo)
+lab_falta() {
+    command -v lxc >/dev/null 2>&1 || { echo "lxc (LXD)"; return; }
+    lxc info "$LAB" >/dev/null 2>&1 || { echo "el contenedor $LAB"; return; }
+    lxc info "$LAB" 2>/dev/null | grep -qw limpio || echo "el snapshot limpio de $LAB"
+}
