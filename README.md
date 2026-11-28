@@ -111,8 +111,29 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 | 15 | `sed` | ✅ | `sed-edicion` |
 | 16 | `awk` | ✅ | `awk-campos` |
 | 17 | Binarios y codificación | ✅ | `binarios` |
+| **Acto III** | **Identidad y permisos** (sin root) | | |
+| 18 | Permisos: rwx, octal y simbólico | ✅ | `permisos` |
+| 19 | umask y grupos (`sg`) | ✅ | `umask-grupos` |
+| 20 | Bits especiales: setuid, setgid y sticky | ✅ | `bits-especiales` |
+| 21 | ACL: `getfacl` y `setfacl` (pide el paquete `acl`) | ✅ | `acl` |
+| 22 | Cuentas: passwd, shadow, group, `useradd`/`usermod` (simulados) | ✅ | `usuarios-grupos` |
+| **Acto IV** | **El sistema** (sin root) | | |
+| 23 | Procesos y señales: `ps`, `pgrep`, `kill`, trabajos, `nice` | ✅ | `procesos` |
+| 24 | systemd: servicios, timers y el journal (`systemctl --user`) | ✅ | `systemd` |
+| 25 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | ✅ | `paquetes` |
+| 26 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | ✅ | `red` |
+| 27 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | ✅ | `discos` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 17 lecciones (183 pasos guiados) y 17 desafíos procedurales. Las dos primeras (el Acto 0) son sobre cómo buscar en la documentación del sistema: es lo único que vas a tener en el examen.
+Cada desafío se desbloquea cuando aprobás su lección: 27 lecciones (300 pasos guiados) y 27 desafíos procedurales. Las dos primeras (el Acto 0) son sobre cómo buscar en la documentación del sistema: es lo único que vas a tener en el examen.
+
+Los actos III y IV se practican **sin root**: lo que en un servidor pide `sudo` (crear cuentas, instalar paquetes, configurar la red, montar) se escribe en un script y el motor lo revisa **simulado**, con esos comandos reemplazados por grabadoras: nada se ejecuta de verdad. systemd se practica con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La práctica con root de verdad va a ser un acto aparte.
+
+## Modos extra de los Desafíos (no cambian tu repaso)
+
+| Le decís a Claude | Pasa |
+| :-- | :-- |
+| `/cazar` | una bandera que nunca usaste, de un comando que ya conocés: 3 minutos para leerla en `man` y usarla |
+| `/inverso` | ves unos archivos y una salida; escribís en `respuesta.sh` un comando que la produzca (vale cualquiera) |
 
 ## Para desarrolladores
 
@@ -120,5 +141,6 @@ Cada desafío se desbloquea cuando aprobás su lección: 17 lecciones (183 pasos
 - `bash pruebas/e2e-aula.sh`: estudia una lección completa con el motor real y prueba el candado.
 - `bash pruebas/autojuego.sh [átomo] [semillas]`: juega cada átomo en los 6 niveles (la sala nueva falla, la referencia pasa, el error típico se detecta).
 - `bash pruebas/e2e.sh`: juega una kata completa.
+- `bash pruebas/modos.sh`: los modos cazar e inverso (cada reto se resuelve con su referencia y una respuesta mala falla).
 
 Los contratos de las lecciones y de los átomos están en [CLAUDE.md](CLAUDE.md).

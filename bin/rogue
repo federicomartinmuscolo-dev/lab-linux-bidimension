@@ -448,9 +448,16 @@ cmd_historial() {
 # banderas [comando] → qué opciones del catálogo ya usaste en la práctica
 cmd_banderas() {
     estado_init
-    local filtro=${1:-}
     [ -s "$LOG" ] || echo "${D}(todavía no hay historial: el mapa sale vacío)${N}"
-    awk -F'\t' -v filtro="$filtro" -v V="$V" -v D="$D" -v N="$N" -v B="$B" '
+    _cobertura "${1:-}" mapa 0
+}
+
+# _cobertura FILTRO MODO DESDE → MODO=mapa: el mapa con barras; MODO=tsv: una línea por bandera
+# del catálogo (comando, bandera, 1/0 usada, tiene-regex 1/0, descripción). DESDE: epoch mínimo
+# de las líneas del historial que cuentan.
+_cobertura() {
+    local filtro=$1 modo=$2 desde=${3:-0}
+    awk -F'\t' -v filtro="$filtro" -v modo="$modo" -v desde="$desde" -v V="$V" -v D="$D" -v N="$N" -v B="$B" '
     FNR == NR {                       # catálogo: comando, bandera, regex, descripción
         if ($0 ~ /^#/ || NF < 4) next
         k = $1 SUBSEP $2
@@ -459,6 +466,7 @@ cmd_banderas() {
         next
     }
     {                                 # historial: epoch, rc, cwd, comando
+        if ($1 + 0 < desde + 0) next
         linea = $4
         # las entradas con regex cuentan solo si la línea usa ese comando (salvo "bash": operadores del shell)
         for (k in rx) {
@@ -477,6 +485,8 @@ cmd_banderas() {
                 tok = t[j]; gsub(/^["\047]|["\047]$/, "", tok)
                 if (tok ~ /^--/) { sub(/=.*/, "", tok); if ((c SUBSEP tok) in desc) usado[c, tok] = 1; continue }
                 if (tok !~ /^-/) {
+                    # subcomandos y palabras del catálogo (apt update, systemctl status, ps aux)
+                    if ((c SUBSEP tok) in desc) { usado[c, tok] = 1; continue }
                     if (c == "tar" && j == i + 1 && tok ~ /^[a-zA-Z]+$/) tok = "-" tok; else continue
                 }
                 if ((c SUBSEP tok) in desc) { usado[c, tok] = 1; continue }
@@ -490,6 +500,16 @@ cmd_banderas() {
         }
     }
     END {
+        if (modo == "tsv") {
+            for (c in cmds) {
+                if (filtro != "" && c != filtro) continue
+                for (k = 1; k <= n[c]; k++) {
+                    b = orden[c, k]
+                    printf "%s\t%s\t%d\t%d\t%s\n", c, b, ((c SUBSEP b) in usado), ((c SUBSEP b) in rx), desc[c, b]
+                }
+            }
+            exit
+        }
         for (c in cmds) {
             if (filtro != "" && c != filtro) continue
             tot = n[c]; u = 0
@@ -535,6 +555,174 @@ cmd_dm() {
     en_atomo "$id" "$nivel" "$semilla" preguntas
 }
 
+# ── modos extra: cazar e inverso (no tocan el repaso espaciado) ─────────────
+INVERSO=${ROGUE_INVERSO:-$HOME/rogue/inverso}
+CAZA_SEG=${ROGUE_CAZA_SEG:-180}
+_kata_en_curso() { [ "$(jqr '.kata != null and (.kata.fin | not)')" = true ]; }
+_soltar_activo() { _kata_en_curso || [ -n "$(jqr '.caza.cmd // empty')" ] || rm -f "$ACTIVO"; }
+
+# cazar [check|rendirse] → una bandera que nunca usaste: leela en man y usala, en 3 minutos
+cmd_cazar() {
+    estado_init
+    case ${1:-} in
+        "") _cazar_nueva ;;
+        check|listo) _cazar_check ;;
+        rendirse|ver) _cazar_rendirse ;;
+        *) die "uso: rogue cazar [check|rendirse]" ;;
+    esac
+}
+_cazar_mostrar() {
+    local c b t
+    c=$(jqr '.caza.cmd'); b=$(jqr '.caza.bandera'); t=$(jqr '.caza.inicio')
+    echo "${B}🎯 Presa: ${C}$c $b${N}  ${D}(en tu historial no aparece nunca)${N}"
+    echo "Tenés $(mmss "$CAZA_SEG") para:"
+    echo "  1. leer qué hace:   man $c   →   /$b"
+    echo "  2. usarla en un comando de verdad, en cualquier carpeta (con esta terminal o con otra)"
+    echo "${D}Lleva $(mmss $(( $(ahora) - t ))). Cuando la hayas usado: rogue cazar check · si no la encontrás: rogue cazar rendirse${N}"
+}
+_cazar_nueva() {
+    if [ -n "$(jqr '.caza.cmd // empty')" ]; then echo "${D}Ya tenés una presa en curso:${N}"; _cazar_mostrar; return; fi
+    local tsv conocidos linea
+    tsv=$(_cobertura "" tsv 0)
+    # se caza en territorio conocido: comandos de los que ya usaste alguna bandera
+    conocidos=$(awk -F'\t' '$3 == 1 {print $1}' <<< "$tsv" | sort -u)
+    local -a cands
+    mapfile -t cands < <(awk -F'\t' 'NR == FNR {k[$1] = 1; next} $3 == 0 && $4 == 0 && ($1 in k)' <(printf '%s\n' "$conocidos") - <<< "$tsv")
+    [ ${#cands[@]} -gt 0 ] || mapfile -t cands < <(awk -F'\t' '$3 == 0 && $4 == 0' <<< "$tsv")
+    [ ${#cands[@]} -gt 0 ] || { echo "No queda ninguna bandera del catálogo sin usar. ¡Cazaste todo!"; return 0; }
+    linea=${cands[$(( ${SRANDOM:-$RANDOM} % ${#cands[@]} ))]}
+    local c b d; IFS=$'\t' read -r c b _ _ d <<< "$linea"
+    jqw --arg c "$c" --arg b "$b" --arg d "$d" --argjson t "$(ahora)" '.caza = {cmd:$c, bandera:$b, desc:$d, inicio:$t}'
+    : > "$ACTIVO"
+    _cazar_mostrar
+}
+_cazar_cerrar() {   # cazada(true/false) segundos
+    jqw --arg f "$(hoy)" --argjson ok "$1" --argjson s "$2" --argjson lim "$CAZA_SEG" \
+        '.cazas = ((.cazas // []) + [{fecha:$f, cmd:.caza.cmd, bandera:.caza.bandera, cazada:$ok, segundos:$s, a_tiempo:($ok and $s <= $lim)}]) | .caza = null'
+    _soltar_activo
+}
+_cazar_check() {
+    [ -n "$(jqr '.caza.cmd // empty')" ] || die "no hay ninguna presa: empezá con rogue cazar"
+    local c b d t s usada
+    c=$(jqr '.caza.cmd'); b=$(jqr '.caza.bandera'); d=$(jqr '.caza.desc'); t=$(jqr '.caza.inicio')
+    s=$(( $(ahora) - t ))
+    usada=$(_cobertura "$c" tsv "$t" | awk -F'\t' -v b="$b" '$2 == b {print $3}')
+    if [ "${usada:-0}" != 1 ]; then
+        echo "${A}Todavía no veo $c $b en tu historial${N} (desde las $(printf '%(%H:%M)T' "$t"), lleva $(mmss "$s"))."
+        echo "${D}¿La usaste en una terminal con el hook de install.sh? Probá de nuevo: rogue cazar check${N}"
+        return 1
+    fi
+    if (( s <= CAZA_SEG )); then echo "${V}${B}🎯 ¡Cazada!${N} ${V}en $(mmss "$s")${N}"
+    else echo "${A}🎯 Cazada, pero tarde:${N} $(mmss "$s") (el tiempo era $(mmss "$CAZA_SEG"))"; fi
+    echo "Lo que tipeaste:"
+    awk -F'\t' -v t="$t" -v c="$c" '$1 >= t && $4 ~ ("(^|[|;&( ])" c "( |$)") {print "  $ " $4}' "$LOG" | tail -n 5
+    echo "${D}Según el catálogo: $b → $d${N}"
+    _cazar_cerrar true "$s"
+}
+_cazar_rendirse() {
+    [ -n "$(jqr '.caza.cmd // empty')" ] || die "no hay ninguna presa: empezá con rogue cazar"
+    local c b d t
+    c=$(jqr '.caza.cmd'); b=$(jqr '.caza.bandera'); d=$(jqr '.caza.desc'); t=$(jqr '.caza.inicio')
+    echo "${B}$c $b${N}: $d"
+    [[ $b == -* ]] && { echo; echo "${D}Del manual:${N}"; man_opcion "$c" "$b" 8; }
+    echo "${D}Usala igual una vez: escribirla con las manos cuenta.${N}"
+    _cazar_cerrar false $(( $(ahora) - t ))
+}
+
+# inverso [check|rendirse|otro] → ves una salida y escribís un comando que la produzca
+cmd_inverso() {
+    estado_init
+    case ${1:-} in
+        "") _inverso_nuevo ;;
+        check|listo) _inverso_check ;;
+        rendirse|ver) _inverso_rendirse ;;
+        otro|saltar) [ -n "$(jqr '.inverso.id // empty')" ] && _inverso_cerrar false; _inverso_nuevo ;;
+        *) die "uso: rogue inverso [check|rendirse|otro]" ;;
+    esac
+}
+_inverso_esperado() { printf '%s' "$ROGUE_HOME/inverso.esperado"; }
+_inverso_mostrar() {
+    local tema; tema=$(jqr '.inverso.tema')
+    echo "${B}🔁 Reto inverso${N} ${D}· $tema${N}"
+    echo "En ${C}${INVERSO/#$HOME/\~}${N} hay:"
+    ( cd "$INVERSO" && find . -mindepth 1 -not -name respuesta.sh | sed 's|^\./||' | sort | sed 's/^/   /' )
+    echo
+    echo "Escribí en ${C}respuesta.sh${N} (en esa carpeta) un comando —o una tubería— que, corrido ahí,"
+    echo "imprima EXACTAMENTE esto:"
+    echo
+    sed 's/^/   │ /' "$(_inverso_esperado)"
+    echo
+    echo "${D}Cuando esté: rogue inverso check · una solución: rogue inverso rendirse · otro: rogue inverso otro${N}"
+}
+_inverso_nuevo() {
+    if [ -n "$(jqr '.inverso.id // empty')" ]; then echo "${D}Ya tenés un reto en curso:${N}"; _inverso_mostrar; return; fi
+    # shellcheck source=../desafios/inverso.sh
+    source "$ROGUE_ROOT/desafios/inverso.sh"
+    local -a ok=(); local id a
+    for id in "${INV_LISTA[@]}"; do
+        a=${INV_ATOMO[$id]}
+        { desbloqueado "$a" || [ -n "$(jqr --arg a "$a" '.atomos[$a].proximo // empty')" ]; } && ok+=("$id")
+    done
+    if [ ${#ok[@]} -eq 0 ]; then
+        echo "Todavía no hay retos inversos para vos: aparecen con las lecciones de find, grep, sort, cut, sed,"
+        echo "awk y diff (aula mapa)."
+        return 0
+    fi
+    local semilla=$(( ${SRANDOM:-$RANDOM$$} % 1000000000 ))
+    id=${ok[$(( semilla % ${#ok[@]} ))]}
+    [ -n "${ROGUE_INVERSO_ID:-}" ] && id=$ROGUE_INVERSO_ID   # solo para pruebas
+    case "$INVERSO" in "$HOME"/?*|/tmp/?*) ;; *) die "por seguridad, la carpeta del inverso tiene que estar en \$HOME o /tmp" ;; esac
+    mkdir -p "$INVERSO"; chmod -R u+rwX "$INVERSO" 2>/dev/null
+    find "$INVERSO" -mindepth 1 -delete 2>/dev/null || die "no pude vaciar $INVERSO"
+    local datos ref tema tmp
+    datos=$( cd "$INVERSO" && source "$ROGUE_ROOT/desafios/inverso.sh" && RANDOM=$semilla && "inv_$id" >/dev/null 2>&1 && printf '%s\x1f%s' "$INV_REF" "$INV_TEMA" )
+    IFS=$'\x1f' read -r -d '' ref tema <<< "$datos"; tema=${tema%$'\n'}
+    [ -n "$ref" ] || die "no pude armar el reto $id"
+    tmp=$(mktemp -d); cp -a "$INVERSO/." "$tmp/"
+    ( cd "$tmp" && timeout 10 bash -c "$ref" ) > "$(_inverso_esperado)" 2>/dev/null
+    rm -rf "$tmp"
+    jqw --arg id "$id" --arg r "$ref" --arg tm "$tema" --argjson s "$semilla" --argjson t "$(ahora)" \
+        '.inverso = {id:$id, semilla:$s, inicio:$t, ref:$r, tema:$tm}'
+    _inverso_mostrar
+}
+_inverso_cerrar() {   # resuelto(true/false)
+    jqw --arg f "$(hoy)" --argjson ok "$1" --argjson ahora "$(ahora)" \
+        '.inversos = ((.inversos // []) + [{fecha:$f, id:.inverso.id, resuelto:$ok, segundos:($ahora - .inverso.inicio)}]) | .inverso = null'
+}
+_inverso_check() {
+    [ -n "$(jqr '.inverso.id // empty')" ] || die "no hay ningún reto: empezá con rogue inverso"
+    [ -s "$INVERSO/respuesta.sh" ] || die "falta $INVERSO/respuesta.sh (con tu comando adentro)"
+    local tmp got esp
+    tmp=$(mktemp -d); cp -a "$INVERSO/." "$tmp/"
+    got=$( cd "$tmp" && timeout 10 bash respuesta.sh 2>/dev/null; printf x ); got=${got%x}
+    rm -rf "$tmp"
+    esp=$(cat "$(_inverso_esperado)"; printf x); esp=${esp%x}
+    if [ "$got" = "$esp" ]; then
+        echo "${V}${B}✔ Exacto.${N} Tu comando:"
+        sed 's/^/   $ /' "$INVERSO/respuesta.sh"
+        echo "${D}La de referencia: $(jqr '.inverso.ref')${N}"
+        _inverso_cerrar true
+        return 0
+    fi
+    local ne nf n1
+    ne=$(printf '%s' "$esp" | grep -c ''); nf=$(printf '%s' "$got" | grep -c '')
+    echo "${A}✘ Todavía no.${N} Esperado: $ne líneas · tu comando: $nf líneas."
+    n1=$(diff <(printf '%s' "$esp") <(printf '%s' "$got") | grep -m1 -oE '^[0-9]+')
+    if [ -n "$n1" ]; then
+        echo "  primera diferencia, en la línea $n1:"
+        echo "    esperado:   $(printf '%s\n' "$esp" | sed -n "${n1}p")"
+        echo "    el tuyo:    $(printf '%s\n' "$got" | sed -n "${n1}p")"
+    fi
+    return 1
+}
+_inverso_rendirse() {
+    [ -n "$(jqr '.inverso.id // empty')" ] || die "no hay ningún reto: empezá con rogue inverso"
+    echo "Una forma de hacerlo:"
+    echo "   $ $(jqr '.inverso.ref')"
+    echo "${D}Corréla igual en ${INVERSO/#$HOME/\~} y mirá la salida: tipearla cuenta. Otro reto: rogue inverso${N}"
+    _inverso_cerrar false
+}
+
 cmd_ayuda() {
     cat <<EOF
 ${B}rogue${N} — mazmorra procedural para automatizar Linux
@@ -549,6 +737,10 @@ ${B}rogue${N} — mazmorra procedural para automatizar Linux
   rogue estado          nivel y próximo repaso de cada átomo
   rogue banderas [cmd]  qué opciones de cada comando usaste de verdad
   rogue historial [--sala|--kata|--todo]  los comandos que tipeaste
+
+Modos extra (no cambian tu repaso):
+  rogue cazar [check|rendirse]       una bandera que nunca usaste: leela en man y usala (3 minutos)
+  rogue inverso [check|rendirse|otro]  ves una salida y escribís el comando que la produce
 
 La sala está en ${SALA/#$HOME/\~}. Tu progreso: $ESTADO
 EOF
@@ -567,6 +759,8 @@ main() {
         estado) cmd_estado ;;
         banderas) cmd_banderas "$@" ;;
         historial) cmd_historial "$@" ;;
+        cazar) cmd_cazar "$@" ;;
+        inverso) cmd_inverso "$@" ;;
         dm) cmd_dm ;;
         ayuda|help|-h|--help) cmd_ayuda ;;
         *) die "comando desconocido: $cmd (probá: rogue ayuda)" ;;

@@ -26,16 +26,17 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 | Ruta | Qué es |
 | :-- | :-- |
 | `bin/aula` | motor del Aula: mapa, empezar, teoria, demo, paso, check, responder, pista, ver, reset, cerrar, salir, bitacora, pausa, historial, tutor |
-| `bin/rogue` | motor de los Desafíos: kata, sala, check, pista, rendirse, siguiente, estado, banderas, historial, dm |
-| `motor/lib.sh` | azar determinístico y helpers de verificación (`pass`, `fail`, `check_eq`, `check_contenido`, `check_conjunto`, `check_numero`, `check_existe`, `check_falta`) |
+| `bin/rogue` | motor de los Desafíos: kata, sala, check, pista, rendirse, siguiente, estado, banderas, historial, dm, y los modos extra cazar e inverso |
+| `motor/lib.sh` | azar determinístico y helpers de verificación (`pass`, `fail`, `check_eq`, `check_contenido`, `check_conjunto`, `check_numero`, `check_existe`, `check_falta`); comandos de root simulados (`simular`, `leer_opciones`, `conjunto_lista`); procesos de práctica (`programa_practica`, `vivos_aqui`, `esperar_listos`, `limpiar_practica`) |
+| `desafios/inverso.sh` | los retos del modo inverso (`inv_<id>`: arma archivos y define `INV_REF`, el comando de referencia) |
 | `motor/hook.bash` | registra comandos en `~/.rogue/historial.log`, solo con una kata (`~/.rogue/activo`) o una lección (`~/.rogue/aula-activa`) en curso |
 | `aula/lecciones/<id>.sh` · `aula/orden.txt` | lecciones y su orden |
 | `desafios/atomos/<id>.sh` · `desafios/atomos/orden.txt` | átomos y su orden de aparición |
 | `banderas/catalogo.tsv` | banderas por comando para el mapa de cobertura (cuenta lo tipeado en las dos dimensiones) |
 | `progreso/estado.json` · `progreso/aula.json` | progreso de los Desafíos y del Aula (se versionan). Cada sala guarda su hora de inicio y cada lección cerrada, en qué pasos hubo pista o solución: de ahí salen las preguntas de `aula bitacora` |
 | `lab/rogue.sh` · `lab/aula.sh` · `lab/destino.conf` | puente Windows → la VM por SSH (o WSL) |
-| `pruebas/aula.sh` · `pruebas/e2e-aula.sh` · `pruebas/autojuego.sh` · `pruebas/e2e.sh` | control de calidad |
-| `.claude/skills/aula/` · `.claude/skills/kata/` | el Tutor y el Custodio |
+| `pruebas/aula.sh` · `pruebas/e2e-aula.sh` · `pruebas/autojuego.sh` · `pruebas/e2e.sh` · `pruebas/modos.sh` | control de calidad |
+| `.claude/skills/aula/` · `.claude/skills/kata/` · `cazar/` · `inverso/` | el Tutor y el Custodio (kata y los modos extra) |
 | `docs/hoja-de-ruta.md` | la guía de uso diario |
 
 ## Cómo se ejecuta
@@ -46,7 +47,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 
 ## Contrato de una lección (`aula/lecciones/<id>.sh`)
 
-Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desbloquea), `LECCION_MINUTOS`, `LECCION_COMANDOS` y `LECCION_VERSION=2` en las lecciones del estándar completo.
+Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desbloquea), `LECCION_MINUTOS`, `LECCION_COMANDOS` y `LECCION_VERSION=2` en las lecciones del estándar completo. Si la lección necesita programas que pueden no estar instalados: `LECCION_REQUIERE="setfacl getfacl"` y `LECCION_INSTALAR="sudo apt install acl"` (`aula empezar` se niega con la indicación, `aula mapa` lo marca y las pruebas la omiten en esa máquina).
 
 **Versión 2 (el estándar desde 2026-11-26; el piloto es `tee-entrada`).** Las lecciones v1 son un machete: dan la regla pero no construyen el porqué, y el operador falla justo en el mecanismo (quién expande, quién abre el archivo, en qué orden). Una lección v2 agrega:
 
@@ -76,11 +77,12 @@ Los pasos se encadenan sobre el mismo sandbox (6 a 12 por lección) y van de lo 
 
 ## Contrato de un átomo (`desafios/atomos/<id>.sh`)
 
-Metadatos: `ATOMO_ID`, `ATOMO_TITULO`, `ATOMO_ACTO`, `ATOMO_COMANDOS`, `ATOMO_TIEMPO_BASE` (segundos en nivel 0; el motor lo escala por nivel).
+Metadatos: `ATOMO_ID`, `ATOMO_TITULO`, `ATOMO_ACTO`, `ATOMO_COMANDOS`, `ATOMO_TIEMPO_BASE` (segundos en nivel 0; el motor lo escala por nivel), y opcionales `ATOMO_REQUIERE` / `ATOMO_INSTALAR` (como en las lecciones: `armar_cola` saltea el átomo si falta algo y `rogue estado` lo marca).
 
 | Función | Regla |
 | :-- | :-- |
-| `plan` | Usa `NIVEL` y el `RANDOM` sembrado. Define TODO el escenario y las respuestas en variables. Es el **único** lugar donde se usa `rnd`/`elegir`/`barajar`/`tomar`, nunca dentro de `$(…)`. No toca el disco. Define `VARIANTE` (resumen para el DM) y `MUTANTE_APLICA` (0/1). |
+| `plan` | Usa `NIVEL` y el `RANDOM` sembrado. Define TODO el escenario y las respuestas en variables. Es el **único** lugar donde se usa `rnd`/`elegir`/`barajar`/`tomar`, nunca dentro de `$(…)`. No escribe en el disco (leer, sí: `id`, `[ -e ]`). Define `VARIANTE` (resumen para el DM) y `MUTANTE_APLICA` (0/1). |
+| `limpiar` | (opcional) Saca lo que la sala deja FUERA de ella: unidades `rogue-*` de systemd, servidores, procesos. El motor lo llama sin `plan` (al pasar de sala, terminar o abandonar la kata) y autojuego al final de cada átomo: no puede depender de variables de `plan`. |
 | `generar` | Crea el escenario en el directorio actual (la sala, ya vacía). |
 | `consigna` | El enunciado: qué y nunca cómo. Sin nombres de comandos. |
 | `verificar` | Revisa el **estado final**, no el comando. Usa `inciso`, `pass`, `fail`, `check_eq` y `check_contenido`. Cualquier solución correcta tiene que pasar. Mensajes con esperado/encontrado que no regalen la solución (conteos antes que nombres; `detalle` solo se ve con `ROGUE_DETALLE=1`). |
@@ -93,14 +95,17 @@ Metadatos: `ATOMO_ID`, `ATOMO_TITULO`, `ATOMO_ACTO`, `ATOMO_COMANDOS`, `ATOMO_TI
 | `despues` | Conceptos, banderas para explorar y trampas: el material del "después" del DM. |
 | `preguntas` | 3 o 4 preguntas de "por qué". |
 
-La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (bordes, ocultos, espacios, señuelos) se suman desde el nivel 1–3. Un átomo nuevo se agrega a `desafios/atomos/orden.txt` (y su lección a `aula/orden.txt`) y, si usa comandos nuevos, sus banderas van a `banderas/catalogo.tsv`.
+La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (bordes, ocultos, espacios, señuelos) se suman desde el nivel 1–3. Un átomo nuevo se agrega a `desafios/atomos/orden.txt` (y su lección a `aula/orden.txt`) y, si usa comandos nuevos, sus banderas van a `banderas/catalogo.tsv` (también subcomandos sin guion: `apt update`, `systemctl status`, `ps aux`).
+
+**Sin root (actos III y IV).** Lo que pide `sudo` se escribe en un script y se revisa con `simular SCRIPT CMD…`: corre el script con esos comandos (y `sudo`) reemplazados por grabadoras y sin `PATH`, y devuelve una línea por llamada (`cmd<TAB>arg1<TAB>…`); `leer_opciones` entiende `-abc`, `-sVALOR`, `--larga VALOR` y `--larga=VALOR`. systemd se practica con `systemctl --user` (unidades `aula-*` y `rogue-*`). Los procesos de una sala se crean con `programa_practica NOMBRE MINUTOS [CUERPO]`: cada uno lleva un guardia que lo termina con KILL si pasa el tiempo o cambia la sala, aunque esté detenido. Todo lo que se lance en segundo plano desde `generar` o una demo tiene que soltar la terminal y los pipes (`( … ) </dev/null >/dev/null 2>&1 &`, con `exec` adentro): si no, el que lo llamó con `$( )` espera para siempre.
 
 ## Próximos pasos
 
-1. ✅ Acto 0 (la documentación: buscar-ayuda y mas-ayuda) y Acto I–II completos en las dos dimensiones: 17 lecciones del Aula (183 pasos) y 17 átomos de Desafíos.
-1b. ✅ Las 15 lecciones en la versión 2 (2026-11-26). Toda lección nueva (Acto III en adelante) se escribe directamente en v2.
-2. Modos extra de Desafíos: `/partida` (8 salas, 3 vidas, jefe que combina átomos), `/cazar` (bandera nunca vista, 3 minutos con `man`), `/inverso` (salida → comando).
-3. Acto III en adelante (usuarios, permisos, ACL, sudoers, procesos, systemd, discos/LVM, red): lección + átomo con root en la VM feeder, con un snapshot de VMware antes de cada sesión.
+1. ✅ Acto 0 (la documentación: buscar-ayuda y mas-ayuda) y Acto I–II completos en las dos dimensiones.
+1b. ✅ Las 15 lecciones en la versión 2 (2026-11-26). Toda lección nueva se escribe directamente en v2.
+1c. ✅ Acto III (permisos, umask-grupos, bits-especiales, acl, usuarios-grupos) y Acto IV (procesos, systemd, paquetes, red, discos), sin root (2026-11-27). En total: 27 lecciones (300 pasos) y 27 átomos.
+2. ✅ Modos `/cazar` (bandera nunca vista, 3 minutos con `man`) e `/inverso` (salida → comando). Falta `/partida` (8 salas, 3 vidas, jefe que combina átomos).
+3. Acto V, con root de verdad en la VM feeder (useradd/usermod reales, sudoers, mount y fstab, LVM, systemd del sistema, firewall, SELinux/AppArmor): pide decidir con el operador cómo se da root (sudo con snapshot de VMware antes de cada sesión, o un contenedor LXD como caja de arena).
 
 ## Convenciones
 

@@ -106,12 +106,24 @@ Un tema está **automatizado** cuando su desafío llega a 3 o más sin pistas: l
 | **0 · Acto 0: la documentación** | ya | lecciones 1–2: --help, man, apropos, type, help, info | sus dos desafíos en nivel ≥ 3: encontrás cualquier opción en un minuto |
 | **1 · Acto I: archivos y flujos** | semanas 1–3 | lecciones 3–11 y sus desafíos | las 9 lecciones aprobadas y sus desafíos en nivel ≥ 3 |
 | **2 · Acto II: texto y datos** | semanas 3–6 | lecciones 12–17: grep, sort/uniq, cut/tr, sed, awk, binarios | todo en nivel ≥ 3 |
-| **3 · Identidad y permisos** (próxima versión) | semanas 6–9 | usuarios, grupos, chmod/umask, ACL, sudoers | lecciones y desafíos con root en la VM |
-| **4 · Sistema** (próxima versión) | semanas 9–14 | procesos, systemd, paquetes, discos y LVM, red | ídem, más TechNova v2 |
-| **5 · Simulacros LFCS** | semanas 14–16 | 2 simulacros por semana | aprobar 3 seguidos con ≥ 75 % |
-| **6 · Hacia ciberseguridad** | después | hardening, logs y forense, OverTheWire Bandit | — |
+| **3 · Acto III: identidad y permisos** | semanas 6–9 | lecciones 18–22: permisos, umask y grupos, bits especiales, ACL, cuentas | sus desafíos en nivel ≥ 3 |
+| **4 · Acto IV: el sistema** | semanas 9–13 | lecciones 23–27: procesos, systemd, paquetes, red, discos | ídem |
+| **5 · Acto V: con root** (próxima versión) | semanas 13–15 | cuentas y sudoers de verdad, mount y fstab, LVM, systemd del sistema, firewall | lecciones y desafíos con root en la VM (snapshot antes de cada sesión) |
+| **6 · Simulacros LFCS** | semanas 15–17 | 2 simulacros por semana | aprobar 3 seguidos con ≥ 75 % |
+| **7 · Hacia ciberseguridad** | después | hardening, logs y forense, OverTheWire Bandit | — |
 
-Las etapas 0, 1 y 2 están completas: 17 lecciones y 17 desafíos. Las etapas 3 y 4 piden root y se construyen cuando termines la 2 (con un snapshot de la VM antes de cada sesión).
+Las etapas 0 a 4 están completas: 27 lecciones y 27 desafíos, todo sin root. Lo que en un servidor pide `sudo` (useradd, apt install, ip addr add, mount) lo escribís en un script y el motor lo revisa simulado; systemd lo practicás con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La etapa 5 hace lo mismo con root de verdad.
+
+**Antes del Acto III**, en la VM: `sudo apt install acl` (la lección de ACL lo pide). En WSL, si querés usar `sg` en la lección de grupos: `sudo apt install util-linux-extra`.
+
+## Modos extra (cuando te sobra un rato)
+
+| Le decís a Claude | Qué es | Para qué |
+| :-- | :-- | :-- |
+| `/cazar` | una bandera que nunca usaste, de un comando que ya conocés: 3 minutos para leerla en `man` y usarla | leer man rápido, que es lo que vas a tener en el examen |
+| `/inverso` | ves unos archivos y una salida; escribís en `~/rogue/inverso/respuesta.sh` un comando que la produzca | recordar el comando a partir de lo que tiene que salir |
+
+No cambian tu repaso: son práctica libre. Buen momento: después de la bitácora, o un día liviano.
 
 ## Si algo falla
 
