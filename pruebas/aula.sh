@@ -79,7 +79,14 @@ while read -r id; do
         preparar_dir "$DEMO" "$id"
         out=$( (source "$LECCIONES/$id.sh"; cd "$DEMO" || exit 99
                if [ "${DEMO_UNO[d]:-0}" = 1 ]; then bash -c "${DEMO_CMD[d]}" 2>&1
-               else while IFS= read -r l; do [ -n "$l" ] && bash -c "$l" 2>&1; done <<< "${DEMO_CMD[d]}"; fi) )
+               else while IFS= read -r l; do
+                        [ -n "$l" ] || continue
+                        o=$(bash -c "$l" 2>&1); r=$?; [ -n "$o" ] && printf '%s\n' "$o"
+                        # una línea que falla sin mostrar nada engaña: el operador la copia y no ve nada
+                        # (salvo que termine escribiendo a un archivo: ahí el silencio es esperable)
+                        [ "$r" -ne 0 ] && [ -z "$o" ] && ! [[ $l =~ \>[[:space:]]*[^\&[:space:]/][^[:space:]]*[[:space:]]*$ ]] && printf '@@MUDA@@ %s\n' "$l"
+                    done <<< "${DEMO_CMD[d]}"; fi) )
+        grep -q '^@@MUDA@@' <<< "$out" && reportar "demo $d: una línea falla sin mostrar nada: $(grep -m1 '^@@MUDA@@' <<< "$out" | cut -c10-)"
         # DEMO_ERROR_OK[d]=1: la demo muestra un error de sintaxis a propósito (sudoers roto, por ejemplo)
         errok=$( (source "$LECCIONES/$id.sh"; printf '%s' "${DEMO_ERROR_OK[d]:-0}") )
         grep -qiE "command not found|orden no encontrada$( [ "$errok" = 1 ] || echo '|syntax error')" <<< "$out" && reportar "demo $d: $(grep -m1 -iE 'not found|syntax' <<< "$out")"

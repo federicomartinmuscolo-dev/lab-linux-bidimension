@@ -53,7 +53,7 @@ Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desblo
 
 | Pieza v2 | Regla |
 | :-- | :-- |
-| `TEORIA_TIT[k]` + `teoria_k` | La teoría **por partes** (3 a 6, de unas 20–45 líneas, ≤ 86 columnas), que se leen con `aula teoria`. El orden típico: **1)** el modelo mental, con una analogía y un dibujo ASCII · **2–4)** cada tema: el mecanismo (quién hace qué y en qué orden), las opciones con su **salida real** y el error típico explicado · **última)** errores típicos con su porqué, machete y "Dónde leerlo" en `man`. Reemplaza a `teoria`. Cada parte remite a sus demos. |
+| `TEORIA_TIT[k]` + `teoria_k` | La teoría **por partes** (3 a 6, de unas 20–45 líneas, ≤ 86 columnas), que se leen con `aula teoria`. El orden típico: **1)** el modelo mental, con una analogía y un dibujo ASCII · **2–4)** cada tema: el mecanismo (quién hace qué y en qué orden), las opciones con su **salida real** y el error típico explicado · **última)** errores típicos con su porqué, machete y "Dónde leerlo" en `man`. **Todo comando y toda bandera que pidan los pasos se explica en la teoría** (qué hace, sus banderas, y la confusión típica: `-T` contra `-t`), aunque se haya visto en otra lección: el operador no debería tener que adivinar con `--help` en la sala. Reemplaza a `teoria`. Cada parte remite a sus demos. |
 | demos "por dentro" | Al menos uno que deje **ver** el mecanismo, no solo el resultado (`/proc/self/fd`, el prefijo de un mensaje de error, un archivo que se crea aunque el comando falle). Probados en la VM: Ubuntu 26.04 usa uutils y algunos mensajes cambian. |
 | `PASO_AYUDA2[n]` | La pista nivel 2, **por dentro**: el mecanismo del paso, hasta la forma del comando con un hueco. `aula pista` da el nivel 1 la primera vez y el 2 después. |
 | `PASO_OK[n]` | 3 a 6 líneas: **qué pasó**, **por qué**, y **qué habría pasado** con el error típico. |
@@ -65,7 +65,7 @@ Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desblo
 | :-- | :-- |
 | `teoria` | (v1) El concepto, las 5 o 6 opciones clave con un ejemplo cada una, las trampas, y "Dónde leerlo" con la búsqueda exacta en `man`. Unas 30–40 líneas. |
 | `preparar` | Crea el escenario FIJO en el directorio actual (sandbox o copia del demo). Determinístico, sin azar: lo variado está en los Desafíos. |
-| `DEMO_TIT[n]` `DEMO_CMD[n]` `DEMO_TXT[n]` | Demos que el motor corre de verdad en `~/aula/demo` (una línea = un comando; `DEMO_UNO[n]=1` corre el bloque entero, para here-docs). Muestran la trampa, no solo el camino feliz. Mínimo 2. |
+| `DEMO_TIT[n]` `DEMO_CMD[n]` `DEMO_TXT[n]` | Demos que el motor corre de verdad en `~/aula/demo` (una línea = un comando; `DEMO_UNO[n]=1` corre el bloque entero, para here-docs). Muestran la trampa, no solo el camino feliz. Mínimo 2. `pruebas/aula.sh` marca la línea que falla sin mostrar nada (salvo que escriba a un archivo): el operador la copiaría y no vería nada. |
 | `PASO_TXT[n]` | El enunciado. Puede nombrar el comando si es lo que se está enseñando; la sintaxis exacta la descubre el operador. |
 | `PASO_TIPO[n]` | `estado` (por defecto: función `verificar_n` sobre el sandbox, puede usar `usado REGEX` para exigir un comando), `uso` (`PASO_USO[n]`: una regex ERE que tiene que aparecer en un comando tipeado sin error; `PASO_RC_LIBRE[n]=1` acepta errores) o `respuesta` (`PASO_RESP[n]`: alternativas con `\|`, o `@comando` para calcularla en el sandbox). |
 | `PASO_AYUDA[n]` | La explicación de `aula pista`: el concepto y la pieza que falta, no la línea entera. |

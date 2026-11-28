@@ -43,6 +43,21 @@ sigue arrancando.
 Y una regla práctica que se desprende: si lo instaló un PAQUETE, va en /usr; si lo
 instalaste VOS a mano, en /usr/local o /opt; si lo CONFIGURÁS vos, en /etc.
 
+Con qué vas a mirar en esta lección (nada pide root):
+
+   ls /                     las carpetas de primer nivel
+   ls -ld CARPETA           la carpeta MISMA, no lo de adentro (-d): sus permisos, y si
+                            es un enlace (la l adelante y la flecha →)
+   readlink RUTA            solo a dónde apunta un enlace
+   ls CARPETA               qué archivos hay adentro: ls /etc/ssh
+   ls -d CARPETA/*.ext      las rutas completas de lo que coincide con el comodín
+   grep 'texto' ARCHIVO     las líneas del archivo que tienen ese texto
+   findmnt -T RUTA          qué sistema de archivos tiene esa carpeta (lo ves en la parte 4)
+
+   which y whereis NO sirven acá: buscan COMANDOS (which ls → /usr/bin/ls), no carpetas
+   ni archivos de configuración. Para una carpeta, ls; para un archivo que no sabés dónde
+   está, primero pensá en qué carpeta de la FHS tendría que ir, y después ls ahí.
+
 Demo 1: la raíz de esta máquina, y la página de la norma.
 EOF
 }
@@ -131,8 +146,31 @@ Por eso 'pesan 0' y su contenido cambia solo.
    /run      datos de lo que está corriendo AHORA, desde el último arranque: PIDs de
              servicios, sockets. (/var/run es un enlace a /run.) Se borra al apagar
 
-   findmnt muestra qué es cada uno: tipo proc, sysfs, devtmpfs, tmpfs.
    cat /proc/version no lee un archivo guardado: le pregunta al kernel.
+
+Cómo saber qué es cada carpeta: findmnt (lista los MONTAJES: qué sistema de archivos
+está "enchufado" en cada lugar del árbol)
+
+   findmnt                  todos, en árbol. Columnas: TARGET (dónde está montado),
+                            SOURCE (de dónde sale: un disco, o el kernel), FSTYPE (el
+                            tipo: ext4, tmpfs, proc…) y OPTIONS (rw, ro…)
+   findmnt -T RUTA          ¿en qué montaje vive esta RUTA? Sirve con cualquier carpeta o
+                            archivo, aunque no sea un punto de montaje   (T de Target)
+   findmnt -t TIPO,TIPO     solo los montajes de esos TIPOS, separados por coma y sin
+                            espacios: -t proc,sysfs,tmpfs                 (t de type)
+   -n                       sin la línea de títulos (no headings)
+   -o COL,COL               solo esas columnas: -o TARGET,FSTYPE
+   -l                       en lista, sin las ramitas ├─ del árbol (mejor para grep)
+
+   Se combinan: findmnt -n -o FSTYPE -T /tmp   →  tmpfs
+
+   Ojo 1: -T y -t son opciones DISTINTAS. Mayúscula: le das UNA ruta. Minúscula: le das
+          TIPOS. findmnt -t /proc no encuentra nada (no hay un tipo llamado "/proc").
+   Ojo 2: findmnt mira una ruta por vez. findmnt /proc /sys NO lista dos carpetas: toma la
+          primera como origen y la segunda como destino de UN montaje, no encuentra ninguno
+          y no muestra nada. Para varias: for d in /proc /sys; do findmnt -T $d; done
+
+   El detalle de cada opción: man findmnt → /--target  /--types  /--output
 
 /boot — el kernel (vmlinuz-…), su disco de arranque inicial (initrd.img-…) y el cargador
    (grub). Sin esto no arranca: no se toca a mano.
@@ -181,7 +219,9 @@ Machete:
    /tmp (se borra) · /var/tmp (sobrevive)      /srv   lo que se sirve
    /boot   kernel y arranque         /mnt   montajes a mano      /media   USB
    /proc · /sys · /dev · /run   en memoria (findmnt -T CARPETA te dice el tipo)
-   /bin → usr/bin  (usrmerge: ls -ld /bin)
+   /bin → usr/bin  (usrmerge: ls -ld /bin, readlink /bin)
+
+   findmnt -T RUTA (una ruta) · -t TIPO,TIPO (tipos) · -n sin títulos · -o COLUMNAS · -l lista
 
 Dónde leerlo:
 
@@ -260,13 +300,14 @@ cuándo). /var/lib, una carpeta de datos por servicio. /tmp es tmpfs: vive en la
 y por eso se vacía al apagar."
 
 DEMO_TIT[5]="por dentro: /proc, /sys y /dev no están en el disco"
-DEMO_CMD[5]='findmnt -n -o TARGET,FSTYPE /proc /sys /dev /run
+DEMO_CMD[5]='for d in /proc /sys /dev /run /; do findmnt -n -o TARGET,FSTYPE -T $d; done
+findmnt -l -n -o TARGET,FSTYPE -t sysfs,proc
 cat /proc/version
-ls /sys/class/net
 ls -l /dev/null /dev/zero'
-DEMO_TXT[5]="Los cuatro son sistemas de archivos 'de mentira' (proc, sysfs, devtmpfs, tmpfs) que arma el
-kernel. /proc/version es una pregunta al kernel; /sys/class/net, las interfaces de red;
-/dev/null y /dev/zero son dispositivos (la c adelante: de caracteres), no archivos."
+DEMO_TXT[5]="El bucle le pregunta a findmnt -T por cada carpeta, de a una: /proc, /sys, /dev y /run son
+sistemas de archivos 'de mentira' (proc, sysfs, devtmpfs, tmpfs) que arma el kernel; / es
+ext4, el disco de verdad. findmnt -t hace lo inverso: le das TIPOS y te dice dónde están
+(-l: en lista). /dev/null y /dev/zero son dispositivos (la c adelante), no archivos."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
 PASO_TIPO[1]=uso
@@ -328,10 +369,17 @@ verificar_5() { check_conjunto "historial-apt.txt tiene las líneas Commandline 
 PASO_TXT[6]="casos.txt tiene 8 cosas. Escribí en ubicacion.txt, para cada una, en qué carpeta va, una
 por línea: el número y la carpeta (por ejemplo: 1 /alguna/carpeta)."
 PASO_AYUDA[6]="Para cada una, las dos preguntas: ¿cambia mientras la máquina anda? ¿es configuración,
-datos, un programa, o algo tuyo?"
+datos, un programa, o algo tuyo?
+Para escribir un archivo de varias líneas: nano ubicacion.txt, o cat con un here-document:
+  cat > ubicacion.txt << 'EOF'
+  1 /alguna/carpeta
+  …
+  EOF
+(echo NO sirve con <<: echo no lee la entrada, solo imprime sus argumentos)."
 PASO_AYUDA2[6]="Configuración → /etc. Lo que escribe un programa → /var (log para logs, lib para datos).
 Programas de paquetes → /usr; tuyos → /usr/local; de terceros 'cerrados' → /opt. Lo que se
-sirve → /srv. Temporal que se borra → /tmp. El arranque → /boot."
+sirve → /srv. Temporal que se borra → /tmp. El arranque → /boot.
+Cada línea: el número, UN espacio y la carpeta, sin nada más (cat ubicacion.txt para mirarlo)."
 PASO_SOL[6]="printf '1 /etc/nginx\n2 /var/log/nginx\n3 /usr/local/bin\n4 /var/lib/mysql\n5 /srv\n6 /tmp\n7 /opt\n8 /boot\n' > ubicacion.txt"
 PASO_OK[6]="Esas son las respuestas de la norma (y de cualquier servidor que vayas a tocar).
 Las trampas: el LOG de nginx no va con su configuración en /etc, y tu script no va en
@@ -360,11 +408,13 @@ Mirá también findmnt -T / (ext4: el disco de verdad)."
 
 PASO_TXT[8]="Guardá en virtuales.txt las carpetas de primer nivel de / (sin la barra, una por línea) que
 NO están en el disco: las que arma el kernel en memoria (proc, sysfs, devtmpfs o tmpfs)."
-PASO_AYUDA[8]="findmnt puede filtrar por tipo, y vos te quedás con las de primer nivel."
-PASO_AYUDA2[8]="findmnt -n -o TARGET -t proc,sysfs,devtmpfs,tmpfs lista todos los montajes de esos tipos,
-también los de adentro (/run/user/1000, /dev/shm…). Quedate con los de un solo nivel:
-| grep -E '^/[^/]+\$' | tr -d / > virtuales.txt"
-PASO_SOL[8]="findmnt -n -o TARGET -t proc,sysfs,devtmpfs,tmpfs | grep -E '^/[^/]+\$' | tr -d / | sort -u > virtuales.txt"
+PASO_AYUDA[8]="findmnt filtra por TIPO con -t (minúscula) y los tipos separados por coma; -T (mayúscula)
+es para preguntar por una ruta. Con -l sale en lista, con -n sin títulos y con -o TARGET
+solo la carpeta. Después te quedás con las de primer nivel (una sola /)."
+PASO_AYUDA2[8]="findmnt -l -n -o TARGET -t proc,sysfs,devtmpfs,tmpfs lista todos los montajes de esos
+tipos, también los de adentro (/run/user/1000, /dev/shm…). Quedate con los de un solo
+nivel y sacales la barra: | grep -E '^/[^/]+\$' | tr -d / > virtuales.txt"
+PASO_SOL[8]="findmnt -l -n -o TARGET -t proc,sysfs,devtmpfs,tmpfs | grep -E '^/[^/]+\$' | tr -d / | sort -u > virtuales.txt"
 PASO_OK[8]="proc, sys, dev, run (y tmp, si está en memoria): ninguna ocupa disco.
 Por eso un du -sh / da cosas raras si no le ponés -x (no cruzar a otros sistemas de
 archivos), y por eso un respaldo de / no tiene que incluirlas: se regeneran solas."
