@@ -26,6 +26,7 @@ entorno
 scripts
 bucles
 cron
+git
 # Acto III · identidad y permisos (sin root)
 permisos
 umask-grupos

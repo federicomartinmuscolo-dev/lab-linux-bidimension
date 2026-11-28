@@ -348,3 +348,16 @@ bash	-n	-	revisar la sintaxis sin correr
 crontab	-l	-	ver tu crontab
 crontab	-e	-	editar tu crontab
 crontab	-r	-	borrarlo entero (¡cuidado!)
+git	init	-	crear un repositorio
+git	add	-	preparar cambios
+git	commit	-	sacar la foto
+git	status	-	qué cambió
+git	log	-	la historia
+git	diff	-	qué cambió, línea por línea
+git	switch	-	cambiar o crear ramas
+git	merge	-	traer los cambios de otra rama
+git	restore	-	deshacer cambios
+git	clone	-	copiar un repositorio
+git	blame	-	quién cambió cada línea
+git	--staged	-	lo preparado (con diff/restore)
+git	-S	-	buscar el commit que agregó un texto
