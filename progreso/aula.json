@@ -96,6 +96,20 @@
       ],
       "con_solucion": [],
       "minutos": 38
+    },
+    "mas-ayuda": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-27",
+      "desbloquea": "mas-ayuda",
+      "pasos": 11,
+      "pistas": 1,
+      "vistos": 0,
+      "con_pista": [
+        8
+      ],
+      "con_solucion": [],
+      "minutos": 41
     }
   },
   "actual": null
