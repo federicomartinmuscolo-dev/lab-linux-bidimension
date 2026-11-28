@@ -124,10 +124,18 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 | 26 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | ✅ | `paquetes` |
 | 27 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | ✅ | `red` |
 | 28 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | ✅ | `discos` |
+| **Acto V** | **Con root, en un contenedor LXD** (`lab`) | | |
+| 29 | LXD: un Ubuntu adentro de tu Ubuntu (arma el contenedor `lab`) | ✅ | `lxd` |
+| 30 | Cuentas con root: `useradd`, `usermod -aG`, `passwd`, `chage`, `userdel -r` | ✅ | `cuentas` |
+| 31 | Dueños con root: `chown`, `chgrp`, `-R`, enlaces y huérfanos | ✅ | `duenos` |
+| 32 | sudo y sudoers: `visudo`, `sudoers.d`, reglas por comando, `NOPASSWD` | ✅ | `sudoers` |
+| 33 | Docker: imágenes, contenedores, puertos, volúmenes, Dockerfile | ✅ | `docker` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 28 lecciones (311 pasos guiados) y 28 desafíos procedurales. Las tres primeras (el Acto 0) son sobre cómo buscar en la documentación del sistema y cómo está ordenado: es lo único que vas a tener en el examen.
+Cada desafío se desbloquea cuando aprobás su lección: 33 lecciones (366 pasos guiados) y 33 desafíos procedurales. Las tres primeras (el Acto 0) son sobre cómo buscar en la documentación del sistema y cómo está ordenado: es lo único que vas a tener en el examen.
 
-Los actos III y IV se practican **sin root**: lo que en un servidor pide `sudo` (crear cuentas, instalar paquetes, configurar la red, montar) se escribe en un script y el motor lo revisa **simulado**, con esos comandos reemplazados por grabadoras: nada se ejecuta de verdad. systemd se practica con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La práctica con root de verdad va a ser un acto aparte.
+Los actos III y IV se practican **sin root**: lo que en un servidor pide `sudo` (crear cuentas, instalar paquetes, configurar la red, montar) se escribe en un script y el motor lo revisa **simulado**, con esos comandos reemplazados por grabadoras: nada se ejecuta de verdad. systemd se practica con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema.
+
+El **Acto V** es con root de verdad, adentro de un contenedor LXD llamado `lab` (lo armás en la lección 29): ahí sos root, y cada lección y cada sala empiezan volviendo a su snapshot `limpio`, así que podés romper sin miedo. Docker va en otro contenedor LXD, `docker`, con anidamiento. Ojo: Ubuntu 26.04 trae `sudo-rs` y el `chown` de uutils; las lecciones muestran dónde se comportan distinto del clásico.
 
 ## Modos extra de los Desafíos (no cambian tu repaso)
 

@@ -108,11 +108,11 @@ Un tema está **automatizado** cuando su desafío llega a 3 o más sin pistas: l
 | **2 · Acto II: texto y datos** | semanas 3–6 | lecciones 13–18: grep, sort/uniq, cut/tr, sed, awk, binarios | todo en nivel ≥ 3 |
 | **3 · Acto III: identidad y permisos** | semanas 6–9 | lecciones 19–23: permisos, umask y grupos, bits especiales, ACL, cuentas | sus desafíos en nivel ≥ 3 |
 | **4 · Acto IV: el sistema** | semanas 9–13 | lecciones 24–28: procesos, systemd, paquetes, red, discos | ídem |
-| **5 · Acto V: con root** (próxima versión) | semanas 13–15 | cuentas y sudoers de verdad, mount y fstab, LVM, systemd del sistema, firewall | lecciones y desafíos con root en la VM (snapshot antes de cada sesión) |
+| **5 · Acto V: con root** | semanas 13–15 | lecciones 29–33: LXD, cuentas, dueños, sudoers, Docker (en el contenedor `lab`). Después: mount y fstab, LVM, firewall, sshd | sus desafíos en nivel ≥ 3 |
 | **6 · Simulacros LFCS** | semanas 15–17 | 2 simulacros por semana | aprobar 3 seguidos con ≥ 75 % |
 | **7 · Hacia ciberseguridad** | después | hardening, logs y forense, OverTheWire Bandit | — |
 
-Las etapas 0 a 4 están completas: 28 lecciones y 28 desafíos, todo sin root. Lo que en un servidor pide `sudo` (useradd, apt install, ip addr add, mount) lo escribís en un script y el motor lo revisa simulado; systemd lo practicás con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La etapa 5 hace lo mismo con root de verdad.
+Las etapas 0 a 5 tienen 33 lecciones y 33 desafíos. Las 0 a 4, sin root. Lo que en un servidor pide `sudo` (useradd, apt install, ip addr add, mount) lo escribís en un script y el motor lo revisa simulado; systemd lo practicás con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La etapa 5 es con root de verdad, adentro de un contenedor LXD (`lab`) que armás en la lección 29: cada lección y cada sala empiezan volviendo a su snapshot `limpio`, así que romper no cuesta nada.
 
 **Antes del Acto III**, en la VM: `sudo apt install acl` (la lección de ACL lo pide). En WSL, si querés usar `sg` en la lección de grupos: `sudo apt install util-linux-extra`.
 

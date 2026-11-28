@@ -99,13 +99,15 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 
 **Sin root (actos III y IV).** Lo que pide `sudo` se escribe en un script y se revisa con `simular SCRIPT CMD…`: corre el script con esos comandos (y `sudo`) reemplazados por grabadoras y sin `PATH`, y devuelve una línea por llamada (`cmd<TAB>arg1<TAB>…`); `leer_opciones` entiende `-abc`, `-sVALOR`, `--larga VALOR` y `--larga=VALOR`. systemd se practica con `systemctl --user` (unidades `aula-*` y `rogue-*`). Los procesos de una sala se crean con `programa_practica NOMBRE MINUTOS [CUERPO]`: cada uno lleva un guardia que lo termina con KILL si pasa el tiempo o cambia la sala, aunque esté detenido. Todo lo que se lance en segundo plano desde `generar` o una demo tiene que soltar la terminal y los pipes (`( … ) </dev/null >/dev/null 2>&1 &`, con `exec` adentro): si no, el que lo llamó con `$( )` espera para siempre.
 
+**Con root (Acto V): el contenedor `lab`.** `LECCION_LXD=1` / `ATOMO_LXD=1`: los pasos se hacen adentro del contenedor LXD `$LAB` (`lab`; en las pruebas, `lab-qa` y `lab-qa-aula`, nunca `lab`). `preparar` y `generar` empiezan con `lab_restaurar` (vuelve al snapshot `limpio` y espera a cloud-init) y arman el escenario con `en_lab "…"`; los verificadores leen el estado con `en_lab` (`getent`, `stat`, `sudo -l -U`). Las soluciones de referencia son lo que se tipea ADENTRO: `aula reset` y las pruebas las corren con `lxc exec`. En una lección LXD no hay pasos `uso` (el historial de adentro no se registra). En las soluciones y demos se escribe `$LAB` sin comillas: `aula ver` lo muestra como `lab`. Docker va en otro contenedor, `$DOCKER` (`docker`, con `security.nesting=true`), con `en_docker` y `ATOMO_DOCKER=1`. El almacenamiento de LXD es btrfs (`lab`, 6 GB): con `dir`, cada snapshot copia el sistema entero y llena el disco de la VM. Ubuntu 26.04: sudo es `sudo-rs` (el clásico, `sudo.ws`) y `chown` es de uutils (`gnuchown`, el de GNU); probá cada comportamiento en el contenedor antes de enseñarlo.
+
 ## Próximos pasos
 
 1. ✅ Acto 0 (la documentación: buscar-ayuda y mas-ayuda) y Acto I–II completos en las dos dimensiones.
 1b. ✅ Las 15 lecciones en la versión 2 (2026-11-26). Toda lección nueva se escribe directamente en v2.
 1c. ✅ Acto III (permisos, umask-grupos, bits-especiales, acl, usuarios-grupos) y Acto IV (procesos, systemd, paquetes, red, discos), sin root (2026-11-27). En total: 28 lecciones (311 pasos) y 28 átomos (con fhs, agregada al Acto 0 el 2026-11-28).
 2. ✅ Modos `/cazar` (bandera nunca vista, 3 minutos con `man`) e `/inverso` (salida → comando). Falta `/partida` (8 salas, 3 vidas, jefe que combina átomos).
-3. Acto V, con root de verdad en la VM feeder (useradd/usermod reales, sudoers, mount y fstab, LVM, systemd del sistema, firewall, SELinux/AppArmor): pide decidir con el operador cómo se da root (sudo con snapshot de VMware antes de cada sesión, o un contenedor LXD como caja de arena).
+3. ✅ Acto V (2026-11-28), con root en el contenedor LXD `lab`: lxd, cuentas, duenos, sudoers y docker (33 lecciones, 366 pasos). Falta: mount/fstab, LVM, firewall, sshd, systemd del sistema; y el Acto II½ (entorno, scripts, cron, ssh con claves, vim, git).
 
 ## Convenciones
 
