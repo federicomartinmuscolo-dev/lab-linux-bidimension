@@ -81,7 +81,7 @@ atomo_meta() { ( source "$(atomo_archivo "$1")"; eval "printf '%s' \"\${$2}\"" )
 atomo_faltan() {
     local c out=""
     for c in $(atomo_meta "$1" ATOMO_REQUIERE 2>/dev/null); do command -v "$c" >/dev/null 2>&1 || out+="$c "; done
-    [ "$(atomo_meta "$1" ATOMO_LXD 2>/dev/null)" = 1 ] && out+="$(lab_falta) "
+    { [ "$(atomo_meta "$1" ATOMO_LXD 2>/dev/null)" = 1 ] || [ "$(atomo_meta "$1" ATOMO_NECESITA_LAB 2>/dev/null)" = 1 ]; } && out+="$(lab_falta) "
     [ "$(atomo_meta "$1" ATOMO_DOCKER 2>/dev/null)" = 1 ] && out+="$(docker_falta) "
     out=${out% }
     printf '%s' "${out% }"

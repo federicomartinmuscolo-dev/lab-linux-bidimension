@@ -61,7 +61,7 @@ teoria_partes() { ( source "$(leccion_archivo "$1")"; if declare -p TEORIA_TIT >
 leccion_faltan() {
     local c out=""
     for c in $(leccion_meta "$1" LECCION_REQUIERE); do command -v "$c" >/dev/null 2>&1 || out+="$c "; done
-    [ "$(leccion_meta "$1" LECCION_LXD)" = 1 ] && out+="$(lab_falta) "
+    { [ "$(leccion_meta "$1" LECCION_LXD)" = 1 ] || [ "$(leccion_meta "$1" LECCION_NECESITA_LAB)" = 1 ]; } && out+="$(lab_falta) "
     out=${out% }; printf '%s' "${out% }"
 }
 es_lxd() { [ "$(leccion_meta "$1" LECCION_LXD)" = 1 ]; }

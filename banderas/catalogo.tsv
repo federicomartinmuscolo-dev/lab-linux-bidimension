@@ -364,3 +364,22 @@ git	-S	-	buscar el commit que agregó un texto
 vim	-R	-	solo lectura
 vim	-es	-	sin pantalla, con comandos
 vimdiff	-	-	comparar dos archivos
+ssh	-i	-	elegir la clave privada
+ssh	-F	-	usar otro archivo de config
+ssh	-p	-	otro puerto
+ssh	-v	-	ver la negociación (depurar)
+ssh	-o	-	una opción del config en la línea
+ssh	-J	-	saltar por otro host (ProxyJump)
+ssh	-L	-	reenviar un puerto local
+ssh-keygen	-t	-	el tipo de clave (ed25519)
+ssh-keygen	-f	-	el archivo de la clave
+ssh-keygen	-N	-	la frase de paso
+ssh-keygen	-C	-	el comentario
+ssh-keygen	-R	-	borrar un host de known_hosts
+ssh-keygen	-l	-	la huella de una clave
+ssh-keygen	-y	-	la pública a partir de la privada
+scp	-i	-	elegir la clave privada
+scp	-r	-	copiar carpetas
+scp	-P	-	otro puerto (mayúscula)
+scp	-F	-	usar otro archivo de config
+ssh-copy-id	-i	-	qué pública instalar

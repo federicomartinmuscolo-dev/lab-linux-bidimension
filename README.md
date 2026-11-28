@@ -112,30 +112,38 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 | 16 | `sed` | ✅ | `sed-edicion` |
 | 17 | `awk` | ✅ | `awk-campos` |
 | 18 | Binarios y codificación | ✅ | `binarios` |
+| **Acto II½** | **Automatizar** (sin root) | | |
+| 19 | El entorno: variables, `export`, `PATH`, alias, funciones, `.bashrc` | ✅ | `entorno` |
+| 20 | Scripts I: shebang, argumentos, comillas, `$?`, `if` y `test` | ✅ | `scripts` |
+| 21 | Scripts II: `for`, `while read`, `case`, funciones, `set -euo pipefail` | ✅ | `bucles` |
+| 22 | cron: `crontab`, los cinco campos y el entorno de cron | ✅ | `cron` |
+| 23 | git: init, commit, log, diff, ramas, merge, deshacer, clone | ✅ | `git` |
+| 24 | vim: modos, moverse, editar, buscar, reemplazar y salir | ✅ | `vim` |
 | **Acto III** | **Identidad y permisos** (sin root) | | |
-| 19 | Permisos: rwx, octal y simbólico | ✅ | `permisos` |
-| 20 | umask y grupos (`sg`) | ✅ | `umask-grupos` |
-| 21 | Bits especiales: setuid, setgid y sticky | ✅ | `bits-especiales` |
-| 22 | ACL: `getfacl` y `setfacl` (pide el paquete `acl`) | ✅ | `acl` |
-| 23 | Cuentas: passwd, shadow, group, `useradd`/`usermod` (simulados) | ✅ | `usuarios-grupos` |
+| 25 | Permisos: rwx, octal y simbólico | ✅ | `permisos` |
+| 26 | umask y grupos (`sg`) | ✅ | `umask-grupos` |
+| 27 | Bits especiales: setuid, setgid y sticky | ✅ | `bits-especiales` |
+| 28 | ACL: `getfacl` y `setfacl` (pide el paquete `acl`) | ✅ | `acl` |
+| 29 | Cuentas: passwd, shadow, group, `useradd`/`usermod` (simulados) | ✅ | `usuarios-grupos` |
 | **Acto IV** | **El sistema** (sin root) | | |
-| 24 | Procesos y señales: `ps`, `pgrep`, `kill`, trabajos, `nice` | ✅ | `procesos` |
-| 25 | systemd: servicios, timers y el journal (`systemctl --user`) | ✅ | `systemd` |
-| 26 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | ✅ | `paquetes` |
-| 27 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | ✅ | `red` |
-| 28 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | ✅ | `discos` |
+| 30 | Procesos y señales: `ps`, `pgrep`, `kill`, trabajos, `nice` | ✅ | `procesos` |
+| 31 | systemd: servicios, timers y el journal (`systemctl --user`) | ✅ | `systemd` |
+| 32 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | ✅ | `paquetes` |
+| 33 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | ✅ | `red` |
+| 34 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | ✅ | `discos` |
 | **Acto V** | **Con root, en un contenedor LXD** (`lab`) | | |
-| 29 | LXD: un Ubuntu adentro de tu Ubuntu (arma el contenedor `lab`) | ✅ | `lxd` |
-| 30 | Cuentas con root: `useradd`, `usermod -aG`, `passwd`, `chage`, `userdel -r` | ✅ | `cuentas` |
-| 31 | Dueños con root: `chown`, `chgrp`, `-R`, enlaces y huérfanos | ✅ | `duenos` |
-| 32 | sudo y sudoers: `visudo`, `sudoers.d`, reglas por comando, `NOPASSWD` | ✅ | `sudoers` |
-| 33 | Docker: imágenes, contenedores, puertos, volúmenes, Dockerfile | ✅ | `docker` |
+| 35 | LXD: un Ubuntu adentro de tu Ubuntu (arma el contenedor `lab`) | ✅ | `lxd` |
+| 36 | Cuentas con root: `useradd`, `usermod -aG`, `passwd`, `chage`, `userdel -r` | ✅ | `cuentas` |
+| 37 | Dueños con root: `chown`, `chgrp`, `-R`, enlaces y huérfanos | ✅ | `duenos` |
+| 38 | sudo y sudoers: `visudo`, `sudoers.d`, reglas por comando, `NOPASSWD` | ✅ | `sudoers` |
+| 39 | Docker: imágenes, contenedores, puertos, volúmenes, Dockerfile | ✅ | `docker` |
+| 40 | ssh con claves: `ssh-keygen`, `authorized_keys`, config, `scp` (pide `lab`) | ✅ | `ssh` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 33 lecciones (366 pasos guiados) y 33 desafíos procedurales. Las tres primeras (el Acto 0) son sobre cómo buscar en la documentación del sistema y cómo está ordenado: es lo único que vas a tener en el examen.
+Cada desafío se desbloquea cuando aprobás su lección: 40 lecciones (437 pasos guiados) y 40 desafíos procedurales. Las tres primeras (el Acto 0) son sobre cómo buscar en la documentación del sistema y cómo está ordenado: es lo único que vas a tener en el examen.
 
-Los actos III y IV se practican **sin root**: lo que en un servidor pide `sudo` (crear cuentas, instalar paquetes, configurar la red, montar) se escribe en un script y el motor lo revisa **simulado**, con esos comandos reemplazados por grabadoras: nada se ejecuta de verdad. systemd se practica con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema.
+Los actos II½, III y IV se practican **sin root**: lo que en un servidor pide `sudo` (crear cuentas, instalar paquetes, configurar la red, montar) se escribe en un script y el motor lo revisa **simulado**, con esos comandos reemplazados por grabadoras: nada se ejecuta de verdad. systemd se practica con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema.
 
-El **Acto V** es con root de verdad, adentro de un contenedor LXD llamado `lab` (lo armás en la lección 29): ahí sos root, y cada lección y cada sala empiezan volviendo a su snapshot `limpio`, así que podés romper sin miedo. Docker va en otro contenedor LXD, `docker`, con anidamiento. Ojo: Ubuntu 26.04 trae `sudo-rs` y el `chown` de uutils; las lecciones muestran dónde se comportan distinto del clásico.
+El **Acto V** es con root de verdad, adentro de un contenedor LXD llamado `lab` (lo armás en la lección 35): ahí sos root, y cada lección y cada sala empiezan volviendo a su snapshot `limpio`, así que podés romper sin miedo. Docker va en otro contenedor LXD, `docker`, con anidamiento. Ojo: Ubuntu 26.04 trae `sudo-rs` y el `chown` de uutils; las lecciones muestran dónde se comportan distinto del clásico.
 
 ## Modos extra de los Desafíos (no cambian tu repaso)
 
