@@ -361,3 +361,6 @@ git	clone	-	copiar un repositorio
 git	blame	-	quién cambió cada línea
 git	--staged	-	lo preparado (con diff/restore)
 git	-S	-	buscar el commit que agregó un texto
+vim	-R	-	solo lectura
+vim	-es	-	sin pantalla, con comandos
+vimdiff	-	-	comparar dos archivos

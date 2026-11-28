@@ -27,6 +27,7 @@ scripts
 bucles
 cron
 git
+vim
 # Acto III · identidad y permisos (sin root)
 permisos
 umask-grupos
