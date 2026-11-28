@@ -318,3 +318,11 @@ lab_falta() {
     lxc info "$LAB" >/dev/null 2>&1 || { echo "el contenedor $LAB"; return; }
     local i; i=$(lxc info "$LAB" 2>/dev/null); grep -qw limpio <<< "$i" || echo "el snapshot limpio de $LAB"
 }
+# el contenedor de Docker (se arma en la lección docker): LXD con anidamiento y docker.io adentro
+DOCKER=${LAB_DOCKER:-docker}; export DOCKER
+en_docker() { lxc exec "$DOCKER" -- bash -c "$*"; }
+docker_falta() {
+    command -v lxc >/dev/null 2>&1 || { echo "lxc (LXD)"; return; }
+    lxc info "$DOCKER" >/dev/null 2>&1 || { echo "el contenedor $DOCKER (hacé la lección docker)"; return; }
+    lxc exec "$DOCKER" -- bash -c 'command -v docker' >/dev/null 2>&1 || echo "docker adentro de $DOCKER"
+}

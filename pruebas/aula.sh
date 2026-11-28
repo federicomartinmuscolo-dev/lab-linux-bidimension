@@ -12,6 +12,7 @@ set -uo pipefail
 
 RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 export LAB_CONTENEDOR=${LAB_CONTENEDOR:-lab-qa-aula}   # las pruebas nunca tocan tu contenedor lab
+export LAB_DOCKER=${LAB_DOCKER:-lab-qa-docker-aula}
 TMP=$(mktemp -d /tmp/aula-qa.XXXXXX)
 export ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home AULA_DIR=$TMP/aula
 trap 'chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
@@ -88,6 +89,7 @@ while read -r id; do
     eslxd=$(leccion_meta "$id" LECCION_LXD)
     # la lección lxd arma el contenedor desde cero: en las pruebas, uno descartable
     [ "$id" = lxd ] && [[ $LAB == lab-qa* ]] && lxc delete -f "$LAB" >/dev/null 2>&1
+    [ "$id" = docker ] && [[ $DOCKER == lab-qa* ]] && lxc delete -f "$DOCKER" >/dev/null 2>&1
     preparar_dir "$SANDBOX" "$id"
     for (( k = 1; k <= total; k++ )); do
         datos=$( (source "$LECCIONES/$id.sh"

@@ -5,6 +5,7 @@ set -uo pipefail
 
 RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 export LAB_CONTENEDOR=${LAB_CONTENEDOR:-lab-qa}   # las pruebas nunca tocan tu contenedor lab
+export LAB_DOCKER=${LAB_DOCKER:-lab-qa-docker}
 TMP=$(mktemp -d /tmp/rogue-e2e.XXXXXX)
 export ROGUE_SALA=$TMP/sala ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home ROGUE_KATA=5
 export ROGUE_LIBRE=1   # sin candado del Aula: el candado se prueba en e2e-aula.sh

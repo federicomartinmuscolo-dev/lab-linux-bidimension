@@ -323,3 +323,15 @@ sudo	-l	-	qué te permite
 sudo	-U	-	de otro usuario (con -l)
 sudo	-u	-	como otro usuario
 sudo	-i	-	una shell de root
+docker	run	-	correr un contenedor
+docker	-d	-	en segundo plano
+docker	-p	-	publicar un puerto (AFUERA:ADENTRO)
+docker	-v	-	montar un volumen
+docker	ps	-	los contenedores
+docker	exec	-	un comando adentro
+docker	logs	-	lo que escribió el programa
+docker	build	-	construir una imagen
+docker	images	-	las imágenes
+docker	rm	-	borrar un contenedor
+docker	inspect	-	el detalle en JSON
+docker	port	-	los puertos publicados
