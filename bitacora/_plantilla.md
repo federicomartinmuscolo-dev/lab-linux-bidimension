@@ -11,12 +11,8 @@
 ```
 <!-- Explicá cada parte: qué hace cada bandera y cada símbolo. -->
 
-## La pregunta de "por qué"
-**Pregunta:**
-
-**Mi respuesta (con mis palabras):**
-
 ## Banderas nuevas que leí en man
+<!-- Una fila por bandera que leíste hoy. "La probé": sí si la corriste en /tmp. -->
 | Comando | Bandera | Para qué sirve | La probé en /tmp |
 | :-- | :-- | :-- | :-- |
 |  |  |  | sí / no |
