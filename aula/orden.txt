@@ -22,6 +22,7 @@ binarios
 entorno
 scripts
 bucles
+cron
 # Acto III · identidad y permisos (sin root)
 permisos
 umask-grupos

@@ -345,3 +345,6 @@ set	-u	-	error con variables inexistentes
 set	-o	-	opciones largas (pipefail)
 bash	-x	-	ver cada línea al correr
 bash	-n	-	revisar la sintaxis sin correr
+crontab	-l	-	ver tu crontab
+crontab	-e	-	editar tu crontab
+crontab	-r	-	borrarlo entero (¡cuidado!)

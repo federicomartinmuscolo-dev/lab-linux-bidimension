@@ -15,7 +15,10 @@ export LAB_CONTENEDOR=${LAB_CONTENEDOR:-lab-qa-aula}   # las pruebas nunca tocan
 export LAB_DOCKER=${LAB_DOCKER:-lab-qa-docker-aula}
 TMP=$(mktemp -d /tmp/aula-qa.XXXXXX)
 export ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home AULA_DIR=$TMP/aula
-trap 'chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
+# lo de cron toca tu crontab de verdad: se guarda ahora y se restaura al terminar
+CRON_BAK="$TMP.crontab"; command -v crontab >/dev/null && { crontab -l > "$CRON_BAK" 2>/dev/null || : > "$CRON_BAK"; }
+restaurar_cron() { [ -f "$CRON_BAK" ] || return 0; if [ -s "$CRON_BAK" ]; then crontab "$CRON_BAK"; else crontab -r 2>/dev/null; fi; rm -f "$CRON_BAK"; }
+trap 'restaurar_cron; chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
 source "$RAIZ/bin/aula"
 mkdir -p "$ROGUE_HOME"
 LOG=$ROGUE_HOME/historial.log
