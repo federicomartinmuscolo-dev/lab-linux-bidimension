@@ -1,14 +1,14 @@
-# Lección del Aula · tee y la entrada estándar (desbloquea el átomo "tee-entrada")
-# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
+# Lección del Aula · tee y la entrada, parte 1 de 2: tee y sudo tee (sin desafío propio: lo
+# desbloquea entrada). Versión 4 (cápsula). Parte 2: llenar la entrada estándar (< <<< <<).
 LECCION_ID=tee-entrada
-LECCION_VERSION=3
-LECCION_TITULO="tee y la entrada estándar: < <<< <<"
-LECCION_ATOMO=tee-entrada
-LECCION_MINUTOS=30
-LECCION_COMANDOS="tee < <<< << grep sudo"
-# tr (el programa que solo lee stdin, parte 4), od -c (demo 8) y chmod (demo 5) se explican ahí;
-# sus lecciones vienen después
-LECCION_ADELANTA="tr od chmod"
+LECCION_VERSION=4
+LECCION_TITULO="tee 1/2: la T de la cañería, y quién abre el archivo (sudo tee)"
+LECCION_ATOMO=
+LECCION_MINUTOS=25
+LECCION_COMANDOS="tee grep sudo"
+# chmod (demo 4) se explica ahí; su lección es la de permisos
+LECCION_ADELANTA="chmod"
+LECCION_APRENDES='tee copia su entrada a la pantalla Y a archivos; tee -a agrega en vez de pisar; cmd >> log | grep no anda: la salida se fue al archivo; la redirección la hace bash, no sudo; echo x | sudo tee -a /etc/f'
 
 SONDA_OUT='OK disco
 WARN memoria al 85%
@@ -22,47 +22,6 @@ martes: renové el certificado'
 HISTORICO='== chequeos anteriores =='
 
 # ── teoría ──────────────────────────────────────────────────────────────────
-TEORIA_TIT[1]="El modelo: cada programa tiene tres mangueras"
-teoria_1() {
-    cat <<'EOF'
-Todo lo de hoy se apoya en una sola idea de la lección de redirecciones. Vale la pena
-tenerla clara.
-
-Cada programa que corre tiene TRES canales numerados (descriptores de archivo).
-Pensalos como tres mangueras enchufadas al programa:
-
-                     ┌────────────┐
-   0  stdin   ─────► │            │ ─────►  1  stdout   lo que el programa "dice"
-   lo que le entra   │  programa  │
-                     │            │ ─────►  2  stderr   sus quejas: errores, avisos
-                     └────────────┘
-
-Si no tocás nada, las tres van a la terminal: la 0 viene del teclado y la 1 y la 2
-van a la pantalla. Por eso la salida normal y los errores se ven mezclados.
-
-¿Quién enchufa las mangueras? EL SHELL, no el programa. Cuando apretás Enter, bash:
-
-   1. lee la línea entera y arma los pipes ( | )
-   2. aplica las redirecciones ( <  >  >>  2>  2>&1 ), de izquierda a derecha
-   3. recién ahí arranca el programa, con las mangueras ya conectadas
-
-El programa no se entera de nada: escribe en "su 1" y lee de "su 0", sin saber si
-del otro lado hay una pantalla, un archivo u otro programa.
-
-   ► Las redirecciones las hace bash, ANTES de que arranque el comando,
-     y con TUS permisos.
-
-Guardá esa frase: explica el 90 % de lo raro que te va a pasar hoy.
-
-Una consecuencia que al principio sorprende: cada manguera va a UN solo lugar.
-Si en la misma línea le pedís a stdout que vaya a un archivo Y a un pipe, no se
-reparte: gana la redirección (bash la aplica después de armar el pipe) y el pipe
-queda vacío. Para mandar lo mismo a dos lugares hace falta otra pieza: tee.
-
-Para verlo con tus ojos, sin creerme:  aula demo 1  te muestra adónde apunta cada
-manguera de un programa de verdad, antes y después de redirigir.
-EOF
-}
 
 TEORIA_TIT[2]="tee: la T de la cañería"
 teoria_2() {
@@ -92,7 +51,7 @@ Las opciones que vas a usar:
    cmd | tee a.txt b.txt          la misma copia en dos archivos
    cmd | tee f.txt > /dev/null    guarda sin mostrar (tirás la salida de tee)
 
-El error clásico, el que vas a ver en el paso 9:
+El error clásico, el que vas a ver en el paso 6:
 
    ./sonda >> historico.log | grep OK > ultima.txt       ✘ ultima.txt queda VACÍO
 
@@ -110,7 +69,7 @@ Si los querés guardar, mandalos al mismo caño:
 
 (El 2>&1 va ANTES del |: bash conecta el pipe primero, y la 1 ya apunta al pipe.)
 
-Los demos 2, 3 y 4 muestran todo esto funcionando, el error clásico incluido.
+Los demos 1, 2 y 3 muestran todo esto funcionando, el error clásico incluido.
 EOF
 }
 
@@ -123,7 +82,7 @@ Querés agregar una línea a un archivo de /etc, que solo root puede escribir:
 
    sudo echo "nueva línea" >> /etc/archivo          ✘ Permission denied
 
-¿Por qué, si pusiste sudo? Seguí lo que hace bash (parte 1):
+¿Por qué, si pusiste sudo? Seguí lo que hace bash (lección de redirecciones):
 
    1. ve ">> /etc/archivo" y trata de abrirlo para escribir  ← lo hace bash, COMO VOS
    2. no tenés permiso: Permission denied
@@ -150,67 +109,33 @@ Detalles útiles:
    - La otra forma: darle la redirección a un shell que ya sea root.
          sudo sh -c 'echo "x" >> /etc/f'
 
-Sin sudo también se ve quién abre el archivo:  aula demo 5 . El error de la
+Sin sudo también se ve quién abre el archivo:  aula demo 4 . El error de la
 redirección lo firma bash ("bash: …"), y el de tee no. Y vas a ver algo más: un
 archivo creado por una redirección aunque el comando haya fallado.
 EOF
 }
 
-TEORIA_TIT[4]="La entrada estándar: tres formas de llenarla"
-teoria_4() {
+TEORIA_TIT[1]="El modelo: tee es una T en la cañería"
+teoria_1() {
     cat <<'EOF'
-Hasta acá todo fue sobre la SALIDA. Ahora la manguera 0, stdin: lo que le entra.
+Repaso de la lección de redirecciones: cada programa tiene tres mangueras, 0 (entrada),
+1 (salida) y 2 (errores), y bash las conecta ANTES de arrancarlo: > a un archivo,
+| a otro programa.
 
-Muchos programas, si no les das un archivo, leen de stdin: cat, grep, sort, wc. Y
-algunos SOLO leen de stdin y no aceptan nombres de archivo. El clásico es tr:
+El problema de hoy: con > la salida va al archivo y deja de verse; con | va al otro
+programa. ¿Y si la querés en los dos lados a la vez?
 
-   $ tr a-z A-Z palabras.txt
-   tr: operando adicional 'palabras.txt'           ← no acepta archivos
+Para eso está tee: lee su entrada y la copia a SU salida (la pantalla, o el próximo |)
+Y a uno o más archivos. Como una T de plomería:
 
-Tres formas de llenar stdin sin el teclado:
-
-1) cmd < archivo          el archivo entra por stdin
-
-   bash abre el archivo y lo enchufa en la manguera 0. El programa no sabe cómo se
-   llama: solo ve datos que llegan. Se nota con wc:
-
-   $ wc -l palabras.txt              $ wc -l < palabras.txt
-   3 palabras.txt                    3                  ← no sabe el nombre
-
-2) cmd <<< "texto"        here-string: UNA línea de texto, sin archivo
-
-   $ tr a-z A-Z <<< "hola mundo"
-   HOLA MUNDO
-
-   Dos cosas que muerden:
-   - Las comillas valen como siempre: "…" reemplaza $variables y $(comandos), y
-     '…' no toca nada.        tr a-z A-Z <<< "$USER"   →  ALUMNO
-   - Bash le agrega un salto de línea al final:
-         $ wc -c <<< "hola"          →  5      (h o l a \n)
-         $ printf 'hola' | wc -c     →  4
-     Casi nunca importa. Con un hash o un base64, sí (lección de binarios).
-
-3) cmd << EOF … EOF       here-document: VARIAS líneas, hasta la palabra de cierre
-
-   $ tr a-z A-Z << EOF
-   > primera línea                    ← el > es bash pidiendo la línea siguiente
-   > segunda línea
-   > EOF
-   PRIMERA LÍNEA
-   SEGUNDA LÍNEA
-
-   - EOF no es mágica: es la palabra que elegís (FIN, END…). La de cierre tiene que
-     estar SOLA en su línea y pegada al margen. Con un espacio adelante, bash no la
-     reconoce y sigue leyendo hasta el final.
-   - << EOF reemplaza variables y comandos adentro; << 'EOF' (con comillas) deja
-     todo literal. Es la misma regla de las comillas simples.
-Demos 6 a 9: un programa que solo lee stdin, el nombre que wc no ve, el salto de
-línea extra del here-string y un here-document con y sin comillas.
+        cmd ──► tee ──► pantalla (o el próximo |)
+                 │
+                 └──► archivo
 EOF
 }
 
-TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
-teoria_5() {
+TEORIA_TIT[4]="Errores típicos, machete y dónde leerlo"
+teoria_4() {
     cat <<'EOF'
   ✘ cmd >> log | grep X > r.txt   y r.txt vacío: la 1 se fue al archivo, al pipe no llega
                                                    → cmd | tee -a log | grep X > r.txt
@@ -218,16 +143,14 @@ teoria_5() {
   ✘ cmd | tee log   todos los días: tee sin -a vacía, como >           → tee -a
   ✘ sudo echo x >> /etc/f   y Permission denied: la redirección la hace bash, como vos
                                                    → echo x | sudo tee -a /etc/f
-  ✘ tee notas.txt  solo, y parece colgado: espera el teclado (Ctrl+D termina)
-  ✘ un here-document que no termina nunca: la palabra de cierre tiene que estar sola
 
 Machete:
+
   cmd | tee f · tee -a f · tee a b · tee f > /dev/null · cmd 2>&1 | tee f
-  cmd < f   el archivo entra por stdin · cmd <<< "$var"  una línea · cmd << 'EOF' … EOF
 
 Dónde leerlo:
 
-  man tee  →  /-a   ·   man bash  →  /^REDIRECTION   /Here Strings   /Here Documents
+  man tee  →  /-a
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -255,54 +178,39 @@ preparar() {
 }
 
 # ── demos ───────────────────────────────────────────────────────────────────
-DEMO_TIT[1]="por dentro: adónde apunta cada manguera"
-DEMO_CMD[1]='readlink /proc/self/fd/0 /proc/self/fd/1 /proc/self/fd/2
-readlink /proc/self/fd/0 /proc/self/fd/1 /proc/self/fd/2 < palabras.txt 2> /dev/null
-readlink /proc/self/fd/0 /proc/self/fd/1 /proc/self/fd/2 < palabras.txt > canales.txt 2>&1
-cat canales.txt'
-DEMO_TXT[1]="/proc/self/fd/N es la manguera N del programa que está corriendo (readlink), y
-readlink te dice adónde está enchufada. Las tres líneas de cada salida son la 0, la 1
-y la 2.
 
- - Primera: sin redirecciones. La 0 es tu terminal (o lo que tenga el motor), y la 1 y
-   la 2 son un pipe: el motor del Aula las conecta a un caño para mostrarte la salida.
- - Segunda: con < palabras.txt la 0 pasó a ser el archivo, y con 2> /dev/null la 2 se
-   fue al tacho. readlink no hizo nada distinto: bash le cambió las mangueras.
- - Tercera: > canales.txt 2>&1 mandó la 1 al archivo y la 2 adonde estaba la 1. Por eso
-   no viste nada hasta el cat, y en canales.txt la 1 y la 2 dicen lo mismo."
-
-DEMO_TIT[2]="tee: ver y guardar a la vez"
-DEMO_CMD[2]='ls | tee copia.txt
+DEMO_TIT[1]="tee: ver y guardar a la vez"
+DEMO_CMD[1]='ls | tee copia.txt
 cat copia.txt'
-DEMO_TXT[2]="La lista salió en pantalla (la salida de tee) y además quedó en copia.txt (la
+DEMO_TXT[1]="La lista salió en pantalla (la salida de tee) y además quedó en copia.txt (la
 copia). Con  ls > copia.txt  el archivo sería el mismo, pero la pantalla quedaría vacía."
 
-DEMO_TIT[3]="tee pisa, tee -a agrega"
-DEMO_CMD[3]='echo uno | tee f.txt
+DEMO_TIT[2]="tee pisa, tee -a agrega"
+DEMO_CMD[2]='echo uno | tee f.txt
 echo dos | tee f.txt
 cat f.txt
 echo tres | tee -a f.txt
 cat f.txt'
-DEMO_TXT[3]="El segundo tee borró el 'uno': sin -a, tee vacía el archivo antes de escribir, como >.
+DEMO_TXT[2]="El segundo tee borró el 'uno': sin -a, tee vacía el archivo antes de escribir, como >.
 Con -a agregó 'tres' abajo, como >>. Si usás tee para juntar un historial, -a siempre."
 
-DEMO_TIT[4]="el error clásico: >> y | en la misma manguera"
-DEMO_CMD[4]='./sonda 2> /dev/null >> todo.log | grep OK > ultima.txt
+DEMO_TIT[3]="el error clásico: >> y | en la misma manguera"
+DEMO_CMD[3]='./sonda 2> /dev/null >> todo.log | grep OK > ultima.txt
 wc -l todo.log ultima.txt
 ./sonda 2> /dev/null | tee -a todo2.log | grep OK > ultima2.txt
 wc -l todo2.log ultima2.txt'
-DEMO_TXT[4]="Primer intento: todo.log tiene las 4 líneas y ultima.txt tiene 0. El >> le sacó la
+DEMO_TXT[3]="Primer intento: todo.log tiene las 4 líneas y ultima.txt tiene 0. El >> le sacó la
 manguera al pipe, y grep recibió un caño vacío. Fijate que no hubo NINGÚN error: el
 comando 'funcionó', solo que no hizo lo que querías. Por eso este error engaña.
 Segundo intento, con tee: el log tiene las 4 y el resumen las 3 OK. La T repartió."
 
-DEMO_TIT[5]="por dentro: ¿quién abre el archivo?"
-DEMO_CMD[5]='mkdir cerrado && chmod 555 cerrado
+DEMO_TIT[4]="por dentro: ¿quién abre el archivo?"
+DEMO_CMD[4]='mkdir cerrado && chmod 555 cerrado
 echo hola > cerrado/f
 echo hola | tee cerrado/f
 ls no-existe > creado.txt
 ls -l creado.txt'
-DEMO_TXT[5]="cerrado/ no deja crear archivos (chmod 555 le sacó la escritura: lección de permisos), como
+DEMO_TXT[4]="cerrado/ no deja crear archivos (chmod 555 le sacó la escritura: lección de permisos), como
 /etc para tu usuario.
  - echo hola > cerrado/f : el error empieza con 'bash: …'. Lo firma bash porque fue bash
    el que intentó abrir el archivo, y echo ni llegó a correr.
@@ -311,44 +219,6 @@ DEMO_TXT[5]="cerrado/ no deja crear archivos (chmod 555 le sacó la escritura: l
    Y tee igual mostró 'hola' en pantalla: echo sí corrió.
  - ls no-existe > creado.txt : ls falló, pero creado.txt EXISTE (vacío). Bash lo creó
    antes de arrancar ls. La redirección siempre va primero."
-
-DEMO_TIT[6]="un programa que solo lee de stdin"
-DEMO_CMD[6]='./mayus palabras.txt
-./mayus < palabras.txt
-tr a-z A-Z palabras.txt
-tr a-z A-Z < palabras.txt'
-DEMO_TXT[6]="mayus y tr rechazan el nombre del archivo. Con < les llega el CONTENIDO por la
-manguera 0, y funcionan. Ellos nunca abrieron el archivo: lo abrió bash."
-
-DEMO_TIT[7]="con < el programa no sabe cómo se llama el archivo"
-DEMO_CMD[7]='wc -l palabras.txt
-wc -l < palabras.txt
-cat palabras.txt | wc -l'
-DEMO_TXT[7]="Con el nombre como argumento, wc abre el archivo y lo nombra en la salida. Con <,
-wc solo recibe datos: muestra el número y nada más. El cat con pipe da lo mismo que <,
-pero con un proceso de más."
-
-DEMO_TIT[8]="here-string: comillas y el salto de línea extra"
-DEMO_CMD[8]="./mayus <<< \"mi carpeta es \$HOME\"
-./mayus <<< 'mi carpeta es \$HOME'
-wc -c <<< \"hola\"
-printf 'hola' | wc -c
-od -c <<< \"hola\""
-DEMO_TXT[8]="Con comillas dobles, bash reemplazó \$HOME; con simples, lo dejó literal.
-'hola' tiene 4 letras, pero por <<< llegaron 5 bytes: od -c (muestra cada byte) muestra el \\n que agregó
-bash al final. printf no lo agrega."
-
-DEMO_TIT[9]="here-document con y sin comillas"
-DEMO_UNO[9]=1
-DEMO_CMD[9]="./mayus <<EOF
-usuario: \$USER
-EOF
-./mayus <<'EOF'
-usuario: \$USER
-EOF"
-DEMO_TXT[9]="Las líneas hasta la palabra de cierre entraron por stdin. Con <<EOF bash reemplazó
-\$USER por tu usuario; con <<'EOF' quedó literal. La palabra de cierre está sola en su
-línea y pegada al margen: si no, el here-document no termina."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
 PASO_TXT[1]="Mostrá en pantalla la lista larga de archivos del sandbox (ls -l) y, A LA VEZ,
@@ -375,7 +245,7 @@ verificar_1() {
 PASO_TXT[2]="Agregá la fecha y hora de ahora (el comando date) al FINAL de bitacora.txt, viéndola
 también en pantalla, sin perder lo que bitacora.txt ya tiene."
 PASO_AYUDA[2]="tee, igual que >, vacía el archivo antes de escribir: perderías las 2 líneas que
-ya tiene. tee tiene una opción para agregar al final (mirá el demo 3)."
+ya tiene. tee tiene una opción para agregar al final (mirá el demo 2)."
 PASO_AYUDA2[2]="Cuando un programa abre un archivo para escribir, lo abre en un modo. El modo
 normal es 'truncar': vaciarlo y escribir desde cero, el mismo que usa bash con >.
 La opción de agregar de tee lo abre en modo 'append': cada escritura va al final,
@@ -428,100 +298,38 @@ Para guardarla:  ./sonda 2>&1 | tee log.txt . El 2>&1 manda la manguera 2 adonde
 la 1, que ya es el pipe (bash arma el pipe antes de aplicar las redirecciones).
 En bash también existe el atajo  ./sonda |& tee log.txt , que hace lo mismo."
 
-PASO_TXT[5]="./mayus pasa texto a mayúsculas, pero NO acepta archivos como argumento (probalo).
-Pasale palabras.txt con una redirección de ENTRADA y guardá el resultado en MAYUS.txt"
-PASO_AYUDA[5]="./mayus solo lee de la entrada estándar. Con < archivo, bash enchufa el archivo en
-su manguera 0. La salida la guardás con >, como siempre: las dos redirecciones van en
-el mismo comando."
-PASO_AYUDA2[5]="Antes de arrancar ./mayus, bash hace dos cosas: abre palabras.txt para LEER y
-lo enchufa en la manguera 0, y crea MAYUS.txt para ESCRIBIR y lo enchufa en la 1.
-Recién ahí arranca mayus, que lee de su 0 y escribe en su 1 sin saber que del otro
-lado hay archivos. Acá el orden de las dos redirecciones no importa: tocan mangueras
-distintas."
-PASO_SOL[5]='./mayus < palabras.txt > MAYUS.txt'
-PASO_OK[5]="Entró por un lado y salió por el otro: bash enchufó palabras.txt en la manguera 0
-de mayus y MAYUS.txt en la 1.
-mayus nunca supo cómo se llamaban los archivos: para él solo había datos entrando y
-saliendo. Por eso un programa que 'no acepta archivos' igual los puede procesar.
-tr funciona solo así:  tr a-z A-Z < palabras.txt"
-verificar_5() { check_contenido "MAYUS.txt tiene palabras.txt en mayúsculas" MAYUS.txt "$(tr '[:lower:]' '[:upper:]' <<< "$PALABRAS")"$'\n'; }
-
-PASO_TXT[6]="Pasale a ./mayus el texto  hola mundo  SIN crear archivos y sin echo ni pipe, y guardá
-el resultado en saludo.txt"
-PASO_AYUDA[6]="Hay una redirección de entrada que recibe un texto directamente, sin archivo: el
-here-string, con tres signos <. El texto va entre comillas."
-PASO_AYUDA2[6]="Con  <<< \"texto\"  bash arma él mismo una entrada con ese texto (más un salto de
-línea al final) y la enchufa en la manguera 0 de mayus. Es como un archivo de una
-línea que nunca existió en el disco. Después,  > saludo.txt  enchufa la manguera 1
-en el archivo."
-PASO_SOL[6]='./mayus <<< "hola mundo" > saludo.txt'
-PASO_OK[6]="<<< le pasó \"hola mundo\" a mayus por stdin, sin echo, sin pipe y sin archivo
-intermedio.
-Bash le agregó un salto de línea al final: por eso saludo.txt termina en una línea
-completa. Casi siempre es lo que querés, pero acordate cuando calcules un hash o un
-base64 (lección de binarios).
-Brilla con variables:  ./mayus <<< \"\$nombre\"  le pasa el valor de la variable directo."
-verificar_6() {
-    check_contenido "saludo.txt dice HOLA MUNDO" saludo.txt $'HOLA MUNDO\n'
-    if usado '<<<'; then pass "usaste un here-string"; else fail "usaste un here-string" "un comando con <<<" "no lo veo en tu historial"; fi
-}
-
-PASO_TXT[7]="Pasale a ./mayus tres líneas (uno, dos y tres, una por línea) con un HERE-DOCUMENT y
-guardá el resultado en lista.txt"
-PASO_AYUDA[7]="Para varias líneas, el here-document: << y una palabra de cierre que elegís vos.
-Escribís las líneas y terminás con esa palabra sola en una línea (mirá el demo 9). La
-redirección de salida puede ir antes del <<."
-PASO_AYUDA2[7]="Cuando bash ve  << FIN , se pone a leer las líneas que siguen (te muestra el >
-de continuación) y las junta hasta una línea que diga exactamente FIN, sola y sin
-espacios. Todo eso lo enchufa en la manguera 0 de mayus. La forma:
-./mayus > lista.txt << FIN   y en las líneas siguientes: uno, dos, tres, FIN."
-PASO_SOL[7]="./mayus > lista.txt <<'EOF'
-uno
-dos
-tres
-EOF"
-PASO_OK[7]="Bash juntó las tres líneas hasta la palabra de cierre y se las dio a mayus por
-stdin, de una.
-Here-string para una línea, here-document para varias: los dos llenan la manguera 0.
-El uso más común en la vida real es escribir un archivo desde un script:
-cat > config.txt << 'EOF' … EOF . Con las comillas en 'EOF', lo de adentro queda literal."
-verificar_7() {
-    check_contenido "lista.txt tiene UNO, DOS y TRES" lista.txt $'UNO\nDOS\nTRES\n'
-    if usado "(^|[^<])<<-?[[:space:]]*['\"]?[A-Za-z_]"; then pass "usaste un here-document"; else fail "usaste un here-document" "un comando con << PALABRA" "no lo veo en tu historial"; fi
-}
-
-PASO_TXT[8]="En UN solo comando: corré ./sonda (sin los errores), AGREGÁ su salida a historico.log y
+PASO_TXT[5]="En UN solo comando: corré ./sonda (sin los errores), AGREGÁ su salida a historico.log y
 guardá en ultima.txt solo las líneas que dicen OK."
-PASO_AYUDA[8]="tee puede ir en el MEDIO de la cadena: guarda una copia y deja pasar todo al
+PASO_AYUDA[5]="tee puede ir en el MEDIO de la cadena: guarda una copia y deja pasar todo al
 comando siguiente, que puede ser un grep. Dos detalles: hay que AGREGAR al histórico
 (no pisarlo) y los errores no se quieren."
-PASO_AYUDA2[8]="La salida de ./sonda tiene que ir a DOS lugares: al histórico (entera) y a grep
+PASO_AYUDA2[5]="La salida de ./sonda tiene que ir a DOS lugares: al histórico (entera) y a grep
 (para filtrar). Una manguera va a un solo lugar: si le ponés  >> historico.log , al
-pipe ya no le llega nada (es el paso 9). La T es tee:
+pipe ya no le llega nada (es el paso 6). La T es tee:
 ./sonda (sin errores) | tee (agregando) historico.log | grep OK > ultima.txt"
-PASO_SOL[8]='./sonda 2> /dev/null | tee -a historico.log | grep OK > ultima.txt'
-PASO_OK[8]="Cada pieza hizo una sola cosa: 2> /dev/null tiró los errores, tee -a agregó una
+PASO_SOL[5]='./sonda 2> /dev/null | tee -a historico.log | grep OK > ultima.txt'
+PASO_OK[5]="Cada pieza hizo una sola cosa: 2> /dev/null tiró los errores, tee -a agregó una
 copia completa al histórico y dejó pasar todo, grep se quedó con los OK y > los guardó.
 Así se arma un log de todo y, a la vez, un resumen filtrado, en una sola línea.
 El paso que sigue es justo el error que sale cuando se intenta sin tee."
-verificar_8() {
+verificar_5() {
     check_contenido "historico.log tiene lo anterior y la salida nueva" historico.log "$HISTORICO"$'\n'"$SONDA_OUT"$'\n'
     check_contenido "ultima.txt tiene solo las líneas OK" ultima.txt "$(grep OK <<< "$SONDA_OUT")"$'\n'
 }
 
-PASO_TIPO[9]=respuesta
-PASO_TXT[9]="Corré este comando, que es el intento típico de hacer el paso 8 sin tee:
+PASO_TIPO[6]=respuesta
+PASO_TXT[6]="Corré este comando, que es el intento típico de hacer el paso 5 sin tee:
     ./sonda 2> /dev/null >> prueba.log | grep OK > vacio.txt
 ¿Cuántas líneas tiene vacio.txt? (un número)"
-PASO_RESP[9]='0|cero|ninguna|ninguna linea|ninguna línea|0 lineas|0 líneas'
-PASO_AYUDA[9]="Corrélo y contá las líneas de vacio.txt (wc -l). Después pensá: ¿a cuántos
+PASO_RESP[6]='0|cero|ninguna|ninguna linea|ninguna línea|0 lineas|0 líneas'
+PASO_AYUDA[6]="Corrélo y contá las líneas de vacio.txt (wc -l). Después pensá: ¿a cuántos
 lugares puede ir una manguera de salida?"
-PASO_AYUDA2[9]="Bash primero conecta el stdout de ./sonda al pipe que va a grep. Después aplica
+PASO_AYUDA2[6]="Bash primero conecta el stdout de ./sonda al pipe que va a grep. Después aplica
 las redirecciones de ./sonda, y  >> prueba.log  DESCONECTA esa manguera del pipe y la
 enchufa al archivo. Todo va a prueba.log, y grep recibe un caño vacío: no tiene nada
 que filtrar."
-PASO_SOL[9]='./sonda 2> /dev/null >> prueba.log | grep OK > vacio.txt; wc -l < vacio.txt'
-PASO_OK[9]="Cero. Toda la salida fue a prueba.log (miralo: tiene las 4 líneas) y a grep no le
+PASO_SOL[6]='./sonda 2> /dev/null >> prueba.log | grep OK > vacio.txt; wc -l < vacio.txt'
+PASO_OK[6]="Cero. Toda la salida fue a prueba.log (miralo: tiene las 4 líneas) y a grep no le
 llegó nada.
 La regla:  >  y  >>  TERMINAN el viaje de la manguera;  | tee archivo |  guarda una copia
 y SIGUE.
@@ -530,12 +338,8 @@ una redirección que se 'comió' lo que tenía que ir al pipe."
 
 cierre() {
     cat <<'EOF'
-  1. ¿Qué hace tee que no hace > ? ¿Por qué lo podés poner en el medio de una cadena?
-  2. ¿Por qué  cmd >> log | grep OK > r.txt  deja r.txt vacío, sin dar ningún error?
-  3. ¿Por qué  ./sonda | tee log  no guarda los errores? ¿Cómo lo arreglás?
-  4. ¿Qué diferencia hay entre  cmd < archivo ,  cmd <<< "texto"  y  cmd << EOF ?
-     ¿Qué le agrega <<< al texto?
-  5. En  sudo echo x >> /etc/f , ¿quién abre /etc/f y con qué permisos?
-     ¿Por qué con  echo x | sudo tee -a /etc/f  sí funciona?
+  1. ¿Qué hace tee que no hace >?
+  2. ¿Por qué  cmd >> log | grep X  deja a grep sin nada?
+  3. ¿Por qué  sudo echo x >> /etc/f  falla, y cómo se hace bien?
 EOF
 }

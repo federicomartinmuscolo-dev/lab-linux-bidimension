@@ -19,6 +19,7 @@ find-acciones
 flujos-redireccion
 pipes
 tee-entrada
+entrada
 tar-empaquetar
 integridad-sha256
 diff
