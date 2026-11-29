@@ -2,10 +2,10 @@
 # Versión 2. Cada paso es un script tuyo en el sandbox: el Aula lo corre con varias entradas
 # (como lo haría otra persona) y mira lo que imprime y el código con que termina.
 LECCION_ID=scripts
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Scripts de bash I: shebang, argumentos, comillas, \$?, if y test"
 LECCION_ATOMO=scripts
-LECCION_MINUTOS=55
+LECCION_MINUTOS=30
 LECCION_COMANDOS="bash chmod test echo exit"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
@@ -352,16 +352,6 @@ verificar_9() {
     check_eq "con una que ya existe" "no se pudo|1" "$(_correr carpeta.sh existe-ya)"
     rm -rf /tmp/aula-carpeta-prueba
 }
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Para cerrar: ¿cómo se llama la primera línea #!/bin/bash de un script?"
-PASO_RESP[10]='shebang|el shebang|hashbang|sha-bang'
-PASO_AYUDA[10]="Viene de los nombres en inglés de # (hash, sharp) y de ! (bang)."
-PASO_AYUDA2[10]="Es la línea que lee el KERNEL al hacer ./script: le dice qué programa usar para interpretarlo."
-PASO_SOL[10]='echo shebang'
-PASO_OK[10]="Shebang. Por eso un script de Python empieza con #!/usr/bin/env python3: el mecanismo es el
-mismo, cambia el intérprete.
-Para ver un script línea por línea mientras corre: bash -x script.sh."
 
 cierre() {
     cat <<'EOF'

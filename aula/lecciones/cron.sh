@@ -2,11 +2,13 @@
 # Versión 2. Las líneas se practican en tareas.cron (un archivo del sandbox); al final se instala una
 # tarea de verdad en tu crontab, marcada con '# aula-cron', y el último paso la saca.
 LECCION_ID=cron
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Tareas programadas con cron: crontab, los cinco campos y el entorno de cron"
 LECCION_ATOMO=cron
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="crontab"
+# systemctl is-active (paso 1): se explica ahí; su lección es la de systemd
+LECCION_ADELANTA="systemctl"
 LECCION_REQUIERE="crontab"
 LECCION_INSTALAR="sudo apt install cron"
 
@@ -229,90 +231,68 @@ actual, en cron falla."
 PASO_TIPO[1]=respuesta
 PASO_TXT[1]="¿Está corriendo el servicio cron en esta máquina? (lo que dice systemctl is-active cron)"
 PASO_RESP[1]='@systemctl is-active cron'
-PASO_AYUDA[1]="systemctl is-active, como en la lección de systemd (sin --user: es del sistema)."
+PASO_AYUDA[1]="systemctl is-active NOMBRE pregunta si un servicio está corriendo (systemctl tiene su lección
+más adelante, la de systemd)."
 PASO_AYUDA2[1]="cron es un servicio del sistema: systemctl is-active cron contesta con una palabra."
 PASO_SOL[1]='systemctl is-active cron'
 PASO_OK[1]="active: cron se despierta cada minuto y revisa los crontab. Si estuviera parado, ninguna
 tarea programada correría (y nadie te avisaría).
 En otras distros el servicio se llama crond."
 
-PASO_TIPO[2]=uso
-PASO_TXT[2]="Mirá tu crontab (seguramente está vacío)."
-PASO_USO[2]='crontab +-l'
-PASO_RC_LIBRE[2]=1
-PASO_AYUDA[2]="crontab, con la opción de listar."
-PASO_AYUDA2[2]="crontab -l muestra tu lista. Si nunca la usaste: 'no crontab for USUARIO' (y sale con
-error, que está bien)."
-PASO_SOL[2]='crontab -l 2>/dev/null; true'
-PASO_OK[2]="Esa es tu lista. Antes de tocarla, siempre:  crontab -l > ~/crontab.bak
-crontab -e la abre en tu editor; crontab -r la BORRA entera sin preguntar (la r está al lado
-de la e en el teclado)."
-
-PASO_TXT[3]="En tareas.cron (solo un archivo de práctica, no se instala) escribí la línea que corre
+PASO_TXT[2]="En tareas.cron (solo un archivo de práctica, no se instala) escribí la línea que corre
 /usr/local/bin/respaldo.sh todos los días a las 2:30."
-PASO_AYUDA[3]="Cinco campos: minuto, hora, día del mes, mes y día de la semana, y después el comando."
-PASO_AYUDA2[3]="Minuto 30, hora 2, y * en los otros tres (cualquier día, mes y día de la semana):
+PASO_AYUDA[2]="Cinco campos: minuto, hora, día del mes, mes y día de la semana, y después el comando."
+PASO_AYUDA2[2]="Minuto 30, hora 2, y * en los otros tres (cualquier día, mes y día de la semana):
 echo '30 2 * * * /usr/local/bin/respaldo.sh' >> tareas.cron"
-PASO_SOL[3]="echo '30 2 * * * /usr/local/bin/respaldo.sh' >> tareas.cron"
-PASO_OK[3]="30 2 * * *: a las 2:30, todos los días. La ruta completa del script, porque el PATH de cron
+PASO_SOL[2]="echo '30 2 * * * /usr/local/bin/respaldo.sh' >> tareas.cron"
+PASO_OK[2]="30 2 * * *: a las 2:30, todos los días. La ruta completa del script, porque el PATH de cron
 es mínimo.
 Con * 2 * * * habría corrido 60 veces: cada minuto entre las 2:00 y las 2:59."
-verificar_3() { if _linea respaldo.sh 30 2 '*' '*' '*'; then pass "la línea del respaldo diario a las 2:30"; else fail "la línea del respaldo diario a las 2:30" "30 2 * * * …respaldo.sh" "no hay una línea así"; fi; }
+verificar_2() { if _linea respaldo.sh 30 2 '*' '*' '*'; then pass "la línea del respaldo diario a las 2:30"; else fail "la línea del respaldo diario a las 2:30" "30 2 * * * …respaldo.sh" "no hay una línea así"; fi; }
 
-PASO_TXT[4]="Agregá a tareas.cron una línea que corra /usr/local/bin/chequeo.sh cada 15 minutos."
-PASO_AYUDA[4]="Hay una forma de decir 'cada N' en el campo de los minutos."
-PASO_AYUDA2[4]="*/15 en el minuto es 'cada 15' (0, 15, 30 y 45). El resto, *."
-PASO_SOL[4]="echo '*/15 * * * * /usr/local/bin/chequeo.sh' >> tareas.cron"
-PASO_OK[4]="*/15 * * * *: en los minutos 0, 15, 30 y 45 de cada hora. Escribir 0,15,30,45 era lo mismo.
+PASO_TXT[3]="Agregá a tareas.cron una línea que corra /usr/local/bin/chequeo.sh cada 15 minutos."
+PASO_AYUDA[3]="Hay una forma de decir 'cada N' en el campo de los minutos."
+PASO_AYUDA2[3]="*/15 en el minuto es 'cada 15' (0, 15, 30 y 45). El resto, *."
+PASO_SOL[3]="echo '*/15 * * * * /usr/local/bin/chequeo.sh' >> tareas.cron"
+PASO_OK[3]="*/15 * * * *: en los minutos 0, 15, 30 y 45 de cada hora. Escribir 0,15,30,45 era lo mismo.
 Para cada 15 minutos pero solo de día: */15 8-20 * * *
 Con 15 * * * * habría corrido una vez por hora (en el minuto 15), no cada 15 minutos."
-verificar_4() { if _linea chequeo.sh '*/15|0,15,30,45' '*' '*' '*' '*'; then pass "la línea del chequeo cada 15 minutos"; else fail "la línea del chequeo cada 15 minutos" "*/15 * * * * …chequeo.sh" "no hay una línea así"; fi; }
+verificar_3() { if _linea chequeo.sh '*/15|0,15,30,45' '*' '*' '*' '*'; then pass "la línea del chequeo cada 15 minutos"; else fail "la línea del chequeo cada 15 minutos" "*/15 * * * * …chequeo.sh" "no hay una línea así"; fi; }
 
-PASO_TXT[5]="Una más: /usr/local/bin/informe.sh de lunes a viernes a las 18:00."
-PASO_AYUDA[5]="El quinto campo es el día de la semana: 1 es lunes. Y un rango se escribe con guion."
-PASO_AYUDA2[5]="Minuto 0, hora 18, día y mes *, día de la semana 1-5 (de lunes a viernes; mon-fri también
+PASO_TXT[4]="Una más: /usr/local/bin/informe.sh de lunes a viernes a las 18:00."
+PASO_AYUDA[4]="El quinto campo es el día de la semana: 1 es lunes. Y un rango se escribe con guion."
+PASO_AYUDA2[4]="Minuto 0, hora 18, día y mes *, día de la semana 1-5 (de lunes a viernes; mon-fri también
 sirve): 0 18 * * 1-5"
-PASO_SOL[5]="echo '0 18 * * 1-5 /usr/local/bin/informe.sh' >> tareas.cron"
-PASO_OK[5]="0 18 * * 1-5: a las 18:00, solo los días hábiles. 0 y 7 son domingo, 6 es sábado.
+PASO_SOL[4]="echo '0 18 * * 1-5 /usr/local/bin/informe.sh' >> tareas.cron"
+PASO_OK[4]="0 18 * * 1-5: a las 18:00, solo los días hábiles. 0 y 7 son domingo, 6 es sábado.
 Con 18 * * * 1-5 (el minuto y la hora al revés), habría corrido a las 18 de cada hora… que no
 existe: cron no lo habría corrido nunca."
-verificar_5() { if _linea informe.sh '0|00' 18 '*' '*' '1-5|mon-fri|1,2,3,4,5'; then pass "la línea del informe de lunes a viernes a las 18"; else fail "la línea del informe de lunes a viernes a las 18" "0 18 * * 1-5 …informe.sh" "no hay una línea así"; fi; }
+verificar_4() { if _linea informe.sh '0|00' 18 '*' '*' '1-5|mon-fri|1,2,3,4,5'; then pass "la línea del informe de lunes a viernes a las 18"; else fail "la línea del informe de lunes a viernes a las 18" "0 18 * * 1-5 …informe.sh" "no hay una línea así"; fi; }
 
-PASO_TXT[6]="Y /usr/local/bin/factura.sh el día 1 de cada mes, a medianoche."
-PASO_AYUDA[6]="Ahora el que no es * es el día del mes."
-PASO_AYUDA2[6]="Minuto 0, hora 0, día del mes 1, mes y día de la semana *: 0 0 1 * *  (o el atajo @monthly)."
-PASO_SOL[6]="echo '0 0 1 * * /usr/local/bin/factura.sh' >> tareas.cron"
-PASO_OK[6]="0 0 1 * *: a las 00:00 del día 1. @monthly hace exactamente eso.
+PASO_TXT[5]="Y /usr/local/bin/factura.sh el día 1 de cada mes, a medianoche."
+PASO_AYUDA[5]="Ahora el que no es * es el día del mes."
+PASO_AYUDA2[5]="Minuto 0, hora 0, día del mes 1, mes y día de la semana *: 0 0 1 * *  (o el atajo @monthly)."
+PASO_SOL[5]="echo '0 0 1 * * /usr/local/bin/factura.sh' >> tareas.cron"
+PASO_OK[5]="0 0 1 * *: a las 00:00 del día 1. @monthly hace exactamente eso.
 Si además pusieras un día de la semana (0 0 1 * 1), cron correría el 1 Y todos los lunes: con
 los dos campos, alcanza con que se cumpla UNO."
-verificar_6() {
+verificar_5() {
     if _linea factura.sh '0|00' '0|00' 1 '*' '*' || grep -qE '^@monthly .*factura\.sh' tareas.cron 2>/dev/null; then pass "la línea de la factura del día 1"
     else fail "la línea de la factura del día 1" "0 0 1 * * …factura.sh" "no hay una línea así"; fi
 }
 
-PASO_TIPO[7]=respuesta
-PASO_TXT[7]="En el quinto campo (día de la semana), ¿qué día es el 0?"
-PASO_RESP[7]='domingo|el domingo|sunday|sun'
-PASO_AYUDA[7]="man 5 crontab, en la tabla de los campos."
-PASO_AYUDA2[7]="Los días van de 0 a 7, empezando por el día que en inglés empieza la semana. El 7 es el mismo
-que el 0."
-PASO_SOL[7]='echo domingo'
-PASO_OK[7]="Domingo (y el 7 también). Lunes es 1, sábado 6. Con nombres en inglés (sun, mon…) no hay
-que acordarse de los números.
-15 4 * * 0 es 'los domingos a las 4:15'."
-
-PASO_TXT[8]="Ahora una tarea DE VERDAD en tu crontab: que cada minuto agregue la fecha (date) al final de
+PASO_TXT[6]="Ahora una tarea DE VERDAD en tu crontab: que cada minuto agregue la fecha (date) al final de
 latido.log en ESTA carpeta (con su ruta completa). Terminá la línea con el comentario # aula-cron,
 para reconocerla."
-PASO_AYUDA[8]="crontab -e y agregás la línea; o, sin editor: (crontab -l; echo 'LÍNEA') | crontab -"
-PASO_AYUDA2[8]="La línea: * * * * * date >> RUTA/latido.log # aula-cron  (RUTA es la de pwd: cron corre en tu
+PASO_AYUDA[6]="crontab -e y agregás la línea; o, sin editor: (crontab -l; echo 'LÍNEA') | crontab -"
+PASO_AYUDA2[6]="La línea: * * * * * date >> RUTA/latido.log # aula-cron  (RUTA es la de pwd: cron corre en tu
 home, no acá). Sin editor, conservando lo que ya tenías:
 ( crontab -l 2>/dev/null; echo \"* * * * * date >> \$PWD/latido.log # aula-cron\" ) | crontab -"
-PASO_SOL[8]="( crontab -l 2>/dev/null; echo \"* * * * * date >> \$PWD/latido.log # aula-cron\" ) | crontab -"
-PASO_OK[8]="crontab -l ya la muestra. En el próximo cambio de minuto, cron la corre por primera vez.
+PASO_SOL[6]="( crontab -l 2>/dev/null; echo \"* * * * * date >> \$PWD/latido.log # aula-cron\" ) | crontab -"
+PASO_OK[6]="crontab -l ya la muestra. En el próximo cambio de minuto, cron la corre por primera vez.
 Con 'latido.log' sin ruta, el archivo habría aparecido en tu home (ahí corre cron).
 crontab - (con guion) lee la lista nueva de la entrada: así se instala desde un script."
-verificar_8() {
+verificar_6() {
     local l; l=$(_instalada)
     [ -n "$l" ] || { fail "hay una tarea # aula-cron en tu crontab" "la línea del latido" "no está"; return; }
     pass "hay una tarea # aula-cron en tu crontab"
@@ -320,38 +300,38 @@ verificar_8() {
     else fail "corre cada minuto y escribe en latido.log de esta carpeta" "* * * * * … >> $PWD/latido.log" "$l"; fi
 }
 
-PASO_TXT[9]="Esperá a que cron la corra (hasta un minuto) y comprobá que latido.log ya tiene al menos una
+PASO_TXT[7]="Esperá a que cron la corra (hasta un minuto) y comprobá que latido.log ya tiene al menos una
 línea. Mirá también el registro: journalctl -u cron -n 5"
-PASO_AYUDA[9]="Es esperar: cron se despierta al cambiar de minuto."
-PASO_AYUDA2[9]="cat latido.log cuando pase el minuto. En journalctl -u cron vas a ver una línea por ejecución:
+PASO_AYUDA[7]="Es esperar: cron se despierta al cambiar de minuto."
+PASO_AYUDA2[7]="cat latido.log cuando pase el minuto. En journalctl -u cron vas a ver una línea por ejecución:
 (TU_USUARIO) CMD (date >> …)."
-PASO_SOL[9]='for i in $(seq 75); do [ -s latido.log ] && break; sleep 1; done; true'
-PASO_OK[9]="latido.log tiene la fecha: cron corrió la tarea, sin terminal, como vos.
+PASO_SOL[7]='for i in $(seq 75); do [ -s latido.log ] && break; sleep 1; done; true'
+PASO_OK[7]="latido.log tiene la fecha: cron corrió la tarea, sin terminal, como vos.
 journalctl -u cron muestra cada ejecución: así se comprueba que una tarea corrió, aunque no
 deje nada a la vista. Si no aparecía nada, ahí estaría el error."
-verificar_9() { if [ -s latido.log ]; then pass "cron corrió la tarea (latido.log tiene algo)"; else fail "cron corrió la tarea (latido.log tiene algo)" "al menos una línea" "vacío o no existe: ¿pasó el minuto?"; fi; }
+verificar_7() { if [ -s latido.log ]; then pass "cron corrió la tarea (latido.log tiene algo)"; else fail "cron corrió la tarea (latido.log tiene algo)" "al menos una línea" "vacío o no existe: ¿pasó el minuto?"; fi; }
 
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Si en la línea hubieras puesto date +%F, ¿qué carácter tendrías que escapar con una barra
+PASO_TIPO[8]=respuesta
+PASO_TXT[8]="Si en la línea hubieras puesto date +%F, ¿qué carácter tendrías que escapar con una barra
 para que cron no la corte?"
-PASO_RESP[10]='%|el %|porcentaje|el porcentaje'
-PASO_AYUDA[10]="Para cron, ese carácter significa 'nueva línea' en el comando."
-PASO_AYUDA2[10]="man 5 crontab: en el comando, un % sin escapar termina el comando (lo que sigue va como
+PASO_RESP[8]='%|el %|porcentaje|el porcentaje'
+PASO_AYUDA[8]="Para cron, ese carácter significa 'nueva línea' en el comando."
+PASO_AYUDA2[8]="man 5 crontab: en el comando, un % sin escapar termina el comando (lo que sigue va como
 entrada). Se escribe \\%."
-PASO_SOL[10]='echo %'
-PASO_OK[10]="El %: date +\\%F. Es el error más raro de cron, porque en la terminal anda perfecto.
+PASO_SOL[8]='echo %'
+PASO_OK[8]="El %: date +\\%F. Es el error más raro de cron, porque en la terminal anda perfecto.
 Sin la barra, cron corta el comando en el % y le pasa el resto como entrada: date recibe '+'.
 La forma más prolija: poner el comando en un script (ahí % es normal) y llamar al script."
 
-PASO_TXT[11]="Para terminar, sacá de tu crontab la tarea # aula-cron (sin tocar lo que ya tuvieras)."
-PASO_AYUDA[11]="crontab -e y borrás la línea; o filtrás con grep -v y la volvés a instalar."
-PASO_AYUDA2[11]="crontab -l | grep -v 'aula-cron' | crontab -  (lista actual, sin esa línea, como lista nueva).
+PASO_TXT[9]="Para terminar, sacá de tu crontab la tarea # aula-cron (sin tocar lo que ya tuvieras)."
+PASO_AYUDA[9]="crontab -e y borrás la línea; o filtrás con grep -v y la volvés a instalar."
+PASO_AYUDA2[9]="crontab -l | grep -v 'aula-cron' | crontab -  (lista actual, sin esa línea, como lista nueva).
 Ojo: crontab -r borraría TODO."
-PASO_SOL[11]="crontab -l 2>/dev/null | grep -v 'aula-cron' | crontab -"
-PASO_OK[11]="La tarea ya no está; lo demás de tu crontab, intacto. latido.log deja de crecer.
+PASO_SOL[9]="crontab -l 2>/dev/null | grep -v 'aula-cron' | crontab -"
+PASO_OK[9]="La tarea ya no está; lo demás de tu crontab, intacto. latido.log deja de crecer.
 Es el mismo patrón que para agregar: leer la lista, cambiarla, y volver a instalarla entera.
 Para el sistema (con root), las tareas van en /etc/cron.d/, con el usuario antes del comando."
-verificar_11() { if [ -z "$(_instalada)" ]; then pass "ya no hay tareas # aula-cron"; else fail "ya no hay tareas # aula-cron" "la línea fuera del crontab" "sigue"; fi; }
+verificar_9() { if [ -z "$(_instalada)" ]; then pass "ya no hay tareas # aula-cron"; else fail "ya no hay tareas # aula-cron" "la línea fuera del crontab" "sigue"; fi; }
 
 cierre() {
     cat <<'EOF'

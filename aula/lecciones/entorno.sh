@@ -2,11 +2,14 @@
 # Versión 2. Se practica en un archivo perfil.sh del sandbox (como si fuera tu ~/.bashrc), para no
 # tocar tu configuración real: el Aula lo prueba cargándolo en una shell nueva.
 LECCION_ID=entorno
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="El entorno de la shell: variables, export, PATH, alias, funciones y .bashrc"
 LECCION_ATOMO=entorno
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="export env printenv alias type source"
+# bash -c (una shell hija, pasos 1 y 2) y el for de la demo 3 se explican ahí; su lección es la
+# de scripts y la de bucles
+LECCION_ADELANTA="bash for"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: variables de la shell y variables de entorno"
@@ -232,7 +235,8 @@ DEMO_TIT[3]="type para cada clase de comando"
 DEMO_UNO[3]=1
 DEMO_CMD[3]='alias ll="ls -lh"; saluda() { echo hola; }
 for c in ll saluda cd if ls; do printf "%-7s → %s\n" "$c" "$(type -t "$c")"; done'
-DEMO_TXT[3]="type -t clasifica: alias, función, builtin (viene adentro de bash: cd, echo, export),
+DEMO_TXT[3]="(El for repite el printf para cada nombre: lección de bucles.)
+type -t clasifica: alias, función, builtin (viene adentro de bash: cd, echo, export),
 keyword (palabra del lenguaje: if, for) y file (un programa del PATH). En ese orden gana
 cuando hay dos con el mismo nombre."
 
@@ -327,51 +331,40 @@ PASO_OK[6]="No: 'ls: command not found'. Ni ls, ni cat, ni nada de /usr/bin.
 Se arregla en esa misma terminal con PATH=/usr/bin:/bin (o usando /usr/bin/ls con la ruta
 completa), o abriendo otra. Por eso siempre :\$PATH."
 
-PASO_TIPO[7]=respuesta
-PASO_TXT[7]="¿Qué tipo de comando es cd, según type -t?"
-PASO_RESP[7]='builtin|un builtin|shell builtin'
-PASO_AYUDA[7]="type -t contesta con una palabra."
-PASO_AYUDA2[7]="Las clases son alias, function, builtin, keyword y file. cd no puede ser un programa
-aparte: tiene que cambiar la carpeta de TU shell."
-PASO_SOL[7]='type -t cd'
-PASO_OK[7]="builtin: viene adentro de bash. Si cd fuera un programa del PATH, cambiaría la carpeta de un
-hijo y vos seguirías donde estabas (la misma razón de mkcd).
-Por eso man cd no existe: es help cd."
-
-PASO_TXT[8]="En perfil.sh: una función mkcd que cree la carpeta que le pasás (con las de arriba, si
+PASO_TXT[7]="En perfil.sh: una función mkcd que cree la carpeta que le pasás (con las de arriba, si
 faltan) y entre en ella."
-PASO_AYUDA[8]="NOMBRE() { …; } con mkdir -p y cd, y el argumento \$1."
-PASO_AYUDA2[8]="mkcd() { mkdir -p \"\$1\" && cd \"\$1\"; }  (con && para no entrar si mkdir falló). Para
+PASO_AYUDA[7]="NOMBRE() { …; } con mkdir -p y cd, y el argumento \$1."
+PASO_AYUDA2[7]="mkcd() { mkdir -p \"\$1\" && cd \"\$1\"; }  (con && para no entrar si mkdir falló). Para
 agregarla con echo, comillas simples afuera: echo 'mkcd() { mkdir -p \"\$1\" && cd \"\$1\"; }' >> perfil.sh"
-PASO_SOL[8]="echo 'mkcd() { mkdir -p \"\$1\" && cd \"\$1\"; }' >> perfil.sh"
-PASO_OK[8]="Cargado perfil.sh, mkcd x/y crea x/y y te deja adentro.
+PASO_SOL[7]="echo 'mkcd() { mkdir -p \"\$1\" && cd \"\$1\"; }' >> perfil.sh"
+PASO_OK[7]="Cargado perfil.sh, mkcd x/y crea x/y y te deja adentro.
 Como script no funcionaría: el cd sería del hijo. Una función corre en tu shell.
 type mkcd te muestra el cuerpo de la función."
-verificar_8() {
+verificar_7() {
     check_eq "mkcd es una función" function "$(_con_perfil 'type -t mkcd')"
     check_eq "mkcd crea la carpeta y entra" /tmp/aula-mkcd-prueba/x/y "$(_con_perfil 'cd /tmp && rm -rf aula-mkcd-prueba && mkcd aula-mkcd-prueba/x/y && pwd; rm -rf /tmp/aula-mkcd-prueba')"
 }
 
-PASO_TXT[9]="hijo.sh imprime la variable COLOR. Hacé que, con perfil.sh cargado, ./hijo.sh imprima
+PASO_TXT[8]="hijo.sh imprime la variable COLOR. Hacé que, con perfil.sh cargado, ./hijo.sh imprima
 [rojo]."
-PASO_AYUDA[9]="hijo.sh es un programa aparte: ¿qué necesita COLOR para llegarle?"
-PASO_AYUDA2[9]="COLOR=rojo sola no le llega a hijo.sh (es un hijo). Con export, sí:
+PASO_AYUDA[8]="hijo.sh es un programa aparte: ¿qué necesita COLOR para llegarle?"
+PASO_AYUDA2[8]="COLOR=rojo sola no le llega a hijo.sh (es un hijo). Con export, sí:
 echo 'export COLOR=rojo' >> perfil.sh"
-PASO_SOL[9]="echo 'export COLOR=rojo' >> perfil.sh"
-PASO_OK[9]="hijo.sh imprime [rojo]. Con COLOR=rojo sin export, imprimía [].
+PASO_SOL[8]="echo 'export COLOR=rojo' >> perfil.sh"
+PASO_OK[8]="hijo.sh imprime [rojo]. Con COLOR=rojo sin export, imprimía [].
 Es el mismo mecanismo que EDITOR o LANG: los programas solo ven el entorno.
 Otra forma, solo para una vez: COLOR=rojo ./hijo.sh"
-verificar_9() { check_eq "hijo.sh imprime [rojo]" "el color es: [rojo]" "$(_con_perfil './hijo.sh')"; }
+verificar_8() { check_eq "hijo.sh imprime [rojo]" "el color es: [rojo]" "$(_con_perfil './hijo.sh')"; }
 
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Si mañana agregás algo a tu ~/.bashrc real, ¿con qué comando hacés que la terminal que ya
+PASO_TIPO[9]=respuesta
+PASO_TXT[9]="Si mañana agregás algo a tu ~/.bashrc real, ¿con qué comando hacés que la terminal que ya
 tenés abierta lo lea, sin cerrarla?"
-PASO_RESP[10]='source ~/.bashrc|. ~/.bashrc|source .bashrc|. .bashrc|source $HOME/.bashrc|source ~/.bashrc|source'
-PASO_AYUDA[10]="El comando que carga un archivo en la shell actual (o su atajo, un punto)."
-PASO_AYUDA2[10]="Ejecutar ~/.bashrc lo correría en un hijo (no te serviría). Hay que CARGARLO en tu shell:
+PASO_RESP[9]='source ~/.bashrc|. ~/.bashrc|source .bashrc|. .bashrc|source $HOME/.bashrc|source ~/.bashrc|source'
+PASO_AYUDA[9]="El comando que carga un archivo en la shell actual (o su atajo, un punto)."
+PASO_AYUDA2[9]="Ejecutar ~/.bashrc lo correría en un hijo (no te serviría). Hay que CARGARLO en tu shell:
 source, o su abreviatura, el punto."
-PASO_SOL[10]='echo "source ~/.bashrc"'
-PASO_OK[10]="source ~/.bashrc (o . ~/.bashrc). Es lo mismo que hizo el Aula con perfil.sh en cada paso.
+PASO_SOL[9]='echo "source ~/.bashrc"'
+PASO_OK[9]="source ~/.bashrc (o . ~/.bashrc). Es lo mismo que hizo el Aula con perfil.sh en cada paso.
 Las terminales nuevas lo leen solas: source es para la que ya está abierta.
 Antes de editar tu .bashrc real: cp ~/.bashrc ~/.bashrc.bak"
 

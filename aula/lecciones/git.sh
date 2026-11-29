@@ -2,10 +2,10 @@
 # Versión 2. Todo en repositorios del sandbox; la identidad se configura solo en el repositorio de
 # práctica (git config sin --global), así no se toca tu ~/.gitconfig.
 LECCION_ID=git
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="git: init, add, commit, log, diff, ramas, merge, deshacer y clone"
 LECCION_ATOMO=git
-LECCION_MINUTOS=55
+LECCION_MINUTOS=30
 LECCION_COMANDOS="git"
 LECCION_REQUIERE="git"
 LECCION_INSTALAR="sudo apt install git"
@@ -379,31 +379,6 @@ verificar_9() {
     check_eq "leeme.txt está como en el último commit" "$(_g show HEAD:leeme.txt)" "$(cat proyecto/leeme.txt 2>/dev/null)"
     check_eq "no quedó nada pendiente" "" "$(_g status --porcelain)"
 }
-
-PASO_TXT[10]="Desde la carpeta del sandbox (afuera de proyecto), cloná proyecto en una carpeta copia."
-PASO_AYUDA[10]="git clone ORIGEN DESTINO; el origen puede ser una ruta."
-PASO_AYUDA2[10]="git clone proyecto copia. Con GitHub sería git clone https://github.com/USUARIO/REPO (o
-git@github.com:… con tu clave de ssh): el mismo comando."
-PASO_SOL[10]="git clone -q proyecto copia"
-PASO_OK[10]="copia tiene la misma historia que proyecto (git -C copia log --oneline) y recuerda de dónde
-vino: git -C copia remote -v → origin es proyecto.
-Desde copia, git pull traería lo nuevo de proyecto, y git push mandaría lo tuyo."
-verificar_10() {
-    check_existe "existe copia/.git" copia/.git d
-    check_eq "copia tiene la misma historia" "$(_g rev-parse HEAD)" "$(git -C copia rev-parse HEAD 2>/dev/null)"
-}
-
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="Para cerrar: ¿qué subcomando de git muestra, línea por línea, en qué commit y quién cambió cada
-línea de un archivo?"
-PASO_RESP[11]='blame|git blame'
-PASO_AYUDA[11]="El nombre en inglés es 'culpar'."
-PASO_AYUDA2[11]="git help -a lista todos los subcomandos. Este se usa para preguntar '¿quién escribió esta línea,
-y por qué?' (y después git show de ese commit)."
-PASO_SOL[11]='echo blame'
-PASO_OK[11]="git blame ARCHIVO: cada línea con su commit, su autor y su fecha. Con eso llegás al commit que
-explica el porqué (git show HASH).
-Con esto tenés el flujo completo: init o clone, add, commit, ramas, merge, deshacer y remotos."
 
 cierre() {
     cat <<'EOF'

@@ -3,10 +3,10 @@
 # archivo y que hayas abierto vim. (Las soluciones de referencia usan vim -es: vim manejado con
 # comandos de ex, sin pantalla.)
 LECCION_ID=vim
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="vim: los modos, moverse, editar, buscar, reemplazar y salir"
 LECCION_ATOMO=vim
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="vim vimtutor"
 LECCION_REQUIERE="vim"
 LECCION_INSTALAR="sudo apt install vim"
@@ -341,16 +341,6 @@ PASO_SOL[9]='echo o'
 PASO_OK[9]="o (y O la abre arriba). Con i, a, o y A cubrís casi todo lo que es 'empezar a escribir'.
 Siempre que termines de escribir: Esc. Recién ahí funcionan dd, yy, :wq…
 Si en vez de o apretabas Enter en modo normal, el cursor solo bajaba una línea."
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Para cerrar: ¿qué comando abre el tutorial de 30 minutos que viene con vim?"
-PASO_RESP[10]='vimtutor'
-PASO_AYUDA[10]="Se llama como vim, más una palabra que dice lo que es."
-PASO_AYUDA2[10]="Es un programa aparte que abre un archivo de práctica en vim, con las instrucciones adentro."
-PASO_SOL[10]='echo vimtutor'
-PASO_OK[10]="vimtutor: un archivo que te va guiando mientras lo editás. Es la mejor práctica después de esta
-lección (30 minutos, y si tu sistema está en español, viene en español).
-Y :help, adentro de vim, para todo lo demás."
 
 cierre() {
     cat <<'EOF'

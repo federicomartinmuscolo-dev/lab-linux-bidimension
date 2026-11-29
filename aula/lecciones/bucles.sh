@@ -2,10 +2,10 @@
 # (desbloquea "bucles"). Versión 2. Como en la lección de scripts, el Aula corre tus scripts con
 # varios casos y mira la salida y el código de salida.
 LECCION_ID=bucles
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Scripts de bash II: for, while read, case, funciones y set -euo pipefail"
 LECCION_ATOMO=bucles
-LECCION_MINUTOS=55
+LECCION_MINUTOS=30
 LECCION_COMANDOS="bash for while read case"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
@@ -399,17 +399,6 @@ PASO_SOL[9]="for x in \"a b\" c; do echo \"[\$x]\"; done | paste -sd' '"
 PASO_OK[9]="[a b] y [c]: dos vueltas. Sin las comillas (for x in a b c), serían tres: [a] [b] [c].
 Es la misma regla de \"\$@\" y de \"\$f\": las comillas deciden qué es UNA palabra.
 Cuando dudes, bash -x script.sh te muestra cada vuelta con sus valores."
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Para cerrar: en una función, ¿qué palabra la termina con un código de salida, SIN cerrar
-todo el script?"
-PASO_RESP[10]='return'
-PASO_AYUDA[10]="exit cierra el script entero."
-PASO_AYUDA2[10]="help return: sale de la función con el código que le digas (o el del último comando)."
-PASO_SOL[10]='echo return'
-PASO_OK[10]="return. exit adentro de una función termina TODO el script, que casi nunca es lo que querés.
-Y local para las variables de adentro: si no, una función pisa las variables del resto.
-Con esto tenés las piezas para automatizar casi cualquier tarea."
 
 cierre() {
     cat <<'EOF'

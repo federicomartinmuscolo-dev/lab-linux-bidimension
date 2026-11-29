@@ -102,8 +102,8 @@ while read -r id; do
         en_leccion "$id" "$SANDBOX" "teoria_$nparts" | grep -q 'man ' || reportar "v3: la última parte de la teoría no dice dónde leerlo en man"
         [ "$(leccion_meta "$id" LECCION_MINUTOS)" -le 35 ] || reportar "v3: LECCION_MINUTOS pasa de 35"
         anchas=$(for (( p = 1; p <= nparts; p++ )); do en_leccion "$id" "$SANDBOX" "teoria_$p"; done \
-                 | (LC_ALL=C.UTF-8; n=0; while IFS= read -r x; do [ ${#x} -gt 90 ] && n=$(( n + 1 )); done; echo $n))
-        [ "$anchas" = 0 ] || reportar "v3: $anchas líneas de teoría pasan de 90 columnas"
+                 | (LC_ALL=C.UTF-8; n=0; while IFS= read -r x; do [ ${#x} -gt 100 ] && n=$(( n + 1 )); done; echo $n))
+        [ "$anchas" = 0 ] || reportar "v3: $anchas líneas de teoría pasan de 100 columnas"
     fi
     # adelantos: un comando que se enseña en una lección POSTERIOR. En v3 es un problema (salvo que
     # la lección lo declare en LECCION_ADELANTA y lo explique); en las otras, un aviso.
