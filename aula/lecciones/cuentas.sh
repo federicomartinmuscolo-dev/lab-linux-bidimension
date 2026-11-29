@@ -1,14 +1,17 @@
-# Lección del Aula · cuentas con root: crear, cambiar y borrar usuarios y grupos (desbloquea "cuentas")
-# Versión 2. Se hace ADENTRO del contenedor lab, como root (LECCION_LXD=1): cada vez que la
-# empezás, lab vuelve a su snapshot limpio y se arma el escenario (bruno, carla, dario, viejo).
+# Lección del Aula · cuentas con root, parte 1 de 2: crear, cambiar y contraseñas (sin desafío
+# propio: lo desbloquea grupos-root). Versión 4 (cápsula). Todo adentro del contenedor lab.
+# Parte 2: grupos, cuentas de sistema y borrar (grupos-root).
 LECCION_ID=cuentas
-LECCION_VERSION=3
+LECCION_VERSION=4
 LECCION_LXD=1
-LECCION_TITULO="Cuentas con root: useradd, usermod, passwd, chage, groupadd, userdel"
-LECCION_ATOMO=cuentas
-LECCION_MINUTOS=30
-LECCION_COMANDOS="useradd usermod passwd chpasswd chage groupadd gpasswd userdel id getent"
+LECCION_TITULO="Cuentas con root 1/2: crear y cambiar cuentas, y sus contraseñas"
+LECCION_ATOMO=
+LECCION_MINUTOS=25
+LECCION_COMANDOS="useradd usermod passwd chpasswd chage id getent"
+# userdel en los demos (para limpiar la cuenta de ejemplo): su lección es la parte 2
+LECCION_ADELANTA="userdel"
 LECCION_INSTALAR="hacé primero la lección lxd (aula empezar lxd)"
+LECCION_APRENDES='los comandos escriben en passwd, shadow, group, gshadow (y /home); useradd -m -s /bin/bash: con home y shell; usermod -G reemplaza los grupos, -aG suma; passwd y chpasswd; chage -M -W y bloquear (usermod -L)'
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: los comandos escriben en cuatro archivos (y en /home)"
@@ -111,81 +114,31 @@ Demo 3: el campo 2 de shadow antes, con contraseña y bloqueada.
 EOF
 }
 
-TEORIA_TIT[4]="Grupos, cuentas de sistema y borrar"
+TEORIA_TIT[4]="Errores típicos, machete y dónde leerlo"
 teoria_4() {
     cat <<'EOF'
-   groupadd devs                 un grupo (GID siguiente libre)
-   groupadd -g 2000 devs         con GID elegido      groupadd -r svc   de sistema
-   groupmod -n nuevo viejo       renombrar            groupdel devs     borrar (si no es
-                                                      el primario de nadie)
-   gpasswd -a bruno devs         sumar a bruno        gpasswd -d bruno devs   sacarlo
-   gpasswd -M ana,bruno devs     la lista ENTERA de miembros (reemplaza)
-
-   Sumar a alguien: usermod -aG devs bruno  =  gpasswd -a bruno devs  (los dos sirven).
-   Sacarlo de UNO solo: gpasswd -d (con usermod habría que reescribir la lista).
-
-Cuentas de SISTEMA, para servicios (no para personas):
-
-   useradd -r -s /usr/sbin/nologin -d /var/lib/backup -M svc-backup
-      -r        UID < 1000 (SYS_UID_MIN..SYS_UID_MAX de login.defs)
-      -s nologin  nadie entra con ella      -M  no crear home   (-d: dónde 'vive' igual)
-
-   Así corren www-data, sshd o postgres: con su propia identidad y sin poder entrar.
-
-Borrar:
-
-   userdel bruno         saca la cuenta, DEJA /home/bruno y sus archivos (que quedan con
-                         un UID sin nombre: 'huérfanos', lección de dueños)
-   userdel -r bruno      saca también el home y su casilla de correo
-   ⚠ antes, fijate qué procesos tiene (pgrep -u bruno) y qué archivos fuera de su home
-     (find / -xdev -user bruno): userdel -r no los busca.
-
-Demo 4: gpasswd, y una cuenta de sistema.
-EOF
-}
-
-TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
-teoria_5() {
-    cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
   ✘ useradd ana   y ana no tiene home, y su shell es /bin/sh
     useradd hace lo mínimo.   → useradd -m -s /bin/bash ana
-
   ✘ usermod -G devs bruno   y bruno salió de todos sus otros grupos
-    -G reemplaza.   → usermod -aG devs bruno  (o gpasswd -a bruno devs)
-
-  ✘ useradd -G devs ana   y 'group devs does not exist'
-    Primero el grupo.   → groupadd devs
-
-  ✘ 'user ana is currently used by process 1234'   al borrar o renombrar
-    Tiene algo corriendo.   → pkill -u ana (o esperar), y después userdel
-
-  ✘ nano /etc/passwd   y un : de menos deja una cuenta rota (o a todos sin entrar)
-    → los comandos, o vipw
-
+    -G reemplaza.   → usermod -aG devs bruno
   ✘ echo 'ana:clave' | chpasswd   en un servidor compartido
     Queda en tu historial.   → passwd ana (la pide sin mostrarla)
-
   ✘ passwd -l ana   y ana igual entra por ssh
     Bloquea la CONTRASEÑA, no la cuenta.   → usermod -s /usr/sbin/nologin o chage -E 1
 
 Machete:
 
-  useradd -m -s /bin/bash [-c TXT] [-G a,b] [-u UID] USR · useradd -r -s /usr/sbin/nologin -M SVC
-  usermod -aG GRP USR · -G GRP (reemplaza) · -s SHELL · -L / -U · -l NUEVO · -e FECHA
-  passwd USR · chpasswd · passwd -S / -l / -u / -e · chage -M -m -W -E -d · chage -l
-  groupadd [-g GID] [-r] GRP · groupmod -n · groupdel · gpasswd -a / -d / -M
-  userdel [-r] USR · id · getent passwd/group · useradd -D · /etc/skel · /etc/login.defs
+  useradd -m -s /bin/bash [-c TXT] [-G a,b] [-u UID] USR
+  usermod -aG GRP USR · -G GRP (reemplaza) · -s SHELL · -L / -U
+  passwd USR · chpasswd · passwd -S / -l / -u · chage -M -W -E · chage -l
 
 Dónde leerlo:
 
-  man useradd  →  /-m, --create-home   /-r, --system   /-G, --groups
+  man useradd  →  /-m, --create-home   /-G, --groups
   man usermod  →  /-a, --append   /-L, --lock
-  man chage · man passwd → /-S · man gpasswd · man userdel → /-r
-  man 5 shadow · man login.defs → /SYS_UID_MIN
+  man chage · man passwd → /-S · man 5 shadow
 
-Con esto ya podés ir a los pasos: aula paso   (y entrá a lab: lxc exec lab -- bash)
+Con esto ya podés ir a los pasos: aula paso
 EOF
 }
 
@@ -225,12 +178,6 @@ DEMO_TXT[3]="Sin contraseña: '!'. Con contraseña: el hash (\$y\$ es yescrypt).
 con un ! adelante, por eso desbloquear (passwd -u) devuelve la contraseña de antes.
 passwd -S lo resume: P, L o NP."
 
-DEMO_TIT[4]="gpasswd, y una cuenta de sistema"
-DEMO_CMD[4]='lxc exec $LAB -- bash -c "groupadd demo-g; gpasswd -a dario demo-g; getent group demo-g; gpasswd -d dario demo-g; getent group demo-g; groupdel demo-g"
-lxc exec $LAB -- bash -c "useradd -r -s /usr/sbin/nologin -M svc-demo; getent passwd svc-demo; ls -d /home/svc-demo 2>&1; userdel svc-demo"'
-DEMO_TXT[4]="gpasswd -a y -d suman y sacan a una persona de un grupo, sin tocar los demás. La cuenta de
-sistema recibió un UID menor que 1000, nologin, y no tiene home: así corren los servicios."
-
 # ── pasos (adentro de lab, como root) ───────────────────────────────────────
 PASO_TXT[1]="Adentro de lab: creá la cuenta ana, CON su carpeta personal y con /bin/bash como shell."
 PASO_AYUDA[1]="useradd, con una opción para el home y otra para la shell."
@@ -256,91 +203,40 @@ ningún lado: al entrar, se calcula el hash de lo que tipeás y se compara.
 passwd -S ana ahora dice P (tiene contraseña)."
 verificar_2() { local h; h=$(_shadow ana 2); if [[ $h == \$* ]]; then pass "ana tiene contraseña (un hash en shadow)"; else fail "ana tiene contraseña (un hash en shadow)" "un hash que empieza con \$" "${h:-nada}"; fi; }
 
-PASO_TXT[3]="Creá el grupo devs con el GID 2000."
-PASO_AYUDA[3]="groupadd, con la opción del número."
-PASO_AYUDA2[3]="groupadd NOMBRE usa el siguiente GID libre; -g lo elige: groupadd -g 2000 devs. Sirve para que
-un grupo tenga el MISMO número en varias máquinas (por ejemplo, con carpetas compartidas por red)."
-PASO_SOL[3]='groupadd -g 2000 devs'
-PASO_OK[3]="getent group devs → devs:x:2000: (todavía sin miembros).
-Elegir el GID importa cuando hay archivos compartidos entre máquinas: lo que viaja es el
-número, y en cada máquina tiene que significar el mismo grupo."
-verificar_3() { check_eq "devs existe con el GID 2000" 2000 "$(en_lab 'getent group devs | cut -d: -f3' 2>/dev/null)"; }
-
-PASO_TXT[4]="bruno está en el grupo ventas. Sumalo también a devs, sin sacarlo de ventas."
-PASO_AYUDA[4]="usermod, con -G y la opción que suma (o gpasswd)."
-PASO_AYUDA2[4]="usermod -G sola REEMPLAZA la lista de secundarios (bruno saldría de ventas). Con -a, suma:
-usermod -aG devs bruno. O: gpasswd -a bruno devs."
-PASO_SOL[4]='usermod -aG devs bruno'
-PASO_OK[4]="id bruno: ventas y devs. Con usermod -G devs bruno (sin -a), habría quedado solo en devs.
-Si bruno estuviera conectado, el grupo nuevo le valdría recién al volver a entrar (o con
-newgrp devs)."
-verificar_4() { check_eq "bruno está en devs y en ventas" "devs ventas " "$(_secundarios bruno)"; }
-
-PASO_TXT[5]="carla está en ventas y en soporte. Pasó a soporte de tiempo completo: dejala SOLO en soporte."
-PASO_AYUDA[5]="Acá sí sirve que -G reemplace. O sacarla de un grupo solo."
-PASO_AYUDA2[5]="usermod -G soporte carla reemplaza la lista por 'soporte' (lo que querés ahora). Otra forma,
+PASO_TXT[3]="carla está en ventas y en soporte. Pasó a soporte de tiempo completo: dejala SOLO en soporte."
+PASO_AYUDA[3]="Acá sí sirve que -G reemplace. O sacarla de un grupo solo."
+PASO_AYUDA2[3]="usermod -G soporte carla reemplaza la lista por 'soporte' (lo que querés ahora). Otra forma,
 más precisa: gpasswd -d carla ventas (la saca de ventas y no toca nada más)."
-PASO_SOL[5]='gpasswd -d carla ventas >/dev/null'
-PASO_OK[5]="id carla: solo soporte (más su grupo primario, carla).
+PASO_SOL[3]='gpasswd -d carla ventas >/dev/null'
+PASO_OK[3]="id carla: solo soporte (más su grupo primario, carla).
 Las dos formas sirven: usermod -G reemplaza todo de una; gpasswd -d saca de un grupo solo
 y es más seguro cuando la persona está en muchos."
-verificar_5() { check_eq "carla está solo en soporte" "soporte " "$(_secundarios carla)"; }
+verificar_3() { check_eq "carla está solo en soporte" "soporte " "$(_secundarios carla)"; }
 
-PASO_TXT[6]="Hacé que la contraseña de ana venza cada 90 días, y que le avise 7 días antes."
-PASO_AYUDA[6]="chage, con el máximo de días y el aviso."
-PASO_AYUDA2[6]="chage -M DÍAS es el máximo (campo 5 de shadow); -W DÍAS, el aviso (campo 6). Se pueden juntar:
+PASO_TXT[4]="Hacé que la contraseña de ana venza cada 90 días, y que le avise 7 días antes."
+PASO_AYUDA[4]="chage, con el máximo de días y el aviso."
+PASO_AYUDA2[4]="chage -M DÍAS es el máximo (campo 5 de shadow); -W DÍAS, el aviso (campo 6). Se pueden juntar:
 chage -M 90 -W 7 ana. chage -l ana los muestra."
-PASO_SOL[6]='chage -M 90 -W 7 ana'
-PASO_OK[6]="chage -l ana: Maximum 90, warning 7. Desde el último cambio, a los 83 días empieza a
+PASO_SOL[4]='chage -M 90 -W 7 ana'
+PASO_OK[4]="chage -l ana: Maximum 90, warning 7. Desde el último cambio, a los 83 días empieza a
 avisar, y a los 90 la obliga a cambiarla al entrar.
 Para todas las cuentas NUEVAS: PASS_MAX_DAYS y PASS_WARN_AGE en /etc/login.defs."
-verificar_6() { check_eq "máximo 90 días, aviso 7" "90 7" "$(_shadow ana 5) $(_shadow ana 6)"; }
+verificar_4() { check_eq "máximo 90 días, aviso 7" "90 7" "$(_shadow ana 5) $(_shadow ana 6)"; }
 
-PASO_TXT[7]="dario ya no tiene que poder entrar al sistema, pero su cuenta tiene que seguir existiendo."
-PASO_AYUDA[7]="Cambiale la shell por la que rechaza el ingreso."
-PASO_AYUDA2[7]="La shell (campo 7) es lo que corre al entrar. /usr/sbin/nologin muestra un mensaje y corta.
+PASO_TXT[5]="dario ya no tiene que poder entrar al sistema, pero su cuenta tiene que seguir existiendo."
+PASO_AYUDA[5]="Cambiale la shell por la que rechaza el ingreso."
+PASO_AYUDA2[5]="La shell (campo 7) es lo que corre al entrar. /usr/sbin/nologin muestra un mensaje y corta.
 usermod -s /usr/sbin/nologin dario"
-PASO_SOL[7]='usermod -s /usr/sbin/nologin dario'
-PASO_OK[7]="dario sigue existiendo (sus archivos, sus tareas de cron), pero no puede abrir una sesión: ni
+PASO_SOL[5]='usermod -s /usr/sbin/nologin dario'
+PASO_OK[5]="dario sigue existiendo (sus archivos, sus tareas de cron), pero no puede abrir una sesión: ni
 con contraseña ni con ssh.
 Es lo que se hace cuando alguien se va de la empresa y todavía hay que revisar sus cosas."
-verificar_7() { check_eq "dario tiene nologin" /usr/sbin/nologin "$(en_lab 'getent passwd dario | cut -d: -f7' 2>/dev/null)"; }
-
-PASO_TXT[8]="Borrá la cuenta viejo JUNTO con su carpeta personal."
-PASO_AYUDA[8]="userdel, con la opción que también saca el home."
-PASO_AYUDA2[8]="userdel viejo saca la cuenta pero deja /home/viejo (con dueño 'huérfano'). userdel -r viejo
-saca también el home."
-PASO_SOL[8]='userdel -r viejo 2>/dev/null'
-PASO_OK[8]="viejo ya no está en passwd, shadow ni group, y /home/viejo desapareció.
-Sin -r, /home/viejo habría quedado con dueño 'un número sin nombre': cualquier cuenta nueva
-que recibiera ese UID heredaría sus archivos. Antes de borrar, find / -xdev -user viejo."
-verificar_8() {
-    check_eq "viejo ya no existe" "" "$(en_lab 'getent passwd viejo' 2>/dev/null)"
-    if en_lab 'test -e /home/viejo' 2>/dev/null; then fail "/home/viejo ya no está" "borrado" "sigue ahí"; else pass "/home/viejo ya no está"; fi
-}
-
-PASO_TXT[9]="Creá la cuenta de sistema svc-backup para un servicio: UID de sistema, sin poder entrar y
-SIN carpeta en /home."
-PASO_AYUDA[9]="useradd tiene una opción de 'cuenta de sistema'; y otra para no crear el home."
-PASO_AYUDA2[9]="useradd -r da un UID menor que 1000. -s /usr/sbin/nologin para que nadie entre. -M para
-no crear home. La forma: useradd -r -s /usr/sbin/nologin -M svc-backup"
-PASO_SOL[9]='useradd -r -s /usr/sbin/nologin -M svc-backup'
-PASO_OK[9]="svc-backup tiene un UID de sistema (menor que 1000), nologin y no tiene /home.
-El servicio de respaldo correría con esa identidad: si alguien lo explota, no es root y no
-puede entrar como persona. Así están www-data, sshd o postgres."
-verificar_9() {
-    local u; u=$(en_lab 'id -u svc-backup' 2>/dev/null)
-    if [ -n "$u" ] && (( u < 1000 )); then pass "svc-backup tiene UID de sistema ($u)"; else fail "svc-backup tiene UID de sistema" "menor que 1000" "${u:-no existe}"; fi
-    check_eq "svc-backup no puede entrar" /usr/sbin/nologin "$(en_lab 'getent passwd svc-backup | cut -d: -f7' 2>/dev/null)"
-    if en_lab 'test -e /home/svc-backup' 2>/dev/null; then fail "svc-backup no tiene carpeta en /home" "sin /home/svc-backup" "existe"; else pass "svc-backup no tiene carpeta en /home"; fi
-}
+verificar_5() { check_eq "dario tiene nologin" /usr/sbin/nologin "$(en_lab 'getent passwd dario | cut -d: -f7' 2>/dev/null)"; }
 
 cierre() {
     cat <<'EOF'
-  1. ¿En qué cuatro archivos escriben useradd, usermod y passwd? ¿Por qué no se editan a mano?
-  2. ¿Qué diferencia hay entre usermod -G y usermod -aG? ¿Cuándo querés cada uno?
-  3. ¿Qué cambia en /etc/shadow al ponerle contraseña a alguien y al bloquearla?
-  4. ¿Qué diferencia hay entre bloquear la contraseña, poner nologin y vencer la cuenta?
-  5. ¿Qué pasa con los archivos de alguien si hacés userdel sin -r?
+  1. ¿En qué archivos escribe useradd? ¿Qué agrega -m?
+  2. ¿Qué diferencia hay entre usermod -G y usermod -aG?
+  3. ¿Por qué passwd -l no alcanza para que alguien no entre?
 EOF
 }

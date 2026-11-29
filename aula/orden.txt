@@ -82,7 +82,10 @@ formatear
 # Acto V · con root, en el contenedor lab (LXD)
 lxd
 cuentas
+grupos-root
 duenos
+huerfanos
 sudoers
+visudo
 docker
 ssh
