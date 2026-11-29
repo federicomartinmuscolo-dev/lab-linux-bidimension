@@ -1,10 +1,10 @@
 # Lección del Aula · más allá de man: type, help, info y /usr/share/doc (desbloquea "mas-ayuda")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=mas-ayuda
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Más allá de man: type, help, info y /usr/share/doc"
 LECCION_ATOMO=mas-ayuda
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="type help info zcat zgrep dpkg"
 # se usan con su explicación en el lugar: bash -c (demo 2) y readlink -f (parte 4 y demo 6)
 LECCION_ADELANTA="bash readlink"
@@ -198,50 +198,20 @@ EOF
 TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
-  ✘ man cd   y "No manual entry for cd"
-    cd es un builtin: vive adentro de bash, no tiene página propia.
-    → help cd   (o man bash → /^SHELL BUILTIN COMMANDS)
-
-  ✘ which cd   y no sale nada
-    which solo busca programas en el PATH.   → type cd
-
-  ✘ creer que ls es /usr/bin/ls
-    En tu shell interactiva puede ser un alias (ls --color=auto).   → type ls
-
-  ✘ perderte en info y no saber cómo salir
-    → q sale; l vuelve al nodo anterior; t te lleva al principio
-
-  ✘ abrir un NEWS.gz con cat y ver basura
-    Está comprimido.   → zless, zcat o zgrep
-
-  ✘ buscar /usr/share/doc/find   y no existir
-    El paquete de find se llama findutils.   → dpkg -S /usr/bin/find
-
-  ✘ una página de man de uutils sin el detalle que necesitás
-    → info coreutils 'X invocation', o man gnuX
+  ✘ man cd   y "No manual entry for cd": es un builtin    → help cd
+  ✘ which cd   y no sale nada: which busca programas      → type cd
+  ✘ creer que ls es /usr/bin/ls: puede ser un alias        → type ls
+  ✘ abrir un NEWS.gz con cat y ver basura: está comprimido  → zless, zcat o zgrep
+  ✘ buscar /usr/share/doc/find   y no existir: el paquete es findutils → dpkg -S /usr/bin/find
 
 Machete:
-
-  type cmd · type -t cmd · type -a cmd     qué es · una palabra · todos los lugares
-  help · help cmd · help -d cmd            ayuda de builtins y keywords
-  man bash → /^SHELL BUILTIN COMMANDS      todos los builtins en detalle
-  info coreutils 'X invocation'            el nodo de X en el manual de GNU
-  en info:  espacio  n  p  u  Enter  l  t  s  q  h
-  info … | grep -A2 -- --opción            buscar en info sin abrirlo
-  ls /usr/share/doc/PAQUETE/               README, NEWS, examples/
-  zless · zcat · zgrep  archivo.gz         leer y buscar en comprimidos
-  dpkg -S /ruta/al/programa                de qué paquete es
-  dpkg -L paquete                          qué archivos instaló
-  man -K palabra                           buscar en el texto de TODAS (lento)
+  type cmd · type -t · type -a      help cmd · help -d cmd      info coreutils 'X invocation'
+  en info:  espacio  n  p  u  Enter  l  t  q
+  ls /usr/share/doc/PAQUETE/ · zless · zcat · zgrep · dpkg -S RUTA · dpkg -L PAQUETE
 
 Dónde leerlo:
 
-  help help · help type        (sí: help tiene su propio help)
-  info info                    el tutorial de info (o la tecla h adentro)
-  man dpkg   →  /-S   /-L
-  man zgrep
+  help help · help type · info info (o h adentro) · man dpkg → /-S /-L · man zgrep
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -367,59 +337,36 @@ verificar_3() {
     check_eq "opcion.txt tiene la opción de read que no muestra lo tipeado" "-s" "$(tr -d ' \t\r\n' < opcion.txt)"
 }
 
-PASO_TIPO[4]=respuesta
-PASO_TXT[4]="¿Y qué es if para bash? (una palabra, con type)"
-PASO_RESP[4]='keyword|shell keyword|if is a shell keyword|palabra clave|palabra reservada|reservada'
-PASO_AYUDA[4]="type if."
-PASO_AYUDA2[4]="if no es un comando que se ejecuta: es parte de la gramática del lenguaje de bash,
-como then, fi, for o while. type le pone un nombre a ese tipo."
-PASO_SOL[4]='type -t if'
-PASO_OK[4]="keyword: una palabra del lenguaje de bash, como then, fi, for, while o [[.
-Las keywords tampoco tienen página de man propia, pero sí help:  help if  o  help for.
-Y todo el lenguaje está explicado en man bash, en la sección SHELL GRAMMAR."
-
-PASO_TIPO[5]=respuesta
-PASO_TXT[5]="Ahora con type -t (la respuesta de UNA palabra): ¿qué es tar?"
-PASO_RESP[5]='file|archivo|programa'
-PASO_AYUDA[5]="type -t tar."
-PASO_AYUDA2[5]="Con -t, type responde con una sola palabra en inglés, ideal para usar en un
-script. tar es un programa que está en el disco, en una carpeta del PATH."
-PASO_SOL[5]='type -t tar'
-PASO_OK[5]="file: tar es un programa en el disco (/usr/bin/tar). Para los file, la ayuda es la
-de siempre: man, --help e info.
-type -t sirve en scripts:  [ \"\$(type -t docker)\" = file ] || echo 'no está instalado'
-Y type -a te muestra todo lo que hay con un nombre, en el orden en que bash lo busca."
-
-PASO_TIPO[6]=uso
-PASO_RC_LIBRE[6]=1
-PASO_TXT[6]="Abrí el nodo de tac en el manual de coreutils: info coreutils 'tac invocation'.
+PASO_TIPO[4]=uso
+PASO_RC_LIBRE[4]=1
+PASO_TXT[4]="Abrí el nodo de tac en el manual de coreutils: info coreutils 'tac invocation'.
 Adentro, probá: espacio (bajar), n (nodo siguiente), p (anterior), u (arriba), l
 (volver) y q (salir)."
-PASO_USO[6]='info .*tac'
-PASO_AYUDA[6]="info, el nombre del manual (coreutils) y el nombre del nodo entre comillas."
-PASO_AYUDA2[6]="info coreutils abre el manual entero de coreutils. Si le agregás el nombre de un
+PASO_USO[4]='info .*tac'
+PASO_AYUDA[4]="info, el nombre del manual (coreutils) y el nombre del nodo entre comillas."
+PASO_AYUDA2[4]="info coreutils abre el manual entero de coreutils. Si le agregás el nombre de un
 nodo entre comillas, entra directo a ese nodo. Casi todos los comandos tienen uno
 llamado 'X invocation'. Arriba vas a ver la línea con Next, Prev y Up."
-PASO_SOL[6]="info coreutils 'tac invocation' > /dev/null"
-PASO_OK[6]="Estabas en el nodo 'tac invocation'. Con n fuiste al de nl (Next), con p al de cat
+PASO_SOL[4]="info coreutils 'tac invocation' > /dev/null"
+PASO_OK[4]="Estabas en el nodo 'tac invocation'. Con n fuiste al de nl (Next), con p al de cat
 (Prev), con u al capítulo (Up), y l te devolvió adonde estabas.
 Esa línea de arriba es tu mapa: si te perdés en info, mirala.
 El nodo de tac explica cosas que su página de man de uutils no dice."
 
-PASO_TXT[7]="En ese nodo de info: ¿qué opción de tac hace que el separador vaya ANTES de cada
+PASO_TXT[5]="En ese nodo de info: ¿qué opción de tac hace que el separador vaya ANTES de cada
 registro, en vez de después? Escribila en info-opcion.txt (la corta o la larga)."
-PASO_AYUDA[7]="Leé las opciones del nodo 'tac invocation', o filtralo con grep: la palabra en
+PASO_AYUDA[5]="Leé las opciones del nodo 'tac invocation', o filtralo con grep: la palabra en
 inglés es before."
-PASO_AYUDA2[7]="Cuando la salida de info va a un pipe, sale como texto plano:
+PASO_AYUDA2[5]="Cuando la salida de info va a un pipe, sale como texto plano:
 info coreutils 'tac invocation' | grep -B2 -A3 -i before
 Las opciones aparecen como '-b' y '--before', una debajo de la otra, con su
 explicación abajo."
-PASO_SOL[7]='echo --before > info-opcion.txt'
-PASO_OK[7]="-b o --before: 'attach the separator to the beginning of the record'.
+PASO_SOL[5]='echo --before > info-opcion.txt'
+PASO_OK[5]="-b o --before: 'attach the separator to the beginning of the record'.
 Lo encontraste en el manual de GNU, que es el que tiene la explicación larga. La opción
 es la misma en la versión de uutils (probá tac --help).
 info … | grep es la forma rápida de responder '¿qué opción hace X?' sin navegar."
-verificar_7() {
+verificar_5() {
     [ -f info-opcion.txt ] || { fail "existe info-opcion.txt" "un archivo" "no existe"; return; }
     local r; r=$(tr -d ' \t\r\n' < info-opcion.txt)
     case $r in
@@ -428,34 +375,34 @@ verificar_7() {
     esac
 }
 
-PASO_TIPO[8]=respuesta
-PASO_TXT[8]="El paquete cron trae ejemplos en /usr/share/doc/cron/examples. ¿Cuántos archivos hay
+PASO_TIPO[6]=respuesta
+PASO_TXT[6]="El paquete cron trae ejemplos en /usr/share/doc/cron/examples. ¿Cuántos archivos hay
 ahí? (un número)"
-PASO_RESP[8]='@set -- /usr/share/doc/cron/examples/*; echo $#'
-PASO_AYUDA[8]="ls de esa carpeta, y contá (o ls | wc -l)."
-PASO_AYUDA2[8]="/usr/share/doc tiene una carpeta por paquete, con lo que el paquete trae de
+PASO_RESP[6]='@set -- /usr/share/doc/cron/examples/*; echo $#'
+PASO_AYUDA[6]="ls de esa carpeta, y contá (o ls | wc -l)."
+PASO_AYUDA2[6]="/usr/share/doc tiene una carpeta por paquete, con lo que el paquete trae de
 documentación. examples/ es una subcarpeta con ejemplos. Listala y contá los
 archivos."
-PASO_SOL[8]='ls /usr/share/doc/cron/examples | wc -l'
-PASO_OK[8]="Esos son los ejemplos que trae cron: scripts para revisar y explicar tus tareas
+PASO_SOL[6]='ls /usr/share/doc/cron/examples | wc -l'
+PASO_OK[6]="Esos son los ejemplos que trae cron: scripts para revisar y explicar tus tareas
 programadas.
 Muchos paquetes traen examples/: configuraciones de muestra, scripts. Cuando man no
 tiene ejemplos, es el siguiente lugar donde mirar.
 ls -d /usr/share/doc/*/examples te lista todos los paquetes que traen ejemplos."
 
-PASO_TXT[9]="El README de bash viene comprimido: /usr/share/doc/bash/README.gz. Guardá su
+PASO_TXT[7]="El README de bash viene comprimido: /usr/share/doc/bash/README.gz. Guardá su
 contenido, descomprimido, en leeme.txt (sin tocar el original)."
-PASO_AYUDA[9]="Hay una versión de cat que lee archivos .gz directamente."
-PASO_AYUDA2[9]="Los archivos .gz están comprimidos con gzip: cat te mostraría bytes ilegibles.
+PASO_AYUDA[7]="Hay una versión de cat que lee archivos .gz directamente."
+PASO_AYUDA2[7]="Los archivos .gz están comprimidos con gzip: cat te mostraría bytes ilegibles.
 zcat los descomprime al vuelo y los escribe en stdout, sin crear ningún archivo ni
 tocar el original. Lo demás es la redirección de siempre: > leeme.txt"
-PASO_SOL[9]='zcat /usr/share/doc/bash/README.gz > leeme.txt'
-PASO_OK[9]="leeme.txt tiene el README de bash, legible, y el .gz quedó como estaba.
+PASO_SOL[7]='zcat /usr/share/doc/bash/README.gz > leeme.txt'
+PASO_OK[7]="leeme.txt tiene el README de bash, legible, y el .gz quedó como estaba.
 zcat, zless y zgrep son cat, less y grep para archivos .gz: leen el comprimido sin que
 tengas que descomprimirlo en el disco.
 Con gunzip lo descomprimías en el lugar, pero necesitabas permiso de escritura en
 /usr/share/doc (que no tenés)."
-verificar_9() {
+verificar_7() {
     [ -f leeme.txt ] || { fail "existe leeme.txt" "un archivo" "no existe"; return; }
     if cmp -s leeme.txt <(zcat /usr/share/doc/bash/README.gz 2>/dev/null); then
         pass "leeme.txt tiene el README descomprimido"
@@ -466,31 +413,31 @@ verificar_9() {
     fi
 }
 
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="¿De qué PAQUETE viene el programa find? (el nombre del paquete)"
-PASO_RESP[10]='@set -- $(dpkg -S "$(readlink -f "$(command -v find)")" 2>/dev/null); echo ${1%:}|@dpkg -S /usr/bin/find 2>/dev/null'
-PASO_AYUDA[10]="dpkg -S con la ruta del programa. La ruta te la da type -P find (o command -v find)."
-PASO_AYUDA2[10]="Cada archivo del sistema lo instaló algún paquete, y dpkg lleva la cuenta.
+PASO_TIPO[8]=respuesta
+PASO_TXT[8]="¿De qué PAQUETE viene el programa find? (el nombre del paquete)"
+PASO_RESP[8]='@set -- $(dpkg -S "$(readlink -f "$(command -v find)")" 2>/dev/null); echo ${1%:}|@dpkg -S /usr/bin/find 2>/dev/null'
+PASO_AYUDA[8]="dpkg -S con la ruta del programa. La ruta te la da type -P find (o command -v find)."
+PASO_AYUDA2[8]="Cada archivo del sistema lo instaló algún paquete, y dpkg lleva la cuenta.
 dpkg -S RUTA te dice cuál. La ruta de find la sacás con  type -P find , y después:
 dpkg -S /usr/bin/find . Contesta 'paquete: ruta': el nombre del paquete va antes de
 los dos puntos."
-PASO_SOL[10]='dpkg -S /usr/bin/find'
-PASO_OK[10]="findutils: el paquete no se llama igual que el comando. Por eso la documentación de
+PASO_SOL[8]='dpkg -S /usr/bin/find'
+PASO_OK[8]="findutils: el paquete no se llama igual que el comando. Por eso la documentación de
 find está en /usr/share/doc/findutils, no en /usr/share/doc/find.
 Con dpkg -L findutils ves todo lo que instaló: find, xargs, locate y sus páginas.
 Esto también te dice qué paquete instalar en otra máquina: apt install findutils."
 
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="Sin descomprimirlo: ¿cuántas líneas de /usr/share/doc/grep/NEWS.gz mencionan la
+PASO_TIPO[9]=respuesta
+PASO_TXT[9]="Sin descomprimirlo: ¿cuántas líneas de /usr/share/doc/grep/NEWS.gz mencionan la
 palabra regex (sin importar mayúsculas)? (un número)"
-PASO_RESP[11]='@zgrep -c -i regex /usr/share/doc/grep/NEWS.gz'
-PASO_AYUDA[11]="zgrep es grep para .gz, y acepta las mismas opciones: -c cuenta, -i ignora
+PASO_RESP[9]='@zgrep -c -i regex /usr/share/doc/grep/NEWS.gz'
+PASO_AYUDA[9]="zgrep es grep para .gz, y acepta las mismas opciones: -c cuenta, -i ignora
 mayúsculas."
-PASO_AYUDA2[11]="zgrep descomprime al vuelo y busca, como zcat | grep pero en un solo comando.
+PASO_AYUDA2[9]="zgrep descomprime al vuelo y busca, como zcat | grep pero en un solo comando.
 Las opciones son las de grep (lección de grep): -c cuenta las LÍNEAS que coinciden
 y -i no distingue mayúsculas."
-PASO_SOL[11]='zgrep -c -i regex /usr/share/doc/grep/NEWS.gz'
-PASO_OK[11]="Esas son las líneas de las novedades de grep que hablan de regex, contadas sin
+PASO_SOL[9]='zgrep -c -i regex /usr/share/doc/grep/NEWS.gz'
+PASO_OK[9]="Esas son las líneas de las novedades de grep que hablan de regex, contadas sin
 descomprimir nada.
 El NEWS de un paquete sirve para saber desde qué versión existe una opción o por qué
 algo cambió de comportamiento.

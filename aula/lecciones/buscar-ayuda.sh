@@ -1,10 +1,10 @@
 # Lección del Aula · buscar ayuda: --help, man, whatis y apropos (desbloquea "buscar-ayuda")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=buscar-ayuda
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Buscar ayuda: --help, man, whatis y apropos"
 LECCION_ATOMO=buscar-ayuda
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="man apropos whatis less grep"
 
 POEMA='Caminante, son tus huellas
@@ -17,41 +17,29 @@ TEORIA_TIT[1]="El modelo: la documentación no se lee, se BUSCA"
 teoria_1() {
     cat <<'EOF'
 Si alguna vez abriste man y te agotaste leyendo, no es tu culpa: una página de man
-no está hecha para leerse de arriba abajo. Es una REFERENCIA, como un diccionario.
-Nadie lee un diccionario entero: buscás la palabra, leés ese párrafo y lo cerrás.
+no está hecha para leerse de arriba abajo. Es una REFERENCIA, como un diccionario:
+buscás la palabra, leés ese párrafo y lo cerrás.
 
-La habilidad que se entrena acá no es "leer man": es saber DÓNDE buscar y QUÉ
-palabra escribir para llegar al párrafo justo en un minuto.
-
-Linux tiene la ayuda en capas, de la más corta a la más larga:
+La ayuda viene en capas, de la más corta a la más larga:
 
    cmd --help          el resumen: las opciones en una pantalla  segundos
    man cmd             la referencia completa de UN comando      minutos
-   info cmd            el manual entero, como un libro (GNU)     lección de más ayuda
-   /usr/share/doc/     README, ejemplos, novedades del paquete   lección de más ayuda
+   info cmd · /usr/share/doc/   el manual largo y los README    lección de más ayuda
 
    y para cuando no sabés ni el NOMBRE del comando:
    apropos palabra     busca comandos por su descripción
    whatis cmd          la descripción de una línea de cmd
 
-Qué usar según lo que te falta:
+Qué usar:
+   ¿no sabés el nombre?      →  apropos palabra       ("¿qué comando numera líneas?")
+   ¿buscás una opción?       →  cmd --help | grep palabra,  o  man cmd  y  /palabra
+   ¿querés un ejemplo?       →  man cmd  y  /^EXAMPLES
 
-   ¿Sabés el nombre del comando?
-      NO  →  apropos palabra       ("¿qué comando numera líneas?")
-      SÍ  →  ¿buscás una opción?
-                SÍ  →  cmd --help | grep palabra      (lo más rápido)
-                       o  man cmd  y adentro  /palabra
-                NO, quiero entender cómo funciona  →  man cmd (DESCRIPTION),
-                       después info cmd
-             ¿querés un ejemplo?  →  man cmd y  /^EXAMPLES , o /usr/share/doc
+Un detalle de tu VM: Ubuntu 26.04 trae coreutils en Rust (uutils), y su --help te
+habla en ESPAÑOL, mientras que man, whatis y apropos están en INGLÉS. Buscás "tamaño"
+en uno y "size" en el otro (LANG=C ls --help: todo en inglés).
 
-Un detalle de tu VM que vas a ver todo el tiempo: Ubuntu 26.04 trae coreutils en
-Rust (uutils), y su --help te habla en ESPAÑOL, mientras que man, whatis y apropos
-están en INGLÉS. Así que buscás "tamaño" en uno y "size" en el otro. Si querés todo
-en inglés:  LANG=C ls --help .
-
-En el examen LFCS no hay internet ni Claude: hay man, --help e info. Esta lección y
-la siguiente son, en serio, de las más útiles de todo el lab.
+En el examen LFCS no hay internet: hay man, --help e info.
 EOF
 }
 
@@ -63,235 +51,118 @@ Casi todo comando acepta --help: imprime el uso y la lista de opciones, y termin
    $ ls --help | wc -l
    170                         ← 170 líneas: no se lee, se filtra
 
-La salida de --help va a stdout (lección de redirecciones): se puede pasar a un pipe.
-El patrón de todos los días es buscar con grep la palabra de lo que querés hacer:
+El patrón de todos los días: pasarlo por grep (lección de ver archivos: la tubería)
+con la palabra de lo que querés hacer:
 
    ls --help | grep -i tamaño          ¿cómo ordeno por tamaño?
-   ls --help | grep -i size            lo mismo, en inglés
    ls --help | grep -- -C              ¿qué hace -C?
 
    -i    sin distinguir mayúsculas
-   --    "acá terminan las opciones de grep": sin eso, grep creería que -C es una
-         opción SUYA. Siempre que el patrón empieza con guion: grep -- -patrón
-   -A2   muestra también las 2 líneas de abajo (muchas opciones siguen en la línea
-         siguiente)
+   --    "acá terminan las opciones de grep": sin eso, grep creería que -C es suya
+   -B1   muestra también la línea de ARRIBA: la opción suele estar una línea antes
+         que su descripción  (-A1: la de abajo)
 
-   $ ls --help | grep -i -A1 tamaño
-   ...
-          Ordenar por tamaño de archivo, el más grande primero.
-
-   La línea de la opción suele estar ARRIBA de la descripción: con -B1 ves la de
-   arriba. O pasala por less y buscá adentro:  ls --help | less  y  /tamaño
-
-Algunos programas imprimen --help en stderr en vez de stdout. Si el grep no filtra
-nada y todo sale igual en pantalla, es eso:   cmd --help 2>&1 | grep palabra
+   O la ayuda entera en less, para buscar adentro:  ls --help | less  y  /tamaño
 
 Leer una línea de --help:
 
    -S                    Ordenar por tamaño de archivo, el más grande primero.
-   -t                    Ordenar por tiempo de modificación…
    -c, --bytes <[-]NUM>  mostrar los primeros NÚM bytes de cada archivo
    └ corta ┘ └ larga ┘ └ lo que va después, si lleva un valor ┘
 
-   La forma corta (-c) y la larga (--bytes) son la misma opción. La larga es más
-   fácil de recordar y de leer en un script.
+   La corta (-c) y la larga (--bytes) son la misma opción.
 
 Demo 1: --help filtrado, en los dos idiomas.
 EOF
 }
 
-TEORIA_TIT[3]="Anatomía de una página de man (y la SYNOPSIS)"
+TEORIA_TIT[3]="Una página de man por dentro, y moverte sin leerla: buscar con /"
 teoria_3() {
     cat <<'EOF'
-Todas las páginas de man tienen las mismas secciones, en el mismo orden. Saber eso
-te deja saltar directo a la que necesitás:
+Todas las páginas de man tienen las mismas secciones, en el mismo orden:
 
    NAME          el nombre y la descripción de una línea (lo que muestra whatis)
-   SYNOPSIS      cómo se escribe el comando: qué va y en qué orden
-   DESCRIPTION   qué hace, explicado
-   OPTIONS       cada opción con su párrafo (a veces adentro de DESCRIPTION)
+   SYNOPSIS      cómo se escribe: [ ] opcional · ... se repite · MAYÚSCULAS lo
+                 reemplazás vos (cp [OPTION]... SOURCE... DIRECTORY)
+   DESCRIPTION   qué hace, y casi siempre las opciones, cada una con su párrafo
    EXAMPLES      ejemplos listos para copiar (¡no todas la tienen!)
-   EXIT STATUS   qué significa cada código de salida (lección de diff)
-   FILES         archivos que usa (configuraciones, por ejemplo)
    SEE ALSO      páginas relacionadas: el siguiente lugar donde buscar
 
-El orden para leer, cuando no sabés nada del comando:
-   NAME → SYNOPSIS → buscar la opción → EXAMPLES → SEE ALSO. DESCRIPTION, si hace falta.
+man te la muestra con less, así que se mueve con sus teclas (lección de ver archivos):
+   /palabra Enter  buscar · n / N  siguiente / anterior · espacio / b · g / G · q
 
-La SYNOPSIS tiene una notación propia. En las páginas GNU (las clásicas):
-
-   cp [OPTION]... SOURCE... DIRECTORY
-
-   [ ]          lo que está entre corchetes es OPCIONAL
-   ...          se puede REPETIR: SOURCE... = uno o varios orígenes
-   MAYÚSCULAS   (o subrayado) es algo que REEMPLAZÁS vos: SOURCE es "un archivo
-                tuyo", no la palabra SOURCE
-   a|b          una cosa O la otra
-   lo demás     se escribe tal cual
-
-   Las páginas de uutils escriben distinto la misma idea:
-
-   mkdir [-m|--mode] [-p|--parents] [-v|--verbose] … <dirs>
-         └ corta|larga, opcional ┘                    └ <...> = lo que reemplazás
-
-Varias líneas de SYNOPSIS son varias FORMAS de usar el comando:
-   cp [OPTION]... [-T] SOURCE DEST            copiar UNO con otro nombre
-   cp [OPTION]... SOURCE... DIRECTORY         copiar varios ADENTRO de una carpeta
-   cp [OPTION]... -t DIRECTORY SOURCE...      lo mismo, con el destino primero (-t)
-
-   ¿Te suena? La regla del destino (lección de crear y copiar), en la SYNOPSIS.
-
-Las páginas de uutils son más cortas y no traen EXAMPLES. Las de GNU (find, grep,
-tar, sed) son largas y completas. Y las versiones GNU de coreutils también están
-instaladas, con el prefijo gnu: man gnucp, man gnuls (demo 8).
-
-Demo 3: dos SYNOPSIS, GNU y uutils.
-EOF
-}
-
-TEORIA_TIT[4]="Moverte adentro de man sin leerlo: buscar con /"
-teoria_4() {
-    cat <<'EOF'
-man te muestra la página con el programa less. Todo lo que sirve para moverte es de
-less, y con estas teclas alcanza:
-
-   /palabra   Enter    busca HACIA ABAJO (es una regex, como en grep)
-   n                   la siguiente coincidencia        N    la anterior
-   espacio · b         una pantalla abajo · arriba
-   g · G               al principio · al final
-   q                   salir
-   h                   la ayuda de less (todas las teclas)
-
-La búsqueda es el 90 % del trabajo. Las búsquedas que más rinden:
-
+Las búsquedas que más rinden:
    /tamaño /size      la PALABRA de lo que querés hacer (en inglés, en man)
-   /^ *-S             la OPCIÓN -S al principio de una línea: así se escribe la línea
-                      donde se define, y no las mil veces que se la menciona
-                      (^ principio de línea, ' *' espacios, después -S)
+   /^ *-S             la línea donde se DEFINE -S (al principio, con espacios antes),
+                      no las mil veces que se la menciona
    /-newer            una opción larga o rara: casi siempre la encontrás de una
    /^EXAMPLES         saltar a los ejemplos (^ para que sea el título)
-   /^SEE ALSO         las páginas relacionadas
 
-   La primera coincidencia muchas veces no es la definición: apretá n hasta que
-   aparezca la línea que EMPIEZA con la opción y tiene su párrafo abajo.
+   La primera coincidencia muchas veces no es la definición: n hasta que aparezca la
+   línea que EMPIEZA con la opción y tiene su párrafo abajo.
 
-   Por defecto la búsqueda distingue mayúsculas. Si querés que no, escribí -i dentro
-   de less (y Enter): cambia el modo. O abrí man con  man -P 'less -i' cmd .
+Sin abrir la página:  man find | grep -n -- -newer   (en qué líneas aparece)
 
-Buscar SIN abrir man, desde la terminal:
+Las páginas de uutils son cortas y no traen EXAMPLES; las GNU (find, grep, tar, sed)
+sí. Las versiones GNU de coreutils están instaladas como gnu…: man gnucp (demo 8).
 
-   man find | grep -n -- -newer           en qué líneas aparece (y cuántas veces)
-   man -P cat find | less                 lo mismo, pero como texto plano
-
-   Útil para responder rápido "¿existe esta opción?". Para entenderla, mejor abrir
-   la página y leer el párrafo entero.
-
-Una sesión típica, en 30 segundos:
-   man find   →   /-newer   →   n, n…   →   leés el párrafo   →   q
-
-Demos 7 y 9: buscar una opción sin abrir la página, y la sección EXAMPLES.
+Demos 3, 7 y 9: dos SYNOPSIS, buscar sin abrir la página, y EXAMPLES.
 EOF
 }
 
-TEORIA_TIT[5]="Secciones, whatis y apropos"
-teoria_5() {
+TEORIA_TIT[4]="Secciones, whatis y apropos"
+teoria_4() {
     cat <<'EOF'
 El manual está dividido en SECCIONES numeradas. La misma palabra puede tener una
 página en varias:
 
    1   comandos del usuario             ls, tar, passwd (el comando)
    5   formatos de archivo              passwd (el archivo /etc/passwd), fstab, crontab
-   8   comandos de administración       useradd, mount, shutdown (suelen pedir root)
-   7   conceptos y convenciones         glob (comodines), regex, signal
-   2 y 3   para programadores            llamadas al sistema y funciones de C
+   8   comandos de administración       useradd, mount (suelen pedir root)
+   7   conceptos                        glob (comodines), regex, signal
 
    man passwd        abre la PRIMERA que encuentra: la 1, el comando
    man 5 passwd      la de la sección 5: el FORMATO del archivo /etc/passwd
-   man -a passwd     todas, una detrás de otra (q pasa a la siguiente)
-   man -w 5 passwd   no la abre: te dice en qué archivo está
+   passwd(5)         así nombran las páginas a otra: el número es la sección
 
-   Cuando una página nombra otra como passwd(5), el número es la sección.
-
-whatis: ¿qué es esto?
-
-   $ whatis passwd                         (es lo mismo que  man -f passwd)
+whatis cmd: ¿qué es esto?   (= man -f)
+   $ whatis passwd
    passwd (1)    - change user password
-   passwd (1ssl) - OpenSSL application commands
    passwd (5)    - the password file
 
-apropos: ¿qué comando hace esto?    (es lo mismo que  man -k)
-
+apropos palabra: ¿qué comando hace esto?   (= man -k)
    $ apropos reverse
    rev (1)       - reverse lines characterwise
    tac (1)       - Write each file to standard output, last line first.
-   …
 
-   ⚠ apropos NO busca en el texto de las páginas: busca solo en NAME, la descripción
-     de una línea (está en una base de datos, que arma mandb). Por eso:
+   ⚠ apropos NO busca en el texto de las páginas: solo en la descripción de una línea.
      · las palabras van en INGLÉS: reverse, number, compress, user, disk…
-     · si no encuentra nada ("nada apropiado"), probá sinónimos o una palabra más
-       corta: "compression" → "compress"
-     · "newer than" no aparece en ninguna descripción, aunque find tiene -newer
-
-   Para afinar:
-   apropos -s 8 user          solo la sección 8
-   apropos -a number line     las que tienen las DOS palabras
-   apropos '^tac'             es una regex: las que empiezan con tac
+     · si no encuentra nada, probá sinónimos o una palabra más corta
+   apropos -s 1 palabra   solo la sección 1 · apropos -a number line  las dos palabras
 
 Demos 4, 5 y 6: las secciones, apropos, y lo que apropos no ve.
 EOF
 }
 
-TEORIA_TIT[6]="Errores típicos, machete y dónde leerlo"
-teoria_6() {
+TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
+teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
-  ✘ abrir man y leer de arriba abajo hasta cansarte
-    Es una referencia: se busca.
-    → /palabra, n, leés el párrafo, q
-
-  ✘ man passwd   para ver los campos de /etc/passwd
-    Abre la sección 1 (el comando).   → man 5 passwd
-
-  ✘ apropos "cómo comprimir"   y "nada apropiado"
-    apropos busca en las descripciones de una línea, en inglés.
-    → apropos compress
-
-  ✘ ls --help | grep size   en tu VM, y no aparece lo que buscás
-    El --help de uutils está en español.
-    → grep -i tamaño, o LANG=C ls --help | grep -i size
-
-  ✘ ls --help | grep -C   y grep se queja
-    grep toma -C como una opción suya.   → grep -- -C
-
-  ✘ /-S   en man, y caés en una mención cualquiera
-    La opción aparece muchas veces.   → /^ *-S   (la línea donde se define), o n
-
-  ✘ man cd   y "No manual entry"
-    cd no es un programa: es parte de bash.   → help cd  (lección de más ayuda)
-
-  ✘ una página de uutils sin ejemplos
-    → man gnuCMD (la versión GNU), info coreutils (lección de más ayuda), o el --help
+  ✘ abrir man y leer de arriba abajo            → /palabra, n, leés el párrafo, q
+  ✘ man passwd   para los campos de /etc/passwd: abre la 1   → man 5 passwd
+  ✘ apropos "cómo comprimir"   y "nada apropiado": va en inglés  → apropos compress
+  ✘ ls --help | grep size   en tu VM: el --help está en español  → grep -i tamaño
+  ✘ ls --help | grep -C   y grep se queja        → grep -- -C
+  ✘ man cd   y "No manual entry": cd es parte de bash   → help cd (lección de más ayuda)
 
 Machete:
-
-  cmd --help | grep -i palabra       la opción, rápido   (-- si empieza con guion)
-  cmd --help | less                  la ayuda entera, para buscar con /
-  LANG=C cmd --help                  la ayuda en inglés
-  man cmd · man 5 archivo            la página · de otra sección
-  whatis cmd                         qué es, en una línea   (= man -f)
-  apropos palabra                    qué comando hace eso   (= man -k)
-  apropos -s 8 palabra · -a p1 p2    solo una sección · las dos palabras
-  man -a cmd · man -w cmd            todas las secciones · dónde está el archivo
-  en man:  /palabra  n  N  g  G  espacio  b  q  h
+  cmd --help | grep -i palabra · cmd --help | less · LANG=C cmd --help
+  man cmd · man 5 archivo · whatis cmd · apropos palabra (-s 8 · -a p1 p2)
+  en man:  /palabra  n  N  g  G  espacio  b  q
 
 Dónde leerlo (sí, con lo que aprendiste hoy):
 
-  man man      →  /^ *1 +Executable   la tabla de secciones
-               →  /-k  /-f  /-a       apropos, whatis y "todas"
-  man apropos  →  /-a  /-s
-  man less     →  /^ *\/pattern       cómo buscar adentro
+  man man      →  /^ *1 +Executable   la tabla de secciones   ·   /-k  /-f
+  man apropos  →  /-a  /-s            ·   man less  →  /^ *\/pattern
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -420,83 +291,68 @@ verificar_2() {
 }
 
 PASO_TIPO[3]=respuesta
-PASO_TXT[3]="Con whatis, mirá qué páginas de manual se llaman passwd. ¿Cuántas encontró?"
-PASO_RESP[3]='@mapfile -t a < <(whatis passwd 2>/dev/null); echo ${#a[@]}'
-PASO_AYUDA[3]="whatis NOMBRE muestra una línea por cada página que se llama así, con su sección
-entre paréntesis."
-PASO_AYUDA2[3]="El manual tiene secciones (1 comandos, 5 formatos de archivo, 8 administración…)
-y el mismo nombre puede tener una página en varias. whatis las lista todas, una por
-línea, con la sección entre paréntesis y la descripción. Contá las líneas."
-PASO_SOL[3]='whatis passwd 2>/dev/null | wc -l'
-PASO_OK[3]="Tres páginas: passwd(1), el comando para cambiar la contraseña; passwd(1ssl), uno de
-OpenSSL; y passwd(5), el formato del archivo /etc/passwd.
-El mismo nombre, tres cosas distintas. Por eso cuando una página nombra otra como
-passwd(5), el número entre paréntesis importa.
-whatis es lo mismo que man -f."
-
-PASO_TIPO[4]=respuesta
-PASO_TXT[4]="¿En qué sección está la página que describe el FORMATO del archivo /etc/passwd?
+PASO_TXT[3]="¿En qué sección está la página que describe el FORMATO del archivo /etc/passwd?
 (un número)"
-PASO_RESP[4]='5|cinco'
-PASO_AYUDA[4]="Mirá la salida de whatis del paso anterior: ¿cuál dice 'the password file'?"
-PASO_AYUDA2[4]="Cada sección del manual tiene un tema: la 1 son los comandos del usuario, la 5
+PASO_RESP[3]='5|cinco'
+PASO_AYUDA[3]="Mirá la salida de whatis del paso anterior: ¿cuál dice 'the password file'?"
+PASO_AYUDA2[3]="Cada sección del manual tiene un tema: la 1 son los comandos del usuario, la 5
 los formatos de archivo, la 8 la administración. Un archivo como /etc/passwd tiene
 su formato descrito en la sección de los formatos."
-PASO_SOL[4]='echo 5'
-PASO_OK[4]="Sección 5: los formatos de archivo. Ahí también están fstab(5), crontab(5),
+PASO_SOL[3]='echo 5'
+PASO_OK[3]="Sección 5: los formatos de archivo. Ahí también están fstab(5), crontab(5),
 hosts(5) y shadow(5).
 man passwd, sin número, abre la PRIMERA sección que encuentra: la 1, el comando. Por
 eso, para el archivo, hay que pedir la 5.
 La tabla de secciones completa está en  man man  →  /^ *1 +Executable"
 
-PASO_TIPO[5]=uso
-PASO_TXT[5]="Abrí la página de la sección 5 de passwd. Adentro, probá: espacio (bajar), b
+PASO_TIPO[4]=uso
+PASO_TXT[4]="Abrí la página de la sección 5 de passwd. Adentro, probá: espacio (bajar), b
 (subir), /fields y Enter (buscar), n (siguiente), q (salir)."
-PASO_USO[5]='man( .*)? (-s *)?5 +passwd|man .*passwd\.5|man .*passwd\(5\)'
-PASO_AYUDA[5]="man SECCIÓN NOMBRE. La sección va ANTES del nombre."
-PASO_AYUDA2[5]="Sin número, man abre la primera página que encuentra con ese nombre (la del
+PASO_USO[4]='man( .*)? (-s *)?5 +passwd|man .*passwd\.5|man .*passwd\(5\)'
+PASO_AYUDA[4]="man SECCIÓN NOMBRE. La sección va ANTES del nombre."
+PASO_AYUDA2[4]="Sin número, man abre la primera página que encuentra con ese nombre (la del
 comando). Con el número delante, abre la de esa sección. Adentro estás en less: las
 teclas de movimiento y búsqueda son las de la parte 4 de la teoría. La forma:
 man _ passwd"
-PASO_SOL[5]='man -P cat 5 passwd > /dev/null'
-PASO_OK[5]="Ahí estaba el formato de /etc/passwd: qué es cada campo, separado por dos puntos.
+PASO_SOL[4]='man -P cat 5 passwd > /dev/null'
+PASO_OK[4]="Ahí estaba el formato de /etc/passwd: qué es cada campo, separado por dos puntos.
 Si buscaste /fields, caíste directo en la frase que dice cuántos son. Eso es buscar:
 no hace falta leer lo de arriba.
 q sale; si te perdiste, h te muestra todas las teclas de less."
 
-PASO_TIPO[6]=respuesta
-PASO_TXT[6]="Según man 5 passwd, ¿cuántos campos separados por ':' tiene cada línea de
+PASO_TIPO[5]=respuesta
+PASO_TXT[5]="Según man 5 passwd, ¿cuántos campos separados por ':' tiene cada línea de
 /etc/passwd? (un número)"
-PASO_RESP[6]='7|siete'
-PASO_AYUDA[6]="Buscá adentro de la página: /fields  (o /colon). La frase lo dice con palabras,
+PASO_RESP[5]='7|siete'
+PASO_AYUDA[5]="Buscá adentro de la página: /fields  (o /colon). La frase lo dice con palabras,
 en inglés."
-PASO_AYUDA2[6]="No leas desde arriba: abrí man 5 passwd, escribí /fields y Enter. La primera
+PASO_AYUDA2[5]="No leas desde arriba: abrí man 5 passwd, escribí /fields y Enter. La primera
 coincidencia está en la frase que describe el archivo: 'one line for each user
 account, with … fields delimited by colons'. El número está escrito en letras, en
 inglés."
-PASO_SOL[6]='echo 7'
-PASO_OK[6]="Siete: 'with seven fields delimited by colons'. Abajo de esa frase, la página
+PASO_SOL[5]='echo 7'
+PASO_OK[5]="Siete: 'with seven fields delimited by colons'. Abajo de esa frase, la página
 describe cada uno: usuario, contraseña (x), UID, GID, descripción, home y shell.
 Es el mismo /etc/passwd que cortaste con cut -d: en la lección de cut y tr: ahí lo
 usaste, acá está la fuente.
 Lo encontraste con una búsqueda de una palabra, sin leer la página."
 
-PASO_TXT[7]="Hay un comando que escribe las líneas de un archivo AL REVÉS: la última primero.
+PASO_TXT[6]="Hay un comando que escribe las líneas de un archivo AL REVÉS: la última primero.
 Encontralo con apropos (no vale adivinar: las palabras van en inglés, como reverse
 o last) y escribí su nombre en comando.txt"
-PASO_AYUDA[7]="apropos PALABRA busca comandos por su descripción de una línea. Probá con
+PASO_AYUDA[6]="apropos PALABRA busca comandos por su descripción de una línea. Probá con
 reverse, o con 'last line'."
-PASO_AYUDA2[7]="apropos no busca adentro de las páginas: busca en la descripción corta de cada
+PASO_AYUDA2[6]="apropos no busca adentro de las páginas: busca en la descripción corta de cada
 una, en inglés. 'reverse' trae varias cosas (también de la sección 3, para
 programadores): -s 1 deja solo los comandos. La descripción que buscás habla de
 escribir cada archivo con la última línea primero."
-PASO_SOL[7]='apropos -s 1 reverse > /dev/null 2>&1; echo tac > comando.txt'
-PASO_OK[7]="tac: 'cat' al revés. Su descripción dice 'last line first'.
+PASO_SOL[6]='apropos -s 1 reverse > /dev/null 2>&1; echo tac > comando.txt'
+PASO_OK[6]="tac: 'cat' al revés. Su descripción dice 'last line first'.
 apropos lo encontró por una palabra de su descripción, aunque no sabías cómo se
 llamaba. Esa es la forma de descubrir comandos que nunca viste.
 Si apropos dice 'nada apropiado', probá un sinónimo o una palabra más corta, siempre
 en inglés."
-verificar_7() {
+verificar_6() {
     [ -f comando.txt ] || { fail "existe comando.txt" "un archivo" "no existe"; return; }
     local r; r=$(tr -d ' \t\r\n' < comando.txt)
     case $r in
@@ -506,103 +362,70 @@ verificar_7() {
     if usado 'apropos|man +-k|whatis'; then pass "lo buscaste con apropos (o man -k)"; else fail "lo buscaste con apropos (o man -k)" "un apropos en tu historial" "no lo veo"; fi
 }
 
-PASO_TXT[8]="Con apropos, encontrá el comando que NUMERA las líneas de un archivo, y usalo
+PASO_TXT[7]="Con apropos, encontrá el comando que NUMERA las líneas de un archivo, y usalo
 para guardar en numerado.txt el contenido de poema.txt con sus líneas numeradas."
-PASO_AYUDA[8]="apropos con una palabra en inglés: number. Y después, el comando que encuentres
+PASO_AYUDA[7]="apropos con una palabra en inglés: number. Y después, el comando que encuentres
 con poema.txt y > numerado.txt."
-PASO_AYUDA2[8]="apropos number trae muchísimo (number es una palabra común). Afiná: -s 1 para
+PASO_AYUDA2[7]="apropos number trae muchísimo (number es una palabra común). Afiná: -s 1 para
 solo comandos, o -a number line para que estén las dos palabras. Va a aparecer uno de
 dos letras cuya descripción es 'Number lines of files'. Usalo como cualquier
 filtro: COMANDO poema.txt > numerado.txt"
-PASO_SOL[8]='nl poema.txt > numerado.txt'
-PASO_OK[8]="nl ('number lines') numeró las cuatro líneas del poema.
+PASO_SOL[7]='nl poema.txt > numerado.txt'
+PASO_OK[7]="nl ('number lines') numeró las cuatro líneas del poema.
 apropos -a number line te lo daba entre muy pocos resultados: dos palabras afinan
 mucho más que una.
 cat -n hace algo parecido, pero nl tiene opciones propias (por ejemplo, qué líneas
 numerar): man nl, y buscá /-b."
-verificar_8() {
+verificar_7() {
     check_contenido "numerado.txt tiene el poema con las líneas numeradas" numerado.txt "$(nl <<< "$POEMA")"$'\n'
 }
 
-PASO_TIPO[9]=respuesta
-PASO_TXT[9]="Esta es la SYNOPSIS de mkdir en su página GNU:
-    mkdir [OPTION]... DIRECTORY...
-Los tres puntos después de DIRECTORY, ¿qué dicen: que podés poner UN solo directorio,
-o VARIOS? (uno o varios)"
-PASO_RESP[9]='varios|varios directorios|mas de uno|más de uno|muchos'
-PASO_AYUDA[9]="Leé la parte 3 de la teoría: qué significan [ ] y los tres puntos en una SYNOPSIS."
-PASO_AYUDA2[9]="En la notación de la SYNOPSIS, los corchetes dicen 'opcional' y los tres puntos
-dicen 'se puede repetir'. DIRECTORY está en mayúsculas porque lo reemplazás por tu
-nombre de carpeta. ¿Cuántas veces se puede repetir?"
-PASO_SOL[9]='echo varios'
-PASO_OK[9]="Varios: los tres puntos dicen 'se puede repetir'. mkdir a b c crea las tres de
-una (como hiciste con las llaves en la lección de crear y copiar).
-Y [OPTION]... dice dos cosas a la vez: las opciones son opcionales (los corchetes) y
-podés poner varias (los puntos).
-DIRECTORY no tiene corchetes: es obligatorio. Sin al menos un nombre, mkdir se queja."
-
-PASO_TXT[10]="En man find, buscá con / la opción que encuentra archivos modificados MÁS
+PASO_TXT[8]="En man find, buscá con / la opción que encuentra archivos modificados MÁS
 RECIENTEMENTE que otro archivo que le das de referencia. Escribila en opcion-find.txt
 (por ejemplo: -algo)."
-PASO_AYUDA[10]="La palabra en inglés es newer. Adentro de man find:  /newer  y n hasta que
+PASO_AYUDA[8]="La palabra en inglés es newer. Adentro de man find:  /newer  y n hasta que
 aparezca la línea que EMPIEZA con la opción."
-PASO_AYUDA2[10]="man find es largo: no lo leas. /newer y Enter salta a la primera mención; con n
+PASO_AYUDA2[8]="man find es largo: no lo leas. /newer y Enter salta a la primera mención; con n
 vas a las siguientes. La definición es la línea que empieza con la opción (con
 espacios adelante) y tiene su párrafo abajo: si buscás /^ *-newer vas casi directo.
 La opción tiene un guion y una palabra."
-PASO_SOL[10]='echo -newer > opcion-find.txt'
-PASO_OK[10]="-newer ARCHIVO: la última modificación del archivo es más reciente que la
+PASO_SOL[8]='echo -newer > opcion-find.txt'
+PASO_OK[8]="-newer ARCHIVO: la última modificación del archivo es más reciente que la
 del archivo de referencia.
 Lo encontraste en una página de más de mil líneas buscando una palabra. Con n
 pasaste por las menciones hasta la definición.
 Cerca vas a ver parientes: -anewer, -cnewer, -newerXY. Así se descubren opciones:
 la que buscás te muestra las vecinas."
-verificar_10() {
+verificar_8() {
     [ -f opcion-find.txt ] || { fail "existe opcion-find.txt" "un archivo" "no existe"; return; }
     check_eq "opcion-find.txt tiene la opción de find" "-newer" "$(tr -d ' \t\r\n' < opcion-find.txt)"
 }
 
-PASO_TXT[11]="La página de find tiene una sección EXAMPLES. Buscala (/^EXAMPLES) y copiá en
+PASO_TXT[9]="La página de find tiene una sección EXAMPLES. Buscala (/^EXAMPLES) y copiá en
 ejemplo.txt el PRIMER comando de ejemplo: la primera línea que empieza con \$ find
 (sin el \$ del principio)."
-PASO_AYUDA[11]="Adentro de man find:  /^EXAMPLES . El primer ejemplo tiene una explicación y,
+PASO_AYUDA[9]="Adentro de man find:  /^EXAMPLES . El primer ejemplo tiene una explicación y,
 abajo, el comando. Podés copiarlo con el mouse, o sacarlo con grep."
-PASO_AYUDA2[11]="/^EXAMPLES salta al título (el ^ evita caer en las menciones de la palabra).
+PASO_AYUDA2[9]="/^EXAMPLES salta al título (el ^ evita caer en las menciones de la palabra).
 Debajo hay un subtítulo, una explicación y una línea que empieza con \$ find: ese es
 el comando. Lo más simple: copiarlo con el mouse y pegarlo en ejemplo.txt (con nano).
 Con comandos:  man find | grep -m1 '\$ find' > ejemplo.txt   (cuando la salida de man va
 a un pipe, sale como texto plano; grep -m1: solo la PRIMERA línea que coincide; \\\$
 porque para grep un \$ solo es 'fin de línea'). El \$ y los espacios del principio
 no importan: el paso los ignora."
-PASO_SOL[11]="man find | grep -m1 '\\\$ find' > ejemplo.txt"
-PASO_OK[11]="Ese es el primer ejemplo: buscar los archivos core en /tmp y borrarlos con xargs.
+PASO_SOL[9]="man find | grep -m1 '\\\$ find' > ejemplo.txt"
+PASO_OK[9]="Ese es el primer ejemplo: buscar los archivos core en /tmp y borrarlos con xargs.
 El segundo ejemplo es el mismo con -print0 y xargs -0, la versión segura que viste en
 la lección de find: la documentación ya te lo explicaba.
 Las secciones EXAMPLES son lo más útil de man cuando existen. /^EXAMPLES es una de
 las búsquedas que más vas a usar."
-verificar_11() {
+verificar_9() {
     [ -f ejemplo.txt ] || { fail "existe ejemplo.txt" "un archivo" "no existe"; return; }
     local esp tiene
     esp=$(man -P cat find 2>/dev/null | col -b | grep -m1 '\$ find' | sed 's/^[[:space:]]*\$ //' | tr -s ' \t' ' ' | sed 's/ *$//')
     tiene=$(head -n 1 ejemplo.txt | sed 's/^[[:space:]]*\$*[[:space:]]*//' | tr -s ' \t' ' ' | sed 's/ *$//')
     check_eq "ejemplo.txt tiene el primer comando de EXAMPLES" "$esp" "$tiene"
 }
-
-PASO_TIPO[12]=respuesta
-PASO_TXT[12]="La página de tac (uutils) es corta. En tu VM también está instalada la versión
-GNU de tac, con otro nombre. ¿Cómo se llama? (apropos te la muestra)"
-PASO_RESP[12]='gnutac'
-PASO_AYUDA[12]="apropos con una regex que empiece con ^ para los que empiezan con tac no
-alcanza: la versión GNU tiene un prefijo. Probá apropos tac."
-PASO_AYUDA2[12]="Ubuntu 26.04 trae por defecto los coreutils de uutils (en Rust), pero también
-instala los de GNU, con un prefijo de tres letras delante del nombre. apropos tac
-lista todo lo que tenga 'tac' en el nombre o la descripción: buscá el que dice
-'concatenate and print files in reverse'."
-PASO_SOL[12]='echo gnutac'
-PASO_OK[12]="gnutac. Todos los coreutils de GNU están con el prefijo gnu: gnuls, gnucp, gnusort…
-Sus páginas de man son las clásicas, con la notación [OPTION]... y más detalle.
-Cuando una página de uutils te quede corta: man gnuCOMANDO, o el manual entero en
-info coreutils (lección siguiente)."
 
 cierre() {
     cat <<'EOF'

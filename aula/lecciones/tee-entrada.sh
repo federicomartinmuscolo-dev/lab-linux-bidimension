@@ -1,11 +1,14 @@
 # Lección del Aula · tee y la entrada estándar (desbloquea el átomo "tee-entrada")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=tee-entrada
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="tee y la entrada estándar: < <<< <<"
 LECCION_ATOMO=tee-entrada
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="tee < <<< << grep sudo"
+# tr (el programa que solo lee stdin, parte 4), od -c (demo 8) y chmod (demo 5) se explican ahí;
+# sus lecciones vienen después
+LECCION_ADELANTA="tr od chmod"
 
 SONDA_OUT='OK disco
 WARN memoria al 85%
@@ -82,23 +85,12 @@ siga su camino.
                                ║
                                ╚═══════►  🪣 log  (TODO, sin filtrar)
 
-tee no cambia nada de lo que pasa: copia. Por eso lo podés meter en el medio de
-cualquier cadena sin romperla.
-
 Las opciones que vas a usar:
 
    cmd | tee f.txt                vacía f.txt y escribe            (como >)
    cmd | tee -a f.txt             agrega al final, sin vaciar      (como >>)
    cmd | tee a.txt b.txt          la misma copia en dos archivos
    cmd | tee f.txt > /dev/null    guarda sin mostrar (tirás la salida de tee)
-
-Ejemplo real:
-
-   $ printf 'OK disco\nWARN memoria\n' | tee chequeo.txt | grep OK
-   OK disco                      ← lo que pasó el filtro
-   $ cat chequeo.txt
-   OK disco                      ← tee guardó las dos líneas
-   WARN memoria
 
 El error clásico, el que vas a ver en el paso 9:
 
@@ -116,8 +108,7 @@ Si los querés guardar, mandalos al mismo caño:
 
    ./sonda 2>&1 | tee log.txt
 
-El 2>&1 va ANTES del | y funciona igual, porque bash conecta el pipe primero: cuando
-aplica 2>&1 ("la 2 va adonde va la 1"), la 1 ya apunta al pipe.
+(El 2>&1 va ANTES del |: bash conecta el pipe primero, y la 1 ya apunta al pipe.)
 
 Los demos 2, 3 y 4 muestran todo esto funcionando, el error clásico incluido.
 EOF
@@ -138,10 +129,6 @@ Querés agregar una línea a un archivo de /etc, que solo root puede escribir:
    2. no tenés permiso: Permission denied
    3. el comando (sudo) nunca arranca
 
-Una analogía: vos sos un empleado sin llave de la bóveda (/etc) y sudo es llamar al
-gerente, que sí la tiene. Con >> le pedís al gerente que diga la línea, pero la
-puerta de la bóveda la abrís VOS, y la abrís antes de llamarlo. Está cerrada.
-
    ► sudo eleva al COMANDO. La redirección no es parte del comando: es de bash.
 
 La salida es que el archivo lo abra un programa que corre como root. Ese es tee:
@@ -157,17 +144,11 @@ La regla, para siempre:
    cmd > /etc/f    redirección   lo abre BASH, antes del comando   con TUS permisos
    cmd /etc/f      argumento     lo abre EL COMANDO                con los suyos
 
-tee convierte "escribir en un archivo" de algo que hace bash (una redirección) en
-algo que hace el comando (un argumento). Y al comando sí lo podés elevar con sudo.
-
 Detalles útiles:
    - tee igual muestra la línea en pantalla. Si molesta:
          echo "x" | sudo tee -a /etc/f > /dev/null
    - La otra forma: darle la redirección a un shell que ya sea root.
          sudo sh -c 'echo "x" >> /etc/f'
-   - La prueba de que bash falla ANTES de sudo: corré  sudo -k  (sudo olvida tu
-     contraseña) y después  sudo echo hola > /etc/prueba . Da Permission denied y
-     NO te pide la contraseña: sudo ni llegó a arrancar.
 
 Sin sudo también se ve quién abre el archivo:  aula demo 5 . El error de la
 redirección lo firma bash ("bash: …"), y el de tee no. Y vas a ver algo más: un
@@ -196,9 +177,6 @@ Tres formas de llenar stdin sin el teclado:
    $ wc -l palabras.txt              $ wc -l < palabras.txt
    3 palabras.txt                    3                  ← no sabe el nombre
 
-   cat archivo | cmd  hace lo mismo, pero suma un proceso al divino botón (el
-   famoso "uso inútil de cat").
-
 2) cmd <<< "texto"        here-string: UNA línea de texto, sin archivo
 
    $ tr a-z A-Z <<< "hola mundo"
@@ -206,7 +184,7 @@ Tres formas de llenar stdin sin el teclado:
 
    Dos cosas que muerden:
    - Las comillas valen como siempre: "…" reemplaza $variables y $(comandos), y
-     '…' no toca nada.        tr a-z A-Z <<< "$USER"   →  FEEDER
+     '…' no toca nada.        tr a-z A-Z <<< "$USER"   →  ALUMNO
    - Bash le agrega un salto de línea al final:
          $ wc -c <<< "hola"          →  5      (h o l a \n)
          $ printf 'hola' | wc -c     →  4
@@ -226,14 +204,6 @@ Tres formas de llenar stdin sin el teclado:
      reconoce y sigue leyendo hasta el final.
    - << EOF reemplaza variables y comandos adentro; << 'EOF' (con comillas) deja
      todo literal. Es la misma regla de las comillas simples.
-   - El uso más común: escribir un archivo de configuración desde un script.
-         cat > app.conf << 'EOF'
-         puerto=8080
-         EOF
-
-Resumen:   < archivo  → un archivo   ·   <<< "texto"  → una línea
-           << EOF     → varias líneas.  Los tres llenan la misma manguera: la 0.
-
 Demos 6 a 9: un programa que solo lee stdin, el nombre que wc no ve, el salto de
 línea extra del here-string y un here-document con y sin comillas.
 EOF
@@ -242,54 +212,22 @@ EOF
 TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen con estos temas, y POR QUÉ pasan:
-
-  ✘ cmd >> log | grep X > r.txt
-    r.txt queda vacío. La manguera 1 se fue al archivo y al pipe no le quedó nada.
-    → cmd | tee -a log | grep X > r.txt
-
-  ✘ cmd | tee log            (y esperás ver los errores en log)
-    No están: el pipe lleva solo stdout.
-    → cmd 2>&1 | tee log
-
-  ✘ cmd | tee log            (todos los días, para juntar el historial)
-    Cada corrida borra la anterior: tee sin -a vacía el archivo, como >.
-    → cmd | tee -a log
-
-  ✘ sudo echo x >> /etc/f
-    Permission denied: la redirección la hace bash, como vos, antes de sudo.
-    → echo x | sudo tee -a /etc/f
-
-  ✘ tee notas.txt            (sin nada antes)
-    Parece colgado: tee espera su stdin, que es el teclado. Lo que tipees va al
-    archivo; terminás con Ctrl+D (fin de la entrada).
-
-  ✘ tr a-z A-Z archivo.txt
-    "operando adicional": tr solo lee de stdin.
-    → tr a-z A-Z < archivo.txt
-
-  ✘ un here-document que no termina nunca
-    La palabra de cierre tiene espacios adelante o atrás. Tiene que estar sola.
+  ✘ cmd >> log | grep X > r.txt   y r.txt vacío: la 1 se fue al archivo, al pipe no llega
+                                                   → cmd | tee -a log | grep X > r.txt
+  ✘ cmd | tee log   y no están los errores: el pipe lleva solo stdout  → cmd 2>&1 | tee log
+  ✘ cmd | tee log   todos los días: tee sin -a vacía, como >           → tee -a
+  ✘ sudo echo x >> /etc/f   y Permission denied: la redirección la hace bash, como vos
+                                                   → echo x | sudo tee -a /etc/f
+  ✘ tee notas.txt  solo, y parece colgado: espera el teclado (Ctrl+D termina)
+  ✘ un here-document que no termina nunca: la palabra de cierre tiene que estar sola
 
 Machete:
+  cmd | tee f · tee -a f · tee a b · tee f > /dev/null · cmd 2>&1 | tee f
+  cmd < f   el archivo entra por stdin · cmd <<< "$var"  una línea · cmd << 'EOF' … EOF
 
-  cmd | tee f                ver y guardar
-  cmd | tee -a f             ver y agregar
-  cmd | tee a b              dos copias
-  cmd | tee f > /dev/null    guardar sin ver
-  cmd 2>&1 | tee f           guardar también los errores
-  x | sudo tee -a /etc/f     escribir donde solo root puede
-  cmd < f                    el archivo f entra por stdin
-  cmd <<< "$var"             una línea (con salto de línea al final)
-  cmd << 'EOF' … EOF         varias líneas, literales
+Dónde leerlo:
 
-Dónde leerlo (en man, la búsqueda empieza con / y n va a la siguiente):
-
-  man tee    →  /-a           la opción de agregar
-  man bash   →  /^REDIRECTION toda la sección de redirecciones
-             →  /Here Strings · /Here Documents
-             →  /^ *Pipelines lo del orden: el pipe se conecta antes que las
-                              redirecciones del comando
+  man tee  →  /-a   ·   man bash  →  /^REDIRECTION   /Here Strings   /Here Documents
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -364,7 +302,8 @@ echo hola > cerrado/f
 echo hola | tee cerrado/f
 ls no-existe > creado.txt
 ls -l creado.txt'
-DEMO_TXT[5]="cerrado/ no deja crear archivos (permisos 555), como /etc para tu usuario.
+DEMO_TXT[5]="cerrado/ no deja crear archivos (chmod 555 le sacó la escritura: lección de permisos), como
+/etc para tu usuario.
  - echo hola > cerrado/f : el error empieza con 'bash: …'. Lo firma bash porque fue bash
    el que intentó abrir el archivo, y echo ni llegó a correr.
  - echo hola | tee cerrado/f : bash no se queja. El error es de tee, que abrió el
@@ -396,7 +335,7 @@ wc -c <<< \"hola\"
 printf 'hola' | wc -c
 od -c <<< \"hola\""
 DEMO_TXT[8]="Con comillas dobles, bash reemplazó \$HOME; con simples, lo dejó literal.
-'hola' tiene 4 letras, pero por <<< llegaron 5 bytes: od -c muestra el \\n que agregó
+'hola' tiene 4 letras, pero por <<< llegaron 5 bytes: od -c (muestra cada byte) muestra el \\n que agregó
 bash al final. printf no lo agrega."
 
 DEMO_TIT[9]="here-document con y sin comillas"
@@ -588,23 +527,6 @@ La regla:  >  y  >>  TERMINAN el viaje de la manguera;  | tee archivo |  guarda 
 y SIGUE.
 Si alguna vez ves un archivo de resultados vacío sin ningún error, sospechá de esto:
 una redirección que se 'comió' lo que tenía que ir al pipe."
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Última, de concepto: en  sudo echo hola >> /etc/archivo  la escritura falla por falta de
-permisos. ¿Quién abre /etc/archivo para escribir: sudo o tu shell?"
-PASO_RESP[10]='shell|el shell|la shell|tu shell|mi shell|bash|el bash'
-PASO_AYUDA[10]="Las redirecciones las prepara bash ANTES de ejecutar el comando. Y en esa línea,
-¿cuál es el comando? (parte 3 de la teoría)"
-PASO_AYUDA2[10]="Bash lee la línea, ve  >> /etc/archivo  y trata de abrir ese archivo con tus
-permisos, antes de arrancar nada. Recién si pudiera, arrancaría el comando, que es
-sudo (y sudo arrancaría echo como root). El archivo lo abre siempre el que hace la
-redirección."
-PASO_SOL[10]='echo shell   # la redirección la hace tu shell, como tu usuario; sudo solo eleva a echo'
-PASO_OK[10]="La abre tu shell, con tu usuario, antes de que sudo arranque: por eso falla aunque
-hayas puesto sudo. sudo eleva al comando, no a la redirección.
-La solución:  echo hola | sudo tee -a /etc/archivo . Ahí /etc/archivo es un ARGUMENTO
-de tee, y tee lo abre él mismo, corriendo como root.
-Lo vas a usar todo el tiempo cuando edites /etc en el Acto III."
 
 cierre() {
     cat <<'EOF'
