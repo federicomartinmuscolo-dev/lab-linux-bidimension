@@ -1,16 +1,16 @@
-# Lección del Aula · tareas programadas con cron (desbloquea "cron")
-# Versión 2. Las líneas se practican en tareas.cron (un archivo del sandbox); al final se instala una
-# tarea de verdad en tu crontab, marcada con '# aula-cron', y el último paso la saca.
+# Lección del Aula · cron, parte 1 de 2: el servicio y los cinco campos (sin desafío propio: lo
+# desbloquea cron-entorno). Versión 4 (cápsula). Las líneas se practican en tareas.cron, un archivo
+# del sandbox que no se instala. Parte 2: el entorno de cron y una tarea de verdad (cron-entorno).
 LECCION_ID=cron
-LECCION_VERSION=3
-LECCION_TITULO="Tareas programadas con cron: crontab, los cinco campos y el entorno de cron"
-LECCION_ATOMO=cron
-LECCION_MINUTOS=30
+LECCION_VERSION=4
+LECCION_TITULO="cron 1/2: el servicio que despierta cada minuto, y los cinco campos"
+LECCION_ATOMO=
+LECCION_MINUTOS=25
 LECCION_COMANDOS="crontab"
 # systemctl is-active (paso 1): se explica ahí; su lección es la de systemd
 LECCION_ADELANTA="systemctl"
 LECCION_REQUIERE="crontab"
-LECCION_INSTALAR="sudo apt install cron"
+LECCION_APRENDES='cron: un servicio que cada minuto revisa las tablas; tu crontab: crontab -l y -e; los cinco campos: MIN HORA DÍA MES DÍASEM; * , - y /; los atajos @daily @reboot'
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: un servicio que despierta cada minuto"
@@ -38,7 +38,7 @@ todos lados y la LFCS lo pide; los timers dejan cada ejecución en el journal y 
 que se perdió con la máquina apagada (Persistent). En un servidor vas a ver los dos.
 
 El examen y la vida real piden sobre todo dos cosas: escribir bien los cinco campos, y
-entender por qué una tarea que anda en la terminal NO anda en cron (parte 3).
+entender por qué una tarea que anda en la terminal NO anda en cron (parte 2).
 
 Demo 1: el servicio, tu crontab y los del sistema.
 EOF
@@ -79,103 +79,26 @@ Demo 2: leer líneas de cron en voz alta.
 EOF
 }
 
-TEORIA_TIT[3]="Por qué anda en la terminal y no en cron: el entorno"
+TEORIA_TIT[3]="Errores típicos, machete y dónde leerlo"
 teoria_3() {
     cat <<'EOF'
-cron corre tus tareas con un entorno MÍNIMO: no lee tu .bashrc ni tu .profile (lección de
-entorno). Casi todos los 'en la terminal anda y en cron no' son esto:
-
-   PATH      /usr/bin:/bin y poco más. Lo de /usr/local/bin o ~/bin no lo encuentra.
-             → rutas COMPLETAS (/usr/local/bin/respaldo.sh), o un PATH=… arriba del crontab
-   SHELL     /bin/sh, no bash.        → SHELL=/bin/bash arriba, o #!/bin/bash en el script
-   carpeta   tu HOME, no la carpeta donde estabas   → rutas completas, o cd en el script
-   %         en un crontab, % significa 'nueva línea': date +%F se rompe
-             → escapalo: date +\%F   (o poné el comando en un script)
-
-   Arriba del crontab podés poner variables, que valen para todas las líneas:
-      PATH=/usr/local/bin:/usr/bin:/bin
-      SHELL=/bin/bash
-      MAILTO=""                 no mandar mails
-
-La SALIDA: lo que la tarea imprime no va a ninguna pantalla. cron intenta mandarlo por
-mail al usuario (MAILTO); si no hay sistema de mail, se pierde. Por eso se redirige:
-
-   30 2 * * * /usr/local/bin/respaldo.sh >> /var/log/respaldo.log 2>&1
-                                         └ salida y errores a un log (lección de redirecciones)
-
-¿Corrió? cron deja una línea por cada ejecución en el registro del sistema:
-
-   journalctl -u cron        (o grep CRON /var/log/syslog)
-
-Demo 3: el entorno que ve una tarea de cron, comparado con el de tu terminal.
-EOF
-}
-
-TEORIA_TIT[4]="Las tareas del sistema: /etc/cron.d, cron.daily y anacron"
-teoria_4() {
-    cat <<'EOF'
-Tu crontab es tuyo. Las tareas de la MÁQUINA (las de los paquetes, las de root) van en otros
-lugares, todos con root:
-
-   /etc/crontab           un crontab con un campo más: el USUARIO, antes del comando
-      17 *  * * *   root   cd / && run-parts --report /etc/cron.hourly
-   /etc/cron.d/NOMBRE     igual que /etc/crontab (con usuario), un archivo por tarea: es lo que
-                          dejan los paquetes, y donde conviene poner las tuyas de sistema
-   /etc/cron.hourly/  /etc/cron.daily/  /etc/cron.weekly/  /etc/cron.monthly/
-                          carpetas de SCRIPTS (sin los cinco campos): run-parts corre todos los
-                          ejecutables de la carpeta a su hora. logrotate y la limpieza de apt
-                          están en cron.daily.
-
-   ⚠ los nombres de /etc/cron.d/ y de las carpetas cron.*: sin puntos (como en sudoers.d),
-     o run-parts los saltea. 'respaldo' sí; 'respaldo.sh' no.
-
-¿Y si la máquina estaba apagada a la hora de la tarea? cron la saltea. anacron (en Ubuntu,
-para cron.daily/weekly/monthly) anota cuándo corrió cada cosa y, al arrancar, corre lo que
-quedó pendiente. Los timers de systemd con Persistent=true hacen lo mismo.
-
-Quién puede usar crontab: /etc/cron.allow (solo los que estén ahí) y /etc/cron.deny (todos
-menos esos). Si no existe ninguno, en Ubuntu puede cualquiera.
-
-Demo 1 ya te mostró /etc/crontab y las carpetas: volvé a mirarla con esto en mente.
-EOF
-}
-
-TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
-teoria_5() {
-    cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
   ✘ * 2 * * * comando   para 'una vez a las 2'
     Corre cada minuto de 2:00 a 2:59.   → 0 2 * * *
-
-  ✘ respaldo.sh   y en cron 'command not found'
-    El PATH de cron es mínimo.   → /usr/local/bin/respaldo.sh
-
-  ✘ date +%F en el crontab   y la línea se corta
-    % es 'nueva línea' para cron.   → date +\%F
-
-  ✘ la tarea corre, pero 'no hace nada'
-    Su salida y sus errores se pierden.   → >> log 2>&1, y mirá el log
-
+  ✘ 0 18 * * 1-5  leído como 'del 1 al 5 del mes'
+    El quinto campo es el día de la SEMANA (0 o 7 = domingo).
   ✘ crontab -r   queriendo hacer crontab -e
     Borraste todo.   → crontab -l > ~/crontab.bak antes de tocarlo
 
-  ✘ editaste /etc/crontab como un crontab de usuario
-    El del sistema lleva un campo más: el USUARIO, antes del comando.
-
 Machete:
 
-  crontab -l · crontab -e · crontab ARCHIVO · crontab -l > respaldo · crontab -r (¡cuidado!)
+  crontab -l · crontab -e · crontab -l > respaldo · crontab -r (¡cuidado!)
   MIN HORA DÍA MES DÍASEM comando      * , - /      @reboot @daily @hourly @weekly
   0 2 * * * · */15 * * * * · 0 18 * * 1-5 · 0 0 1 * * · 0 9,13 * * *
-  PATH=… · SHELL=/bin/bash · MAILTO="" · comando >> log 2>&1 · \%
-  /etc/crontab y /etc/cron.d/ (con usuario) · /etc/cron.daily/ … · journalctl -u cron
 
 Dónde leerlo:
 
-  man 5 crontab   →  /^ +The time and date fields   (los cinco campos, y el % y los atajos)
+  man 5 crontab   →  /^ +The time and date fields   (los cinco campos y los atajos)
   man crontab     →  /-e   /-l   /-r     (el comando)
-  man cron        →  cómo funciona el servicio
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -217,15 +140,6 @@ done <<EOF
 EOF'
 DEMO_TXT[2]="Cada línea, campo por campo. Leela así hasta que te salga sola: 'minuto 30, hora 2, cualquier
 día, cualquier mes, cualquier día de la semana' → todos los días a las 2:30."
-
-DEMO_TIT[3]="por dentro: el entorno de una tarea de cron"
-DEMO_UNO[3]=1
-DEMO_CMD[3]='echo "tu terminal:  PATH=$PATH"
-echo "             SHELL=$SHELL"
-env -i HOME="$HOME" LOGNAME="$USER" PATH=/usr/bin:/bin SHELL=/bin/sh /bin/sh -c "echo \"como cron:    PATH=\$PATH\"; echo \"             SHELL=\$SHELL  carpeta=\$(pwd)\"" '
-DEMO_TXT[3]="Simulamos el entorno de cron (env -i lo vacía y le damos lo poco que da cron). El PATH es corto,
-la shell es sh y la carpeta es el home: lo que dependa de tu .bashrc, de ~/bin o de la carpeta
-actual, en cron falla."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
 PASO_TIPO[1]=respuesta
@@ -281,64 +195,10 @@ verificar_5() {
     else fail "la línea de la factura del día 1" "0 0 1 * * …factura.sh" "no hay una línea así"; fi
 }
 
-PASO_TXT[6]="Ahora una tarea DE VERDAD en tu crontab: que cada minuto agregue la fecha (date) al final de
-latido.log en ESTA carpeta (con su ruta completa). Terminá la línea con el comentario # aula-cron,
-para reconocerla."
-PASO_AYUDA[6]="crontab -e y agregás la línea; o, sin editor: (crontab -l; echo 'LÍNEA') | crontab -"
-PASO_AYUDA2[6]="La línea: * * * * * date >> RUTA/latido.log # aula-cron  (RUTA es la de pwd: cron corre en tu
-home, no acá). Sin editor, conservando lo que ya tenías:
-( crontab -l 2>/dev/null; echo \"* * * * * date >> \$PWD/latido.log # aula-cron\" ) | crontab -"
-PASO_SOL[6]="( crontab -l 2>/dev/null; echo \"* * * * * date >> \$PWD/latido.log # aula-cron\" ) | crontab -"
-PASO_OK[6]="crontab -l ya la muestra. En el próximo cambio de minuto, cron la corre por primera vez.
-Con 'latido.log' sin ruta, el archivo habría aparecido en tu home (ahí corre cron).
-crontab - (con guion) lee la lista nueva de la entrada: así se instala desde un script."
-verificar_6() {
-    local l; l=$(_instalada)
-    [ -n "$l" ] || { fail "hay una tarea # aula-cron en tu crontab" "la línea del latido" "no está"; return; }
-    pass "hay una tarea # aula-cron en tu crontab"
-    if [[ $l == '* * * * *'* ]] && [[ $l == *"$(pwd -P)/latido.log"* || $l == *"$PWD/latido.log"* ]]; then pass "corre cada minuto y escribe en latido.log de esta carpeta"
-    else fail "corre cada minuto y escribe en latido.log de esta carpeta" "* * * * * … >> $PWD/latido.log" "$l"; fi
-}
-
-PASO_TXT[7]="Esperá a que cron la corra (hasta un minuto) y comprobá que latido.log ya tiene al menos una
-línea. Mirá también el registro: journalctl -u cron -n 5"
-PASO_AYUDA[7]="Es esperar: cron se despierta al cambiar de minuto."
-PASO_AYUDA2[7]="cat latido.log cuando pase el minuto. En journalctl -u cron vas a ver una línea por ejecución:
-(TU_USUARIO) CMD (date >> …)."
-PASO_SOL[7]='for i in $(seq 75); do [ -s latido.log ] && break; sleep 1; done; true'
-PASO_OK[7]="latido.log tiene la fecha: cron corrió la tarea, sin terminal, como vos.
-journalctl -u cron muestra cada ejecución: así se comprueba que una tarea corrió, aunque no
-deje nada a la vista. Si no aparecía nada, ahí estaría el error."
-verificar_7() { if [ -s latido.log ]; then pass "cron corrió la tarea (latido.log tiene algo)"; else fail "cron corrió la tarea (latido.log tiene algo)" "al menos una línea" "vacío o no existe: ¿pasó el minuto?"; fi; }
-
-PASO_TIPO[8]=respuesta
-PASO_TXT[8]="Si en la línea hubieras puesto date +%F, ¿qué carácter tendrías que escapar con una barra
-para que cron no la corte?"
-PASO_RESP[8]='%|el %|porcentaje|el porcentaje'
-PASO_AYUDA[8]="Para cron, ese carácter significa 'nueva línea' en el comando."
-PASO_AYUDA2[8]="man 5 crontab: en el comando, un % sin escapar termina el comando (lo que sigue va como
-entrada). Se escribe \\%."
-PASO_SOL[8]='echo %'
-PASO_OK[8]="El %: date +\\%F. Es el error más raro de cron, porque en la terminal anda perfecto.
-Sin la barra, cron corta el comando en el % y le pasa el resto como entrada: date recibe '+'.
-La forma más prolija: poner el comando en un script (ahí % es normal) y llamar al script."
-
-PASO_TXT[9]="Para terminar, sacá de tu crontab la tarea # aula-cron (sin tocar lo que ya tuvieras)."
-PASO_AYUDA[9]="crontab -e y borrás la línea; o filtrás con grep -v y la volvés a instalar."
-PASO_AYUDA2[9]="crontab -l | grep -v 'aula-cron' | crontab -  (lista actual, sin esa línea, como lista nueva).
-Ojo: crontab -r borraría TODO."
-PASO_SOL[9]="crontab -l 2>/dev/null | grep -v 'aula-cron' | crontab -"
-PASO_OK[9]="La tarea ya no está; lo demás de tu crontab, intacto. latido.log deja de crecer.
-Es el mismo patrón que para agregar: leer la lista, cambiarla, y volver a instalarla entera.
-Para el sistema (con root), las tareas van en /etc/cron.d/, con el usuario antes del comando."
-verificar_9() { if [ -z "$(_instalada)" ]; then pass "ya no hay tareas # aula-cron"; else fail "ya no hay tareas # aula-cron" "la línea fuera del crontab" "sigue"; fi; }
-
 cierre() {
     cat <<'EOF'
-  1. ¿Qué significa cada uno de los cinco campos? ¿Qué hace */15 en el primero?
-  2. ¿Por qué * 2 * * * no es 'una vez a las 2'?
-  3. ¿Por qué una tarea que anda en la terminal puede fallar en cron? Nombrá dos razones.
-  4. ¿Adónde va lo que imprime una tarea de cron, y cómo sabés si corrió?
-  5. ¿Qué diferencia hay entre crontab -e, crontab ARCHIVO y crontab -r?
+  1. ¿Qué es cron, y cada cuánto revisa las tablas?
+  2. ¿Qué significa cada uno de los cinco campos? ¿Qué hacen * , - y / ?
+  3. ¿Por qué  * 2 * * *  no es 'una vez a las 2'?
 EOF
 }

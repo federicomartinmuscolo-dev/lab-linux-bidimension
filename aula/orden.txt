@@ -44,6 +44,7 @@ scripts-if
 bucles
 funciones
 cron
+cron-entorno
 git
 vim
 # Acto III · identidad y permisos (sin root)
