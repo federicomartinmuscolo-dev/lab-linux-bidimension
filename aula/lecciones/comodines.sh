@@ -320,81 +320,77 @@ escribirlo.
 Fijate que wc no contó nada 'de comodines': contó las líneas que imprimió ls, que a su
 vez imprimió los nombres que le pasó bash."
 
-PASO_TXT[3]="Creá la carpeta fotos/png y mové ahí TODOS los PNG de fotos/, estén en minúsculas o
+PASO_TIPO[3]=respuesta
+PASO_TXT[3]="¿Cuántos archivos de fotos/ coinciden con el patrón img?.*  ?"
+PASO_RESP[3]='3'
+PASO_AYUDA[3]="? vale exactamente un carácter. Probá el patrón con echo o con ls -d y contá."
+PASO_AYUDA2[3]="Leé el patrón carácter por carácter: 'i', 'm', 'g', después UN carácter
+cualquiera (el ?), después un punto, y después cualquier cosa (*). En img10.jpg,
+entre 'img' y el punto hay dos caracteres: el ? no alcanza."
+PASO_SOL[3]='ls -d fotos/img?.* | wc -l'
+PASO_OK[3]="Tres: img1.jpg, img2.jpg e img3.png.
+img10.jpg e img11.png quedan afuera: tienen DOS caracteres entre 'img' y el punto, y
+? vale por uno solo.
+Con img*.* entraban los cinco: * acepta cualquier cantidad. Elegir entre ? y * es
+elegir qué tan exacto querés ser."
+
+PASO_TXT[4]="Creá la carpeta fotos/png y mové ahí TODOS los PNG de fotos/, estén en minúsculas o
 en mayúsculas (.png o .PNG). El resto de los archivos no se mueve."
-PASO_AYUDA[3]="Los comodines distinguen mayúsculas: *.png no encuentra Retrato.PNG. Con
+PASO_AYUDA[4]="Los comodines distinguen mayúsculas: *.png no encuentra Retrato.PNG. Con
 corchetes podés aceptar las dos formas de cada letra: [pP] es 'p o P'. mkdir crea la
 carpeta y mv ARCHIVOS… CARPETA/ mueve varios archivos de una vez."
-PASO_AYUDA2[3]="bash compara cada nombre con el patrón letra por letra, y 'p' no es 'P'. Un [pP]
+PASO_AYUDA2[4]="bash compara cada nombre con el patrón letra por letra, y 'p' no es 'P'. Un [pP]
 acepta cualquiera de las dos en ese lugar. Tres corchetes seguidos, uno por letra,
 cubren png, PNG, Png y cualquier mezcla. Probá antes:  echo fotos/*.[pP][nN][gG]"
-PASO_SOL[3]='mkdir fotos/png
+PASO_SOL[4]='mkdir fotos/png
 mv fotos/*.[pP][nN][gG] fotos/png/'
-PASO_OK[3]="Los tres PNG están en fotos/png, Retrato.PNG incluido.
+PASO_OK[4]="Los tres PNG están en fotos/png, Retrato.PNG incluido.
 Con [pP][nN][gG] cubriste png, PNG y cualquier mezcla. Otra opción válida: dos patrones
 en el mismo comando, *.png *.PNG.
 Con *.png solo, Retrato.PNG se quedaba en fotos/ sin ningún aviso: bash no 'sabe' que
 querías las dos formas."
-verificar_3() {
+verificar_4() {
     check_existe "existe la carpeta fotos/png" fotos/png d
     check_conjunto_txt "fotos/png tiene los PNG" "$(ls -A fotos/png 2>/dev/null)" $'img3.png\nimg11.png\nRetrato.PNG'
     check_eq "no quedan PNG sueltos en fotos/" 0 "$(find fotos -maxdepth 1 -type f -iname '*.png' | wc -l)"
     check_eq "los otros archivos siguen en fotos/" 5 "$(find fotos -maxdepth 1 -type f | wc -l)"
 }
 
-PASO_TIPO[4]=respuesta
-PASO_TXT[4]="Ahora contá TODOS los .jpg de fotos/, ocultos incluidos. ¿Cuántos son?"
-PASO_RESP[4]='4'
-PASO_AYUDA[4]="Para que un patrón encuentre ocultos, el punto inicial tiene que estar escrito en
+PASO_TIPO[5]=respuesta
+PASO_TXT[5]="Ahora contá TODOS los .jpg de fotos/, ocultos incluidos. ¿Cuántos son?"
+PASO_RESP[5]='4'
+PASO_AYUDA[5]="Para que un patrón encuentre ocultos, el punto inicial tiene que estar escrito en
 el patrón: .*.jpg . Podés poner dos patrones en el mismo comando."
-PASO_AYUDA2[4]="bash tiene una regla fija: un punto al principio del nombre solo coincide con
+PASO_AYUDA2[5]="bash tiene una regla fija: un punto al principio del nombre solo coincide con
 un punto escrito en el patrón, nunca con * ni con ?. Entonces necesitás dos patrones:
 uno para los visibles (*.jpg) y otro que empiece con punto (.*.jpg). ls -d evita que
 ls entre en carpetas."
-PASO_SOL[4]='ls -d fotos/*.jpg fotos/.*.jpg | wc -l'
-PASO_OK[4]="Cuatro: los 3 visibles más .oculta.jpg.
+PASO_SOL[5]='ls -d fotos/*.jpg fotos/.*.jpg | wc -l'
+PASO_OK[5]="Cuatro: los 3 visibles más .oculta.jpg.
 El segundo patrón, con el punto escrito, encontró al oculto. bash expandió cada patrón
 por separado y le pasó a ls la lista completa.
 Ese punto inicial es la trampa número uno de los respaldos con *: cp -r carpeta/*
 deja afuera los ocultos (lección de crear y copiar)."
 
-PASO_TXT[5]="Creá logs/q4 y mové ahí los logs del cuarto trimestre: app-10.log, app-11.log y
+PASO_TXT[6]="Creá logs/q4 y mové ahí los logs del cuarto trimestre: app-10.log, app-11.log y
 app-12.log, con UN solo patrón (sin escribir los tres nombres)."
-PASO_AYUDA[5]="Los tres empiezan con 'app-1' y después tienen un carácter entre 0 y 2. Un [ ] es
+PASO_AYUDA[6]="Los tres empiezan con 'app-1' y después tienen un carácter entre 0 y 2. Un [ ] es
 un solo carácter, así que el rango va solo sobre la última cifra. Probalo antes con
 echo."
-PASO_AYUDA2[5]="Pensalo carácter por carácter: 'app-', después un 1 que es igual en los tres,
+PASO_AYUDA2[6]="Pensalo carácter por carácter: 'app-', después un 1 que es igual en los tres,
 después UN carácter que puede ser 0, 1 o 2, y después '.log'. El corchete va solo en
 la posición que cambia. Antes del mv:  echo logs/app-1___.log"
-PASO_SOL[5]='mkdir logs/q4
+PASO_SOL[6]='mkdir logs/q4
 mv logs/app-1[0-2].log logs/q4/'
-PASO_OK[5]="Los tres meses del cuarto trimestre están en logs/q4.
+PASO_OK[6]="Los tres meses del cuarto trimestre están en logs/q4.
 app-1[0-2].log: el 1 es fijo y el corchete cubre la segunda cifra.
 Con app-[10-12].log no se movía nada: para bash es UN carácter de {0, 1, 2}, y mv
 recibía el patrón literal y se quejaba de que no existe (demo 3)."
-verificar_5() {
+verificar_6() {
     check_existe "existe la carpeta logs/q4" logs/q4 d
     check_conjunto_txt "logs/q4 tiene los meses 10, 11 y 12" "$(ls -A logs/q4 2>/dev/null)" $'app-10.log\napp-11.log\napp-12.log'
     check_eq "en logs/ quedan los meses 01 a 09" 9 "$(find logs -maxdepth 1 -name 'app-0*.log' | wc -l)"
     check_existe "logs/sistema.log sigue en su lugar" logs/sistema.log f
-}
-
-PASO_TXT[6]="Creá logs/q1 y mové ahí los logs de enero, febrero y marzo (app-01.log a
-app-03.log), otra vez con un solo patrón."
-PASO_AYUDA[6]="Ahora la cifra fija es el 0 y la que cambia va del 1 al 3."
-PASO_AYUDA2[6]="Mismo razonamiento que el paso 5: 'app-', un 0 fijo, UN carácter del rango que
-cambia (1 al 3) y '.log'. Ojo con usar * en lugar del corchete: app-0* también
-abarca del 04 al 09."
-PASO_SOL[6]='mkdir logs/q1
-mv logs/app-0[1-3].log logs/q1/'
-PASO_OK[6]="Enero, febrero y marzo, en logs/q1.
-Mismo truco, otro rango: un 0 fijo y [1-3] para la cifra que cambia.
-Si hubieras puesto app-0*.log, te llevabas todo el año hasta septiembre: * no sabe
-dónde parar."
-verificar_6() {
-    check_existe "existe la carpeta logs/q1" logs/q1 d
-    check_conjunto_txt "logs/q1 tiene los meses 01, 02 y 03" "$(ls -A logs/q1 2>/dev/null)" $'app-01.log\napp-02.log\napp-03.log'
-    check_eq "en logs/ quedan los meses 04 a 09" 6 "$(find logs -maxdepth 1 -name 'app-0*.log' | wc -l)"
 }
 
 PASO_TXT[7]="Creá docs/backup y COPIÁ ahí (sin moverlos) todos los .txt de docs/ cuyo nombre NO

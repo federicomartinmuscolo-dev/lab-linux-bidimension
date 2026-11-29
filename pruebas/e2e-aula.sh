@@ -120,7 +120,7 @@ bash "$AU" teoria 1 >/dev/null 2>&1
 espera "releer una parte anterior no retrocede lo leído" [ "$(jq '.actual.teoria' "$P")" = 2 ]
 espera "una parte inexistente da error" bash -c "! bash '$AU' teoria 9 >/dev/null 2>&1"
 out=$(bash "$AU" teoria 5 2>&1)
-espera "la última parte lleva a los demos y al paso 1" bash -c "grep -q 'Terminaste la teoría' <<< \"\$1\" && grep -q 'Paso 1/10' <<< \"\$1\"" _ "$out"
+espera "la última parte lleva a los demos y al paso 1" bash -c "grep -q 'Terminaste la teoría' <<< \"\$1\" && grep -q 'Paso 1/9' <<< \"\$1\"" _ "$out"
 out=$(bash "$AU" pista 2>&1)
 espera "la primera pista es el nivel 1 y ofrece el 2" bash -c "grep -q 'Explicación del paso 1' <<< \"\$1\" && grep -q 'por dentro' <<< \"\$1\"" _ "$out"
 out=$(bash "$AU" pista 2>&1)
