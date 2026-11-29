@@ -72,6 +72,7 @@ systemd
 servicio
 timers
 paquetes
+apt
 red
 discos
 # Acto V · con root, en el contenedor lab (LXD)
