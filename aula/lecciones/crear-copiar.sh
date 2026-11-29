@@ -1,14 +1,15 @@
-# Lección del Aula · crear, mover, copiar y borrar (desbloquea el átomo "crear-copiar")
-# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
+# Lección del Aula · crear y copiar, parte 1 de 2: crear (sin desafío propio: lo desbloquea
+# mover-borrar). Versión 4 (cápsula). Parte 2: mover, copiar y borrar (mover-borrar).
 LECCION_ID=crear-copiar
-LECCION_VERSION=3
-LECCION_TITULO="Crear, mover, copiar y borrar"
-LECCION_ATOMO=crear-copiar
-LECCION_MINUTOS=30
-LECCION_COMANDOS="mkdir touch mv cp rm rmdir"
-# find (mostrar el árbol), stat (la fecha) y ln -s (un enlace, en la demo 7) se usan en las demos
-# con su explicación; sus lecciones vienen después
-LECCION_ADELANTA="find stat ln"
+LECCION_VERSION=4
+LECCION_TITULO="Archivos 1/2: una carpeta es una lista de nombres, y crear (mkdir, touch, llaves)"
+LECCION_ATOMO=
+LECCION_MINUTOS=20
+LECCION_COMANDOS="mkdir touch"
+# find (mostrar el árbol) y stat (la fecha) se usan en las demos con su explicación; sus lecciones
+# vienen después
+LECCION_ADELANTA="find stat"
+LECCION_APRENDES='una carpeta es una lista de nombres que apuntan a archivos; mkdir y mkdir -p (con las de arriba); touch crea vacío, o actualiza la fecha si ya existe; las llaves {a,b} y {1..3} generan nombres'
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: una carpeta es una lista de nombres"
@@ -49,9 +50,9 @@ partición). Entre dos particiones distintas no se puede mover un nombre a otra 
 mv tiene que copiar los datos y después borrar el original. Ahí sí tarda.
 
 Este modelo explica la trampa principal de la lección: cp y mv deciden qué hacer
-según si el destino EXISTE como carpeta o no (parte 3).
+según si el destino EXISTE como carpeta o no (parte 2).
 
-Para verlo:  aula demo 6  muestra que mv conserva el número de inodo y cp no.
+Para verlo, en la parte 2:  aula demo 4  muestra que mv conserva el inodo y cp no.
 EOF
 }
 
@@ -92,119 +93,27 @@ rmdir: el borrado seguro de carpetas
    Es la forma de limpiar carpetas sin riesgo: si te equivocaste de carpeta y tenía
    cosas, rmdir te frena.
 
-Demos 1, 2 y 10: las llaves, mkdir con y sin -p, y touch sobre un archivo que ya
+Demos 1, 2 y 3: las llaves, mkdir con y sin -p, y touch sobre un archivo que ya
 existe.
 EOF
 }
 
-TEORIA_TIT[3]="Mover y copiar: la regla del destino"
+TEORIA_TIT[3]="Errores típicos, machete y dónde leerlo"
 teoria_3() {
     cat <<'EOF'
-mv ORIGEN DESTINO     mueve o renombra (en Linux, renombrar ES mover)
-cp ORIGEN DESTINO     copia            (cp -r para carpetas)
-
-LA REGLA que decide qué hacen, y que explica casi todas las sorpresas:
-
-   ¿DESTINO es una carpeta que YA existe?
-       SÍ  →  el origen va ADENTRO, con su mismo nombre:   destino/origen
-       NO  →  el origen pasa a LLAMARSE destino
-
-   mv notas.txt docs/          docs/ existe → queda docs/notas.txt
-   mv notas.txt notas2.txt     no existe    → se renombra
-   cp -r proyecto copia        la primera vez (copia no existe) → copia/ es la copia
-   cp -r proyecto copia        la segunda vez (copia SÍ existe) → copia/proyecto/  ✘
-
-   El mismo comando, dos resultados distintos, según cómo esté el disco. Por eso en
-   un script conviene ser explícito.
-
-La barra final, como protección: escribí  destino/  cuando querés que sea una carpeta.
-   mv informe.txt archivo/     si archivo/ no existe, da error en vez de crear un
-                               ARCHIVO llamado "archivo" (o pisar uno).
-
-Copiar el CONTENIDO de una carpeta a otra que ya existe:
-   cp -r proyecto/. destino/   "." es la carpeta misma: entra todo, ocultos incluidos,
-                               sin que aparezca destino/proyecto
-   cp -r proyecto/* destino/   ✘ el * no ve los ocultos (lección de comodines)
-
-⚠ mv y cp PISAN sin avisar. Si el destino es un archivo que existe, lo reemplazan:
-   $ echo nuevo > y; mv y informe.txt      el informe viejo desapareció, sin aviso
-   -i      pregunta antes de pisar ("¿sobrescribir?")
-   -n      mv -n no pisa nunca (en cp, la forma nueva es  cp --update=none)
-   -b      hace una copia de respaldo del que iba a pisar (informe.txt~)
-
-Qué conserva una copia:
-   cp f g        un archivo nuevo, con la fecha de AHORA y vos como dueño
-   cp -p f g     conserva fechas, permisos y (si sos root) el dueño
-   cp -a d e     "archivo": recursivo + conserva todo + copia los enlaces simbólicos
-                 COMO enlaces. Es la opción de los respaldos.
-
-   ¿Por qué importan las fechas? Sin ellas, todo parece "modificado hoy": un respaldo
-   incremental vuelve a copiar todo, y find -mtime (lección de find) te miente.
-
-Demos 3, 4, 7 y 8: cp -r dos veces, la fecha, -a con un enlace, y el pisado.
-EOF
-}
-
-TEORIA_TIT[4]="Borrar: rm no tiene papelera"
-teoria_4() {
-    cat <<'EOF'
-rm ARCHIVO…          saca el nombre de la carpeta. Si era el último nombre del inodo,
-                     los datos se liberan. No hay papelera ni "deshacer".
-
-   rm f                    un archivo
-   rm -r carpeta           una carpeta con TODO lo que tiene adentro (recursivo)
-   rm -i f                 pregunta antes de cada uno
-   rm -I *.log             pregunta UNA vez si son más de 3 (un buen término medio)
-   rm -f f                 no pregunta nunca y no se queja si no existe
-   rm -rf carpeta          las dos: borra todo sin preguntar. La más peligrosa.
-
-Por qué rm con comodines es peligroso: rm no ve el comodín (lección de comodines).
-Recibe la lista que armó bash y borra todo lo que esté en ella, sin preguntar.
-
-   rm -r temp*             temp1, temp2… y también temp-guardar/ si existe
-   rm -r basura *          ← un ESPACIO de más: "basura" y "*" son dos argumentos.
-                           El * es TODO lo de la carpeta actual.
-
-   El método: el MISMO comando con echo adelante. Ves la lista exacta que recibiría rm:
-
-      $ echo rm -r temp*
-      rm -r temp1 temp2 temp-guardar         ← ahí está el problema, antes de que pase
-
-   O  ls -d temp*  : lista lo que coincide sin entrar en las carpetas.
-
-Archivos con nombres molestos:
-   rm -- -archivo          un nombre que empieza con guion: -- dice "acá terminan
-                           las opciones", así rm no lo lee como una opción
-   rm 'mi archivo.txt'     con espacios: entre comillas
-   rm 'dia[1-3].txt'       con corchetes: entre comillas, para que bash no expanda
-
-Antes de borrar algo importante, preguntate: ¿hay copia? En un servidor real, el
-borrado irreversible es de los errores más caros que existen.
-
-Demos 5 y 9: rmdir contra rm -r, y el espacio de más (con echo, sin riesgo).
-EOF
-}
-
-TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
-teoria_5() {
-    cat <<'EOF'
-  ✘ cp -r proyecto copia   (por segunda vez)   y aparece copia/proyecto
-    Si el destino existe como carpeta, cp mete el origen ADENTRO.  → cp -r proyecto/. copia/
   ✘ mkdir a/b/c   y "No such file or directory"                    → mkdir -p a/b/c
-  ✘ un respaldo con todas las fechas de hoy: cp crea archivos nuevos → cp -a
-  ✘ mv nuevo.txt informe.txt   y el informe viejo se perdió: mv y cp pisan sin preguntar
-                                                                     → mv -i  o  mv -n
-  ✘ mv informe.txt archivo   y lo renombró: la carpeta no existía  → mv informe.txt archivo/
-  ✘ rmdir carpeta   y "Directory not empty": solo borra vacías     → rm -r (mirando antes)
+  ✘ mkdir sitio/{css, js}   (con espacio)   y aparecen carpetas raras
+    Dentro de las llaves no va ningún espacio.                      → sitio/{css,js}
+  ✘ creer que touch vacía un archivo que ya existe: solo le cambia la fecha
 
 Machete:
-  mkdir -p a/b/c · mkdir -p x/{a,b} · touch f · mv a b · mv a dir/ · mv -i · mv -n
-  cp f g · cp -r d e · cp -r d/. e/ (el contenido, ocultos incluidos) · cp -a d e (respaldo)
-  rm f · rm -r d · rm -i f · rmdir d · echo rm -r patrón  (ver qué borraría, ANTES)
+
+  mkdir d · mkdir -p a/b/c · mkdir -p x/{a,b} · touch f · touch {a,b,c}.txt
+  {1..5} · {01..12} · {a,b}{1,2}     las llaves se combinan
 
 Dónde leerlo:
 
-  man cp → /-a /-r /--update · man mv → /-i /-n · man mkdir → /-p · man rm → /-r /-i
+  man mkdir → /-p · man touch → /-d · man bash → /Brace Expansion
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -241,81 +150,13 @@ DEMO_TXT[2]="Sin -p, mkdir no crea los padres que faltan (uno y uno/dos) y falla
 segunda vez con -p, aunque ya existe, no da error: por eso -p es lo normal en
 scripts."
 
-DEMO_TIT[3]="cp -r dos veces: la carpeta que aparece adentro"
-DEMO_CMD[3]='cp -r proyecto copia
-find copia -maxdepth 1
-cp -r proyecto copia
-find copia -maxdepth 1'
-DEMO_TXT[3]="La primera vez 'copia' no existía y se creó como copia de proyecto. La segunda vez YA
-existía, así que cp metió proyecto ADENTRO: apareció copia/proyecto. Mismo comando,
-otro resultado, porque cambió el estado del disco."
-
-DEMO_TIT[4]="cp contra cp -p: la fecha"
-DEMO_CMD[4]='stat -c "%y  %n" fotos_viejas/viaje.jpg
-cp fotos_viejas/viaje.jpg nueva.jpg
-cp -p fotos_viejas/viaje.jpg conservada.jpg
-stat -c "%y  %n" nueva.jpg conservada.jpg'
-DEMO_TXT[4]="cp crea un archivo nuevo con la fecha de ahora. cp -p (y cp -a) copia también la
-fecha original, la de 2020: es lo que querés en un respaldo."
-
-DEMO_TIT[5]="rmdir es la versión segura"
-DEMO_CMD[5]='rmdir basura
-rm -r basura
-ls'
-DEMO_TXT[5]="rmdir se niega si la carpeta tiene algo adentro. rm -r borra todo el árbol, sin
-papelera y sin preguntar."
-
-DEMO_TIT[6]="por dentro: mv no copia nada, cp sí"
-DEMO_CMD[6]='echo "datos" > original.txt
-ls -i original.txt
-mv original.txt movido.txt
-ls -i movido.txt
-cp movido.txt copiado.txt
-ls -i movido.txt copiado.txt'
-DEMO_TXT[6]="ls -i muestra el número de inodo. Después del mv, el número es EL MISMO: mv solo
-cambió el nombre en la carpeta, no tocó los datos. Por eso es instantáneo con
-cualquier tamaño. cp creó un inodo NUEVO (otro número) y copió los datos: un archivo
-independiente."
-
-DEMO_TIT[7]="por dentro: cp -a copia un enlace como enlace"
-DEMO_CMD[7]='ln -s proyecto/README.md enlace
-cp enlace copia-comun
-cp -a enlace copia-a
-ls -l enlace copia-comun copia-a'
-DEMO_TXT[7]="cp sin opciones SIGUIÓ el enlace y copió el archivo al que apuntaba: copia-comun es
-un archivo normal (empieza con -). cp -a copió el enlace tal cual: copia-a es otro
-enlace (empieza con l, y la flecha). En un respaldo, eso es lo que querés."
-
-DEMO_TIT[8]="mv y cp pisan sin avisar"
-DEMO_CMD[8]='echo "el informe importante" > informe.txt
-echo "un borrador" > nuevo.txt
-mv nuevo.txt informe.txt
-cat informe.txt
-echo "otra vez importante" > informe.txt
-echo "otro borrador" > nuevo.txt
-mv -n nuevo.txt informe.txt
-cat informe.txt'
-DEMO_TXT[8]="El primer mv reemplazó el informe sin preguntar nada: el contenido importante se
-perdió. Con -n, mv no pisó: informe.txt quedó igual, y nuevo.txt sigue donde estaba.
-Con -i te pregunta; con -b guarda el pisado como informe.txt~."
-
-DEMO_TIT[9]="el espacio de más (visto con echo, sin riesgo)"
-DEMO_CMD[9]='echo rm -r basura/temp*
-echo rm -r basura/ temp*
-echo rm -r basura *'
-DEMO_TXT[9]="Con echo adelante ves la lista que recibiría rm, sin borrar nada. El primero es lo
-que querías. En el segundo, el espacio separó 'basura/' de 'temp*': rm borraría la
-carpeta basura/ ENTERA (y temp* quedó literal: no coincide con nada acá). En el
-tercero, el * solo es TODO lo de la carpeta: rm se habría llevado la lección entera.
-Antes de un rm con comodines, siempre echo."
-
-DEMO_TIT[10]="touch sobre un archivo que ya existe"
-DEMO_CMD[10]='stat -c "%y  %n" fotos_viejas/mapa.png
+DEMO_TIT[3]="touch sobre un archivo que ya existe"
+DEMO_CMD[3]='stat -c "%y  %n" fotos_viejas/mapa.png
 cat fotos_viejas/mapa.png
 touch fotos_viejas/mapa.png
 stat -c "%y  %n" fotos_viejas/mapa.png
 cat fotos_viejas/mapa.png'
-DEMO_TXT[10]="touch no vació el archivo ni lo cambió por dentro: el contenido sigue siendo 'mapa'.
+DEMO_TXT[3]="touch no vació el archivo ni lo cambió por dentro: el contenido sigue siendo 'mapa'.
 Solo le actualizó la fecha de modificación a ahora. Crear archivos vacíos es su uso
 más común, pero es un efecto secundario."
 
@@ -355,147 +196,36 @@ verificar_2() {
     for d in 01 02 03; do check_existe "existe backup/2026/$d" "backup/2026/$d" d; done
 }
 
-PASO_TXT[3]="Renombrá notas.txt a notas-2026.txt"
-PASO_AYUDA[3]="En Linux no hay un comando aparte para renombrar: renombrar es mover a otro nombre
-en la misma carpeta."
-PASO_AYUDA2[3]="Renombrar es cambiar el nombre en la lista de la carpeta, sin tocar los datos. Eso
-es exactamente lo que hace mv cuando el destino NO es una carpeta existente: el origen
-pasa a llamarse como el destino. La forma:  mv VIEJO NUEVO"
-PASO_SOL[3]='mv notas.txt notas-2026.txt'
-PASO_OK[3]="notas.txt pasó a llamarse notas-2026.txt, con el mismo contenido.
-mv no copió nada: cambió el nombre en la carpeta. El inodo es el mismo (ls -i lo
-muestra), y por eso es instantáneo aunque el archivo pese 10 GB.
-Ojo: si notas-2026.txt ya hubiera existido, mv lo pisaba sin preguntar (paso 9)."
+PASO_TXT[3]="Creá en notas/ (creala) los archivos vacíos lunes.txt, martes.txt y miercoles.txt, con un
+solo comando."
+PASO_AYUDA[3]="mkdir para la carpeta y touch para los archivos. Las llaves te ahorran escribir notas/ tres
+veces."
+PASO_AYUDA2[3]="mkdir notas && touch notas/{lunes,martes,miercoles}.txt. bash convierte las llaves en
+tres nombres antes de que touch arranque (como los comodines, pero inventando nombres)."
+PASO_SOL[3]='mkdir notas && touch notas/{lunes,martes,miercoles}.txt'
+PASO_OK[3]="Tres archivos vacíos. echo notas/{lunes,martes,miercoles}.txt te muestra en qué los
+convirtió bash: las llaves no buscan nada, generan los nombres aunque no existan.
+Por eso sirven para CREAR; los comodines, para lo que ya existe."
 verificar_3() {
-    check_falta "notas.txt ya no está" notas.txt
-    check_existe "existe notas-2026.txt" notas-2026.txt f
-    [ -f notas-2026.txt ] && check_eq "conserva su contenido" "ideas para el año" "$(cat notas-2026.txt)"
+    local f; for f in lunes martes miercoles; do check_existe "existe notas/$f.txt" "notas/$f.txt" f; done
 }
 
-PASO_TXT[4]="Hacé una copia completa de la carpeta proyecto llamada proyecto-copia."
-PASO_AYUDA[4]="cp copia archivos; para copiar una carpeta con todo lo que tiene adentro necesita
-una opción de recursivo. Como proyecto-copia no existe, se crea con el contenido."
-PASO_AYUDA2[4]="Sin -r, cp se niega a copiar una carpeta ('omitting directory'). Con -r recorre
-la carpeta y todo lo que tiene adentro. Y como proyecto-copia no existe, la regla del
-destino dice que la copia pasa a LLAMARSE proyecto-copia."
-PASO_SOL[4]='cp -r proyecto proyecto-copia'
-PASO_OK[4]="proyecto-copia es una copia completa, .config incluido.
-Como proyecto-copia no existía, cp -r la creó con el contenido de proyecto. Al copiar
-la carpeta entera no hay comodín que se salte los ocultos.
-Ahora proyecto-copia SÍ existe. Fijate qué pasa si corrés lo mismo otra vez: es el
-paso siguiente."
-verificar_4() {
-    check_existe "existe proyecto-copia/src/main.c" proyecto-copia/src/main.c f
-    check_existe "la copia incluye el oculto .config" proyecto-copia/.config f
-    check_falta "no hay una carpeta proyecto adentro de la copia" proyecto-copia/proyecto
-    check_existe "el original sigue en su lugar" proyecto/src/main.c f
-}
-
-PASO_TIPO[5]=respuesta
-PASO_TXT[5]="Ahora corré OTRA VEZ exactamente el mismo comando del paso anterior. ¿Dónde quedó
-esta segunda copia? Respondé con la ruta de la carpeta nueva que apareció."
-PASO_RESP[5]='proyecto-copia/proyecto'
-PASO_AYUDA[5]="Esta vez el destino ya existía. Mirá qué hay adentro de proyecto-copia con ls."
-PASO_AYUDA2[5]="Aplicá la regla del destino: ¿proyecto-copia es ahora una carpeta que existe?
-Sí. Entonces cp no la reemplaza ni la mezcla: mete el origen ADENTRO, con su nombre
-original. ¿Cómo se llamaba el origen?"
-PASO_SOL[5]='cp -r proyecto proyecto-copia && ls -d proyecto-copia/proyecto'
-PASO_OK[5]="proyecto-copia/proyecto: una carpeta adentro de otra.
-Mismo comando, otro resultado: la primera vez el destino no existía (se creó como
-copia), la segunda sí existía (cp metió el origen adentro).
-Es la trampa número uno de cp -r y mv, y la principal del desafío. En un script
-corrido dos veces, te deja copias anidadas sin ningún error."
-
-PASO_TXT[6]="Borrá la carpeta duplicada proyecto-copia/proyecto, y SOLO esa."
-PASO_AYUDA[6]="rm solo borra archivos; para una carpeta con contenido necesita la opción de
-recursivo. Escribí la ruta completa y mirala dos veces antes del Enter."
-PASO_AYUDA2[6]="rm -r recorre la carpeta y saca cada nombre, de adentro hacia afuera, hasta
-borrar la carpeta misma. No hay papelera. La ruta exacta es la que respondiste en el
-paso 5. Antes del rm, podés verificarla con  ls -d proyecto-copia/proyecto"
-PASO_SOL[6]='rm -r proyecto-copia/proyecto'
-PASO_OK[6]="La copia duplicada desapareció, y el resto de proyecto-copia sigue intacto.
-rm -r no tiene papelera. Una costumbre sana: ls -d RUTA antes de rm -r RUTA, o echo
-rm -r RUTA para ver la lista exacta.
-Un espacio de más (rm -r proyecto-copia/ proyecto) y te llevabas el ORIGINAL (demo
-9)."
-verificar_6() {
-    check_falta "proyecto-copia/proyecto ya no existe" proyecto-copia/proyecto
-    check_existe "el resto de proyecto-copia sigue ahí" proyecto-copia/src/main.c f
-}
-
-PASO_TXT[7]="La carpeta deploy/ ya existe y está vacía. Copiá adentro TODO el contenido de
-proyecto/, ocultos incluidos, sin que aparezca una carpeta deploy/proyecto."
-PASO_AYUDA[7]="Si copiás 'proyecto' a una carpeta que existe, aparece deploy/proyecto (el paso
-7). Si usás proyecto/*, el * no ve .config. La salida: copiar la carpeta '.' de
-adentro de proyecto (proyecto/.), que es la carpeta misma con todo su contenido."
-PASO_AYUDA2[7]="Cada carpeta tiene adentro una entrada llamada '.' que es ella misma. Cuando cp
-copia 'proyecto/.', copia esa carpeta '.', pero como el nombre es '.', no crea una
-subcarpeta nueva en el destino: vuelca lo que tiene adentro. Y no es un comodín, así
-que no se saltea los ocultos."
-PASO_SOL[7]='cp -r proyecto/. deploy/'
-PASO_OK[7]="deploy/ tiene README.md, .config y src/, sin ninguna deploy/proyecto.
-proyecto/. significa 'el contenido de proyecto, todo'. Es la forma segura de volcar
-una carpeta en otra que ya existe.
-Con proyecto/* te faltaba .config: el * de bash no ve los ocultos, y ni cp ni vos lo
-notaban."
-verificar_7() {
-    check_existe "deploy/README.md" deploy/README.md f
-    check_existe "deploy/.config (el oculto)" deploy/.config f
-    check_existe "deploy/src/util.c" deploy/src/util.c f
-    check_falta "no hay deploy/proyecto" deploy/proyecto
-}
-
-PASO_TXT[8]="Hacé un respaldo de fotos_viejas/ llamado fotos_respaldo que conserve las fechas
-originales de los archivos (son de 2020)."
-PASO_AYUDA[8]="cp -r copia, pero los archivos nuevos quedan con la fecha de hoy. Hay una opción
-que conserva fechas y permisos, y otra que hace eso y además es recursiva (pensada
-para respaldos)."
-PASO_AYUDA2[8]="cp crea inodos nuevos, y un inodo nuevo nace con la fecha de ahora. Para que
-la copia tenga la fecha del original, cp tiene que copiar también esa parte de la
-ficha. La opción de 'archivo' (archive) lo hace, y además es recursiva y copia los
-enlaces como enlaces: una sola letra."
-PASO_SOL[8]='cp -a fotos_viejas fotos_respaldo'
-PASO_OK[8]="fotos_respaldo tiene los archivos con su fecha de 2020.
-cp -a = recursivo + conservar todo (fechas, permisos, dueño si sos root, enlaces como
-enlaces).
-Con cp -r, todos quedaban con la fecha de hoy: un respaldo incremental los vería como
-'nuevos', y find -mtime (lección de find) te diría que se modificaron hoy."
-verificar_8() {
-    local f
-    for f in viaje.jpg mapa.png; do
-        if [ -f "fotos_respaldo/$f" ]; then
-            check_eq "fotos_respaldo/$f conserva la fecha" "$(date -d @"$(stat -c %Y "fotos_viejas/$f")" +%F)" "$(date -d @"$(stat -c %Y "fotos_respaldo/$f")" +%F)"
-        else
-            fail "existe fotos_respaldo/$f" "un archivo" "no existe"
-        fi
-    done
-}
-
-PASO_TIPO[9]=respuesta
-PASO_TXT[9]="El error típico. Corré estos tres comandos:
-    echo 'el informe importante' > informe.txt
-    echo 'un borrador' > nuevo.txt
-    mv nuevo.txt informe.txt
-¿Qué dice ahora informe.txt? (copiá el texto)"
-PASO_RESP[9]='un borrador'
-PASO_AYUDA[9]="Corrélos y mirá con  cat informe.txt . ¿mv te preguntó algo?"
-PASO_AYUDA2[9]="mv mueve nuevo.txt a un destino que se llama informe.txt. Ese destino existe,
-pero es un ARCHIVO, no una carpeta: no hay 'adentro'. mv hace lo único que puede:
-reemplazarlo. Y por defecto no pregunta."
-PASO_SOL[9]="echo 'el informe importante' > informe.txt; echo 'un borrador' > nuevo.txt; mv nuevo.txt informe.txt; cat informe.txt"
-PASO_OK[9]="'un borrador': el informe importante se perdió, y mv no te preguntó nada.
-mv y cp pisan un archivo existente sin aviso. No hay papelera ni deshacer.
-Para que no pase: mv -i (pregunta), mv -n (no pisa nunca) o mv -b (guarda el pisado
-como informe.txt~). En cp: cp -i o cp --update=none (demo 8)."
+PASO_TIPO[4]=respuesta
+PASO_TXT[4]="Pensalo (o probalo): si hacés touch sobre un archivo que YA existe y tiene texto, ¿lo vacía?
+(si o no)"
+PASO_RESP[4]='no'
+PASO_AYUDA[4]="Mirá el demo 3: touch sobre un archivo que ya existe."
+PASO_AYUDA2[4]="touch nació para cambiar la FECHA de un archivo. Si no existe, lo crea vacío; si existe, no
+toca el contenido."
+PASO_SOL[4]='echo no'
+PASO_OK[4]="No: solo le actualiza la fecha de modificación a ahora. El contenido queda igual.
+Para vaciar un archivo se usa > archivo (lección de redirecciones), o truncate -s 0.
+make y otras herramientas usan la fecha: touch es la forma de decir 'esto cambió'."
 
 cierre() {
     cat <<'EOF'
-  1. ¿Por qué  cp -r proyecto copia  dio dos resultados distintos la primera y la
-     segunda vez?
-  2. ¿Qué diferencia hay entre  cp -r proyecto/* destino/  y  cp -r proyecto/. destino/ ?
-  3. ¿Para qué querés conservar las fechas en un respaldo? ¿Qué opción lo hace?
-  4. ¿Por qué mv es instantáneo aunque el archivo pese 10 GB (si es en el mismo disco)?
-     ¿Y por qué cp no?
-  5. ¿Cómo hacés para que mv no pise un archivo que ya existe?
+  1. ¿Qué es una carpeta, por dentro?
+  2. ¿Qué agrega -p a mkdir?
+  3. ¿Qué diferencia hay entre las llaves y los comodines?
 EOF
 }

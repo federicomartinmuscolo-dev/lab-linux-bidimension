@@ -11,6 +11,7 @@ fhs-var
 comodines
 comodines-reglas
 crear-copiar
+mover-borrar
 enlaces
 find-tamano
 flujos-redireccion
