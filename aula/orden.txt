@@ -32,7 +32,9 @@ sed-en-el-lugar
 awk
 awk-filtros
 awk-cuentas
-binarios
+bytes
+base64
+cifrar
 # Acto II½ · automatizar (sin root)
 entorno
 scripts
