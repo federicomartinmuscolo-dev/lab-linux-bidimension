@@ -29,11 +29,11 @@ El instalador crea `~/.local/bin/aula` y `~/.local/bin/rogue`, las carpetas `~/a
 
 ## El Aula · estudio y práctica guiada
 
-Cada lección dura de 40 a 55 minutos y tiene cuatro partes:
+Cada lección es una **cápsula**: un solo tema, de 20 a 25 minutos, con como mucho cinco cosas nuevas (el Aula te las dice al empezar). Los temas grandes van en series de 2 o 3 cápsulas, y el desafío se desbloquea con la última. Cada cápsula tiene cuatro partes:
 
-1. **Teoría:** en 5 o 6 partes que se leen de a una (`aula teoria`): el modelo mental con un dibujo, cómo funciona por dentro, las opciones con su salida real, los errores típicos con su porqué y dónde leerlo en `man`.
+1. **Teoría:** en 2 a 4 partes cortas que se leen de a una (`aula teoria`): el modelo mental con un dibujo, cómo funciona por dentro, las opciones con su salida real, los errores típicos con su porqué y dónde leerlo en `man`.
 2. **Demos:** `aula demo 3` corre los comandos de verdad, en una copia aparte, y te explica qué mirar.
-3. **Pasos:** de 10 a 12 ejercicios cortos en `~/aula/sandbox`, cada uno verificado en el momento. Al superarlo, el motor te dice qué pasó y por qué.
+3. **Pasos:** de 4 a 7 ejercicios cortos en `~/aula/sandbox`, cada uno verificado en el momento. Al superarlo, el motor te dice qué pasó y por qué.
 4. **Cierre:** preguntas de "por qué" y, al aprobar, el desafío desbloqueado.
 
 | Le decís a Claude | Pasa |
@@ -85,66 +85,66 @@ Cada kata tiene 5 salas: primero lo que vence hoy y hasta 3 átomos nuevos (desb
 | Bloque | Tiempo | Qué |
 | :-- | :-- | :-- |
 | 1 · **Kata** | 20–30 min | `/kata`: los repasos que vencen hoy, sin ayuda |
-| 2 · **Aula** | 30–40 min | `/aula`: una lección nueva (o terminar la de ayer) |
+| 2 · **Aula** | 20–40 min | `/aula`: una o dos cápsulas nuevas (o terminar la de ayer) |
 | 3 · **Bitácora** | 5–10 min | `aula bitacora` en la VM: respondé sin mirar las preguntas de lo que hiciste hoy |
 
 La guía completa, con el arranque paso a paso y qué hacer si algo falla, está en [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md).
 
 ## Contenido
 
-| # | Tema | Lección del Aula | Desafío |
+| # | Tema | Lecciones del Aula, en orden | Desafío |
 | :-- | :-- | :-- | :-- |
-| 1 | Primeros pasos: `pwd`, `cd`, `ls`, rutas absolutas y relativas, y `>` | ✅ | `primeros-pasos` |
-| 2 | Ver archivos: `cat`, `less`, `head`, `tail`, `wc` y la tubería | ✅ | `ver-archivos` |
-| 3 | Buscar ayuda: `--help`, `man`, `whatis` y `apropos` | ✅ | `buscar-ayuda` |
-| 4 | Más allá de man: `type`, `help`, `info` y `/usr/share/doc` | ✅ | `mas-ayuda` |
-| 5 | La FHS de todos los días: `/etc`, `/usr`, `/var/log`, `/tmp`, `/home` | ✅ | `fhs` |
-| 6 | Comodines `*` `?` `[ ]` | ✅ | `comodines` |
-| 7 | Crear, mover, copiar y borrar | ✅ | `crear-copiar` |
-| 8 | Inodos y enlaces | ✅ | `enlaces` |
-| 9 | `find`: tipo, nombre, tamaño, `-exec` | ✅ | `find-tamano` |
-| 10 | Redirecciones y pipes | ✅ | `flujos-redireccion` |
-| 11 | `tee` y la entrada estándar | ✅ | `tee-entrada` |
-| 12 | `tar` | ✅ | `tar-empaquetar` |
-| 13 | Integridad con `sha256sum` | ✅ | `integridad-sha256` |
-| 14 | `diff` y `patch` | ✅ | `diff-parche` |
-| 15 | `grep`: buscar líneas, contarlas, `-i -v -w -n -r -l` y anclar a la estructura | ✅ | `grep` |
-| 16 | Expresiones regulares: `. [ ] * + ? { } ^ $`, `-E` y `-o` | ✅ | `grep-regex` |
-| 17 | `sort` y `uniq` | ✅ | `sort-uniq` |
-| 18 | `cut` y `tr` | ✅ | `cut-tr` |
-| 19 | `sed` | ✅ | `sed-edicion` |
-| 20 | `awk`: campos, condiciones, sumas y texto contra número | ✅ | `awk-campos` |
-| 21 | `awk` con cuentas: agrupar por clave, promediar y el máximo | ✅ | `awk-cuentas` |
-| 22 | Binarios y codificación | ✅ | `binarios` |
+| 1 | Primeros pasos: `pwd`, `cd`, `ls`, rutas absolutas y relativas, y `>` | `primeros-pasos` | `primeros-pasos` |
+| 2 | Ver archivos: `cat`, `less`, `head`, `tail`, `wc` y la tubería | `ver-archivos` | `ver-archivos` |
+| 3 | Buscar ayuda: `--help`, `man`, `whatis` y `apropos` | `buscar-ayuda` · `secciones` | `buscar-ayuda` |
+| 4 | Más allá de man: `type`, `help`, `info` y `/usr/share/doc` | `mas-ayuda` · `info-doc` | `mas-ayuda` |
+| 5 | La FHS de todos los días: `/etc`, `/usr`, `/var/log`, `/tmp`, `/home` | `fhs-etc` · `fhs-usr` · `fhs-var` | `fhs` |
+| 6 | Comodines `*` `?` `[ ]` | `comodines` · `comodines-reglas` | `comodines` |
+| 7 | Crear, mover, copiar y borrar | `crear-copiar` · `mover-borrar` | `crear-copiar` |
+| 8 | Inodos y enlaces | `enlaces` · `enlaces-simbolicos` | `enlaces` |
+| 9 | `find`: tipo, nombre, tamaño, `-exec` | `find-tamano` · `find-acciones` | `find-tamano` |
+| 10 | Redirecciones y pipes | `flujos-redireccion` · `pipes` | `flujos-redireccion` |
+| 11 | `tee` y la entrada estándar | `tee-entrada` · `entrada` | `tee-entrada` |
+| 12 | `tar` | `tar-empaquetar` · `tar-extraer` | `tar-empaquetar` |
+| 13 | Integridad con `sha256sum` | `integridad-sha256` · `integridad-leer` | `integridad-sha256` |
+| 14 | `diff` y `patch` | `diff` · `patch` · `cmp` | `diff-parche` |
+| 15 | `grep`: buscar líneas, contarlas, `-i -v -w -n -r -l` y anclar a la estructura | `grep` | `grep` |
+| 16 | Expresiones regulares: `. [ ] * + ? { } ^ $`, `-E` y `-o` | `grep-regex` | `grep-regex` |
+| 17 | `sort` y `uniq` | `sort` · `sort-columnas` · `uniq` | `sort-uniq` |
+| 18 | `cut` y `tr` | `cut` · `tr` · `finales-linea` | `cut-tr` |
+| 19 | `sed` | `sed` · `sed-direcciones` · `sed-en-el-lugar` | `sed-edicion` |
+| 20 | `awk`: campos, condiciones, sumas y texto contra número | `awk` · `awk-filtros` | `awk-campos` |
+| 21 | `awk` con cuentas: agrupar por clave, promediar y el máximo | `awk-cuentas` | `awk-cuentas` |
+| 22 | Binarios y codificación | `bytes` · `base64` · `cifrar` | `binarios` |
 | **Acto II½** | **Automatizar** (sin root) | | |
-| 23 | El entorno: variables, `export`, `PATH`, alias, funciones, `.bashrc` | ✅ | `entorno` |
-| 24 | Scripts I: shebang, argumentos, comillas, `$?`, `if` y `test` | ✅ | `scripts` |
-| 25 | Scripts II: `for`, `while read`, `case`, funciones, `set -euo pipefail` | ✅ | `bucles` |
-| 26 | cron: `crontab`, los cinco campos y el entorno de cron | ✅ | `cron` |
-| 27 | git: init, commit, log, diff, ramas, merge, deshacer, clone | ✅ | `git` |
-| 28 | vim: modos, moverse, editar, buscar, reemplazar y salir | ✅ | `vim` |
+| 23 | El entorno: variables, `export`, `PATH`, alias, funciones, `.bashrc` | `variables` · `path` · `alias-bashrc` | `entorno` |
+| 24 | Scripts I: shebang, argumentos, comillas, `$?`, `if` y `test` | `scripts` · `scripts-if` | `scripts` |
+| 25 | Scripts II: `for`, `while read`, `case`, funciones, `set -euo pipefail` | `bucles` · `funciones` | `bucles` |
+| 26 | cron: `crontab`, los cinco campos y el entorno de cron | `cron` · `cron-entorno` | `cron` |
+| 27 | git: init, commit, log, diff, ramas, merge, deshacer, clone | `git` · `git-ramas` | `git` |
+| 28 | vim: modos, moverse, editar, buscar, reemplazar y salir | `vim` · `vim-comandos` | `vim` |
 | **Acto III** | **Identidad y permisos** (sin root) | | |
-| 29 | Permisos: rwx, octal y simbólico | ✅ | `permisos` |
-| 30 | umask y grupos (`sg`) | ✅ | `umask-grupos` |
-| 31 | Bits especiales: setuid, setgid y sticky | ✅ | `bits-especiales` |
-| 32 | ACL: `getfacl` y `setfacl` (pide el paquete `acl`) | ✅ | `acl` |
-| 33 | Cuentas: passwd, shadow, group, `useradd`/`usermod` (simulados) | ✅ | `usuarios-grupos` |
+| 29 | Permisos: rwx, octal y simbólico | `permisos` · `permisos-carpetas` · `chmod-letras` | `permisos` |
+| 30 | umask y grupos (`sg`) | `identidad` · `umask` | `umask-grupos` |
+| 31 | Bits especiales: setuid, setgid y sticky | `setuid` · `setgid-sticky` | `bits-especiales` |
+| 32 | ACL: `getfacl` y `setfacl` (pide el paquete `acl`) | `acl` · `acl-mascara` | `acl` |
+| 33 | Cuentas: passwd, shadow, group, `useradd`/`usermod` (simulados) | `usuarios` · `usuarios-cambios` | `usuarios-grupos` |
 | **Acto IV** | **El sistema** (sin root) | | |
-| 34 | El mapa del sistema: `/proc`, `/dev`, `/boot`, `/var/lib` y `findmnt` | ✅ | `fhs-sistema` |
-| 35 | Procesos y señales: `ps`, `pgrep`, `kill`, trabajos, `nice` | ✅ | `procesos` |
-| 36 | systemd: servicios, timers y el journal (`systemctl --user`) | ✅ | `systemd` |
-| 37 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | ✅ | `paquetes` |
-| 38 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | ✅ | `red` |
-| 39 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | ✅ | `discos` |
+| 34 | El mapa del sistema: `/proc`, `/dev`, `/boot`, `/var/lib` y `findmnt` | `fhs-datos` · `fhs-virtual` · `fhs-montajes` | `fhs-sistema` |
+| 35 | Procesos y señales: `ps`, `pgrep`, `kill`, trabajos, `nice` | `procesos` · `trabajos` · `senales` | `procesos` |
+| 36 | systemd: servicios, timers y el journal (`systemctl --user`) | `systemd` · `servicio` · `timers` | `systemd` |
+| 37 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | `paquetes` · `apt` | `paquetes` |
+| 38 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | `red` · `nombres` · `puertos` | `red` |
+| 39 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | `discos` · `particiones` · `formatear` | `discos` |
 | **Acto V** | **Con root, en un contenedor LXD** (`lab`) | | |
-| 40 | LXD: un Ubuntu adentro de tu Ubuntu (arma el contenedor `lab`) | ✅ | `lxd` |
-| 41 | Cuentas con root: `useradd`, `usermod -aG`, `passwd`, `chage`, `userdel -r` | ✅ | `cuentas` |
-| 42 | Dueños con root: `chown`, `chgrp`, `-R`, enlaces y huérfanos | ✅ | `duenos` |
-| 43 | sudo y sudoers: `visudo`, `sudoers.d`, reglas por comando, `NOPASSWD` | ✅ | `sudoers` |
-| 44 | Docker: imágenes, contenedores, puertos, volúmenes, Dockerfile | ✅ | `docker` |
-| 45 | ssh con claves: `ssh-keygen`, `authorized_keys`, config, `scp` (pide `lab`) | ✅ | `ssh` |
+| 40 | LXD: un Ubuntu adentro de tu Ubuntu (arma el contenedor `lab`) | `lxd` · `snapshots` | `lxd` |
+| 41 | Cuentas con root: `useradd`, `usermod -aG`, `passwd`, `chage`, `userdel -r` | `cuentas` · `grupos-root` | `cuentas` |
+| 42 | Dueños con root: `chown`, `chgrp`, `-R`, enlaces y huérfanos | `duenos` · `huerfanos` | `duenos` |
+| 43 | sudo y sudoers: `visudo`, `sudoers.d`, reglas por comando, `NOPASSWD` | `sudoers` · `visudo` | `sudoers` |
+| 44 | Docker: imágenes, contenedores, puertos, volúmenes, Dockerfile | `docker` · `docker-imagenes` | `docker` |
+| 45 | ssh con claves: `ssh-keygen`, `authorized_keys`, config, `scp` (pide `lab`) | `ssh` · `ssh-config` | `ssh` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 45 lecciones (393 pasos guiados) y 45 desafíos procedurales. Las cinco primeras (el Acto 0) son para orientarte: moverte por carpetas, mirar archivos, buscar en la documentación del sistema (es lo único que vas a tener en el examen) y saber dónde va cada cosa. Todas las lecciones son cortas (versión 3: unos 30 minutos, 6 a 9 pasos) y no usan nada que no se haya enseñado antes.
+Cada desafío se desbloquea cuando aprobás la última lección de su serie: 98 lecciones (470 pasos guiados) y 45 desafíos procedurales. Los cinco primeros temas (el Acto 0) son para orientarte: moverte por carpetas, mirar archivos, buscar en la documentación del sistema (es lo único que vas a tener en el examen) y saber dónde va cada cosa. Casi todas son cápsulas (versión 4: de 20 a 25 minutos, 4 a 7 pasos, hasta cinco cosas nuevas); las que quedan en versión 3 (unos 30 minutos) ya eran de un solo tema. Ninguna usa algo que no se haya enseñado antes.
 
 Los actos II½, III y IV se practican **sin root**: lo que en un servidor pide `sudo` (crear cuentas, instalar paquetes, configurar la red, montar) se escribe en un script y el motor lo revisa **simulado**, con esos comandos reemplazados por grabadoras: nada se ejecuta de verdad. systemd se practica con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema.
 

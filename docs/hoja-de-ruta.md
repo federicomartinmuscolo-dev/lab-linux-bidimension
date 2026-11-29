@@ -2,20 +2,20 @@
 
 ## Tus primeras dos semanas
 
-Esta tabla es la del arranque (noviembre de 2026), por nombre de lección: el número de cada una lo da `aula mapa`, y cambia cuando se agregan actos. Hoy el mapa empieza con el Acto 0 (primeros pasos, ver archivos, buscar ayuda, más ayuda y la FHS de todos los días). Si ya hiciste las del Acto 0 antes de 2026-11-29, te quedan pendientes primeros pasos y ver archivos: son cortas, hacelas como repaso. La parte de /proc, /dev, /boot y findmnt se mudó a la lección del mapa del sistema, al principio del Acto IV.
+Esta tabla es la del arranque (noviembre de 2026), por nombre de lección: el número de cada una lo da `aula mapa`. Desde el 2026-11-29 las lecciones son **cápsulas**: un solo tema, de 20 a 25 minutos, con como mucho cinco cosas nuevas. Los temas grandes van en series de 2 o 3 cápsulas (por ejemplo fhs-etc → fhs-usr → fhs-var), y el desafío del tema se desbloquea con la última de la serie.
 
-Comodines, crear-copiar y enlaces ya los jugaste en v3: están en nivel 1 y vuelven a la kata. Sus lecciones van a ir rápido, pero hacelas igual, porque llenan los huecos que te dejó haberlos aprendido "a ciegas".
+Si ya habías aprobado una lección vieja, su primera cápsula aparece aprobada (es esa misma parte) y las otras, pendientes: hacelas, son lo que te faltaba fijar. La FHS se rehace entera, en tres cápsulas. Comodines, crear-copiar y enlaces ya los jugaste: están en nivel 1 y vuelven a la kata.
 
 | Día | Kata (primero) | Aula (después) |
 | :-- | :-- | :-- |
-| 1 | repaso de comodines, crear-copiar y enlaces | comodines (rápida) y crear y copiar |
-| 2 | lo que venza | enlaces y find |
-| 3 | lo que venza + **find** (desbloqueado ayer) | redirecciones |
-| 4 | … + redirecciones | tee y stdin |
-| 5 | … + tee | tar |
-| 6 | … + tar | sha256 |
+| 1 | lo que venza | primeros pasos y ver archivos (repaso corto), y secciones e info-doc (las partes 2 de buscar ayuda y más ayuda) |
+| 2 | lo que venza | la FHS: fhs-etc, fhs-usr y fhs-var, una atrás de otra (o dos hoy y una mañana) |
+| 3 | … + fhs | comodines-reglas y mover-borrar |
+| 4 | … | enlaces-simbolicos y find-acciones |
+| 5 | … | pipes y entrada |
+| 6 | … | tar-extraer e integridad-leer |
 | 7 | día liviano: solo la kata y releer la bitácora de la semana | — |
-| 8–14 | lo que venza + lo desbloqueado | diff, grep, regex, sort, cut y tr, sed, awk y awk con cuentas, binarios: una por día (son de unos 30 minutos) |
+| 8–14 | lo que venza + lo desbloqueado | las series de diff (diff, patch, cmp), grep y regex, sort (sort, sort-columnas, uniq), cut y tr, sed, awk y binarios: dos cápsulas por día |
 
 Si un día la kata te dice que un tema no lo entendiste (te rendiste o pediste la pista 3), al día siguiente, en vez de una lección nueva, repetí esa: `aula empezar <tema>`.
 
@@ -103,17 +103,17 @@ Un tema está **automatizado** cuando su desafío llega a 3 o más sin pistas: l
 
 | Etapa | Duración aprox. | Meta | Cómo sabés que terminaste |
 | :-- | :-- | :-- | :-- |
-| **0 · Acto 0: orientarse** | ya | lecciones 1–5: primeros pasos (cd, ls, rutas), ver archivos (cat, less, head, tail, wc), --help, man, apropos, type, help, info, y la FHS de todos los días | sus cinco desafíos en nivel ≥ 3: te movés sin pensar y encontrás cualquier opción y cualquier archivo en un minuto |
-| **1 · Acto I: archivos y flujos** | semanas 1–3 | lecciones 6–14 y sus desafíos | las 9 lecciones aprobadas y sus desafíos en nivel ≥ 3 |
-| **2 · Acto II: texto y datos** | semanas 3–6 | lecciones 15–22: grep, regex, sort/uniq, cut/tr, sed, awk (campos y cuentas), binarios | todo en nivel ≥ 3 |
-| **2½ · Acto II½: automatizar** | semanas 6–8 | lecciones 23–28: el entorno, scripts I y II, cron, git, vim | sus desafíos en nivel ≥ 3 |
-| **3 · Acto III: identidad y permisos** | semanas 8–11 | lecciones 29–33: permisos, umask y grupos, bits especiales, ACL, cuentas | sus desafíos en nivel ≥ 3 |
-| **4 · Acto IV: el sistema** | semanas 11–14 | lecciones 34–39: el mapa del sistema (/proc, /dev, /boot, findmnt), procesos, systemd, paquetes, red, discos | ídem |
-| **5 · Acto V: con root** | semanas 14–17 | lecciones 40–45: LXD, cuentas, dueños, sudoers, Docker y ssh con claves (en el contenedor `lab`). Después: mount y fstab, LVM, firewall, sshd | sus desafíos en nivel ≥ 3 |
+| **0 · Acto 0: orientarse** | ya | lecciones 1–9: primeros pasos (cd, ls, rutas), ver archivos (cat, less, head, tail, wc), --help, man, apropos, type, help, info, y la FHS de todos los días | sus cinco desafíos en nivel ≥ 3: te movés sin pensar y encontrás cualquier opción y cualquier archivo en un minuto |
+| **1 · Acto I: archivos y flujos** | semanas 1–3 | lecciones 10–28 y sus desafíos | las 19 cápsulas aprobadas y sus 9 desafíos en nivel ≥ 3 |
+| **2 · Acto II: texto y datos** | semanas 3–6 | lecciones 29–45: grep, regex, sort/uniq, cut/tr, sed, awk (campos y cuentas), binarios | todo en nivel ≥ 3 |
+| **2½ · Acto II½: automatizar** | semanas 6–8 | lecciones 46–58: el entorno, scripts I y II, cron, git, vim | sus desafíos en nivel ≥ 3 |
+| **3 · Acto III: identidad y permisos** | semanas 8–11 | lecciones 59–69: permisos, umask y grupos, bits especiales, ACL, cuentas | sus desafíos en nivel ≥ 3 |
+| **4 · Acto IV: el sistema** | semanas 11–14 | lecciones 70–86: el mapa del sistema (/proc, /dev, /boot, findmnt), procesos, systemd, paquetes, red, discos | ídem |
+| **5 · Acto V: con root** | semanas 14–17 | lecciones 87–98: LXD, cuentas, dueños, sudoers, Docker y ssh con claves (en el contenedor `lab`). Después: mount y fstab, LVM, firewall, sshd | sus desafíos en nivel ≥ 3 |
 | **6 · Simulacros LFCS** | semanas 17–19 | 2 simulacros por semana | aprobar 3 seguidos con ≥ 75 % |
 | **7 · Hacia ciberseguridad** | después | hardening, logs y forense, OverTheWire Bandit | — |
 
-Las etapas 0 a 5 tienen 45 lecciones y 45 desafíos, todas de unos 30 minutos (6 a 9 pasos). Las 0 a 4, sin root. Lo que en un servidor pide `sudo` (useradd, apt install, ip addr add, mount) lo escribís en un script y el motor lo revisa simulado; systemd lo practicás con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La etapa 5 es con root de verdad, adentro de un contenedor LXD (`lab`) que armás en la lección de LXD: cada lección y cada sala empiezan volviendo a su snapshot `limpio`, así que romper no cuesta nada.
+Las etapas 0 a 5 tienen 98 lecciones y 45 desafíos. Casi todas son cápsulas de 20 a 25 minutos (4 a 7 pasos); unas pocas, de un solo tema, siguen siendo de unos 30. Las 0 a 4, sin root. Lo que en un servidor pide `sudo` (useradd, apt install, ip addr add, mount) lo escribís en un script y el motor lo revisa simulado; systemd lo practicás con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La etapa 5 es con root de verdad, adentro de un contenedor LXD (`lab`) que armás en la lección de LXD: cada lección y cada sala empiezan volviendo a su snapshot `limpio`, así que romper no cuesta nada.
 
 **Antes del Acto III**, en la VM: `sudo apt install acl` (la lección de ACL lo pide). En WSL, si querés usar `sg` en la lección de grupos: `sudo apt install util-linux-extra`.
 

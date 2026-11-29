@@ -50,7 +50,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 
 ## Contrato de una lección (`aula/lecciones/<id>.sh`)
 
-Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desbloquea), `LECCION_MINUTOS`, `LECCION_COMANDOS` (los comandos que la lección ENSEÑA: de ahí sale el control de adelantos), `LECCION_VERSION` (2 o 3, ver abajo) y, si hace falta, `LECCION_ADELANTA`. Si la lección necesita programas que pueden no estar instalados: `LECCION_REQUIERE="setfacl getfacl"` y `LECCION_INSTALAR="sudo apt install acl"` (`aula empezar` se niega con la indicación, `aula mapa` lo marca y las pruebas la omiten en esa máquina). Las de root declaran `LECCION_LXD=1` o `LECCION_NECESITA_LAB=1` (ver "Con root", más abajo).
+Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desbloquea), `LECCION_MINUTOS`, `LECCION_COMANDOS` (los comandos que la lección ENSEÑA: de ahí sale el control de adelantos), `LECCION_VERSION` (2, 3 o 4, ver abajo) y, si hace falta, `LECCION_ADELANTA`. Si la lección necesita programas que pueden no estar instalados: `LECCION_REQUIERE="setfacl getfacl"` y `LECCION_INSTALAR="sudo apt install acl"` (`aula empezar` se niega con la indicación, `aula mapa` lo marca y las pruebas la omiten en esa máquina). Las de root declaran `LECCION_LXD=1` o `LECCION_NECESITA_LAB=1` (ver "Con root", más abajo).
 
 **Las lecciones se citan por NOMBRE, nunca por número:** "(lección de enlaces)", "como en la lección de crear y copiar". El orden cambia cada vez que se agrega un acto (el Acto 0 y el II½ corrieron todos los números): el 2026-11-28 había 82 citas numéricas apuntando a la lección equivocada.
 
@@ -76,6 +76,18 @@ Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desblo
 | ejemplos sin datos del operador | el usuario de los ejemplos es `alumno` (`/home/alumno`, `alumno alumno` en `ls -l`) y la red, `192.168.1.50/24` con router `192.168.1.1`; nunca el usuario ni la IP de la VM real |
 
 Un paso `respuesta` cuya respuesta se calcula con una tubería usa una función: `PASO_RESP` separa alternativas con `|`, así que `@head … | tail …` se rompe (`_linea42() { …; }` y `PASO_RESP[4]='@_linea42'`).
+
+**Versión 4: la cápsula (el estándar desde la noche del 2026-11-29; 93 de las 98 lecciones).** El operador pidió ir "por partes": una v3 de 30 minutos todavía metía 3 o 4 temas (fhs: diez carpetas). Una cápsula es un solo tema:
+
+| Regla v4 | Qué exige `pruebas/aula.sh` |
+| :-- | :-- |
+| ~20 minutos, un tema | `LECCION_MINUTOS` ≤ 25 · 4 a 7 pasos · teoría de 2 a 4 partes y 35 a 90 líneas (la última, con `man `), ≤ 100 columnas |
+| cinco cosas nuevas como mucho | `LECCION_APRENDES='a; b; c'`: de 2 a 5 cosas, separadas por `;` (adentro de cada una no va ningún `;`). `aula empezar` las muestra como "Lo nuevo de esta lección". Entre comillas simples si tiene `$` |
+| series | un tema grande es una serie de 2 o 3 cápsulas en `aula/orden.txt` (fhs-etc → fhs-usr → fhs-var). Solo la última tiene `LECCION_ATOMO`; las otras lo dejan vacío (`aula empezar` dice "es parte de una serie"). Cada desafío lo desbloquea alguna lección: `pruebas/aula.sh` lo controla |
+| cada parte arranca sola | la parte 2 o 3 arma en `preparar` el estado que dejaban los pasos de la parte anterior (el repositorio con sus commits, la clave instalada en `lab`, el enlace duro…), y su teoría abre con un "Repaso de la parte 1" de una o dos líneas |
+| títulos y citas | el título dice la serie: "La FHS 2/3: …". Se cita "(parte 2)" o "(lo viste en la parte 1)" dentro de la serie, y por nombre de lección afuera |
+
+Al partir una lección vieja, la primera cápsula conserva su id (si el operador ya la había aprobado, sigue aprobada: es la misma parte) y las otras son ids nuevos. Las lecciones que ya eran de un solo tema siguen en v3 (primeros-pasos, ver-archivos, grep, grep-regex, awk-cuentas).
 
 | Pieza | Regla |
 | :-- | :-- |
@@ -128,7 +140,7 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 5. Lecciones progresivas y de ~30 minutos (pedido del operador, 2026-11-29: "no comerme todos los directorios en una sola aula").
    - ✅ **Etapa 1:** versión 3 y control de adelantos en `pruebas/aula.sh`; Acto 0 nuevo con `primeros-pasos` (pwd, cd, ls, rutas, `>`) y `ver-archivos` (cat, less, head, tail, wc, `|`, `>>`), cada una con su átomo; fhs partida en `fhs` (las carpetas de todos los días, Acto 0) y `fhs-sistema` (/proc, /dev, /boot, /var/lib, findmnt; al principio del Acto IV), con sus dos átomos; buscar-ayuda y mas-ayuda sin `sed`, `col`, `tar`, `zcat` ni `cut`; el usuario y la IP de la VM fuera de las lecciones. En total: 43 lecciones (458 pasos) y 43 átomos.
    - ✅ **Etapas 2 y 3** (la noche del 2026-11-29, con el operador durmiendo): las 45 lecciones en v3. Partidas en dos, cada una con su átomo nuevo: grep-regex → `grep` (opciones y anclar a la estructura) + `grep-regex` (el lenguaje), y awk-campos → `awk-campos` (campos, condiciones, sumas) + `awk-cuentas` (arrays, promedio, máximo). Las demás se recortaron a 9 pasos (se sacaron los que repetían una demo o una lección anterior) y a ≤ 130 líneas de teoría (la última parte, "errores típicos, machete y dónde leerlo", quedó en unas 15–25 líneas). Los adelantos que quedaban se reemplazaron o se declararon en `LECCION_ADELANTA` con su explicación. En total: 45 lecciones (393 pasos) y 45 átomos.
-   - **Pendiente** (si el operador lo pide, o si alguna le sigue pesando): partir discos (mirar / crear sistemas de archivos), procesos (señales / trabajos y prioridad) y cuentas, que quedaron en 9 pasos pero densas.
+   - ✅ **Etapa 4: las cápsulas** (2026-11-29, a pedido del operador: "partirla en partes para afianzarla mejor"). La versión 4 (un tema, ~20 minutos, hasta cinco cosas nuevas en `LECCION_APRENDES`) y las series: 40 lecciones partidas en 2 o 3 cápsulas (fhs en fhs-etc, fhs-usr y fhs-var; fhs-sistema en fhs-datos, fhs-virtual y fhs-montajes; y así con todas las que mezclaban temas). El desafío de cada tema lo desbloquea la última cápsula de su serie. En total: 98 lecciones (470 pasos) y los mismos 45 átomos.
 
 ## Convenciones
 
