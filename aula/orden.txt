@@ -21,6 +21,7 @@ pipes
 tee-entrada
 entrada
 tar-empaquetar
+tar-extraer
 integridad-sha256
 diff
 patch
