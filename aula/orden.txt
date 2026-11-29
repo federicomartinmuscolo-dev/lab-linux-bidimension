@@ -46,6 +46,7 @@ funciones
 cron
 cron-entorno
 git
+git-ramas
 vim
 # Acto III · identidad y permisos (sin root)
 permisos
