@@ -1,8 +1,9 @@
-# Átomo: awk (-F, campos, filtros, sumas, promedios, arrays, NR, N/A)
+# Átomo: awk con campos (-F, $N, NR, condiciones, sumar con END, la trampa de texto contra número).
+# Los arrays, el promedio y el máximo están en el átomo awk-cuentas.
 # Origen: Ciudadela nivel 10 (procesamiento programable). Spoiler: contiene la solución.
 
 ATOMO_ID="awk-campos"
-ATOMO_TITULO="awk: campos y cuentas"
+ATOMO_TITULO="awk: campos, filtros y sumas"
 ATOMO_ACTO="II"
 ATOMO_COMANDOS="awk sort"
 ATOMO_TIEMPO_BASE=540
@@ -25,7 +26,7 @@ plan() {
     (( NA )) && { G_MONTO[3]="N/A"; G_MONTO[7]="N/A"; }
 
     CSV="fecha,categoria,descripcion,monto"$'\n'
-    TOTAL=0; local cnt=0; CAROS=""; declare -gA PORCAT=()
+    TOTAL=0; local cnt=0 c; CAROS=""; declare -gA PORCAT=()
     for (( i = 0; i < n; i++ )); do
         CSV+="2026-11-$(printf %02d $(( i + 1 ))),${G_CAT[i]},${G_DESC[i]},${G_MONTO[i]}"$'\n'
         [ "${G_MONTO[i]}" = N/A ] && continue
@@ -34,16 +35,21 @@ plan() {
         (( G_MONTO[i] > UMBRAL )) && CAROS+="${G_DESC[i]} ${G_MONTO[i]}"$'\n'
     done
     PROMEDIO=$(awk -v s="$TOTAL" -v c="$cnt" 'BEGIN { printf "%.2f", s / c }')
-    CATS=""; local c; for c in "${!PORCAT[@]}"; do CATS+="$c ${PORCAT[$c]}"$'\n'; done
+    CUANTOS=""; local -A cc=(); MAXD=""; local mx=0
+    for (( i = 0; i < n; i++ )); do cc[${G_CAT[i]}]=$(( ${cc[${G_CAT[i]}]:-0} + 1 ))
+        [ "${G_MONTO[i]}" != N/A ] && (( G_MONTO[i] > mx )) && { mx=${G_MONTO[i]}; MAXD=${G_DESC[i]}; }; done
+    for c in "${!cc[@]}"; do CUANTOS+="$c ${cc[$c]}"$'\n'; done
+    T_CAT=${G_CAT[0]}; COLUMNA=""
+    for (( i = 0; i < n; i++ )); do [ "${G_CAT[i]}" = "$T_CAT" ] && COLUMNA+="${G_DESC[i]}"$'\n'; done
+    CATS=""; for c in "${!PORCAT[@]}"; do CATS+="$c ${PORCAT[$c]}"$'\n'; done
 
     local -a pool=()
     case $NIVEL in
-        0) TAREAS=(total filtro) ;;
-        1) TAREAS=(total categorias) ;;
-        2) pool=(total filtro categorias promedio); tomar pool 3 TAREAS ;;
-        *) TAREAS=(filtro categorias promedio) ;;
+        0) TAREAS=(total columna) ;;
+        1) TAREAS=(columna filtro) ;;
+        *) TAREAS=(total columna filtro) ;;
     esac
-    ordenar_tareas total filtro categorias promedio
+    ordenar_tareas total columna filtro
     MUTANTE_APLICA=1
     VARIANTE="tareas: ${TAREAS[*]} · $n gastos · umbral $UMBRAL$( (( NA )) && echo " · con N/A")"
 }
@@ -62,6 +68,9 @@ consigna() {
                     echo "   (separados por un espacio), en el orden del archivo." ;;
             categorias) echo "$k. Guardá en por-categoria.txt el total de cada categoría, una por línea: 'categoria total'." ;;
             promedio) echo "$k. Escribí en promedio.txt solo el monto promedio, con 2 decimales (ej.: 1234.50)." ;;
+            columna) echo "$k. Guardá en descripciones.txt las descripciones de los gastos de la categoría $T_CAT, en orden." ;;
+            contar) echo "$k. Guardá en cuantos.txt cuántos gastos hay de cada categoría, una por línea: 'categoria cantidad'." ;;
+            maximo) echo "$k. Escribí en maximo.txt solo la descripción del gasto más caro." ;;
         esac
         k=$(( k + 1 ))
     done
@@ -78,6 +87,11 @@ verificar() {
                         check_conjunto_txt "por-categoria.txt tiene el total correcto de cada categoría" \
                             "$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+/ /g' por-categoria.txt)" "$CATS" ;;
             promedio) inciso "promedio.txt"; check_numero "promedio.txt tiene el promedio con 2 decimales" promedio.txt "$PROMEDIO" ;;
+            columna) inciso "descripciones.txt"; check_contenido "descripciones.txt tiene las de $T_CAT, en orden" descripciones.txt "$COLUMNA" ;;
+            contar) inciso "cuantos.txt"
+                    if [ ! -f cuantos.txt ]; then fail "existe cuantos.txt"; continue; fi
+                    check_conjunto_txt "cuantos.txt tiene la cantidad de cada categoría" "$(sed -E 's/^[[:space:]]+//; s/[[:space:]]+/ /g' cuantos.txt)" "$CUANTOS" ;;
+            maximo) inciso "maximo.txt"; check_eq "maximo.txt tiene la descripción del más caro" "$MAXD" "$( [ -f maximo.txt ] && tr -d ' \r' < maximo.txt | head -n1)" ;;
         esac
     done
 }
@@ -94,6 +108,12 @@ _resolver_impl() {
                         else awk -F, 'NR > 1 && $4 != "N/A" { c[$2] += $4 } END { for (k in c) print k, c[k] }' gastos.csv > por-categoria.txt; fi ;;
             promedio) if [ "$roto" = promedio ]; then awk -F, '{ s += $4 } END { printf "%.2f\n", s / NR }' gastos.csv > promedio.txt
                       else awk -F, 'NR > 1 && $4 != "N/A" { s += $4; n++ } END { printf "%.2f\n", s / n }' gastos.csv > promedio.txt; fi ;;
+            columna) if [ "$roto" = columna ]; then awk -F, -v c="$T_CAT" '$2 == c { print $2 }' gastos.csv > descripciones.txt
+                     else awk -F, -v c="$T_CAT" '$2 == c { print $3 }' gastos.csv > descripciones.txt; fi ;;
+            contar) if [ "$roto" = contar ]; then awk -F, '{ c[$2]++ } END { for (k in c) print k, c[k] }' gastos.csv > cuantos.txt
+                    else awk -F, 'NR > 1 { c[$2]++ } END { for (k in c) print k, c[k] }' gastos.csv > cuantos.txt; fi ;;
+            maximo) if [ "$roto" = maximo ]; then awk -F, '$4 > max { max = $4; d = $3 } END { print d }' gastos.csv > maximo.txt
+                    else awk -F, 'NR > 1 && $4 != "N/A" && $4+0 > max { max = $4+0; d = $3 } END { print d }' gastos.csv > maximo.txt; fi ;;
         esac
     done
 }
@@ -143,6 +163,9 @@ solucion() {
             categorias) echo "  awk -F, '$f { c[\$2] += \$4 } END { for (k in c) print k, c[k] }' gastos.csv > por-categoria.txt" ;;
             promedio) echo "  awk -F, '$f { s += \$4; n++ } END { printf \"%.2f\\n\", s / n }' gastos.csv > promedio.txt"
                       echo "  # NO s/NR: NR también cuenta la cabecera$( (( NA )) && echo " y las líneas N/A")" ;;
+            columna) echo "  awk -F, '\$2 == \"$T_CAT\" { print \$3 }' gastos.csv > descripciones.txt     # == compara (= asigna)" ;;
+            contar) echo "  awk -F, 'NR > 1 { c[\$2]++ } END { for (k in c) print k, c[k] }' gastos.csv > cuantos.txt" ;;
+            maximo) echo "  awk -F, '$f && \$4+0 > max { max = \$4+0; d = \$3 } END { print d }' gastos.csv > maximo.txt" ;;
         esac
     done
 }

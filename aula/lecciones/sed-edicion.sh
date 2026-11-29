@@ -1,10 +1,10 @@
 # Lección del Aula · sed (desbloquea el átomo "sed-edicion")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=sed-edicion
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="sed: buscar, reemplazar y editar en el lugar"
 LECCION_ATOMO=sed-edicion
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="sed diff ln"
 
 SITIO='url=http://ejemplo.com
@@ -76,11 +76,9 @@ Un comando de sed tiene dos partes:   DIRECCIÓN  COMANDO
       el comando dice QUÉ hacerles: s (sustituir), p (imprimir), d (borrar)
 
       sed '2d' f              a la línea 2, borrala
-      sed '/ERROR/p' f        a las líneas con ERROR, imprimilas (otra vez)
       sed 's/a/b/' f          a todas, sustituí
 
-El programa de sed va entre comillas simples, por lo mismo que el patrón de grep: para
-que bash no toque los $, *, [ ] y \ que tiene adentro.
+El programa de sed va entre comillas simples, como el patrón de grep.
 EOF
 }
 
@@ -109,9 +107,6 @@ Lo que va en NUEVO, además de texto:
    \1 \2    lo que capturó cada ( ) en VIEJO (necesita -E, o \( \) sin -E):
             sed -E 's/^([^,]+), (.+)$/\2 \1/'     "Pérez, Ana"  →  "Ana Pérez"
               ([^,]+)  grupo 1: todo hasta la coma        (.+)  grupo 2: el resto
-   \U \L    (GNU sed) lo que sigue, en MAYÚSCULAS / minúsculas:
-            sed 's/.*/\U&/'      "pérez ñandú" → "PÉREZ ÑANDÚ"
-            A diferencia de tr (lección de cut y tr), sed entiende acentos y la ñ.
 
 La trampa del "adentro de":
 
@@ -162,12 +157,7 @@ elijas:
          configuración sin saber en qué número de línea está.
          (los corchetes se escapan: \[ \] , porque en una regex [ ] es un conjunto)
 
-   INVERTIR: un ! después de la dirección
-     sed -n '2!p' f           todas MENOS la 2
-     sed '/^PORT=/!d' f       borra todas menos la de PORT (deja solo esa)
-
-   COMBINAR dirección y sustitución
-     sed '/^\[db\]/,/^\[/ s/^host=.*/host=db02/' datos.ini
+   DIRECCIÓN + SUSTITUCIÓN:  sed '/^\[db\]/,/^\[/ s/^host=.*/host=db02/' datos.ini
          cambia host= SOLO dentro de la sección [db]
 
 La trampa de las direcciones por patrón: el patrón busca en TODA la línea, como grep.
@@ -209,9 +199,7 @@ Lo que hace -i por dentro (y por qué importa)
       $ cat f.txt                  chau mundo        ← inodo nuevo
       $ cat duro.txt               hola mundo        ← el inodo viejo, sin cambios
 
-   Los dos nombres ya no son el mismo archivo. Si esperabas que el cambio se viera
-   por los dos, no pasa. (Con un enlace SIMBÓLICO, sed -i reemplaza el enlace por un
-   archivo común, salvo que uses --follow-symlinks.)
+   Los dos nombres ya no son el mismo archivo: el cambio no se ve por los dos.
 
 El método seguro, siempre:
 
@@ -223,13 +211,6 @@ El método seguro, siempre:
 
    Si algo sale mal:  mv f.bak f  y volvés a como estaba.
 
-Dos usos clásicos en la vida real:
-
-   sed -i 's/^#PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
-      descomenta y fija una opción de seguridad (con sudo, en la VM del Acto III)
-   sed -i 's/\r$//' script.sh
-      saca los finales de línea de Windows (lección de cut y tr): \r al final ($)
-
 Demos 8 y 9: el inodo que cambia con -i, y probar antes con diff.
 EOF
 }
@@ -240,56 +221,26 @@ teoria_5() {
 Los errores que más aparecen, y POR QUÉ pasan:
 
   ✘ sed 's/http/https/'   y aparecen httpss
-    'http' está adentro de 'https': s agarra esas 4 letras y deja la s de antes.
-    → buscá algo más específico: 's#http://#https://#g'
-
-  ✘ sed 's/x/y/'   y en algunas líneas quedan x sin cambiar
-    Sin g, s cambia solo la PRIMERA coincidencia de cada línea.
-    → 's/x/y/g'
-
-  ✘ sed 's/PORT=.*/PORT=8080/'   y cambian ADMIN_PORT, OTHER_PORT y EXPORT
-    El patrón busca en cualquier parte de la línea.
-    → anclá al principio: 's/^PORT=.*/PORT=8080/'
-
-  ✘ sed '2p' f   y la línea 2 sale repetida
-    sed imprime todo automáticamente, y p la imprime otra vez.
-    → sed -n '2p' f
-
-  ✘ sed '/DEBUG/d'   y desaparecen líneas que no eran de nivel DEBUG
-    El patrón coincide también con el mensaje.
-    → '/\[DEBUG\]/d'   (la estructura del log)
-
-  ✘ sed 's/…/' f > f   y f queda vacío
-    bash vacía f antes de que sed lo lea.
-    → sed -i 's/…/' f
-
-  ✘ sed -i   y el cambio no se ve por el enlace duro
-    -i crea un archivo nuevo (otro inodo) y le pone el nombre.
-
-  ✘ sed -E 's/(a)/\1/'  sin -E  y sed se queja de los paréntesis
-    Sin -E, los grupos se escriben \( \).   → usá -E
-
-  ✘ un -i que salió mal, sin respaldo
-    → antes de un -i: la misma línea sin -i (o con | diff f -). En archivos
-      importantes, -i.bak.
+    'http' está adentro de 'https'.     → más específico: 's#http://#https://#g'
+  ✘ sed 's/x/y/'   y en algunas líneas quedan x  → sin g, solo la PRIMERA: 's/x/y/g'
+  ✘ sed 's/PORT=.*/…/'   y cambian ADMIN_PORT y EXPORT   → anclá: 's/^PORT=.*/…/'
+  ✘ sed '2p' f   y la línea 2 sale repetida    → sed -n '2p' f
+  ✘ sed '/DEBUG/d'   y se van líneas INFO      → '/\[DEBUG\]/d' (la estructura)
+  ✘ sed 's/…/' f > f   y f queda vacío         → sed -i 's/…/' f
+  ✘ un -i que salió mal, sin respaldo          → antes, sin -i (o | diff f -); -i.bak
 
 Machete:
 
-  sed 's/a/b/' f          la primera de cada línea      s/a/b/g   todas
-  sed 's#/x#/y#g' f       otro separador (para rutas)
+  sed 's/a/b/' f   la primera de cada línea · s/a/b/g todas · s#/x#/y#g otro separador
   sed -E 's/(..)(..)/\2\1/' f     grupos            &   todo lo que coincidió
-  sed -n '5p' f           la línea 5        sed -n '2,4p' f   de la 2 a la 4
-  sed -n '/x/p' f         las que tienen x  sed '/x/d' f      todas menos esas
+  sed -n '2,4p' f  de la 2 a la 4 · sed -n '/x/p' f  las que tienen x · '/x/d' sin esas
   sed -n '/^\[a\]/,/^\[b\]/p' f           un bloque entre dos patrones
-  sed '/x/ s/a/b/' f      sustituir solo en las líneas con x
-  sed -i 's/a/b/' f       en el lugar       sed -i.bak …      con respaldo
-  sed 's/…/' f | diff f -                 ver qué cambiaría, antes del -i
+  sed -i 's/a/b/' f   en el lugar · sed -i.bak …  con respaldo · | diff f -  probar antes
 
 Dónde leerlo:
 
   man sed    →  /-i     /-n     /-E     (corto: lista las opciones)
-  info sed   →  el manual de verdad, con ejemplos. En info: n es la sección
-                siguiente, q sale. Buscá "The s Command" y "Addresses".
+  info sed   →  el manual con ejemplos: "The s Command" y "Addresses" (n sigue, q sale)
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -473,87 +424,55 @@ sed -n 'N,Mp' es el 'mostrame de la línea N a la M'. head -n 4 | tail -n 3 tamb
 llega, pero hay que hacer la cuenta."
 verificar_6() { check_contenido "lineas.txt tiene las líneas 2 a 4" lineas.txt "$(sed -n '2,4p' <<< "$LOGS")"$'\n'; }
 
-PASO_TIPO[7]=respuesta
-PASO_TXT[7]="¿Cuántas líneas imprime  sed '2p' app.log  (SIN -n)?"
-PASO_RESP[7]='7|siete'
-PASO_AYUDA[7]="Probalo con | wc -l. app.log tiene 6 líneas."
-PASO_AYUDA2[7]="Seguí el ciclo de sed con las 6 líneas: cada una se imprime sola al final de su
-ciclo (eso son 6). Y en el ciclo de la línea 2, el comando p la imprime una vez más."
-PASO_SOL[7]="sed '2p' app.log | wc -l"
-PASO_OK[7]="7: sed imprimió las 6 líneas automáticamente, y p imprimió la 2 una vez más.
-Por eso p casi siempre va con -n: si no, la línea que querías ver sale repetida en el
-medio de todo el archivo.
-Es la consecuencia más visible del ciclo de sed (demo 6)."
-
-PASO_TXT[8]="Guardá en seccion.txt las líneas de datos.ini desde la que dice [db] hasta la que
+PASO_TXT[7]="Guardá en seccion.txt las líneas de datos.ini desde la que dice [db] hasta la que
 dice [cache], las dos incluidas."
-PASO_AYUDA[8]="Una dirección puede ser un rango entre dos patrones: /desde/,/hasta/. Escapá los
+PASO_AYUDA[7]="Una dirección puede ser un rango entre dos patrones: /desde/,/hasta/. Escapá los
 corchetes y usá -n con p."
-PASO_AYUDA2[8]="sed empieza a imprimir en la primera línea que coincide con el patrón 'desde' y
+PASO_AYUDA2[7]="sed empieza a imprimir en la primera línea que coincide con el patrón 'desde' y
 sigue línea por línea hasta la siguiente que coincide con 'hasta', incluida. No
 importa en qué número de línea estén. Los patrones van anclados (^) y con los
 corchetes escapados: /^\\[db\\]/"
-PASO_SOL[8]="sed -n '/^\\[db\\]/,/^\\[cache\\]/p' datos.ini > seccion.txt"
-PASO_OK[8]="De [db] a [cache], con host y puerto en el medio.
+PASO_SOL[7]="sed -n '/^\\[db\\]/,/^\\[cache\\]/p' datos.ini > seccion.txt"
+PASO_OK[7]="De [db] a [cache], con host y puerto en el medio.
 Los rangos por patrón sacan un bloque de una configuración sin saber en qué número de
 línea está: si mañana alguien agrega líneas arriba, el comando sigue funcionando.
 Sin el ^, un comentario que dijera '[db]' en el medio de una línea también abría el
 rango."
-verificar_8() { check_contenido "seccion.txt va de [db] a [cache]" seccion.txt $'[db]\nhost=db01\npuerto=5432\n[cache]\n'; }
+verificar_7() { check_contenido "seccion.txt va de [db] a [cache]" seccion.txt $'[db]\nhost=db01\npuerto=5432\n[cache]\n'; }
 
-PASO_TXT[9]="personas.txt tiene 'Apellido, Nombre'. Guardá en invertido.txt cada persona como
+PASO_TXT[8]="personas.txt tiene 'Apellido, Nombre'. Guardá en invertido.txt cada persona como
 'Nombre Apellido' (sin coma), en el mismo orden."
-PASO_AYUDA[9]="sed -E con dos grupos: ([^,]+) captura todo hasta la coma, después ', ' y (.+)
+PASO_AYUDA[8]="sed -E con dos grupos: ([^,]+) captura todo hasta la coma, después ', ' y (.+)
 el resto. En el reemplazo, \\2 \\1."
-PASO_AYUDA2[9]="Los paréntesis en VIEJO 'guardan' lo que coincidió, numerado: el primer par es
+PASO_AYUDA2[8]="Los paréntesis en VIEJO 'guardan' lo que coincidió, numerado: el primer par es
 \\1 y el segundo \\2. [^,]+ es 'uno o más caracteres que no sean coma': el apellido. La
 coma y el espacio quedan afuera de los grupos (se pierden), y (.+) agarra el nombre.
 En NUEVO los escribís en el orden que quieras."
-PASO_SOL[9]="sed -E 's/^([^,]+), (.+)\$/\\2 \\1/' personas.txt > invertido.txt"
-PASO_OK[9]="Ana Pérez, Beto Gómez y Carla Ruiz. Cada grupo guardó un pedazo, y el reemplazo los
+PASO_SOL[8]="sed -E 's/^([^,]+), (.+)\$/\\2 \\1/' personas.txt > invertido.txt"
+PASO_OK[8]="Ana Pérez, Beto Gómez y Carla Ruiz. Cada grupo guardó un pedazo, y el reemplazo los
 escribió al revés.
 La coma y el espacio no estaban en ningún grupo: por eso desaparecieron.
 Sin -E, los paréntesis son caracteres comunes y había que escribir \\( \\). Los grupos
 son la herramienta para reordenar campos sin awk."
-verificar_9() { check_contenido "invertido.txt tiene 'Nombre Apellido'" invertido.txt $'Ana Pérez\nBeto Gómez\nCarla Ruiz\n'; }
+verificar_8() { check_contenido "invertido.txt tiene 'Nombre Apellido'" invertido.txt $'Ana Pérez\nBeto Gómez\nCarla Ruiz\n'; }
 
-PASO_TXT[10]="Comentá la línea EXPORT=si de app.env (agregale un # al principio), editando en el
+PASO_TXT[9]="Comentá la línea EXPORT=si de app.env (agregale un # al principio), editando en el
 lugar pero dejando una copia de respaldo app.env.bak con cómo estaba antes."
-PASO_AYUDA[10]="-i acepta un sufijo pegado: -i.bak. Y para comentar: reemplazá ^EXPORT= por
+PASO_AYUDA[9]="-i acepta un sufijo pegado: -i.bak. Y para comentar: reemplazá ^EXPORT= por
 #EXPORT=."
-PASO_AYUDA2[10]="Con -i.bak, antes de reemplazar app.env sed guarda el original como app.env.bak
+PASO_AYUDA2[9]="Con -i.bak, antes de reemplazar app.env sed guarda el original como app.env.bak
 (el sufijo va pegado a la -i, sin espacio). Para comentar una línea, se sustituye su
 principio: ^EXPORT= pasa a ser #EXPORT=, y el resto de la línea queda igual."
-PASO_SOL[10]="sed -i.bak 's/^EXPORT=/#EXPORT=/' app.env"
-PASO_OK[10]="EXPORT quedó comentado, y app.env.bak tiene el archivo como estaba antes.
+PASO_SOL[9]="sed -i.bak 's/^EXPORT=/#EXPORT=/' app.env"
+PASO_OK[9]="EXPORT quedó comentado, y app.env.bak tiene el archivo como estaba antes.
 -i.bak es tu red de seguridad: si algo sale mal, mv app.env.bak app.env y listo.
 Ojo con el espacio: -i .bak (separado) en GNU sed no es un sufijo: .bak pasa a ser el
 programa de sed, y da error."
-verificar_10() {
+verificar_9() {
     local antes=${ENV/PORT=3000/PORT=8080}
     check_contenido "app.env tiene EXPORT comentado" app.env "${antes/EXPORT=si/#EXPORT=si}"$'\n'
     check_contenido "app.env.bak tiene cómo estaba antes" app.env.bak "$antes"$'\n'
 }
-
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="Por dentro de -i. Corré estos dos comandos:
-    ln -f app.log copia-dura.log
-    sed -i 's/arranque/inicio/' app.log
-(el primero crea un ENLACE DURO: dos nombres para un archivo, lección de enlaces).
-¿copia-dura.log dice 'arranque' o 'inicio'?"
-PASO_RESP[11]='arranque'
-PASO_AYUDA[11]="Corrélos y mirá con  grep arranque copia-dura.log . Después compará los inodos
-con ls -i app.log copia-dura.log."
-PASO_AYUDA2[11]="sed -i no escribe sobre el archivo: escribe el resultado en un archivo NUEVO y
-después le pone el nombre app.log. Ese nombre pasa a apuntar a otro inodo. ¿Y a qué
-inodo apunta todavía copia-dura.log?"
-PASO_SOL[11]="ln -f app.log copia-dura.log; sed -i 's/arranque/inicio/' app.log; grep -q arranque copia-dura.log && echo arranque || echo inicio"
-PASO_OK[11]="'arranque': copia-dura.log quedó con el contenido viejo.
-sed -i escribió el resultado en un archivo nuevo y le puso el nombre app.log, así que
-app.log ahora es OTRO inodo (ls -i lo muestra). copia-dura.log sigue nombrando al
-inodo de antes, que nadie tocó.
-Si esperabas que un cambio con sed -i se viera por todos los nombres de un archivo,
-no pasa: el enlace duro se 'separa'. La lección de enlaces y esta, juntas."
 
 cierre() {
     cat <<'EOF'

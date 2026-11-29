@@ -20,6 +20,7 @@ sort-uniq
 cut-tr
 sed-edicion
 awk-campos
+awk-cuentas
 binarios
 # Acto II½ · automatizar (sin root)
 entorno
