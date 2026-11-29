@@ -69,6 +69,8 @@ procesos
 trabajos
 senales
 systemd
+servicio
+timers
 paquetes
 red
 discos
