@@ -1,15 +1,14 @@
-# Lección del Aula · LXD: un Ubuntu adentro de tu Ubuntu (desbloquea "lxd")
-# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
-# Al terminarla queda armado el contenedor lab, con su snapshot "limpio": ahí se hacen las
-# lecciones y los desafíos con root (Acto V). En las pruebas, el contenedor es otro ($LAB).
+# Lección del Aula · LXD, parte 1 de 2: el contenedor lab (sin desafío propio: lo desbloquea
+# snapshots). Versión 4 (cápsula). Se trabaja desde la VM, con lxc. Parte 2: snapshots.
 LECCION_ID=lxd
-LECCION_VERSION=3
-LECCION_TITULO="LXD: un Ubuntu adentro de tu Ubuntu (el laboratorio de root)"
-LECCION_ATOMO=lxd
-LECCION_MINUTOS=30
+LECCION_VERSION=4
+LECCION_TITULO="LXD 1/2: un Ubuntu adentro de tu Ubuntu, el contenedor lab"
+LECCION_ATOMO=
+LECCION_MINUTOS=25
 LECCION_COMANDOS="lxc"
 LECCION_REQUIERE="lxc"
-LECCION_INSTALAR="sudo snap install lxd && sudo usermod -aG lxd \$USER (salir y volver a entrar) && lxd init --auto --storage-backend=btrfs"
+LECCION_INSTALAR="sudo snap install lxd && sudo usermod -aG lxd \$USER (salir y volver a entrar) && lxd init --auto"
+LECCION_APRENDES='contenedor, máquina virtual y contenedor de aplicación; el grupo lxd equivale a root; lxc launch, list e info; lxc exec lab -- comando: correr adentro; lxc file push y pull: copiar entre la VM y lab'
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: contenedor, máquina virtual y contenedor de aplicación"
@@ -129,75 +128,25 @@ Demo 3: las imágenes que ya bajaste, y qué hay en un remoto.
 EOF
 }
 
-TEORIA_TIT[4]="Snapshots: la red de seguridad del laboratorio"
+TEORIA_TIT[4]="Errores típicos, machete y dónde leerlo"
 teoria_4() {
     cat <<'EOF'
-Un SNAPSHOT es una foto del contenedor completo en un momento: archivos, usuarios,
-configuración. Volver a él deshace TODO lo que pasó después.
-
-   lxc snapshot lab limpio         sacar la foto (con nombre)
-   lxc info lab                    la lista de snapshots, al final
-   lxc restore lab limpio          volver a esa foto (lo de después se pierde)
-   lxc delete lab/limpio           borrar un snapshot
-   lxc copy lab/limpio otro        un contenedor nuevo a partir de un snapshot
-
-El laboratorio del Acto V funciona así:
-
-   1. al terminar esta lección, lab tiene un snapshot 'limpio'
-   2. cada lección y cada sala con root empieza con lxc restore lab limpio
-   3. adentro hacés lo que pida (useradd, visudo, chown…) y el motor lo revisa desde afuera
-   4. si rompés algo, no importa: la próxima vez arranca de 'limpio' otra vez
-
-   Si un día querés empezar de cero:  lxc restore lab limpio  (y listo).
-
-Compará con tu VM: un snapshot de VMware hace lo mismo, pero tarda y pesa GBs. En LXD es
-instantáneo, y por eso se puede usar en cada sala.
-
-Demo 4: un snapshot por dentro: cuánto pesa y cómo se ve en lxc info (si ya tenés lab).
-EOF
-}
-
-TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
-teoria_5() {
-    cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
   ✘ 'permission denied' en el socket de lxd
     No estás en el grupo lxd (o no volviste a entrar después de agregarte).   → id
-
   ✘ lxc launch   y 'No storage pool found'
     Falta inicializar.   → lxd init --auto
-
   ✘ lxc exec lab bash -c 'ls -l'   y lxc se queja de la opción -l
     Faltó el --: lxc creyó que -c y -l eran para él.   → lxc exec lab -- bash -c 'ls -l'
 
-  ✘ el contenedor no tiene IP (lxc list vacío en IPV4)
-    Todavía está arrancando (DHCP).   → esperá unos segundos
-
-  ✘ lxc delete lab   y 'The instance is currently running'
-    Primero pararlo.   → lxc stop lab, o lxc delete -f lab
-
-  ✘ hiciste lxc restore y desapareció lo que habías hecho
-    Es exactamente lo que hace: vuelve a la foto.
-
-  ✘ dar el grupo lxd (o docker) a cualquiera
-    Equivale a darle root.
-
 Machete:
 
-  lxd init --auto · lxc storage list · lxc network list · lxc profile show default
-  lxc remote list · lxc image list [ubuntu: 26.04] · lxc launch IMAGEN NOMBRE
-  lxc list · lxc info NOMBRE · lxc stop/start/restart · lxc delete [-f] NOMBRE
-  lxc exec NOMBRE -- COMANDO · lxc exec NOMBRE -- bash · lxc exec NOMBRE -- su - ubuntu
-  lxc file push ARCH NOMBRE/RUTA/ · lxc file pull NOMBRE/RUTA . · lxc file edit
-  lxc snapshot NOMBRE FOTO · lxc restore NOMBRE FOTO · lxc delete NOMBRE/FOTO
+  lxc launch ubuntu:26.04 lab · lxc list · lxc info lab · lxc stop / start / delete lab
+  lxc exec lab -- CMD · lxc exec lab -- su - ubuntu
+  lxc file push ARCH lab/ruta/ · lxc file pull lab/ruta ARCH
 
 Dónde leerlo:
 
-  lxc no trae página de man: man lxc no existe. La ayuda está en el mismo comando:
-     lxc --help · lxc launch --help · lxc help snapshot
-  Y en la documentación oficial, documentation.ubuntu.com/lxd (no hay internet en el
-  examen: lo que vale es --help).
+  lxc help · lxc help exec · lxc help file   (lxc no tiene man: su ayuda es esta)
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -230,13 +179,6 @@ lxc remote list -c nu | head -6'
 DEMO_TXT[3]="lxc image list muestra las imágenes en tu caché (la de Ubuntu que se bajó la primera vez):
 la próxima vez que lances un contenedor de esa imagen, no baja nada. Los remotos son de dónde
 salen: ubuntu: para Ubuntu, images: para el resto de las distribuciones."
-
-DEMO_TIT[4]="los contenedores y sus snapshots"
-DEMO_CMD[4]='lxc list -c ns4S
-lxc storage info default | grep -E "space used|total space"'
-DEMO_TXT[4]="lxc list con columnas a elección: nombre, estado, IPv4 y cuántos snapshots tiene. El
-almacenamiento muestra cuánto ocupan todos los contenedores juntos: un Ubuntu entero cabe
-en unos cientos de MB porque no trae kernel ni drivers."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
 _ip_lab() { local r; r=$(lxc list "$LAB" -c 4 -f csv 2>/dev/null); echo "${r%% *}"; }
@@ -317,50 +259,10 @@ PASO_OK[6]="root: el usuario ubuntu tiene sudo (en las imágenes de Ubuntu, sin 
 archivo en /etc/sudoers.d/). En el Acto V vas a usar las dos entradas: como root directo
 para administrar, y como un usuario con sudo para practicar sudo y visudo de verdad."
 
-PASO_TXT[7]="Sacale a lab un snapshot llamado limpio. (Es el que van a usar las lecciones con root.) Antes,
-asegurate de que terminó su primer arranque: lxc exec lab -- cloud-init status --wait"
-PASO_AYUDA[7]="lxc tiene un subcomando para sacar la foto, con nombre."
-PASO_AYUDA2[7]="lxc snapshot CONTENEDOR NOMBRE. Después, lxc info lab lo muestra al final, en Snapshots.
-La forma: lxc snapshot lab limpio. (cloud-init status --wait espera a que cloud-init, el que
-arma la máquina en el primer arranque, termine: crea el usuario ubuntu, entre otras cosas.)"
-PASO_SOL[7]='lxc exec $LAB -- cloud-init status --wait >/dev/null; lxc snapshot $LAB limpio'
-PASO_OK[7]="lab tiene su snapshot limpio: una foto con hola.txt y nota.txt adentro.
-Cada lección y cada sala del Acto V empiezan volviendo a esta foto, así que lo que hagas
-adentro nunca se acumula. Si alguna vez lo querés rehacer: lxc delete lab/limpio y otra vez.
-¿Por qué esperar a cloud-init? Si la foto se saca antes de que cree al usuario ubuntu, lo
-crea de nuevo en CADA restauración, con el primer UID libre: los UID cambian solos."
-verificar_7() { if [ -z "$(lab_falta)" ]; then pass "lab tiene el snapshot limpio"; else fail "lab tiene el snapshot limpio" "un snapshot llamado limpio" "$(lab_falta)"; fi; }
-
-PASO_TXT[8]="Ahora rompé algo a propósito: borrá /root/hola.txt adentro de lab."
-PASO_AYUDA[8]="Un rm adentro, con lxc exec."
-PASO_AYUDA2[8]="lxc exec lab -- rm /root/hola.txt (no hace falta bash -c: no hay redirecciones ni
-comodines que tenga que procesar la shell de adentro)."
-PASO_SOL[8]='lxc exec $LAB -- rm -f /root/hola.txt'
-PASO_OK[8]="hola.txt ya no está adentro. En una máquina de verdad, sin respaldo, eso sería para
-siempre.
-En tu VM no cambió nada: el rm corrió en el árbol de archivos del contenedor.
-Ahora vas a ver para qué sacaste la foto."
-verificar_8() { if en_lab 'test -e /root/hola.txt' 2>/dev/null; then fail "/root/hola.txt ya no está" "borrado" "sigue ahí"; else pass "/root/hola.txt ya no está"; fi; }
-
-PASO_TXT[9]="Volvé lab a su snapshot limpio, y comprobá que hola.txt volvió."
-PASO_AYUDA[9]="El subcomando para volver a una foto."
-PASO_AYUDA2[9]="lxc restore CONTENEDOR FOTO. Deshace TODO lo que pasó después de la foto (no solo el
-borrado). La forma: lxc restore lab limpio"
-PASO_SOL[9]='lxc restore $LAB limpio; sleep 2'
-PASO_OK[9]="hola.txt está de vuelta: el contenedor quedó exactamente como en la foto.
-Así funciona el laboratorio del Acto V: rompés tranquilo, y la próxima lección empieza de
-cero sola. (lxc restore lab limpio también te sirve a vos, cuando quieras.)"
-verificar_9() {
-    check_eq "hola.txt volvió" "hola desde afuera" "$(en_lab 'cat /root/hola.txt' 2>/dev/null)"
-    check_eq "lab sigue corriendo" RUNNING "$(lxc list "$LAB" -c s -f csv 2>/dev/null)"
-}
-
 cierre() {
     cat <<'EOF'
-  1. ¿Qué diferencia hay entre una VM, un contenedor LXD y un contenedor de Docker?
-  2. ¿Por qué el contenedor tiene la misma versión de kernel que tu VM?
-  3. ¿Para qué sirve el -- en lxc exec lab -- bash -c '…'?
-  4. ¿Qué hace lxc restore, y por qué el Acto V se apoya en eso?
-  5. ¿Por qué estar en el grupo lxd es como tener root?
+  1. ¿Qué diferencia hay entre un contenedor LXD, una máquina virtual y un contenedor Docker?
+  2. ¿Por qué estar en el grupo lxd es casi como ser root?
+  3. ¿Para qué sirve el -- en  lxc exec lab -- comando ?
 EOF
 }

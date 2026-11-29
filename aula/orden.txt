@@ -4,6 +4,7 @@ primeros-pasos
 ver-archivos
 buscar-ayuda
 mas-ayuda
+info-doc
 fhs-etc
 fhs-usr
 fhs-var
@@ -81,6 +82,7 @@ particiones
 formatear
 # Acto V · con root, en el contenedor lab (LXD)
 lxd
+snapshots
 cuentas
 grupos-root
 duenos
@@ -88,4 +90,6 @@ huerfanos
 sudoers
 visudo
 docker
+docker-imagenes
 ssh
+ssh-config

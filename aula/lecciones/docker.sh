@@ -1,15 +1,15 @@
-# Lección del Aula · Docker: contenedores de aplicación (desbloquea "docker")
-# Versión 2. Docker corre adentro de un contenedor LXD propio, "docker" (con anidamiento), que se
-# arma en los dos primeros pasos: así no se instala nada en tu VM ni se toca lab. En las pruebas,
-# el contenedor es otro ($DOCKER).
+# Lección del Aula · Docker, parte 1 de 2: armar Docker y correr contenedores (sin desafío propio:
+# lo desbloquea docker-imagenes). Versión 4 (cápsula). Docker se instala adentro de un contenedor
+# LXD aparte, llamado docker. Parte 2: imágenes, Dockerfile y volúmenes.
 LECCION_ID=docker
-LECCION_VERSION=3
-LECCION_TITULO="Docker: imágenes, contenedores, puertos, volúmenes y un Dockerfile"
-LECCION_ATOMO=docker
-LECCION_MINUTOS=30
+LECCION_VERSION=4
+LECCION_TITULO="Docker 1/2: imagen, contenedor y registro; correr contenedores"
+LECCION_ATOMO=
+LECCION_MINUTOS=25
 LECCION_COMANDOS="docker lxc curl"
 LECCION_REQUIERE="lxc"
 LECCION_INSTALAR="hacé primero la lección lxd (aula empezar lxd)"
+LECCION_APRENDES='una imagen es la plantilla, un contenedor es una imagen corriendo, y el registro las guarda; docker run -d --name -p: en segundo plano, con nombre y puerto; docker ps -a; docker logs y docker exec; docker rm -f'
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: imagen, contenedor y registro"
@@ -78,108 +78,24 @@ Demo 2: el ciclo de un contenedor, mirado con docker ps -a.
 EOF
 }
 
-TEORIA_TIT[3]="Imágenes y capas: pull, images, rmi, y un Dockerfile"
+TEORIA_TIT[3]="Errores típicos, machete y dónde leerlo"
 teoria_3() {
     cat <<'EOF'
-   docker pull nginx:alpine     bajar una imagen sin correrla
-   docker images                las imágenes que tenés (docker image ls)
-   docker rmi nginx:alpine      borrar una imagen (si ningún contenedor la usa)
-   docker image prune           borrar las que no usa nadie
-
-Una imagen está hecha de CAPAS, una encima de otra: la distro base, después lo que se
-instaló, después tus archivos. Las capas se comparten: diez imágenes basadas en alpine
-guardan alpine UNA vez.
-
-Hacer tu propia imagen, con un Dockerfile (una receta, una instrucción por línea):
-
-   FROM alpine:3.21                        partir de esta imagen
-   RUN apk add --no-cache curl             correr algo al CONSTRUIR (cada RUN, una capa)
-   COPY saludo.txt /saludo.txt             copiar un archivo de tu carpeta a la imagen
-   ENV MODO=prueba                         una variable de entorno
-   EXPOSE 8080                             documentar un puerto (no lo publica: eso es -p)
-   CMD ["cat", "/saludo.txt"]              qué correr al ARRANCAR el contenedor
-
-   docker build -t saludo:1.0 .            construir, con nombre:etiqueta, desde la carpeta
-                                           actual (donde está el Dockerfile)
-   docker run --rm saludo:1.0              correrla
-
-   RUN corre una vez, al construir. CMD corre cada vez que arranca un contenedor. Es el
-   error más común: poner en RUN lo que tenía que pasar al arrancar.
-
-Demo 3: las capas de una imagen (docker history), si ya tenés Docker armado.
-EOF
-}
-
-TEORIA_TIT[4]="Datos que sobreviven: volúmenes"
-teoria_4() {
-    cat <<'EOF'
-Un contenedor es descartable: si una base de datos guarda sus datos adentro, docker rm se
-los lleva. Para que algo sobreviva, se MONTA desde afuera:
-
-   docker run -d --name sitio -p 8081:80 -v /srv/sitio:/usr/share/nginx/html:ro nginx:alpine
-      -v ORIGEN:DESTINO[:ro]
-         ORIGEN    una carpeta de la máquina (bind mount): lo que edites ahí, lo ve el
-                   contenedor al instante
-         DESTINO   dónde aparece adentro (nginx sirve /usr/share/nginx/html)
-         :ro       solo lectura adentro (el contenedor no puede cambiar tus archivos)
-
-   docker volume create datos          un volumen 'con nombre', que maneja Docker
-   docker run -v datos:/var/lib/mysql …   (vive en /var/lib/docker/volumes/datos)
-   docker volume ls · docker volume rm datos
-
-   La regla: código y configuración en la imagen; DATOS en volúmenes. Así podés borrar y
-   recrear el contenedor (para actualizar la imagen) sin perder nada.
-
-Docker Compose (docker compose up) describe varios contenedores, sus puertos y volúmenes en un
-archivo YAML: es como systemd para un grupo de contenedores. Va más allá de esta lección.
-
-Demo 4: un bind mount: cambiar un archivo afuera y verlo adentro, sin reiniciar nada.
-EOF
-}
-
-TEORIA_TIT[5]="Seguridad, podman, errores y dónde leerlo"
-teoria_5() {
-    cat <<'EOF'
-⚠ El grupo docker EQUIVALE A ROOT (como el grupo lxd): docker run -v /:/host … deja escribir
-  cualquier archivo de la máquina. Darle el grupo docker a alguien es darle root.
-
-podman hace lo mismo que Docker, con los MISMOS comandos (podman run, podman ps…: hasta se
-puede hacer alias docker=podman), pero sin un servicio corriendo como root, y puede correr
-contenedores sin ser root (rootless). Red Hat lo trae en vez de Docker; la LFCS pide manejar
-contenedores en general, y lo que aprendiste acá vale igual.
-
-Los errores que más aparecen, y POR QUÉ pasan:
-
   ✘ docker run nginx   y la terminal queda tomada
     Falta -d (segundo plano).   → Ctrl+C, y docker run -d …
-
-  ✘ 'port is already allocated'
-    Otro contenedor ya usa ese puerto de afuera.   → docker ps, u otro puerto
-
-  ✘ curl localhost:80   y nada, aunque nginx corre
-    No publicaste el puerto, o elegiste otro de afuera.   → -p 8080:80 y curl :8080
-
-  ✘ 'Conflict. The container name "/web" is already in use'
-    Ya hay uno (aunque esté parado).   → docker rm -f web, o otro nombre
-
-  ✘ borraste el contenedor y se perdieron los datos
-    Estaban en su capa, no en un volumen.   → -v
-
-  ✘ exec: "bash": executable file not found
-    La imagen (alpine) no trae bash.   → sh
+  ✘ docker run --name web …   y 'name already in use'
+    Ya hay uno con ese nombre (aunque esté parado).   → docker rm -f web, o otro nombre
+  ✘ curl localhost:8080   y no contesta
+    Faltó publicar el puerto: -p 8080:80 (afuera:adentro).
 
 Machete:
 
-  docker run [-d] [--name N] [-p AFUERA:ADENTRO] [-e V=x] [-v ORIG:DEST[:ro]] [--rm] IMAGEN
-  docker ps [-a] · logs [-f] N · exec [-it] N CMD · stop / start / rm [-f] N · inspect N
-  docker pull / images / rmi IMG · docker build -t NOMBRE:TAG . · docker history IMG
-  docker volume create / ls / rm · Dockerfile: FROM RUN COPY ENV EXPOSE CMD
+  docker run [-d] [--name N] [-p AFUERA:ADENTRO] IMAGEN · docker ps [-a]
+  docker logs N · docker exec N CMD · docker exec -it N sh · docker stop / start / rm -f N
 
 Dónde leerlo:
 
-  docker --help · docker run --help   (la ayuda de cada subcomando)
-  man docker-run · man docker-build · man Dockerfile   (adentro de docker, si están)
-  la referencia de Dockerfile en docs.docker.com (no hay internet en el examen: --help)
+  docker help run · docker run --help · man docker-run (si están las páginas de man)
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -212,22 +128,6 @@ lxc exec $DOCKER -- docker ps -a --filter name=demo-ciclo --format "{{.Names}}  
 lxc exec $DOCKER -- docker rm demo-ciclo'
 DEMO_TXT[2]="El contenedor corrió echo, imprimió y TERMINÓ: docker ps -a lo muestra Exited (0). Sigue
 existiendo (parado) hasta docker rm. Con --rm se habría borrado solo."
-
-DEMO_TIT[3]="por dentro: las capas de una imagen"
-DEMO_UNO[3]=1
-DEMO_CMD[3]='if ! lxc exec $DOCKER -- bash -c "command -v docker" >/dev/null 2>&1; then echo "(todavía no armaste el contenedor docker: hacé los pasos 1 y 2)"; exit 0; fi
-lxc exec $DOCKER -- docker pull -q nginx:alpine
-lxc exec $DOCKER -- docker history --format "{{.Size}}  {{.CreatedBy}}" nginx:alpine | cut -c1-90 | head -8'
-DEMO_TXT[3]="Cada línea es una capa: la de abajo es alpine, y encima las instrucciones que la armaron
-(instalar nginx, copiar su configuración, el CMD). Las que pesan 0B solo cambian metadatos."
-
-DEMO_TIT[4]="un bind mount: cambiar afuera y verlo adentro"
-DEMO_UNO[4]=1
-DEMO_CMD[4]='if ! lxc exec $DOCKER -- bash -c "command -v docker" >/dev/null 2>&1; then echo "(todavía no armaste el contenedor docker: hacé los pasos 1 y 2)"; exit 0; fi
-lxc exec $DOCKER -- bash -c "mkdir -p /tmp/demo-vol; echo version 1 > /tmp/demo-vol/index.html; docker run -d --name demo-vol -p 8099:80 -v /tmp/demo-vol:/usr/share/nginx/html:ro nginx:alpine >/dev/null; sleep 2; curl -s localhost:8099"
-lxc exec $DOCKER -- bash -c "echo version 2 > /tmp/demo-vol/index.html; curl -s localhost:8099; docker rm -f demo-vol >/dev/null; rm -rf /tmp/demo-vol"'
-DEMO_TXT[4]="La página la sirve nginx desde adentro, pero el archivo vive AFUERA (en el contenedor LXD):
-al cambiarlo, el siguiente curl ya muestra la versión 2, sin tocar el contenedor de Docker."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
 PASO_TXT[1]="Desde tu VM: creá el contenedor LXD docker, con Ubuntu 26.04 y con anidamiento activado
@@ -295,67 +195,31 @@ PASO_OK[5]="Alpine: una distro mínima (unos 8 MB) muy usada como base de imáge
 (trae sh) ni casi nada: lo justo para nginx.
 Afuera (en docker) es Ubuntu; adentro de web, Alpine. Mismo kernel, otra distribución."
 
-PASO_TXT[6]="Ahora tu propia web: copiá index.html (está en tu sandbox) a /srv/sitio/ adentro de docker, y
-corré otro nginx:alpine llamado sitio, en el puerto 8081, que sirva esa carpeta en solo lectura."
-PASO_AYUDA[6]="lxc file push para el archivo; y docker run con -v ORIGEN:DESTINO:ro."
-PASO_AYUDA2[6]="lxc exec docker -- mkdir -p /srv/sitio  y  lxc file push index.html docker/srv/sitio/
-nginx sirve /usr/share/nginx/html. Adentro de docker:
-docker run -d --name sitio -p 8081:80 -v /srv/sitio:/usr/share/nginx/html:ro nginx:alpine"
-PASO_SOL[6]='lxc exec $DOCKER -- mkdir -p /srv/sitio && lxc file push index.html $DOCKER/srv/sitio/ && lxc exec $DOCKER -- docker run -d --name sitio -p 8081:80 -v /srv/sitio:/usr/share/nginx/html:ro nginx:alpine >/dev/null; sleep 2'
-PASO_OK[6]="curl localhost:8081 (adentro de docker) da 'hola docker': tu archivo, servido por nginx.
-El archivo vive en /srv/sitio, afuera del contenedor: podés borrar y recrear sitio, y la página
-sigue. Con :ro, nginx no puede modificarlo. Así se separan los datos del programa."
-verificar_6() {
-    if _dk 'curl -s localhost:8081' | grep -q 'hola docker'; then pass "localhost:8081 sirve tu página"; else fail "localhost:8081 sirve tu página" "hola docker" "otra cosa o nada"; fi
-    check_eq "el volumen es de solo lectura" false "$(_dk "docker inspect -f '{{range .Mounts}}{{.RW}}{{end}}' sitio")"
-}
-
-PASO_TXT[7]="Hacé tu imagen: en /root/saludo (adentro de docker) un Dockerfile que parta de alpine y, al
-arrancar, imprima 'hola desde mi imagen'. Construila como saludo:1.0."
-PASO_AYUDA[7]="Dos instrucciones alcanzan: FROM y CMD. Después docker build con -t."
-PASO_AYUDA2[7]="El Dockerfile:   FROM alpine   y   CMD [\"echo\", \"hola desde mi imagen\"]
-En /root/saludo: docker build -t saludo:1.0 .   (el punto: el Dockerfile está acá).
-Probala: docker run --rm saludo:1.0"
-PASO_SOL[7]="lxc exec \$DOCKER -- bash -c 'mkdir -p /root/saludo && printf \"FROM alpine\nCMD [\\\"echo\\\", \\\"hola desde mi imagen\\\"]\n\" > /root/saludo/Dockerfile && docker build -q -t saludo:1.0 /root/saludo' >/dev/null 2>&1"
-PASO_OK[7]="docker images muestra saludo:1.0, y docker run --rm saludo:1.0 imprime tu mensaje.
-FROM: de qué imagen partís. CMD: qué corre al arrancar. Si hubieras puesto RUN echo …, se
-imprimía una vez al CONSTRUIR, y el contenedor no haría nada al arrancar.
-Pesa casi lo mismo que alpine: comparte sus capas.
-Si viste 'DEPRECATED: The legacy builder': el constructor nuevo (BuildKit) viene aparte,
-en el paquete docker-buildx (apt install docker-buildx). Con el viejo también funciona."
-verificar_7() { check_eq "saludo:1.0 imprime lo pedido" "hola desde mi imagen" "$(_dk 'docker run --rm saludo:1.0')"; }
-
-PASO_TIPO[8]=respuesta
-PASO_TXT[8]="Mirá los logs de web (docker logs web). ¿Qué código HTTP devolvió nginx a los pedidos de curl?"
-PASO_RESP[8]='200'
-PASO_AYUDA[8]="Cada línea del log de acceso de nginx tiene el pedido y el código de respuesta."
-PASO_AYUDA2[8]="docker logs web muestra lo que nginx escribe en su salida: arriba, lo del arranque; abajo,
+PASO_TIPO[6]=respuesta
+PASO_TXT[6]="Mirá los logs de web (docker logs web). ¿Qué código HTTP devolvió nginx a los pedidos de curl?"
+PASO_RESP[6]='200'
+PASO_AYUDA[6]="Cada línea del log de acceso de nginx tiene el pedido y el código de respuesta."
+PASO_AYUDA2[6]="docker logs web muestra lo que nginx escribe en su salida: arriba, lo del arranque; abajo,
 una línea por pedido: IP, fecha, \"GET / HTTP/1.1\", el CÓDIGO y los bytes."
-PASO_SOL[8]='echo 200'
-PASO_OK[8]="200: bien. En Docker, los programas escriben sus logs en la salida, y docker logs los junta
+PASO_SOL[6]='echo 200'
+PASO_OK[6]="200: bien. En Docker, los programas escriben sus logs en la salida, y docker logs los junta
 (como journalctl con los servicios de systemd).
 docker logs -f web los sigue en vivo; docker logs --since 5m, solo los últimos minutos."
 
-PASO_TXT[9]="Limpieza: pará y borrá los contenedores web y sitio (la imagen saludo:1.0 se queda)."
-PASO_AYUDA[9]="docker rm, con la opción que los para antes."
-PASO_AYUDA2[9]="docker rm borra contenedores parados; con -f, los para y los borra. Acepta varios nombres:
-docker rm -f web sitio"
-PASO_SOL[9]='lxc exec $DOCKER -- docker rm -f web sitio >/dev/null'
-PASO_OK[9]="docker ps -a ya no muestra web ni sitio. Las imágenes siguen (docker images): borrar un
-contenedor no borra su imagen. /srv/sitio también sigue: era un volumen.
-Para borrar imágenes sin uso: docker image prune."
-verificar_9() {
-    local n; n=$(_dk "docker ps -a --format '{{.Names}}'" | grep -cxE 'web|sitio')
-    check_eq "web y sitio ya no existen" 0 "$n"
-    if _dk "docker images --format '{{.Repository}}:{{.Tag}}'" | grep -qx 'saludo:1.0'; then pass "la imagen saludo:1.0 sigue"; else fail "la imagen saludo:1.0 sigue" "saludo:1.0" "no está"; fi
-}
+PASO_TXT[7]="Para terminar: pará y borrá el contenedor web (la imagen nginx:alpine se queda)."
+PASO_AYUDA[7]="rm borra un contenedor; con -f, aunque esté corriendo."
+PASO_AYUDA2[7]="lxc exec docker -- docker rm -f web. Después, docker ps -a ya no lo muestra; docker
+images sigue mostrando nginx:alpine."
+PASO_SOL[7]='lxc exec $DOCKER -- docker rm -f web >/dev/null'
+PASO_OK[7]="web ya no existe, pero la imagen sí: el próximo docker run nginx:alpine arranca al toque,
+sin bajarla de nuevo. Un contenedor se tira y se crea otro igual; lo que tiene que durar va
+en un volumen (parte 2)."
+verificar_7() { if en_docker 'docker ps -a --format "{{.Names}}"' 2>/dev/null | grep -qx web; then fail "ya no existe el contenedor web" "borrado" "sigue en docker ps -a"; else pass "ya no existe el contenedor web"; fi; }
 
 cierre() {
     cat <<'EOF'
-  1. ¿Qué diferencia hay entre una imagen y un contenedor? ¿Y entre un contenedor de Docker y uno de LXD?
-  2. ¿Qué hace cada parte de -p 8080:80? ¿Qué pasa si no publicás el puerto?
-  3. ¿Por qué los datos van en volúmenes y no adentro del contenedor?
-  4. En un Dockerfile, ¿qué diferencia hay entre RUN y CMD?
-  5. ¿Por qué el grupo docker equivale a root?
+  1. ¿Qué diferencia hay entre una imagen y un contenedor?
+  2. ¿Qué hacen -d, --name y -p en docker run?
+  3. ¿Por qué un contenedor se puede borrar sin miedo, y una imagen no hace falta bajarla de nuevo?
 EOF
 }
