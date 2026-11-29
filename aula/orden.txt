@@ -20,8 +20,12 @@ patch
 cmp
 grep
 grep-regex
-sort-uniq
-cut-tr
+sort
+sort-columnas
+uniq
+cut
+tr
+finales-linea
 sed-edicion
 awk-campos
 awk-cuentas
