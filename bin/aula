@@ -148,7 +148,7 @@ cmd_mapa() {
     estado_init
     local id titulo minutos atomo est marca cur n=0
     cur=$(jqr '.actual.leccion // ""')
-    echo "${B}El Aula · lecciones${N} ${D}(aprobar una lección desbloquea su desafío)${N}"
+    echo "${B}El Aula · lecciones${N} ${D}(la última lección de cada serie desbloquea su desafío)${N}"
     while read -r id; do
         n=$(( n + 1 ))
         if [ ! -f "$LECCIONES/$id.sh" ]; then
