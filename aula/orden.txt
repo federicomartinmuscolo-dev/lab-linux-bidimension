@@ -15,6 +15,7 @@ mover-borrar
 enlaces
 enlaces-simbolicos
 find-tamano
+find-acciones
 flujos-redireccion
 tee-entrada
 tar-empaquetar
