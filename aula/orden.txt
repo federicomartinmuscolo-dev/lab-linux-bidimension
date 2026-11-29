@@ -13,6 +13,7 @@ comodines-reglas
 crear-copiar
 mover-borrar
 enlaces
+enlaces-simbolicos
 find-tamano
 flujos-redireccion
 tee-entrada
