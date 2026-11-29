@@ -29,7 +29,8 @@ finales-linea
 sed
 sed-direcciones
 sed-en-el-lugar
-awk-campos
+awk
+awk-filtros
 awk-cuentas
 binarios
 # Acto II½ · automatizar (sin root)

@@ -2,7 +2,7 @@
 # Versión 3: la lección corta (~30 min). Sigue a la lección de awk (campos, condiciones y sumas).
 LECCION_ID=awk-cuentas
 LECCION_VERSION=3
-LECCION_TITULO="awk con cuentas: agrupar por clave, promediar y encontrar el máximo"
+LECCION_TITULO="awk 3/3: arrays, contar por clave, promedio y máximo"
 LECCION_ATOMO=awk-cuentas
 LECCION_MINUTOS=30
 LECCION_COMANDOS="awk"
