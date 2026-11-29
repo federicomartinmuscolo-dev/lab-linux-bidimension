@@ -57,7 +57,9 @@ registrar_log() {   # simula el hook: cada línea de la solución como comando t
 }
 
 pos=0
-while read -r id; do
+# la lista entra por el descriptor 3: si algo de una lección lee la entrada estándar (lxc exec en un
+# verificador, por ejemplo), no se come las lecciones que faltan
+while read -r id <&3; do
     pos=$(( pos + 1 ))
     [ -n "$SOLO" ] && [ "$id" != "$SOLO" ] && continue
     [ -f "$LECCIONES/$id.sh" ] || continue
@@ -179,7 +181,7 @@ while read -r id; do
             grep -E '^\[FAIL\]|^ {7}' <<< "$res" | sed 's/^/      /'
         fi
     done
-done < <(lecciones_orden)
+done 3< <(lecciones_orden)
 
 echo
 echo "Pasos verificados: $ok · problemas: $mal · avisos de adelantos (lecciones v2): $avisos"
