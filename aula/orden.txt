@@ -36,7 +36,9 @@ bytes
 base64
 cifrar
 # Acto II½ · automatizar (sin root)
-entorno
+variables
+path
+alias-bashrc
 scripts
 bucles
 cron
