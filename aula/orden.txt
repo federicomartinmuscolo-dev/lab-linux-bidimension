@@ -3,6 +3,7 @@
 primeros-pasos
 ver-archivos
 buscar-ayuda
+secciones
 mas-ayuda
 info-doc
 fhs-etc
@@ -23,6 +24,7 @@ entrada
 tar-empaquetar
 tar-extraer
 integridad-sha256
+integridad-leer
 diff
 patch
 cmp
