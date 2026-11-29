@@ -4,7 +4,9 @@ primeros-pasos
 ver-archivos
 buscar-ayuda
 mas-ayuda
-fhs
+fhs-etc
+fhs-usr
+fhs-var
 comodines
 crear-copiar
 enlaces
@@ -13,7 +15,9 @@ flujos-redireccion
 tee-entrada
 tar-empaquetar
 integridad-sha256
-diff-parche
+diff
+patch
+cmp
 grep
 grep-regex
 sort-uniq
@@ -36,7 +40,9 @@ bits-especiales
 acl
 usuarios-grupos
 # Acto IV · el sistema (sin root)
-fhs-sistema
+fhs-datos
+fhs-virtual
+fhs-montajes
 procesos
 systemd
 paquetes

@@ -66,11 +66,13 @@ while read -r id <&3; do
     faltan=$(leccion_faltan "$id"); if [ -n "$faltan" ]; then echo "══ $id  (omitida en esta máquina: falta $faltan)"; continue; fi
     echo "══ $id"
     : > "$LOG"
-    for v in LECCION_TITULO LECCION_ATOMO LECCION_MINUTOS LECCION_COMANDOS; do
+    for v in LECCION_TITULO LECCION_MINUTOS LECCION_COMANDOS; do
         [ -n "$(leccion_meta "$id" "$v")" ] || reportar "falta $v"
     done
+    # las cápsulas (v4) de una serie pueden no desbloquear nada: el desafío lo desbloquea la última
     a=$(leccion_meta "$id" LECCION_ATOMO)
-    [ -f "$RAIZ/desafios/atomos/$a.sh" ] || reportar "LECCION_ATOMO=$a no es un átomo de desafios/atomos"
+    if [ -n "$a" ]; then [ -f "$RAIZ/desafios/atomos/$a.sh" ] || reportar "LECCION_ATOMO=$a no es un átomo de desafios/atomos"
+    elif [ "$(leccion_meta "$id" LECCION_VERSION)" != 4 ]; then reportar "falta LECCION_ATOMO"; fi
 
     preparar_dir "$SANDBOX" "$id" 2>"$TMP/err" || reportar "preparar falló: $(cat "$TMP/err")"
     version=$(leccion_meta "$id" LECCION_VERSION); version=${version:-1}
@@ -103,6 +105,18 @@ while read -r id <&3; do
         { [ "$tot" -ge 60 ] && [ "$tot" -le 130 ]; } || reportar "v3: la teoría tiene $tot líneas (de 60 a 130)"
         en_leccion "$id" "$SANDBOX" "teoria_$nparts" | grep -q 'man ' || reportar "v3: la última parte de la teoría no dice dónde leerlo en man"
         [ "$(leccion_meta "$id" LECCION_MINUTOS)" -le 35 ] || reportar "v3: LECCION_MINUTOS pasa de 35"
+    fi
+    if [ "$version" = 4 ]; then   # la cápsula: un solo tema, ~20 minutos, como mucho 5 cosas nuevas
+        { [ "$nparts" -ge 2 ] && [ "$nparts" -le 4 ]; } || reportar "v4: la teoría tiene $nparts partes (de 2 a 4)"
+        { [ "$tot" -ge 35 ] && [ "$tot" -le 90 ]; } || reportar "v4: la teoría tiene $tot líneas (de 35 a 90)"
+        en_leccion "$id" "$SANDBOX" "teoria_$nparts" | grep -q 'man ' || reportar "v4: la última parte de la teoría no dice dónde leerlo en man"
+        [ "$(leccion_meta "$id" LECCION_MINUTOS)" -le 25 ] || reportar "v4: LECCION_MINUTOS pasa de 25"
+        apr=$(leccion_meta "$id" LECCION_APRENDES)
+        napr=$(tr ';' '
+' <<< "$apr" | grep -c '[^[:space:]]')
+        { [ "$napr" -ge 2 ] && [ "$napr" -le 5 ]; } || reportar "v4: LECCION_APRENDES tiene $napr cosas nuevas (de 2 a 5, separadas por ;)"
+    fi
+    if [ "$version" -ge 3 ]; then
         anchas=$(for (( p = 1; p <= nparts; p++ )); do en_leccion "$id" "$SANDBOX" "teoria_$p"; done \
                  | (LC_ALL=C.UTF-8; n=0; while IFS= read -r x; do [ ${#x} -gt 100 ] && n=$(( n + 1 )); done; echo $n))
         [ "$anchas" = 0 ] || reportar "v3: $anchas líneas de teoría pasan de 100 columnas"
@@ -114,7 +128,7 @@ while read -r id <&3; do
         [ -n "$c" ] && [ -n "${ENSENA[$c]:-}" ] && [ "${ENSENA[$c]}" -gt "$pos" ] || continue
         [[ $permitidos == *" $c "* ]] && continue
         msg="usa $c, que se enseña después (lección de ${ENSENA_ID[$c]})"
-        if [ "$version" = 3 ]; then reportar "$msg"; else avisar "$msg"; fi
+        if [ "$version" -ge 3 ]; then reportar "$msg"; else avisar "$msg"; fi
     done < <( (source "$LECCIONES/$id.sh"; printf '%s\n' "${PASO_SOL[@]}" "${DEMO_CMD[@]}") | comandos_de )
 
     # demos: cada uno en una copia fresca, sin "command not found"
@@ -140,7 +154,11 @@ while read -r id <&3; do
     done
 
     total=$(total_pasos "$id")
-    [ "$total" -ge 6 ] || reportar "tiene $total pasos (mínimo 6)"
+    if [ "$version" = 4 ]; then
+        { [ "$total" -ge 4 ] && [ "$total" -le 7 ]; } || reportar "v4: tiene $total pasos (de 4 a 7)"
+    else
+        [ "$total" -ge 6 ] || reportar "tiene $total pasos (mínimo 6)"
+    fi
     [ "$version" = 3 ] && [ "$total" -gt 9 ] && reportar "v3: tiene $total pasos (máximo 9)"
     eslxd=$(leccion_meta "$id" LECCION_LXD)
     # la lección lxd arma el contenedor desde cero: en las pruebas, uno descartable
@@ -182,6 +200,17 @@ while read -r id <&3; do
         fi
     done
 done 3< <(lecciones_orden)
+
+# cada desafío de desafios/atomos/orden.txt lo desbloquea alguna lección del Aula
+if [ -z "$SOLO" ]; then
+    declare -A DESBLOQUEA
+    while read -r lid; do
+        [ -f "$LECCIONES/$lid.sh" ] && a=$(leccion_meta "$lid" LECCION_ATOMO) && [ -n "$a" ] && DESBLOQUEA[$a]=$lid
+    done < <(lecciones_orden)
+    while read -r a; do
+        [ -n "${DESBLOQUEA[$a]:-}" ] || reportar "el desafío $a no lo desbloquea ninguna lección"
+    done < <(grep -v -E '^s*(#|$)' "$RAIZ/desafios/atomos/orden.txt")
+fi
 
 echo
 echo "Pasos verificados: $ok · problemas: $mal · avisos de adelantos (lecciones v2): $avisos"

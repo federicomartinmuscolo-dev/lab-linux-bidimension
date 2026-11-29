@@ -71,6 +71,12 @@ proximo_bloqueado() {
         desbloqueado "$id" || { printf '%s' "$id"; return 0; }
     done < <(atomos_orden)
 }
+# leccion_de_atomo ID → la lección del Aula que desbloquea ese átomo (en una serie de cápsulas, la última)
+leccion_de_atomo() {
+    local f l
+    f=$(grep -l -E "^LECCION_ATOMO=\"?$1\"?s*(#.*)?$" "$ROGUE_ROOT"/aula/lecciones/*.sh 2>/dev/null | head -n 1)
+    l=$(basename "${f:-$1}" .sh); printf '%s' "$l"
+}
 atomo_archivo() {
     local f="$ROGUE_ROOT/desafios/atomos/$1.sh"
     [ -f "$f" ] || die "no existe el átomo $1 ($f)"
@@ -259,7 +265,7 @@ cmd_kata() {
     jqr '.kata.cola | to_entries[] | "  \(.key + 1). \(.value.atomo)\(if .value.cuenta then "" else "  (práctica)" end)"'
     local bloq
     bloq=$(proximo_bloqueado)
-    [ -n "$bloq" ] && echo "${D}  Próximo átomo nuevo: $bloq · se desbloquea con su lección (aula empezar $bloq)${N}"
+    [ -n "$bloq" ] && echo "${D}  Próximo átomo nuevo: $bloq · se desbloquea con su lección (aula empezar $(leccion_de_atomo "$bloq"))${N}"
     echo
     generar_sala
     cmd_consigna

@@ -214,7 +214,12 @@ cmd_empezar() {
     preparar_dir "$SANDBOX" "$id"
     : > "$MARCA"
     echo "${B}${C}══ Lección: $(leccion_meta "$id" LECCION_TITULO)${N}"
-    echo "${D}~$(leccion_meta "$id" LECCION_MINUTOS) min · comandos: $(leccion_meta "$id" LECCION_COMANDOS) · desbloquea el desafío: $(leccion_meta "$id" LECCION_ATOMO)${N}"
+    local atomo aprendes; atomo=$(leccion_meta "$id" LECCION_ATOMO); aprendes=$(leccion_meta "$id" LECCION_APRENDES)
+    if [ -n "$atomo" ]; then atomo="desbloquea el desafío: $atomo"
+    else atomo="es parte de una serie: el desafío se desbloquea con la última"; fi
+    echo "${D}~$(leccion_meta "$id" LECCION_MINUTOS) min · comandos: $(leccion_meta "$id" LECCION_COMANDOS) · $atomo${N}"
+    # las cápsulas (v4) dicen de entrada qué es lo nuevo: pocas cosas, para fijarlas de a una
+    [ -n "$aprendes" ] && echo "${B}Lo nuevo de esta lección:${N} ${aprendes//;/ ·}"
     echo
     if [ "$(teoria_partes "$id")" -gt 0 ]; then
         # lección v2: la teoría se lee por partes; el paso 1 aparece al terminarla
