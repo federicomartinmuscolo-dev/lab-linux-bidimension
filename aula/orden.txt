@@ -9,6 +9,7 @@ fhs-etc
 fhs-usr
 fhs-var
 comodines
+comodines-reglas
 crear-copiar
 enlaces
 find-tamano
