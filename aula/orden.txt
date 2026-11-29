@@ -55,9 +55,12 @@ permisos-carpetas
 chmod-letras
 identidad
 umask
-bits-especiales
+setuid
+setgid-sticky
 acl
-usuarios-grupos
+acl-mascara
+usuarios
+usuarios-cambios
 # Acto IV · el sistema (sin root)
 fhs-datos
 fhs-virtual
