@@ -66,6 +66,8 @@ fhs-datos
 fhs-virtual
 fhs-montajes
 procesos
+trabajos
+senales
 systemd
 paquetes
 red
