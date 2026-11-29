@@ -66,13 +66,13 @@ Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desblo
 
 `pruebas/aula.sh` exige todo eso en las v2 (partes ≥ 3, teoría ≥ 100 líneas, `man` en la última parte, `PASO_AYUDA2` en cada paso, `PASO_OK` ≥ 3 líneas).
 
-**Versión 3: la lección corta (el estándar desde 2026-11-29; las primeras son `primeros-pasos`, `ver-archivos`, `fhs` y `fhs-sistema`).** Las v2 de 45–55 minutos le pesaban al operador: fhs metía unas 20 carpetas y usaba `findmnt`, `tr`, `sort` y `for` antes de sus lecciones. Una v3 tiene todo lo de la v2, pero:
+**Versión 3: la lección corta (el estándar desde 2026-11-29; las 45 lecciones son v3).** Las v2 de 45–55 minutos le pesaban al operador: fhs metía unas 20 carpetas y usaba `findmnt`, `tr`, `sort` y `for` antes de sus lecciones. Una v3 tiene todo lo de la v2, pero:
 
 | Regla v3 | Qué exige `pruebas/aula.sh` |
 | :-- | :-- |
-| ~30 minutos | `LECCION_MINUTOS` ≤ 35 · 6 a 9 pasos · teoría de 3 a 5 partes y 60 a 130 líneas, ≤ 90 columnas |
-| poca cosa nueva por vez | unos 5 comandos nuevos y 15 banderas como mucho; si no entra, se parte en dos lecciones (como fhs y fhs-sistema) |
-| **sin adelantos** | cada comando de `PASO_SOL` y `DEMO_CMD` ya se enseñó: el que se enseña es el de la primera lección (en orden) que lo tiene en `LECCION_COMANDOS`. Un adelanto inevitable se declara en `LECCION_ADELANTA="bash readlink"` y se explica en el lugar. En las v2 el control da avisos (hoy 18: la lista de lo que falta limpiar) |
+| ~30 minutos | `LECCION_MINUTOS` ≤ 35 · 6 a 9 pasos · teoría de 3 a 5 partes y 60 a 130 líneas, ≤ 100 columnas |
+| poca cosa nueva por vez | unos 5 comandos nuevos y 15 banderas como mucho; si no entra, se parte en dos lecciones, cada una con su átomo (fhs / fhs-sistema, grep / grep-regex, awk-campos / awk-cuentas) |
+| **sin adelantos** | cada comando de `PASO_SOL` y `DEMO_CMD` ya se enseñó: el que se enseña es el de la primera lección (en orden) que lo tiene en `LECCION_COMANDOS`. Un adelanto inevitable se declara en `LECCION_ADELANTA="bash readlink"`, con un comentario arriba que diga dónde se explica, y se explica en el lugar (en la teoría o en el `DEMO_TXT`: "(chmod +x le da permiso de ejecución: lección de permisos)") |
 | ejemplos sin datos del operador | el usuario de los ejemplos es `alumno` (`/home/alumno`, `alumno alumno` en `ls -l`) y la red, `192.168.1.50/24` con router `192.168.1.1`; nunca el usuario ni la IP de la VM real |
 
 Un paso `respuesta` cuya respuesta se calcula con una tubería usa una función: `PASO_RESP` separa alternativas con `|`, así que `@head … | tail …` se rompe (`_linea42() { …; }` y `PASO_RESP[4]='@_linea42'`).
@@ -127,8 +127,8 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 4. ✅ Auditoría de las 40 lecciones (2026-11-28), después de que el operador se trabó en fhs por no tener explicado `findmnt` (`-T` contra `-t`) y por una demo que no mostraba nada: teoría de fhs completada, las citas entre lecciones pasaron a nombres, la regla "todo comando y bandera de los pasos está en la teoría" y la detección de líneas mudas en las demos.
 5. Lecciones progresivas y de ~30 minutos (pedido del operador, 2026-11-29: "no comerme todos los directorios en una sola aula").
    - ✅ **Etapa 1:** versión 3 y control de adelantos en `pruebas/aula.sh`; Acto 0 nuevo con `primeros-pasos` (pwd, cd, ls, rutas, `>`) y `ver-archivos` (cat, less, head, tail, wc, `|`, `>>`), cada una con su átomo; fhs partida en `fhs` (las carpetas de todos los días, Acto 0) y `fhs-sistema` (/proc, /dev, /boot, /var/lib, findmnt; al principio del Acto IV), con sus dos átomos; buscar-ayuda y mas-ayuda sin `sed`, `col`, `tar`, `zcat` ni `cut`; el usuario y la IP de la VM fuera de las lecciones. En total: 43 lecciones (458 pasos) y 43 átomos.
-   - **Etapa 2:** partir las v2 más cargadas en v3: discos (mirar discos / crear sistemas de archivos), procesos (procesos y señales / trabajos y prioridad), cuentas, buscar-ayuda (man y --help / secciones y apropos), find-tamano e integridad-sha256 (las que más tardó el operador: 75 y 71 minutos).
-   - **Etapa 3:** pasar el resto a v3 y limpiar los 18 avisos de adelantos de las v2.
+   - ✅ **Etapas 2 y 3** (la noche del 2026-11-29, con el operador durmiendo): las 45 lecciones en v3. Partidas en dos, cada una con su átomo nuevo: grep-regex → `grep` (opciones y anclar a la estructura) + `grep-regex` (el lenguaje), y awk-campos → `awk-campos` (campos, condiciones, sumas) + `awk-cuentas` (arrays, promedio, máximo). Las demás se recortaron a 9 pasos (se sacaron los que repetían una demo o una lección anterior) y a ≤ 130 líneas de teoría (la última parte, "errores típicos, machete y dónde leerlo", quedó en unas 15–25 líneas). Los adelantos que quedaban se reemplazaron o se declararon en `LECCION_ADELANTA` con su explicación. En total: 45 lecciones (393 pasos) y 45 átomos.
+   - **Pendiente** (si el operador lo pide, o si alguna le sigue pesando): partir discos (mirar / crear sistemas de archivos), procesos (señales / trabajos y prioridad) y cuentas, que quedaron en 9 pasos pero densas.
 
 ## Convenciones
 

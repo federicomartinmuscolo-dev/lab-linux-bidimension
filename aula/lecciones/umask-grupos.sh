@@ -6,6 +6,9 @@ LECCION_TITULO="Dueños, grupos y umask: id, chgrp, chown y sg"
 LECCION_ATOMO=umask-grupos
 LECCION_MINUTOS=30
 LECCION_COMANDOS="id umask chgrp chown sg stat"
+# getent (la demo de /etc/passwd y /etc/group) se explica en la parte 1; su lección es la de
+# usuarios y grupos
+LECCION_ADELANTA="getent"
 LECCION_REQUIERE="sg"
 LECCION_INSTALAR="sudo apt install util-linux-extra"
 

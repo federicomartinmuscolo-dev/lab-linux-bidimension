@@ -108,41 +108,43 @@ La guía completa, con el arranque paso a paso y qué hacer si algo falla, está
 | 12 | `tar` | ✅ | `tar-empaquetar` |
 | 13 | Integridad con `sha256sum` | ✅ | `integridad-sha256` |
 | 14 | `diff` y `patch` | ✅ | `diff-parche` |
-| 15 | `grep` y regex | ✅ | `grep-regex` |
-| 16 | `sort` y `uniq` | ✅ | `sort-uniq` |
-| 17 | `cut` y `tr` | ✅ | `cut-tr` |
-| 18 | `sed` | ✅ | `sed-edicion` |
-| 19 | `awk` | ✅ | `awk-campos` |
-| 20 | Binarios y codificación | ✅ | `binarios` |
+| 15 | `grep`: buscar líneas, contarlas, `-i -v -w -n -r -l` y anclar a la estructura | ✅ | `grep` |
+| 16 | Expresiones regulares: `. [ ] * + ? { } ^ $`, `-E` y `-o` | ✅ | `grep-regex` |
+| 17 | `sort` y `uniq` | ✅ | `sort-uniq` |
+| 18 | `cut` y `tr` | ✅ | `cut-tr` |
+| 19 | `sed` | ✅ | `sed-edicion` |
+| 20 | `awk`: campos, condiciones, sumas y texto contra número | ✅ | `awk-campos` |
+| 21 | `awk` con cuentas: agrupar por clave, promediar y el máximo | ✅ | `awk-cuentas` |
+| 22 | Binarios y codificación | ✅ | `binarios` |
 | **Acto II½** | **Automatizar** (sin root) | | |
-| 21 | El entorno: variables, `export`, `PATH`, alias, funciones, `.bashrc` | ✅ | `entorno` |
-| 22 | Scripts I: shebang, argumentos, comillas, `$?`, `if` y `test` | ✅ | `scripts` |
-| 23 | Scripts II: `for`, `while read`, `case`, funciones, `set -euo pipefail` | ✅ | `bucles` |
-| 24 | cron: `crontab`, los cinco campos y el entorno de cron | ✅ | `cron` |
-| 25 | git: init, commit, log, diff, ramas, merge, deshacer, clone | ✅ | `git` |
-| 26 | vim: modos, moverse, editar, buscar, reemplazar y salir | ✅ | `vim` |
+| 23 | El entorno: variables, `export`, `PATH`, alias, funciones, `.bashrc` | ✅ | `entorno` |
+| 24 | Scripts I: shebang, argumentos, comillas, `$?`, `if` y `test` | ✅ | `scripts` |
+| 25 | Scripts II: `for`, `while read`, `case`, funciones, `set -euo pipefail` | ✅ | `bucles` |
+| 26 | cron: `crontab`, los cinco campos y el entorno de cron | ✅ | `cron` |
+| 27 | git: init, commit, log, diff, ramas, merge, deshacer, clone | ✅ | `git` |
+| 28 | vim: modos, moverse, editar, buscar, reemplazar y salir | ✅ | `vim` |
 | **Acto III** | **Identidad y permisos** (sin root) | | |
-| 27 | Permisos: rwx, octal y simbólico | ✅ | `permisos` |
-| 28 | umask y grupos (`sg`) | ✅ | `umask-grupos` |
-| 29 | Bits especiales: setuid, setgid y sticky | ✅ | `bits-especiales` |
-| 30 | ACL: `getfacl` y `setfacl` (pide el paquete `acl`) | ✅ | `acl` |
-| 31 | Cuentas: passwd, shadow, group, `useradd`/`usermod` (simulados) | ✅ | `usuarios-grupos` |
+| 29 | Permisos: rwx, octal y simbólico | ✅ | `permisos` |
+| 30 | umask y grupos (`sg`) | ✅ | `umask-grupos` |
+| 31 | Bits especiales: setuid, setgid y sticky | ✅ | `bits-especiales` |
+| 32 | ACL: `getfacl` y `setfacl` (pide el paquete `acl`) | ✅ | `acl` |
+| 33 | Cuentas: passwd, shadow, group, `useradd`/`usermod` (simulados) | ✅ | `usuarios-grupos` |
 | **Acto IV** | **El sistema** (sin root) | | |
-| 32 | El mapa del sistema: `/proc`, `/dev`, `/boot`, `/var/lib` y `findmnt` | ✅ | `fhs-sistema` |
-| 33 | Procesos y señales: `ps`, `pgrep`, `kill`, trabajos, `nice` | ✅ | `procesos` |
-| 34 | systemd: servicios, timers y el journal (`systemctl --user`) | ✅ | `systemd` |
-| 35 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | ✅ | `paquetes` |
-| 36 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | ✅ | `red` |
-| 37 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | ✅ | `discos` |
+| 34 | El mapa del sistema: `/proc`, `/dev`, `/boot`, `/var/lib` y `findmnt` | ✅ | `fhs-sistema` |
+| 35 | Procesos y señales: `ps`, `pgrep`, `kill`, trabajos, `nice` | ✅ | `procesos` |
+| 36 | systemd: servicios, timers y el journal (`systemctl --user`) | ✅ | `systemd` |
+| 37 | Paquetes: `dpkg`, `apt` y un `.deb` por dentro | ✅ | `paquetes` |
+| 38 | Red: direcciones y prefijos, rutas, DNS, puertos, `curl` | ✅ | `red` |
+| 39 | Discos sobre imágenes: `sfdisk`, `mkfs`, `debugfs`, fstab | ✅ | `discos` |
 | **Acto V** | **Con root, en un contenedor LXD** (`lab`) | | |
-| 38 | LXD: un Ubuntu adentro de tu Ubuntu (arma el contenedor `lab`) | ✅ | `lxd` |
-| 39 | Cuentas con root: `useradd`, `usermod -aG`, `passwd`, `chage`, `userdel -r` | ✅ | `cuentas` |
-| 40 | Dueños con root: `chown`, `chgrp`, `-R`, enlaces y huérfanos | ✅ | `duenos` |
-| 41 | sudo y sudoers: `visudo`, `sudoers.d`, reglas por comando, `NOPASSWD` | ✅ | `sudoers` |
-| 42 | Docker: imágenes, contenedores, puertos, volúmenes, Dockerfile | ✅ | `docker` |
-| 43 | ssh con claves: `ssh-keygen`, `authorized_keys`, config, `scp` (pide `lab`) | ✅ | `ssh` |
+| 40 | LXD: un Ubuntu adentro de tu Ubuntu (arma el contenedor `lab`) | ✅ | `lxd` |
+| 41 | Cuentas con root: `useradd`, `usermod -aG`, `passwd`, `chage`, `userdel -r` | ✅ | `cuentas` |
+| 42 | Dueños con root: `chown`, `chgrp`, `-R`, enlaces y huérfanos | ✅ | `duenos` |
+| 43 | sudo y sudoers: `visudo`, `sudoers.d`, reglas por comando, `NOPASSWD` | ✅ | `sudoers` |
+| 44 | Docker: imágenes, contenedores, puertos, volúmenes, Dockerfile | ✅ | `docker` |
+| 45 | ssh con claves: `ssh-keygen`, `authorized_keys`, config, `scp` (pide `lab`) | ✅ | `ssh` |
 
-Cada desafío se desbloquea cuando aprobás su lección: 43 lecciones (458 pasos guiados) y 43 desafíos procedurales. Las cinco primeras (el Acto 0) son para orientarte: moverte por carpetas, mirar archivos, buscar en la documentación del sistema (es lo único que vas a tener en el examen) y saber dónde va cada cosa. Las lecciones nuevas son cortas (versión 3, unos 30 minutos): las más largas se van a ir partiendo así.
+Cada desafío se desbloquea cuando aprobás su lección: 45 lecciones (393 pasos guiados) y 45 desafíos procedurales. Las cinco primeras (el Acto 0) son para orientarte: moverte por carpetas, mirar archivos, buscar en la documentación del sistema (es lo único que vas a tener en el examen) y saber dónde va cada cosa. Todas las lecciones son cortas (versión 3: unos 30 minutos, 6 a 9 pasos) y no usan nada que no se haya enseñado antes.
 
 Los actos II½, III y IV se practican **sin root**: lo que en un servidor pide `sudo` (crear cuentas, instalar paquetes, configurar la red, montar) se escribe en un script y el motor lo revisa **simulado**, con esos comandos reemplazados por grabadoras: nada se ejecuta de verdad. systemd se practica con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema.
 
