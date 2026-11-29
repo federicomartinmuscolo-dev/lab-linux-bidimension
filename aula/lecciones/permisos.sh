@@ -1,11 +1,13 @@
-# Lección del Aula · permisos: rwx, chmod octal y simbólico (desbloquea "permisos")
-# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
+# Lección del Aula · permisos, parte 1 de 3: leer los permisos, y el octal (sin desafío propio: lo
+# desbloquea chmod-letras). Versión 4 (cápsula). Parte 2: rwx en carpetas (permisos-carpetas).
+# Parte 3: chmod con letras (chmod-letras).
 LECCION_ID=permisos
-LECCION_VERSION=3
-LECCION_TITULO="Permisos: rwx, chmod octal y simbólico"
-LECCION_ATOMO=permisos
-LECCION_MINUTOS=30
+LECCION_VERSION=4
+LECCION_TITULO="Permisos 1/3: dueño, grupo y otros, y chmod con números (el octal)"
+LECCION_ATOMO=
+LECCION_MINUTOS=25
 LECCION_COMANDOS="chmod stat ls"
+LECCION_APRENDES='ls -l: el tipo y rwx para dueño, grupo y otros; UNA sola clase decide: si sos el dueño, solo cuenta el dueño; r=4 w=2 x=1, sumados por clase; 644 600 755 700 750; chmod 640 f y stat -c %a f'
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: dueño, grupo, otros, y UNA sola clase decide"
@@ -55,53 +57,8 @@ Demos 1 y 2: la anatomía de ls -l, y la regla de "una sola clase".
 EOF
 }
 
-TEORIA_TIT[2]="r, w y x no significan lo mismo en un archivo y en una carpeta"
+TEORIA_TIT[2]="chmod con números: el octal"
 teoria_2() {
-    cat <<'EOF'
-En un ARCHIVO es lo intuitivo:
-
-   r   leer el contenido                   cat, less, cp (para copiarlo)
-   w   cambiar el contenido                editar, >, >>
-   x   ejecutarlo como programa            ./script.sh
-
-En una CARPETA, acordate de la lección de crear y copiar: una carpeta es una LISTA de
-nombres. Los permisos son sobre esa lista:
-
-   r   LEER la lista: ver qué nombres hay              ls
-   w   CAMBIAR la lista: crear, borrar, renombrar      touch, rm, mv adentro
-   x   ATRAVESAR: entrar y usar lo que hay adentro     cd, y abrir cualquier
-                                                       archivo de adentro
-
-   Las combinaciones que sorprenden:
-
-   r sin x    ves los nombres, pero nada más: ls -l muestra ?????, y no podés
-              leer ni entrar (demo 3)
-   x sin r    no podés listar, pero si sabés el nombre exacto, podés abrir el
-              archivo (como una puerta sin ventana)
-   w sin x    no sirve para nada: para tocar la lista hay que poder atravesar
-
-Dos consecuencias que hay que tener presentes:
-
-   1. BORRAR un archivo no depende del archivo: depende de la CARPETA. Borrar es
-      sacar un nombre de la lista, y eso es escribir en la carpeta.
-         · un archivo 444 (solo lectura) en una carpeta 755 tuya: lo podés borrar
-         · tu archivo 666 en una carpeta 555: NO lo podés borrar (demo 4)
-
-   2. Para usar un archivo, hacen falta permisos en él Y x en TODAS las carpetas
-      del camino. Si /home/ana es 700, nadie más puede abrir nada de adentro, aunque
-      los archivos sean 644.   namei -l /ruta/al/archivo  te muestra el camino entero.
-
-Y una sobre los scripts:
-
-   ./script.sh       el kernel lo ejecuta: necesita x
-   bash script.sh    el que corre es bash, que LEE el script: alcanza con r (demo 8)
-
-Demos 3, 4 y 8: la carpeta sin x, el borrado que depende de la carpeta, y el script.
-EOF
-}
-
-TEORIA_TIT[3]="chmod con números: el octal"
-teoria_3() {
     cat <<'EOF'
 Cada permiso vale un número, y por clase se SUMAN:
 
@@ -133,70 +90,19 @@ Los que vas a ver todo el tiempo:
 
    stat -c %a archivo   te da el número directamente.
 
-   ¿Y un cuarto dígito adelante, como 2775 o 1777? Es el de los bits especiales:
-   la lección siguiente.
+   ¿Y un cuarto dígito adelante, como 2775 o 1777? Es el de los bits especiales,
+   en la lección de bits especiales.
 
-Demo 5: el mismo resultado con números y con letras.
+Demo 3: el mismo resultado con números y con letras (las letras, en la parte 3).
 EOF
 }
 
-TEORIA_TIT[4]="chmod con letras: el modo simbólico"
-teoria_4() {
-    cat <<'EOF'
-El modo simbólico CAMBIA lo que le decís y deja el resto como estaba. Se arma con:
-
-   QUIÉN          u (dueño) · g (grupo) · o (otros) · a (todos: u, g y o)
-   QUÉ HACER      +  agregar      -  sacar      =  dejar EXACTAMENTE esto
-   QUÉ PERMISO    r  w  x  (y X, abajo)
-
-   chmod u+x script.sh          al dueño, agregale x (lo demás, igual)
-   chmod go-w informe.txt       al grupo y a otros, sacales w
-   chmod o= privado.txt         otros: nada (= sin letras borra todo)
-   chmod a+r leeme.txt          todos pueden leer
-   chmod u=rw,g=r,o= f          varias partes, separadas por COMA (sin espacios)
-
-Octal o letras:
-   · octal cuando sabés el resultado completo:     chmod 640 f
-   · letras cuando querés cambiar UNA cosa sin pensar en el resto:  chmod g+w f
-     (con octal tendrías que saber cómo estaba todo antes)
-
-Recursivo: -R aplica a la carpeta y a todo lo que tiene adentro.
-
-   chmod -R g+w proyecto/
-
-   El problema: archivos y carpetas quieren permisos distintos (las carpetas
-   necesitan x para entrar; los archivos de texto no deberían tener x). La X
-   MAYÚSCULA resuelve eso:
-
-   X   da x SOLO a las carpetas (y a los archivos que ya tenían x para alguien)
-
-   chmod -R u=rwX,go=rX web/     →   carpetas 755, archivos 644, en un solo comando
-
-⚠ La trampa de -R con carpetas:   chmod -R a-x carpeta/
-   chmod le saca la x a carpeta/ ANTES de entrar a ella, y después no puede entrar
-   ("Permiso denegado"): se cortó a sí mismo (demo 7). Por eso X existe: no le saca
-   la x a lo que la necesita.
-
-Copiar los permisos de otro archivo:  chmod --reference=modelo.txt nuevo.txt
-
-Demos 5, 6 y 7: octal contra letras, la X mayúscula, y el -R que se corta.
-EOF
-}
-
-TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
-teoria_5() {
+TEORIA_TIT[3]="Errores típicos, machete y dónde leerlo"
+teoria_3() {
     cat <<'EOF'
   ✘ chmod 777 archivo   "para que funcione"
     Le das todo a todos, incluido escribir.   → 755 (programas y carpetas) o 644
   ✘ ls -l carpeta   para ver los permisos de la carpeta    → ls -ld carpeta
-  ✘ "tengo r en el archivo y no lo puedo leer"
-    Falta x en alguna carpeta del camino.     → namei -l /ruta/completa
-  ✘ "el archivo es de solo lectura y lo borraron igual"
-    Borrar depende de w en la CARPETA (la lección de bits especiales lo protege).
-  ✘ ./script.sh   y "Permission denied"       → chmod u+x script.sh
-  ✘ chmod -R 644 proyecto/   y no podés entrar a ninguna carpeta
-    Las carpetas perdieron la x.              → chmod -R u=rwX,go=rX proyecto/
-  ✘ chmod u=rw, g=r f   (con espacio después de la coma)   → sin espacios
   ✘ creer que el permiso del grupo te sirve si sos el dueño
     Si sos el dueño, valen SOLO los del dueño.
 
@@ -204,14 +110,12 @@ Machete:
 
   ls -l f · ls -ld d · stat -c '%A %a' f     ver permisos
   r=4 w=2 x=1 · 644 600 755 700 750 640       sumar por clase: u g o
-  chmod 640 f   octal · chmod u+x f · go-w · o= · a+r   simbólico
-  chmod -R u=rwX,go=rX d/                     carpetas 755, archivos 644
-  namei -l /ruta                              los permisos de todo el camino
+  chmod 640 f                                 los tres de una vez
 
 Dónde leerlo:
 
-  man chmod   →  /SYMBOLIC   (en la versión GNU: man gnuchmod, más completa)
-  info coreutils 'Symbolic Modes'   ·   man namei   →  /-l
+  man chmod   →  /OCTAL   (en la versión GNU: man gnuchmod, más completa)
+  man stat    →  /%a
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -254,68 +158,16 @@ DEMO_TXT[2]="Con 077, el grupo y otros tienen rwx, y el dueño nada. Vos sos el 
 mira SOLO los permisos del dueño y te niega la lectura, aunque 'todo el mundo' pueda
 leerlo. No se suman: gana la primera clase que te corresponde."
 
-DEMO_TIT[3]="por dentro: una carpeta sin x, y una sin r"
-DEMO_CMD[3]='chmod u=rw bloqueada
-ls bloqueada
-ls -l bloqueada
-cat bloqueada/dato.txt
-chmod u=wx bloqueada
-ls bloqueada
-cat bloqueada/dato.txt
-chmod 755 bloqueada'
-DEMO_TXT[3]="Con r pero sin x: ls muestra el NOMBRE (leyó la lista), pero ls -l muestra ????? y
-cat falla: sin x no se puede atravesar la carpeta para llegar al archivo. Con x pero
-sin r: ls falla (no puede leer la lista), pero cat del nombre exacto funciona. La
-puerta sin ventana."
-
-DEMO_TIT[4]="por dentro: borrar depende de la carpeta"
-DEMO_CMD[4]='chmod 444 solo-lectura/archivo.txt
-ls -l solo-lectura/archivo.txt
-rm -f solo-lectura/archivo.txt && echo "borrado, aunque era de solo lectura"
-touch solo-lectura/nuevo.txt
-chmod 555 solo-lectura
-rm -f solo-lectura/nuevo.txt
-chmod 755 solo-lectura'
-DEMO_TXT[4]="El archivo era 444, pero la carpeta era 755: borrarlo es sacar un nombre de la
-lista, y para eso alcanza con w en la carpeta. Al revés, con la carpeta en 555 (sin w),
-nuevo.txt no se pudo borrar aunque era tuyo y escribible."
-
-DEMO_TIT[5]="octal y letras: el mismo resultado"
-DEMO_CMD[5]='cp notas.txt a.txt; cp notas.txt b.txt
+DEMO_TIT[3]="octal y letras: el mismo resultado"
+DEMO_CMD[3]='cp notas.txt a.txt; cp notas.txt b.txt
 chmod 640 a.txt
 chmod u=rw,g=r,o= b.txt
 stat -c "%A %a %n" a.txt b.txt
 chmod g+w a.txt
 stat -c "%A %a %n" a.txt'
-DEMO_TXT[5]="640 y u=rw,g=r,o= dan exactamente lo mismo: rw-r-----. Después, g+w cambió SOLO
+DEMO_TXT[3]="640 y u=rw,g=r,o= dan exactamente lo mismo: rw-r-----. Después, g+w cambió SOLO
 el grupo (640 → 660) sin tocar lo demás. El octal pone todo de una; las letras cambian
 una parte."
-
-DEMO_TIT[6]="la X mayúscula: x solo para las carpetas"
-DEMO_CMD[6]='find web -exec stat -c "%a %n" {} +
-chmod -R u=rwX,go=rX web
-find web -exec stat -c "%a %n" {} +'
-DEMO_TXT[6]="Antes: un desorden (600, 666, 700, 777…). Después de un solo chmod -R: todas las
-carpetas 755 y todos los archivos 644. La X dio x a las carpetas (para entrar) y no a
-los archivos, que no la tenían."
-
-DEMO_TIT[7]="por dentro: chmod -R a-x se corta a sí mismo"
-DEMO_CMD[7]='mkdir -p arbol/sub; touch arbol/sub/f.txt
-chmod -R a-x arbol
-ls -ld arbol arbol/sub
-chmod -R u+rwX arbol; ls -ld arbol arbol/sub'
-DEMO_TXT[7]="chmod le sacó la x a arbol ANTES de entrar, y después no pudo entrar a arbol/sub:
-'Permiso denegado'. Quedó a medias: arbol sin x, arbol/sub sin tocar. Con u+rwX se
-arregla, porque X devuelve la x a las carpetas."
-
-DEMO_TIT[8]="ejecutar un script: ./ necesita x, bash solo r"
-DEMO_CMD[8]='ls -l script.sh
-./script.sh
-bash script.sh
-chmod u+x script.sh; ./script.sh'
-DEMO_TXT[8]="Sin x, ./script.sh da 'Permission denied': el kernel se niega a ejecutarlo. Con
-bash script.sh funciona igual: el programa que corre es bash, y bash solo LEE el
-script (r). Con u+x, ./ funciona."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
 PASO_TIPO[1]=respuesta
@@ -333,140 +185,48 @@ stat -c %a da el número; %A da las letras, como ls -l.
 Fijate que tu umask hace que los archivos nuevos nazcan con 664 o 644 según el
 sistema: es la lección siguiente."
 
-PASO_TXT[2]="privado/clave.txt tiene una contraseña. Dejalo para que SOLO vos lo puedas leer y
+PASO_TXT[3]="privado/clave.txt tiene una contraseña. Dejalo para que SOLO vos lo puedas leer y
 escribir: el grupo y otros, nada."
-PASO_AYUDA[2]="Con octal: el dígito del dueño es rw (4+2) y los otros dos, 0."
-PASO_AYUDA2[2]="Pensá cada clase por separado. Dueño: leer y escribir, sin ejecutar = 4+2 = 6.
+PASO_AYUDA[3]="Con octal: el dígito del dueño es rw (4+2) y los otros dos, 0."
+PASO_AYUDA2[3]="Pensá cada clase por separado. Dueño: leer y escribir, sin ejecutar = 4+2 = 6.
 Grupo: nada = 0. Otros: nada = 0. El octal pone las tres de una vez:
 chmod ___ privado/clave.txt"
-PASO_SOL[2]='chmod 600 privado/clave.txt'
-PASO_OK[2]="600: rw------- . Es el permiso de las claves privadas: ssh se NIEGA a usar una clave
+PASO_SOL[3]='chmod 600 privado/clave.txt'
+PASO_OK[3]="600: rw------- . Es el permiso de las claves privadas: ssh se NIEGA a usar una clave
 privada si otros la pueden leer.
 Con chmod go= privado/clave.txt (letras) llegabas a lo mismo: dejarle 'nada' al grupo y
 a otros, sin tocar al dueño.
 Ojo: la carpeta privado/ sigue siendo listable por otros. Para esconder también los
 nombres, habría que cerrar la carpeta."
-verificar_2() { check_eq "privado/clave.txt tiene 600" 600 "$(stat -c %a privado/clave.txt 2>/dev/null)"; }
+verificar_3() { check_eq "privado/clave.txt tiene 600" 600 "$(stat -c %a privado/clave.txt 2>/dev/null)"; }
 
-PASO_TXT[3]="Hacé que script.sh se pueda ejecutar, pero solo para VOS (el grupo y otros, como
-están). Comprobalo con ./script.sh"
-PASO_AYUDA[3]="Modo simbólico: a quién (u), agregar (+), qué (x)."
-PASO_AYUDA2[3]="Si usás octal tenés que saber cómo estaba todo (644) y calcular el resultado
-(744). Con letras le decís solo el cambio: al dueño (u) agregale (+) ejecutar (x). Lo
-demás queda igual. La forma:  chmod ___ script.sh"
-PASO_SOL[3]='chmod u+x script.sh'
-PASO_OK[3]="744: rwxr--r--. u+x agregó la x del dueño y no tocó el grupo ni otros.
-Ese es el valor del modo simbólico: cambiás una cosa sin pensar en el resto.
-chmod +x (sin u) le da x a TODOS, respetando la umask: para un script personal, mejor
-u+x."
-verificar_3() { check_eq "script.sh tiene 744 (x solo para el dueño)" 744 "$(stat -c %a script.sh 2>/dev/null)"; }
-
-PASO_TIPO[4]=respuesta
-PASO_TXT[4]="Leé este permiso:  -rwxr-x---   ¿Qué número octal es?"
-PASO_RESP[4]='750'
-PASO_AYUDA[4]="De a tres letras, después del primer carácter: rwx, r-x, ---. Sumá r=4, w=2,
+PASO_TIPO[2]=respuesta
+PASO_TXT[2]="Leé este permiso:  -rwxr-x---   ¿Qué número octal es?"
+PASO_RESP[2]='750'
+PASO_AYUDA[2]="De a tres letras, después del primer carácter: rwx, r-x, ---. Sumá r=4, w=2,
 x=1 en cada grupo."
-PASO_AYUDA2[4]="El primer carácter (-) es el tipo: no entra en la cuenta. Después: rwx = 4+2+1,
+PASO_AYUDA2[2]="El primer carácter (-) es el tipo: no entra en la cuenta. Después: rwx = 4+2+1,
 r-x = 4+0+1, --- = 0. Escribí los tres dígitos en orden: dueño, grupo, otros."
-PASO_SOL[4]='echo 750'
-PASO_OK[4]="750: rwx (7) para el dueño, r-x (5) para el grupo, --- (0) para otros.
+PASO_SOL[2]='echo 750'
+PASO_OK[2]="750: rwx (7) para el dueño, r-x (5) para el grupo, --- (0) para otros.
 En una carpeta, 750 es 'yo hago todo, mi grupo entra y lista, el resto no ve nada'.
 Leerlo rápido es práctica: de a tres, sumando 4, 2 y 1."
 
-PASO_TXT[5]="A compartida/informe.txt: que el GRUPO pueda escribir y que OTROS no puedan nada,
-sin tocar los permisos del dueño. Usá el modo simbólico."
-PASO_AYUDA[5]="Dos cambios en un solo chmod, separados por coma: uno para g y otro para o."
-PASO_AYUDA2[5]="Al grupo hay que agregarle w (g+w). A otros hay que dejarlos exactamente en nada:
-con = sin letras (o=), se borra lo que tuvieran. Las dos partes van juntas, con una coma
-y SIN espacios:  chmod ___,___ compartida/informe.txt"
-PASO_SOL[5]='chmod g+w,o= compartida/informe.txt'
-PASO_OK[5]="660: rw-rw----. g+w sumó la escritura del grupo y o= le sacó todo a otros, en un
-comando.
-Con un espacio después de la coma, chmod habría tomado la segunda parte como un nombre
-de archivo.
-Es el permiso típico de un archivo de trabajo en equipo: lo leen y escriben vos y tu
-grupo, nadie más."
-verificar_5() { check_eq "compartida/informe.txt tiene 660" 660 "$(stat -c %a compartida/informe.txt 2>/dev/null)"; }
-
-PASO_TIPO[6]=respuesta
-PASO_TXT[6]="El error típico: una carpeta sin x. Corré:
-    chmod 644 bloqueada
-    cat bloqueada/dato.txt
-¿Pudiste leer el archivo? (si o no)"
-PASO_RESP[6]='no'
-PASO_AYUDA[6]="Corrélo y fijate el mensaje. El archivo es 644: ¿qué le falta a la carpeta?"
-PASO_AYUDA2[6]="Para abrir bloqueada/dato.txt hay que ATRAVESAR la carpeta bloqueada, y en una
-carpeta atravesar es la x. 644 es rw-: el dueño puede leer la lista y cambiarla, pero
-no entrar. No importa que el archivo de adentro tenga r."
-PASO_SOL[6]='chmod 644 bloqueada; cat bloqueada/dato.txt > /dev/null 2>&1 && echo si || echo no'
-PASO_OK[6]="No: 'Permission denied'. dato.txt es 644, pero para llegar a él hay que atravesar
-bloqueada, y 644 en una carpeta no tiene x.
-Es el error clásico de chmod -R 644 sobre un proyecto: todas las carpetas quedan sin
-x y nada se puede abrir.
-Para un archivo que 'tiene permisos pero no se puede leer', mirá todo el camino:
-namei -l bloqueada/dato.txt"
-
-PASO_TXT[7]="Arreglá bloqueada: que VOS puedas entrar, listar y crear cosas, y que nadie más
-pueda ni listar ni entrar."
-PASO_AYUDA[7]="Para vos: rwx. Para el grupo y otros: nada."
-PASO_AYUDA2[7]="En una carpeta, r es listar, w es crear o borrar adentro y x es entrar. Vos
-necesitás las tres (7). El grupo y otros, ninguna (0 y 0): sin r no ven los nombres y
-sin x no pueden entrar."
-PASO_SOL[7]='chmod 700 bloqueada'
-PASO_OK[7]="700: rwx------. Ahora entrás y leés dato.txt, y nadie más ve ni los nombres.
-Es el permiso típico de una carpeta privada. Muchas distribuciones crean el home de
-cada usuario con 700 o 750.
-Si los archivos de adentro fueran 644, igual quedan protegidos: para llegar a ellos
-hay que atravesar la carpeta."
-verificar_7() {
-    check_eq "bloqueada tiene 700" 700 "$(stat -c %a bloqueada 2>/dev/null)"
-    if cat bloqueada/dato.txt >/dev/null 2>&1; then pass "podés leer bloqueada/dato.txt"; else fail "podés leer bloqueada/dato.txt" "que se pueda leer" "no se puede"; fi
-}
-
-PASO_TXT[8]="web/ es un desorden de permisos. Dejá TODAS sus carpetas en 755 y TODOS sus
-archivos en 644, con UN solo chmod recursivo."
-PASO_AYUDA[8]="chmod -R con el modo simbólico, y la X mayúscula, que da x solo a las carpetas."
-PASO_AYUDA2[8]="Un octal recursivo (chmod -R 644 o 755) pone lo mismo a archivos y carpetas. Con
-letras y X: al dueño rw y X, al grupo y a otros r y X, usando = para que quede
-exactamente eso. X se convierte en x solo en las carpetas (y en archivos que ya tenían
-x). La forma:  chmod -R u=___,go=___ web"
-PASO_SOL[8]='chmod -R u=rwX,go=rX web'
-PASO_OK[8]="Carpetas 755 y archivos 644, en un comando. La X dio x a las carpetas (para poder
-entrar) y no a los archivos.
-Con chmod -R 755 los archivos quedaban ejecutables; con chmod -R 644 las carpetas
-quedaban sin x y no se podía entrar a ninguna (paso 6).
-Es el chmod que vas a usar para publicar una web o un proyecto."
-verificar_8() {
-    local malas
-    malas=$(find web -type d ! -perm 755 2>/dev/null | wc -l)
-    check_eq "todas las carpetas de web/ tienen 755" 0 "$malas"
-    malas=$(find web -type f ! -perm 644 2>/dev/null | wc -l)
-    check_eq "todos los archivos de web/ tienen 644" 0 "$malas"
-}
-
-PASO_TXT[9]="Dejá solo-lectura/ para que se pueda entrar y leer lo de adentro, pero que NADIE
-(ni vos) pueda crear ni borrar archivos ahí."
-PASO_AYUDA[9]="Para todos: r y x, sin w."
-PASO_AYUDA2[9]="r para listar, x para entrar, y ninguna w, que es la que permite crear y borrar
-entradas en la lista. Las tres clases iguales: r-x = 4+1 = 5."
-PASO_SOL[9]='chmod 555 solo-lectura'
-PASO_OK[9]="555: r-xr-xr-x. Se puede entrar y leer, y nadie crea ni borra nada adentro (salvo
-root).
-Ojo: el archivo de adentro sigue siendo 644, así que su CONTENIDO lo podés cambiar
-(echo >> archivo.txt funciona). Lo que no podés es crear, borrar o renombrar.
-Proteger la carpeta y proteger el archivo son dos cosas distintas."
-verificar_9() {
-    check_eq "solo-lectura tiene 555" 555 "$(stat -c %a solo-lectura 2>/dev/null)"
-    check_existe "solo-lectura/archivo.txt sigue ahí" solo-lectura/archivo.txt f
-}
+PASO_TIPO[4]=respuesta
+PASO_TXT[4]="Tenés un script: vos podés todo, y el grupo y los otros pueden leerlo y ejecutarlo (no
+escribirlo). ¿Qué número octal le das?"
+PASO_RESP[4]='755'
+PASO_AYUDA[4]="Sumá por clase: r=4, w=2, x=1."
+PASO_AYUDA2[4]="Dueño: rwx = 4+2+1. Grupo: r-x = 4+1. Otros: r-x = 4+1."
+PASO_SOL[4]='echo 755'
+PASO_OK[4]="755: rwxr-xr-x, el de casi todos los programas de /usr/bin y de las carpetas comunes.
+Fijate que un script necesita r además de x: para correrlo, bash tiene que LEERLO.
+Su pariente para archivos que no se ejecutan es 644."
 
 cierre() {
     cat <<'EOF'
-  1. Si sos el dueño de un archivo ---rwxrwx, ¿lo podés leer? ¿Por qué?
-  2. ¿Qué significan r, w y x en una CARPETA? ¿Por qué  chmod -R 644  rompe un
-     proyecto?
-  3. ¿De qué depende poder BORRAR un archivo: de sus permisos o de los de la carpeta?
-  4. ¿Cuándo usás octal y cuándo letras? ¿Qué hace la X mayúscula?
-  5. ¿Por qué  bash script.sh  funciona sin x y  ./script.sh  no?
+  1. Si sos el dueño de un archivo, ¿te sirven los permisos del grupo? ¿Por qué?
+  2. ¿Cómo se calcula el número octal de un permiso? ¿Qué es 640?
+  3. ¿Por qué  ls -l carpeta  no te muestra los permisos de la carpeta?
 EOF
 }

@@ -51,6 +51,8 @@ vim
 vim-comandos
 # Acto III · identidad y permisos (sin root)
 permisos
+permisos-carpetas
+chmod-letras
 umask-grupos
 bits-especiales
 acl
