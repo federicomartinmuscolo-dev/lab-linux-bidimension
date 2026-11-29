@@ -77,6 +77,8 @@ red
 nombres
 puertos
 discos
+particiones
+formatear
 # Acto V · con root, en el contenedor lab (LXD)
 lxd
 cuentas
