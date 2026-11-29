@@ -1,12 +1,12 @@
 # Lección del Aula · procesos y señales (desbloquea "procesos")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 # Los programas de práctica (trabajador, terco, contador, durmiente) se cortan solos a los
 # 15 minutos o cuando desaparece su carpeta: no quedan dando vueltas.
 LECCION_ID=procesos
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Procesos y señales (ps, pgrep, kill, jobs, nice)"
 LECCION_ATOMO=procesos
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="ps pgrep pkill kill jobs fg bg nice renice top"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
@@ -157,78 +157,38 @@ Demo 6: un trabajo en segundo plano, $! y jobs.
 EOF
 }
 
-TEORIA_TIT[5]="Prioridad: nice y renice"
+TEORIA_TIT[5]="Prioridad (nice y renice), errores típicos y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Cuando varios procesos quieren CPU a la vez, el kernel reparte según la 'amabilidad' de
-cada uno: el valor NICE, de -20 (el menos amable: más CPU) a 19 (el más amable: cede a
-todos). Lo normal es 0.
+Prioridad: el valor NICE va de -20 (el menos amable: más CPU) a 19 (cede a todos); lo
+normal es 0.
+   nice -n 10 comando       lanzarlo ya con nice 10
+   renice -n 15 -p 4188     cambiárselo a uno que ya corre      (ps -o pid,ni,cmd: la NI)
+   Sin root, solo podés hacerte MÁS amable. nice 19 no es 'más lento': es 'último en la
+   fila' (un respaldo que no frena el resto de la máquina). Demo 7.
 
-   nice -n 10 comando       lanzarlo ya con nice 10 (sin -n, nice pone 10)
-   renice -n 15 -p 4188     cambiarle el nice a uno que ya corre
-   ps -o pid,ni,cmd -p 4188 ver el nice (columna NI)     top: columna NI
-
-Sin root, solo podés hacerte MÁS amable: subir el nice de lo tuyo (0 → 10 → 19). Bajarlo
-(volver de 10 a 0, o ir a negativo) es de root: si no, todos se pondrían en -20.
-
-   ¿Para qué sirve? Un respaldo, una compresión o una compilación larga: con nice 19 no te
-   frenan el resto de la máquina, y si la CPU está libre igual la usan entera. nice no es
-   'más lento': es 'último en la fila'.
-
-   (Para el disco existe ionice, con la misma idea.)
-
-Demo 7: nice y renice, mirados con ps.
-EOF
-}
-
-TEORIA_TIT[6]="Errores típicos, machete y dónde leerlo"
-teoria_6() {
-    cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
-  ✘ kill 4188   y el proceso sigue
-    Atrapó o ignora TERM.   → esperá unos segundos, y recién ahí kill -9 4188
-
-  ✘ kill -9 de entrada, siempre
-    Funciona, pero no deja cerrar prolijo.   → primero TERM
-
-  ✘ ps aux | grep sleep   y aparece una línea de más
-    Es el propio grep.   → pgrep -a sleep
-
-  ✘ pkill sleep   y mató también a 'sleepy'
-    pgrep y pkill buscan 'contiene'.   → pkill -x sleep
-
-  ✘ kill: (4188) - Operation not permitted
-    No es tu proceso.   → solo los tuyos sin root
-
-  ✘ renice -n 0 -p 4188   y Permission denied
-    Bajar el nice es de root.
-
-  ✘ cerraste la terminal y se cortó lo que corría con &
-    La shell le mandó HUP.   → nohup, disown o setsid
-
-  ✘ el proceso está en Z (zombi) y kill -9 no lo saca
-    Ya terminó: ocupa un renglón hasta que el PADRE lo recoja. Se arregla en el padre.
+Errores típicos:
+  ✘ kill 4188   y el proceso sigue: atrapó o ignora TERM   → esperá, y recién ahí kill -9
+  ✘ kill -9 de entrada, siempre: no deja cerrar prolijo     → primero TERM
+  ✘ ps aux | grep sleep   y aparece una línea de más (el grep) → pgrep -a sleep
+  ✘ pkill sleep   y mató también a 'sleepy'                 → pkill -x sleep
+  ✘ renice -n 0 -p 4188   y Permission denied: bajar el nice es de root
+  ✘ cerraste la terminal y se cortó lo que corría con &     → nohup, disown o setsid
+  ✘ un proceso en Z (zombi) y kill -9 no lo saca: ya terminó; lo recoge su PADRE
 
 Machete:
 
-  ps aux · ps -ef · ps -eo pid,ppid,user,ni,stat,cmd --sort=-%mem    mirar
-  ps -o stat= -p PID              el estado de uno      ps -ef --forest   el árbol
-  pgrep -a NOMBRE · pgrep -x · -u USR · -f · -c        buscar
-  kill PID (TERM) · kill -9 PID · kill -STOP / -CONT PID · kill -l     señales
-  pkill -x NOMBRE · killall NOMBRE                     señales por nombre
-  comando & · $! · Ctrl+Z · jobs -l · fg %1 · bg %1 · nohup · disown     trabajos
-  nice -n 10 cmd · renice -n 15 -p PID                 prioridad
-  top (q, M, P, k) · top -b -n 1 · uptime · nproc      carga
-  /proc/PID/{status,cmdline,cwd,environ,fd}             el proceso por dentro
+  ps aux · ps -ef --forest · ps -eo pid,ppid,user,ni,stat,cmd --sort=-%mem    mirar
+  pgrep -a NOMBRE · -x · -u USR · -f       buscar     pkill -x NOMBRE · killall   por nombre
+  kill PID (TERM) · kill -9 · kill -STOP / -CONT · kill -l                    señales
+  comando & · $! · Ctrl+Z · jobs -l · fg %1 · bg %1 · nohup · disown          trabajos
+  nice -n 10 cmd · renice -n 15 -p PID · top (q, M, P, k) · uptime            prioridad y carga
 
 Dónde leerlo:
 
   man ps     →  /STANDARD FORMAT SPECIFIERS  (columnas de -o)  /PROCESS STATE CODES
-  man pgrep  →  /-x   /-f   /-a
-  man 7 signal  →  /Standard signals   (la tabla de señales, y cuáles no se atrapan)
-  man bash   →  /JOB CONTROL   y   /trap \[
-  man nice · man renice · man 5 proc
+  man 7 signal  →  /Standard signals   ·   man bash  →  /JOB CONTROL
+  man pgrep  →  /-x   /-f      man nice · man renice · man 5 proc
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -346,168 +306,131 @@ La mayoría están en S (durmiendo): esperando algo, sin usar CPU.
 ps -ef da casi lo mismo con otras columnas (UID, PPID). Los dos sirven; elegí uno y
 usalo siempre."
 
-PASO_TIPO[2]=respuesta
-PASO_TXT[2]="¿Qué PID tiene el primer proceso, el antepasado de todos?"
-PASO_RESP[2]='1|pid 1'
-PASO_AYUDA[2]="Lo arranca el kernel antes que a ningún otro."
-PASO_AYUDA2[2]="El kernel lanza un solo proceso al arrancar (en Ubuntu, systemd), y todos los demás
-descienden de él. Mirá ps -o pid,comm -p con distintos números chicos, o el árbol de
-ps -ef --forest."
-PASO_SOL[2]='echo 1'
-PASO_OK[2]="El 1: systemd (antes, init). Si un proceso queda huérfano porque su padre murió, lo
-'adopta' el 1 (o un proceso designado de la sesión).
-Matar al PID 1 es apagar la máquina: por eso el kernel lo protege."
-
-PASO_TXT[3]="Lanzá ./trabajador en SEGUNDO PLANO y guardá su PID en trabajador.pid (sin copiarlo
+PASO_TXT[2]="Lanzá ./trabajador en SEGUNDO PLANO y guardá su PID en trabajador.pid (sin copiarlo
 a mano)."
-PASO_AYUDA[3]="& lo manda a segundo plano, y hay una variable con el PID del último lanzado así."
-PASO_AYUDA2[3]="Después de un comando con &, la variable \$! tiene su PID. Se puede todo en una
+PASO_AYUDA[2]="& lo manda a segundo plano, y hay una variable con el PID del último lanzado así."
+PASO_AYUDA2[2]="Después de un comando con &, la variable \$! tiene su PID. Se puede todo en una
 línea:  ./trabajador & echo \$! > trabajador.pid"
-PASO_SOL[3]='./trabajador & echo $! > trabajador.pid'
-PASO_OK[3]="trabajador corre en segundo plano y su PID quedó en trabajador.pid.
+PASO_SOL[2]='./trabajador & echo $! > trabajador.pid'
+PASO_OK[2]="trabajador corre en segundo plano y su PID quedó en trabajador.pid.
 \$! es la forma confiable de saber el PID de lo que acabás de lanzar: no hay que buscarlo
 después con ps.
 (Los programas de práctica se cortan solos a los 15 minutos.)"
-verificar_3() {
+verificar_2() {
     [ -f trabajador.pid ] || { fail "existe trabajador.pid" "un archivo con el PID" "no existe"; return; }
     local p; p=$(tr -d ' \r\n' < trabajador.pid)
     if [ -n "$p" ] && _vivos trabajador | grep -qx "$p"; then pass "trabajador.pid tiene el PID de un trabajador vivo"
     else fail "trabajador.pid tiene el PID de un trabajador vivo" "el PID de ./trabajador, corriendo" "${p:-vacío} ($(_vivos trabajador | grep -c .) trabajadores vivos)"; fi
 }
 
-PASO_TXT[4]="Pedile a trabajador que TERMINE, de la forma amable (la que le deja cerrar prolijo)."
-PASO_AYUDA[4]="kill manda señales; sin decirle cuál, manda la amable."
-PASO_AYUDA2[4]="La señal 'terminá, por favor' es TERM (15), y es la que kill manda por defecto.
+PASO_TXT[3]="Pedile a trabajador que TERMINE, de la forma amable (la que le deja cerrar prolijo)."
+PASO_AYUDA[3]="kill manda señales; sin decirle cuál, manda la amable."
+PASO_AYUDA2[3]="La señal 'terminá, por favor' es TERM (15), y es la que kill manda por defecto.
 trabajador la atrapa y escribe en trabajador.log antes de salir. Con el PID guardado:
 kill \$(cat trabajador.pid)"
-PASO_SOL[4]='kill $(cat trabajador.pid)'
-PASO_OK[4]="trabajador recibió TERM, escribió 'cierro prolijo' en trabajador.log y salió.
+PASO_SOL[3]='kill $(cat trabajador.pid)'
+PASO_OK[3]="trabajador recibió TERM, escribió 'cierro prolijo' en trabajador.log y salió.
 Con kill -9 no habría log: KILL no le da al programa ni un instante.
 Así terminan bien los servicios: guardan, cierran conexiones, borran temporales."
-verificar_4() {
+verificar_3() {
     if [ -z "$(_vivos trabajador)" ]; then pass "trabajador ya no corre"; else fail "trabajador ya no corre" "ningún trabajador vivo" "$(_vivos trabajador | grep -c .) vivo(s)"; fi
     if grep -q 'recibí TERM' trabajador.log 2>/dev/null; then pass "terminó con TERM (dejó su log)"
     else fail "terminó con TERM (dejó su log)" "la línea de TERM en trabajador.log" "no está: ¿fue con otra señal?"; fi
 }
 
-PASO_TXT[5]="Ahora lanzá ./terco en segundo plano y terminalo. (Spoiler: no hace caso a la primera.)"
-PASO_AYUDA[5]="Probá lo amable primero. Si no alcanza, ¿qué señal no se puede ignorar?"
-PASO_AYUDA2[5]="terco atrapa TERM y no sale: escribe en terco.log y sigue. Las dos señales que
+PASO_TXT[4]="Ahora lanzá ./terco en segundo plano y terminalo. (Spoiler: no hace caso a la primera.)"
+PASO_AYUDA[4]="Probá lo amable primero. Si no alcanza, ¿qué señal no se puede ignorar?"
+PASO_AYUDA2[4]="terco atrapa TERM y no sale: escribe en terco.log y sigue. Las dos señales que
 ningún programa puede atrapar ni ignorar son KILL (9) y STOP. Para terminar: kill -9 PID
 (o kill -KILL PID)."
-PASO_SOL[5]='./terco & p=$!; sleep 0.5; kill $p; sleep 1; kill -9 $p'
-PASO_OK[5]="terco ignoró TERM (está en terco.log) y KILL lo sacó: esa no se puede atrapar.
+PASO_SOL[4]='./terco & p=$!; sleep 0.5; kill $p; sleep 1; kill -9 $p'
+PASO_OK[4]="terco ignoró TERM (está en terco.log) y KILL lo sacó: esa no se puede atrapar.
 Es la secuencia correcta en la vida real: TERM, esperar unos segundos, y KILL solo si
 hace falta.
 Si hubieras ido directo con -9, no sabrías si el programa sabía cerrar bien."
-verificar_5() {
+verificar_4() {
     if [ -z "$(_vivos terco)" ]; then pass "terco ya no corre"; else fail "terco ya no corre" "ningún terco vivo" "$(_vivos terco | grep -c .) vivo(s)"; fi
     if grep -q 'ignoro' terco.log 2>/dev/null; then pass "primero probaste con TERM"
     else fail "primero probaste con TERM" "que terco haya recibido TERM antes" "terco.log no lo tiene: fuiste directo a KILL"; fi
 }
 
-PASO_TIPO[6]=respuesta
-PASO_TXT[6]="¿Qué número tiene la señal KILL?"
-PASO_RESP[6]='9|sigkill 9|-9'
-PASO_AYUDA[6]="kill -l las lista todas, con su número."
-PASO_AYUDA2[6]="kill -l KILL te devuelve el número; kill -l 15 te devuelve el nombre (TERM). También
-está la tabla en man 7 signal, en la parte de Standard signals."
-PASO_SOL[6]='kill -l KILL'
-PASO_OK[6]="9: el famoso kill -9. TERM es 15, INT (Ctrl+C) es 2 y HUP es 1.
-Los nombres son más claros que los números (kill -KILL, kill -TERM), y algunos números
-cambian entre arquitecturas: los nombres, no."
-
-PASO_TXT[7]="Lanzá ./contador en segundo plano, guardá su PID en contador.pid, y PAUSALO (que siga
+PASO_TXT[5]="Lanzá ./contador en segundo plano, guardá su PID en contador.pid, y PAUSALO (que siga
 existiendo, pero detenido)."
-PASO_AYUDA[7]="Hay una señal que detiene sin terminar."
-PASO_AYUDA2[7]="STOP pausa un proceso (como Ctrl+Z, pero desde afuera y sin que se pueda atrapar).
+PASO_AYUDA[5]="Hay una señal que detiene sin terminar."
+PASO_AYUDA2[5]="STOP pausa un proceso (como Ctrl+Z, pero desde afuera y sin que se pueda atrapar).
 Queda en estado T. Algo así:
 ./contador & echo \$! > contador.pid; kill -___ \$(cat contador.pid)"
-PASO_SOL[7]='./contador & echo $! > contador.pid; sleep 0.5; kill -STOP $(cat contador.pid)'
-PASO_OK[7]="contador está en estado T (detenido): no usa CPU, pero conserva su memoria y sus
+PASO_SOL[5]='./contador & echo $! > contador.pid; sleep 0.5; kill -STOP $(cat contador.pid)'
+PASO_OK[5]="contador está en estado T (detenido): no usa CPU, pero conserva su memoria y sus
 archivos abiertos.
 Mirá: ps -o pid,stat,comm -p \$(cat contador.pid)  →  T.
 Sirve para frenar un momento algo pesado sin perder lo que lleva hecho."
-verificar_7() {
+verificar_5() {
     [ -f contador.pid ] || { fail "existe contador.pid" "un archivo con el PID" "no existe"; return; }
     local p; p=$(tr -d ' \r\n' < contador.pid)
     if [ -z "$p" ] || ! _vivos contador | grep -qx "$p"; then fail "contador.pid tiene el PID de un contador vivo" "el PID de ./contador" "${p:-vacío}"; return; fi
     check_eq "contador está detenido (estado T)" T "$(_estado "$p")"
 }
 
-PASO_TXT[8]="Hacé que contador SIGA desde donde estaba (sin lanzarlo de nuevo)."
-PASO_AYUDA[8]="La señal opuesta a STOP."
-PASO_AYUDA2[8]="CONT (continuar) despierta a un proceso detenido, con todo lo que tenía. Es lo que
+PASO_TXT[6]="Hacé que contador SIGA desde donde estaba (sin lanzarlo de nuevo)."
+PASO_AYUDA[6]="La señal opuesta a STOP."
+PASO_AYUDA2[6]="CONT (continuar) despierta a un proceso detenido, con todo lo que tenía. Es lo que
 hacen fg y bg con los trabajos de la shell. kill -CONT \$(cat contador.pid)"
-PASO_SOL[8]='kill -CONT $(cat contador.pid)'
-PASO_OK[8]="contador volvió a S (durmiendo entre vuelta y vuelta): el mismo PID, desde donde estaba.
+PASO_SOL[6]='kill -CONT $(cat contador.pid)'
+PASO_OK[6]="contador volvió a S (durmiendo entre vuelta y vuelta): el mismo PID, desde donde estaba.
 Si contador fuera un trabajo de tu shell, bg %N hacía lo mismo, y fg además lo traía al
 primer plano."
-verificar_8() {
+verificar_6() {
     local p; p=$(tr -d ' \r\n' < contador.pid 2>/dev/null)
     if [ -z "$p" ] || ! _vivos contador | grep -qx "$p"; then fail "contador sigue vivo, con el mismo PID" "el PID de contador.pid, vivo" "no está"; return; fi
     local e; e=$(_estado "$p")
     if [ "$e" != T ]; then pass "contador ya no está detenido"; else fail "contador ya no está detenido" "un estado distinto de T" "T"; fi
 }
 
-PASO_TXT[9]="Lanzá ./durmiente TRES veces en segundo plano, y guardá en durmientes.txt los PID de
+PASO_TXT[7]="Lanzá ./durmiente TRES veces en segundo plano, y guardá en durmientes.txt los PID de
 todos los durmiente (uno por línea), buscándolos por nombre."
-PASO_AYUDA[9]="Hay un comando que busca procesos por nombre y devuelve sus PID."
-PASO_AYUDA2[9]="pgrep NOMBRE imprime los PID, uno por línea. Con -x pide el nombre exacto. Algo así:
+PASO_AYUDA[7]="Hay un comando que busca procesos por nombre y devuelve sus PID."
+PASO_AYUDA2[7]="pgrep NOMBRE imprime los PID, uno por línea. Con -x pide el nombre exacto. Algo así:
 ./durmiente & ./durmiente & ./durmiente &   y después:  pgrep -x durmiente > durmientes.txt"
-PASO_SOL[9]='./durmiente & ./durmiente & ./durmiente & sleep 0.3; pgrep -x durmiente > durmientes.txt'
-PASO_OK[9]="Tres PID, sin copiar nada de ps a mano.
+PASO_SOL[7]='./durmiente & ./durmiente & ./durmiente & sleep 0.3; pgrep -x durmiente > durmientes.txt'
+PASO_OK[7]="Tres PID, sin copiar nada de ps a mano.
 pgrep -a durmiente los muestra con la línea de comando; pgrep -c, cuántos hay.
 Con ps aux | grep durmiente te aparecía además la línea del propio grep."
-verificar_9() {
+verificar_7() {
     local v; v=$(_vivos durmiente)
     check_eq "hay tres durmiente vivos" 3 "$(grep -c . <<< "$v")"
     check_conjunto "durmientes.txt tiene sus PID" durmientes.txt "$v"
 }
 
-PASO_TXT[10]="Terminá TODOS los durmiente de una vez, por nombre (sin escribir sus PID)."
-PASO_AYUDA[10]="El hermano de pgrep que, en vez de listar, manda una señal."
-PASO_AYUDA2[10]="pkill acepta las mismas opciones que pgrep y les manda TERM a todos los que
+PASO_TXT[8]="Terminá TODOS los durmiente de una vez, por nombre (sin escribir sus PID)."
+PASO_AYUDA[8]="El hermano de pgrep que, en vez de listar, manda una señal."
+PASO_AYUDA2[8]="pkill acepta las mismas opciones que pgrep y les manda TERM a todos los que
 coincidan. Con -x, solo los que se llaman exactamente así:  pkill -x durmiente"
-PASO_SOL[10]='pkill -x durmiente'
-PASO_OK[10]="Los tres recibieron TERM y terminaron.
+PASO_SOL[8]='pkill -x durmiente'
+PASO_OK[8]="Los tres recibieron TERM y terminaron.
 Sin -x, pkill durmiente también le mandaba TERM a un 'durmiente2' o a 'mi-durmiente'.
 Antes de un pkill en un servidor, probá la misma búsqueda con pgrep -a: ves a quién le
 va a llegar."
-verificar_10() {
+verificar_8() {
     if [ -z "$(_vivos durmiente)" ]; then pass "no queda ningún durmiente"; else fail "no queda ningún durmiente" 0 "$(_vivos durmiente | grep -c .) vivo(s)"; fi
 }
 
-PASO_TXT[11]="Lanzá ./pesado en segundo plano con la prioridad más baja que se pueda (el nice más
+PASO_TXT[9]="Lanzá ./pesado en segundo plano con la prioridad más baja que se pueda (el nice más
 amable), y guardá su PID en pesado.pid."
-PASO_AYUDA[11]="nice va de -20 (el menos amable) a 19 (el más amable)."
-PASO_AYUDA2[11]="nice -n VALOR comando lo lanza con ese nice. El más amable es 19. Con & y \$! como en
-el paso 3:  nice -n 19 ./pesado & echo \$! > pesado.pid"
-PASO_SOL[11]='nice -n 19 ./pesado & echo $! > pesado.pid'
-PASO_OK[11]="pesado corre con nice 19: si alguien más quiere CPU, pesado cede; si la CPU está libre,
+PASO_AYUDA[9]="nice va de -20 (el menos amable) a 19 (el más amable)."
+PASO_AYUDA2[9]="nice -n VALOR comando lo lanza con ese nice. El más amable es 19. Con & y \$! como en
+el paso 2:  nice -n 19 ./pesado & echo \$! > pesado.pid"
+PASO_SOL[9]='nice -n 19 ./pesado & echo $! > pesado.pid'
+PASO_OK[9]="pesado corre con nice 19: si alguien más quiere CPU, pesado cede; si la CPU está libre,
 la usa entera.
 Si ya estaba corriendo, renice -n 19 -p PID hacía lo mismo.
 Volver a 0 no se puede sin root: probá renice -n 0 -p \$(cat pesado.pid)."
-verificar_11() {
+verificar_9() {
     [ -f pesado.pid ] || { fail "existe pesado.pid" "un archivo con el PID" "no existe"; return; }
     local p; p=$(tr -d ' \r\n' < pesado.pid)
     if [ -z "$p" ] || ! _vivos pesado | grep -qx "$p"; then fail "pesado.pid tiene el PID de un pesado vivo" "el PID de ./pesado" "${p:-vacío}"; return; fi
     check_eq "pesado corre con el nice más amable" 19 "$(ps -o ni= -p "$p" | tr -d ' ')"
 }
-
-PASO_TIPO[12]=respuesta
-PASO_TXT[12]="Para cerrar: lanzaste algo largo SIN el &, y ocupa la terminal. ¿Qué combinación de
-teclas lo pausa, para después mandarlo a segundo plano con bg?"
-PASO_RESP[12]='ctrl+z|ctrl-z|^z|ctrl z|control+z|control z'
-PASO_AYUDA[12]="No es Ctrl+C: ese lo interrumpe."
-PASO_AYUDA2[12]="Ctrl+C manda INT (interrumpir: casi siempre termina). La otra manda TSTP: pausa el
-proceso del primer plano y te devuelve la terminal; después bg lo hace seguir en segundo
-plano, y fg lo trae de vuelta."
-PASO_SOL[12]='echo ctrl+z'
-PASO_OK[12]="Ctrl+Z: el proceso queda detenido (T) y la shell te avisa [1]+ Stopped.
-bg → sigue en segundo plano, y tenés la terminal.   fg → vuelve al primer plano.
-Acordate de terminar lo que quede: pkill -x contador; pkill -x pesado (o se cortan solos
-a los 15 minutos)."
 
 cierre() {
     cat <<'EOF'

@@ -1,12 +1,12 @@
 # Lección del Aula · systemd: servicios, timers y el journal (desbloquea "systemd")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 # Sin root: todo con la instancia de usuario (systemctl --user). Las unidades de práctica se
 # llaman aula-eco y aula-foto; el último paso las saca, y rehacer la lección también.
 LECCION_ID=systemd
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="systemd: servicios, timers y el journal (systemctl --user)"
 LECCION_ATOMO=systemd
-LECCION_MINUTOS=55
+LECCION_MINUTOS=30
 LECCION_COMANDOS="systemctl journalctl systemd-analyze systemd-run"
 LECCION_REQUIERE="systemctl journalctl"
 LECCION_INSTALAR="(hace falta systemd: en WSL, systemd=true en /etc/wsl.conf)"
@@ -173,79 +173,33 @@ Demo 5: systemd-analyze calendar con varias expresiones.
 EOF
 }
 
-TEORIA_TIT[5]="journalctl: leer el registro"
+TEORIA_TIT[5]="journalctl, errores típicos y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-El journal junta en un solo lugar lo que escriben los servicios, el kernel y systemd mismo.
-journalctl lo lee (los del sistema, con el grupo adm o con sudo; los tuyos, siempre).
+journalctl lee el journal: lo que escriben los servicios, el kernel y systemd.
+   journalctl -u ssh  [--user -u aula-eco]   los mensajes de una unidad
+   -n 20 las últimas · -f seguir en vivo · --since '1 hour ago' · -p err solo errores
+   -b desde el último arranque · -o cat solo los mensajes · --no-pager sin less
+   Demo 6.
 
-   journalctl -u ssh                 los mensajes de una unidad del sistema
-   journalctl --user -u aula-eco     los de una unidad tuya
-   journalctl -u ssh -n 20           las últimas 20 líneas
-   journalctl -u ssh -f              seguir en vivo (como tail -f; Ctrl+C para salir)
-   journalctl -u ssh --since '1 hour ago'     --since today · --since '2026-11-27 10:00'
-   journalctl -p err -b              solo errores (y peores) desde el último arranque
-   journalctl -b -1                  el arranque ANTERIOR (si el journal es persistente)
-   journalctl --no-pager             todo de una, sin less (para scripts y pipes)
-   journalctl -o cat                 solo los mensajes, sin fecha ni nombre
-
-Las prioridades (-p), de la más grave a la menos: emerg alert crit err warning notice info
-debug. -p err muestra err y todas las más graves.
-
-El journal puede ser volátil (en /run: se borra al apagar) o persistente (en
-/var/log/journal). Si journalctl -b -1 no muestra nada, es volátil.
-
-Demo 6: el journal de una unidad, con -n, -o cat y --since.
-EOF
-}
-
-TEORIA_TIT[6]="Errores típicos, machete y dónde leerlo"
-teoria_6() {
-    cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
-  ✘ ExecStart=eco.sh   y 'Executable path is not absolute'
-    systemd no usa tu carpeta ni tu PATH.   → la ruta completa
-
-  ✘ editaste la unidad y sigue haciendo lo de antes
-    systemd tiene cargada la versión vieja.   → daemon-reload, y después restart
-
-  ✘ enable x   y 'x no corre'
-    enable es para el PRÓXIMO arranque.   → start, o enable --now
-
-  ✘ start x   y después de reiniciar no está
-    start es solo AHORA.   → enable
-
-  ✘ habilitaste el .service del timer en vez del .timer
-    El que se habilita y arranca es el .timer.
-
-  ✘ el servicio queda en 'failed' y no se ve por qué
-    → systemctl status x  (las últimas líneas)  y  journalctl -u x -n 50
-
-  ✘ 'The unit files have no installation config (WantedBy=…)'   al hacer enable
-    Falta la sección [Install].
-
-  ✘ sin --user en tus unidades, o con --user en las del sistema
-    Son dos systemd distintos: cada uno ve solo las suyas.
+Errores típicos:
+  ✘ ExecStart=eco.sh   y 'Executable path is not absolute'   → la ruta completa
+  ✘ editaste la unidad y sigue igual: tiene la vieja   → daemon-reload, después restart
+  ✘ enable x   y 'x no corre': enable es para el PRÓXIMO arranque  → start, o enable --now
+  ✘ habilitaste el .service del timer: el que se habilita y arranca es el .timer
+  ✘ el servicio queda en 'failed'      → systemctl status x  y  journalctl -u x -n 50
+  ✘ sin --user en tus unidades: son dos systemd distintos, cada uno ve las suyas
 
 Machete:
-
-  systemctl [--user] status X · is-active X · is-enabled X · cat X · show X -p PROP
-  systemctl [--user] start / stop / restart / reload X
-  systemctl [--user] enable / disable [--now] X · mask / unmask X
-  systemctl [--user] daemon-reload · list-units --type=service [--state=failed]
-  systemctl [--user] list-unit-files · list-timers · link /ruta/X.service
-  journalctl [--user] -u X  [-n N] [-f] [--since …] [-p err] [-b] [-o cat] [--no-pager]
-  systemd-analyze calendar 'EXPR' · systemd-run --user CMD (un servicio al vuelo)
+  systemctl [--user] status · is-active · start / stop / restart · enable / disable [--now]
+  systemctl [--user] daemon-reload · list-units --type=service · list-timers · link RUTA
+  systemd-analyze calendar 'EXPR'      probar una expresión de OnCalendar
 
 Dónde leerlo:
 
-  man systemctl  →  /^ *enable   /is-active   /daemon-reload
-  man systemd.service  →  /Type=   /ExecStart=   /Restart=
-  man systemd.unit     →  /\[Install\]   /WantedBy=   /After=
-  man systemd.timer    →  /OnCalendar=   /Persistent=
-  man systemd.time     →  /CALENDAR EVENTS   (la sintaxis de OnCalendar)
-  man journalctl       →  /-u   /--since   /-p
+  man systemctl  →  /^ *enable   /daemon-reload   ·   man systemd.service  →  /Restart=
+  man systemd.timer  →  /OnCalendar=   ·   man systemd.time  →  /CALENDAR EVENTS
+  man journalctl  →  /-u   /--since   /-p
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -338,43 +292,19 @@ proceso); --since filtra por tiempo. -p err muestra solo errores: si no hay ning
 no aparece nada (o '-- No entries --')."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
-PASO_TIPO[1]=uso
-PASO_TXT[1]="Mirá las unidades de TU systemd (la instancia de usuario)."
-PASO_USO[1]='systemctl +(.* )?--user( |$)'
-PASO_AYUDA[1]="systemctl, con la opción que habla con tu instancia y no con la del sistema."
-PASO_AYUDA2[1]="systemctl sin nada habla con el systemd del sistema (PID 1). Con --user, con el tuyo.
-Sin subcomando lista las unidades cargadas; también sirve list-units o list-timers.
-La forma: systemctl --user list-units"
-PASO_SOL[1]='systemctl --user list-units --no-pager | head -5'
-PASO_OK[1]="Esas son las unidades de tu sesión: la mayoría son targets y sockets que trae Ubuntu.
-Todo lo que hagas con --user queda acá, con tu identidad: no toca a los demás usuarios ni
-pide root. Sin --user, verías las del sistema (muchas más)."
-
-PASO_TIPO[2]=respuesta
-PASO_TXT[2]="Sin root: ¿en qué estado está el servicio systemd-journald del SISTEMA? (una palabra)"
-PASO_RESP[2]='@systemctl is-active systemd-journald'
-PASO_AYUDA[2]="Hay un subcomando que contesta con una sola palabra."
-PASO_AYUDA2[2]="Mirar no pide root, ni siquiera en el systemd del sistema. status da todo el detalle;
-is-active, una palabra (active, inactive, failed…), ideal para scripts:
-systemctl is-active systemd-journald"
-PASO_SOL[2]='systemctl is-active systemd-journald'
-PASO_OK[2]="active: el journal del sistema está corriendo (si no, no habría logs).
-En un script: if systemctl is-active -q ssh; then … (con -q no imprime, solo devuelve
-0 o no). Hacer start, stop o enable en el sistema sí pide sudo."
-
-PASO_TXT[3]="Escribí la unidad aula-eco.service (acá, en esta carpeta) para que corra eco.sh: con una
+PASO_TXT[1]="Escribí la unidad aula-eco.service (acá, en esta carpeta) para que corra eco.sh: con una
 descripción, Type=simple, y que se pueda habilitar para tu sesión (default.target). Ojo:
 ExecStart necesita la ruta COMPLETA de eco.sh."
-PASO_AYUDA[3]="Tres secciones: [Unit] con Description, [Service] con Type y ExecStart, e [Install]
+PASO_AYUDA[1]="Tres secciones: [Unit] con Description, [Service] con Type y ExecStart, e [Install]
 con WantedBy."
-PASO_AYUDA2[3]="La ruta completa es la de pwd más /eco.sh. Con un editor, o con printf y \$PWD:
+PASO_AYUDA2[1]="La ruta completa es la de pwd más /eco.sh. Con un editor, o con printf y \$PWD:
 printf '[Unit]\\nDescription=Eco\\n[Service]\\nType=simple\\nExecStart=%s/eco.sh\\n[Install]\\nWantedBy=default.target\\n' \"\$PWD\" > aula-eco.service"
-PASO_SOL[3]="printf '[Unit]\nDescription=Eco de práctica\n[Service]\nType=simple\nExecStart=%s/eco.sh\n[Install]\nWantedBy=default.target\n' \"\$PWD\" > aula-eco.service"
-PASO_OK[3]="aula-eco.service tiene las tres secciones: qué es ([Unit]), cómo se corre ([Service]) y
+PASO_SOL[1]="printf '[Unit]\nDescription=Eco de práctica\n[Service]\nType=simple\nExecStart=%s/eco.sh\n[Install]\nWantedBy=default.target\n' \"\$PWD\" > aula-eco.service"
+PASO_OK[1]="aula-eco.service tiene las tres secciones: qué es ([Unit]), cómo se corre ([Service]) y
 quién lo quiere al habilitarlo ([Install]).
 Con ExecStart=eco.sh (sin ruta), systemd la rechazaba: no usa tu carpeta ni tu PATH.
 En el sistema sería igual, en /etc/systemd/system y con WantedBy=multi-user.target."
-verificar_3() {
+verificar_1() {
     [ -f aula-eco.service ] || { fail "existe aula-eco.service" "el archivo de la unidad" "no existe"; return; }
     local f=aula-eco.service exe
     grep -qx '\[Service\]' $f && pass "tiene la sección [Service]" || fail "tiene la sección [Service]" "[Service]" "no está"
@@ -385,143 +315,121 @@ verificar_3() {
     grep -q '^WantedBy=default.target' $f && pass "[Install] con WantedBy=default.target" || fail "[Install] con WantedBy=default.target" "WantedBy=default.target" "$(grep '^WantedBy=' $f || echo 'no está')"
 }
 
-PASO_TXT[4]="Hacé que tu systemd conozca aula-eco.service (el archivo está FUERA de sus carpetas) y
+PASO_TXT[2]="Hacé que tu systemd conozca aula-eco.service (el archivo está FUERA de sus carpetas) y
 arrancalo."
-PASO_AYUDA[4]="Hay un subcomando para usar un archivo de otra carpeta, y después start."
-PASO_AYUDA2[4]="systemd busca unidades en ~/.config/systemd/user. link pone ahí un enlace a tu archivo
+PASO_AYUDA[2]="Hay un subcomando para usar un archivo de otra carpeta, y después start."
+PASO_AYUDA2[2]="systemd busca unidades en ~/.config/systemd/user. link pone ahí un enlace a tu archivo
 (con la ruta completa). Después start. En dos líneas:
 systemctl --user link \"\$PWD/aula-eco.service\"   y   systemctl --user start aula-eco"
-PASO_SOL[4]='systemctl --user link "$PWD/aula-eco.service" 2>/dev/null; systemctl --user start aula-eco'
-PASO_OK[4]="aula-eco está active (running): systemd lanzó eco.sh y lo vigila.
+PASO_SOL[2]='systemctl --user link "$PWD/aula-eco.service" 2>/dev/null; systemctl --user start aula-eco'
+PASO_OK[2]="aula-eco está active (running): systemd lanzó eco.sh y lo vigila.
 El enlace quedó en ~/.config/systemd/user/aula-eco.service. Copiar el archivo ahí también
 servía (y es lo que se hace en /etc/systemd/system para el sistema).
 Mirá systemctl --user status aula-eco: el PID, la memoria y los últimos latidos."
-verificar_4() {
+verificar_2() {
     check_eq "aula-eco está activo" active "$(_u is-active aula-eco)"
     local fr; fr=$(readlink -f "$(_prop aula-eco FragmentPath)" 2>/dev/null)
     check_eq "la unidad cargada es la de esta carpeta" "$(pwd -P)/aula-eco.service" "$fr"
 }
 
-PASO_TIPO[5]=uso
-PASO_TXT[5]="Leé lo que escribió aula-eco, en el journal."
-PASO_USO[5]='journalctl .*(--user|--user-unit).*aula-eco|journalctl .*aula-eco.*--user'
-PASO_AYUDA[5]="journalctl, con la opción de tu instancia y la de 'una unidad'."
-PASO_AYUDA2[5]="Lo que eco.sh escribe con echo no va a la pantalla ni a un archivo: va al journal.
+PASO_TIPO[3]=uso
+PASO_TXT[3]="Leé lo que escribió aula-eco, en el journal."
+PASO_USO[3]='journalctl .*(--user|--user-unit).*aula-eco|journalctl .*aula-eco.*--user'
+PASO_AYUDA[3]="journalctl, con la opción de tu instancia y la de 'una unidad'."
+PASO_AYUDA2[3]="Lo que eco.sh escribe con echo no va a la pantalla ni a un archivo: va al journal.
 journalctl --user muestra el tuyo, y -u filtra una unidad. Con -f lo seguís en vivo:
 journalctl --user -u aula-eco -n 5"
-PASO_SOL[5]='journalctl --user -u aula-eco -n 3 --no-pager'
-PASO_OK[5]="Ahí están los latidos, con fecha, máquina y el nombre del proceso.
+PASO_SOL[3]='journalctl --user -u aula-eco -n 3 --no-pager'
+PASO_OK[3]="Ahí están los latidos, con fecha, máquina y el nombre del proceso.
 eco.sh no maneja ningún archivo de log: systemd captura su salida. Con -f lo seguís en vivo;
 con -o cat ves solo los mensajes; con --since '5 min ago', solo lo reciente."
 
-PASO_TIPO[6]=respuesta
-PASO_TXT[6]="¿Qué PID tiene el proceso principal de aula-eco? (lo dice status)"
-PASO_RESP[6]='@systemctl --user show aula-eco -p MainPID --value'
-PASO_AYUDA[6]="status lo muestra en la línea Main PID."
-PASO_AYUDA2[6]="systemctl --user status aula-eco tiene una línea 'Main PID: NÚMERO (eco.sh)'. Para un
-script: systemctl --user show aula-eco -p MainPID --value (una propiedad, solo el valor)."
-PASO_SOL[6]='systemctl --user show aula-eco -p MainPID --value'
-PASO_OK[6]="Ese es el bash que corre eco.sh. Su padre no es tu shell: es tu systemd --user (miralo
-con ps -o pid,ppid,cmd -p ESE_PID). Por eso no se corta cuando cerrás la terminal: no es un
-trabajo tuyo, es un servicio."
-
-PASO_TXT[7]="Habilitá aula-eco para que arranque solo en tu próxima sesión."
-PASO_AYUDA[7]="El subcomando del próximo arranque (no es start)."
-PASO_AYUDA2[7]="enable crea un enlace en default.target.wants/ (por el WantedBy de [Install]). No lo
+PASO_TXT[4]="Habilitá aula-eco para que arranque solo en tu próxima sesión."
+PASO_AYUDA[4]="El subcomando del próximo arranque (no es start)."
+PASO_AYUDA2[4]="enable crea un enlace en default.target.wants/ (por el WantedBy de [Install]). No lo
 arranca ahora: eso ya lo hiciste con start. systemctl --user enable aula-eco"
-PASO_SOL[7]='systemctl --user enable aula-eco 2>/dev/null'
-PASO_OK[7]="is-enabled dice enabled: hay un enlace en ~/.config/systemd/user/default.target.wants/.
+PASO_SOL[4]='systemctl --user enable aula-eco 2>/dev/null'
+PASO_OK[4]="is-enabled dice enabled: hay un enlace en ~/.config/systemd/user/default.target.wants/.
 start es AHORA; enable es el PRÓXIMO arranque. Para las dos cosas juntas: enable --now.
 Si faltaba [Install], enable se quejaba: no sabría dónde poner el enlace."
-verificar_7() { check_eq "aula-eco está habilitado" enabled "$(_u is-enabled aula-eco)"; }
+verificar_4() { check_eq "aula-eco está habilitado" enabled "$(_u is-enabled aula-eco)"; }
 
-PASO_TXT[8]="Cambiá aula-eco.service para que, si eco.sh termina con ERROR, systemd lo vuelva a
+PASO_TXT[5]="Cambiá aula-eco.service para que, si eco.sh termina con ERROR, systemd lo vuelva a
 arrancar. Y que systemd tome el cambio."
-PASO_AYUDA[8]="Una línea en [Service], y después releer los archivos de unidad."
-PASO_AYUDA2[8]="Restart=on-failure va en [Service]. Pero systemd tiene cargada la versión vieja del
+PASO_AYUDA[5]="Una línea en [Service], y después releer los archivos de unidad."
+PASO_AYUDA2[5]="Restart=on-failure va en [Service]. Pero systemd tiene cargada la versión vieja del
 archivo: hasta que no corras systemctl --user daemon-reload, no se entera. Agregar la línea:
 sed -i '/^ExecStart=/a Restart=on-failure' aula-eco.service"
-PASO_SOL[8]="sed -i '/^ExecStart=/a Restart=on-failure' aula-eco.service; systemctl --user daemon-reload"
-PASO_OK[8]="systemctl --user show aula-eco -p Restart ahora dice on-failure.
+PASO_SOL[5]="sed -i '/^ExecStart=/a Restart=on-failure' aula-eco.service; systemctl --user daemon-reload"
+PASO_OK[5]="systemctl --user show aula-eco -p Restart ahora dice on-failure.
 Sin daemon-reload decía no: el archivo cambió en el disco, pero systemd seguía con lo que
 había leído (status te avisa: 'changed on disk'). Para que el proceso use la versión nueva,
 además, restart."
-verificar_8() {
+verificar_5() {
     grep -q '^Restart=on-failure' aula-eco.service 2>/dev/null && pass "el archivo tiene Restart=on-failure" || fail "el archivo tiene Restart=on-failure" "Restart=on-failure en [Service]" "no está"
     check_eq "systemd ya tomó el cambio" on-failure "$(_prop aula-eco Restart)"
 }
 
-PASO_TXT[9]="Pará aula-eco (sin deshabilitarlo)."
-PASO_AYUDA[9]="El opuesto de start."
-PASO_AYUDA2[9]="stop termina el servicio ahora (le manda TERM al proceso, lección de procesos). No toca
+PASO_TXT[6]="Pará aula-eco (sin deshabilitarlo)."
+PASO_AYUDA[6]="El opuesto de start."
+PASO_AYUDA2[6]="stop termina el servicio ahora (le manda TERM al proceso, lección de procesos). No toca
 el enlace de enable: en la próxima sesión arrancaría igual. systemctl --user stop aula-eco"
-PASO_SOL[9]='systemctl --user stop aula-eco'
-PASO_OK[9]="aula-eco está inactive, pero sigue enabled: parado ahora, arranca en la próxima sesión.
+PASO_SOL[6]='systemctl --user stop aula-eco'
+PASO_OK[6]="aula-eco está inactive, pero sigue enabled: parado ahora, arranca en la próxima sesión.
 Restart=on-failure no lo volvió a levantar: un stop a mano no es una falla.
 Con kill -9 al proceso, en cambio, systemd lo habría vuelto a arrancar."
-verificar_9() {
+verificar_6() {
     check_eq "aula-eco está parado" inactive "$(_u is-active aula-eco)"
     check_eq "y sigue habilitado" enabled "$(_u is-enabled aula-eco)"
 }
 
-PASO_TXT[10]="Un timer: escribí aula-foto.service (Type=oneshot, que corra foto.sh) y aula-foto.timer
+PASO_TXT[7]="Un timer: escribí aula-foto.service (Type=oneshot, que corra foto.sh) y aula-foto.timer
 que lo dispare cada 2 minutos con OnCalendar. Enlazá los dos y arrancá el timer."
-PASO_AYUDA[10]="El timer arranca el .service de su mismo nombre. La expresión de 'cada 2 minutos' es
+PASO_AYUDA[7]="El timer arranca el .service de su mismo nombre. La expresión de 'cada 2 minutos' es
 como la de 'cada 15' de la teoría."
-PASO_AYUDA2[10]="aula-foto.service: [Service] con Type=oneshot y ExecStart=RUTA/foto.sh. aula-foto.timer:
+PASO_AYUDA2[7]="aula-foto.service: [Service] con Type=oneshot y ExecStart=RUTA/foto.sh. aula-foto.timer:
 [Timer] con OnCalendar=*:0/2 e [Install] con WantedBy=timers.target. Después link de los dos
 (con la ruta completa) y systemctl --user start aula-foto.timer (el timer, no el service)."
-PASO_SOL[10]="printf '[Service]\nType=oneshot\nExecStart=%s/foto.sh\n' \"\$PWD\" > aula-foto.service
+PASO_SOL[7]="printf '[Service]\nType=oneshot\nExecStart=%s/foto.sh\n' \"\$PWD\" > aula-foto.service
 printf '[Timer]\nOnCalendar=*:0/2\n[Install]\nWantedBy=timers.target\n' > aula-foto.timer
 systemctl --user link \"\$PWD/aula-foto.service\" \"\$PWD/aula-foto.timer\" 2>/dev/null; systemctl --user start aula-foto.timer"
-PASO_OK[10]="El timer está active (waiting): esperando el próximo minuto par. Cuando toque, arranca
+PASO_OK[7]="El timer está active (waiting): esperando el próximo minuto par. Cuando toque, arranca
 aula-foto.service, que anota la hora en fotos.log y termina (oneshot).
 Para probar el servicio sin esperar: systemctl --user start aula-foto.service.
 Para que el timer arranque solo en cada sesión: enable aula-foto.timer (el timer)."
-verificar_10() {
+verificar_7() {
     grep -q '^Type=oneshot' aula-foto.service 2>/dev/null && pass "aula-foto.service es oneshot" || fail "aula-foto.service es oneshot" "Type=oneshot" "no está"
     check_eq "aula-foto.timer está activo" active "$(_u is-active aula-foto.timer)"
     local cal; cal=$(sed -n 's/^OnCalendar=[[:space:]]*//p' aula-foto.timer 2>/dev/null | head -n1)
     check_eq "OnCalendar es cada 2 minutos" '*-*-* *:00/2:00' "$(systemd-analyze calendar "$cal" 2>/dev/null | sed -n 's/^ *Normalized form: //p')"
 }
 
-PASO_TIPO[11]=uso
-PASO_TXT[11]="Mirá cuándo toca tu timer (y los otros timers de tu sesión)."
-PASO_USO[11]='systemctl +(.* )?--user.*list-timers|systemctl +list-timers.*--user'
-PASO_AYUDA[11]="Hay un list- para timers."
-PASO_AYUDA2[11]="list-timers muestra, para cada timer, cuándo toca la próxima vez (NEXT), cuánto falta,
-cuándo corrió (LAST) y qué servicio arranca. Con --user, los tuyos."
-PASO_SOL[11]='systemctl --user list-timers --no-pager'
-PASO_OK[11]="Ahí está aula-foto.timer, con la próxima vez que toca y el servicio que va a arrancar.
-Después de que corra, la columna LAST lo muestra, y journalctl --user -u aula-foto.service,
-cada ejecución. Esa trazabilidad es lo que cron no da."
-
-PASO_TXT[12]="Escribí en calendario.txt la expresión de OnCalendar para 'todos los lunes a las 08:15'
+PASO_TXT[8]="Escribí en calendario.txt la expresión de OnCalendar para 'todos los lunes a las 08:15'
 (probala antes con systemd-analyze calendar)."
-PASO_AYUDA[12]="DíaSemana Año-Mes-Día Hora:Minuto. Los días van en inglés y abreviados."
-PASO_AYUDA2[12]="La forma es  DíaSemana *-*-* HH:MM  (con * en lo que no importa). El lunes es Mon.
+PASO_AYUDA[8]="DíaSemana Año-Mes-Día Hora:Minuto. Los días van en inglés y abreviados."
+PASO_AYUDA2[8]="La forma es  DíaSemana *-*-* HH:MM  (con * en lo que no importa). El lunes es Mon.
 systemd-analyze calendar 'TU EXPRESIÓN' te muestra cómo la entiende y cuándo toca."
-PASO_SOL[12]="echo 'Mon *-*-* 08:15' > calendario.txt"
-PASO_OK[12]="systemd la normaliza como Mon *-*-* 08:15:00: los lunes de cualquier año y mes, a las 8:15.
+PASO_SOL[8]="echo 'Mon *-*-* 08:15' > calendario.txt"
+PASO_OK[8]="systemd la normaliza como Mon *-*-* 08:15:00: los lunes de cualquier año y mes, a las 8:15.
 De lunes a viernes sería Mon..Fri; dos días, Mon,Thu.
 Con crontab, lo mismo es  15 8 * * 1 : otro orden y números en vez de nombres."
-verificar_12() {
+verificar_8() {
     [ -f calendario.txt ] || { fail "existe calendario.txt" "la expresión" "no existe"; return; }
     check_eq "la expresión es los lunes a las 08:15" 'Mon *-*-* 08:15:00' "$(systemd-analyze calendar "$(head -n1 calendario.txt | tr -d '\r')" 2>/dev/null | sed -n 's/^ *Normalized form: //p')"
 }
 
-PASO_TXT[13]="Para terminar, dejá todo limpio: que aula-eco quede deshabilitado y aula-foto.timer,
+PASO_TXT[9]="Para terminar, dejá todo limpio: que aula-eco quede deshabilitado y aula-foto.timer,
 parado y deshabilitado (sin que tu systemd los conozca más)."
-PASO_AYUDA[13]="disable, con la opción que además para. Para las unidades enlazadas, disable también saca
+PASO_AYUDA[9]="disable, con la opción que además para. Para las unidades enlazadas, disable también saca
 el enlace de link."
-PASO_AYUDA2[13]="disable --now hace stop + disable. En las unidades que agregaste con link, disable
+PASO_AYUDA2[9]="disable --now hace stop + disable. En las unidades que agregaste con link, disable
 también borra ese enlace, así que systemd deja de conocerlas (is-enabled → not-found):
 systemctl --user disable --now aula-eco aula-foto.timer aula-foto.service"
-PASO_SOL[13]='systemctl --user disable --now aula-eco.service aula-foto.timer aula-foto.service 2>/dev/null'
-PASO_OK[13]="Las tres unidades quedaron paradas y fuera de ~/.config/systemd/user.
+PASO_SOL[9]='systemctl --user disable --now aula-eco.service aula-foto.timer aula-foto.service 2>/dev/null'
+PASO_OK[9]="Las tres unidades quedaron paradas y fuera de ~/.config/systemd/user.
 En un servidor, para un servicio que no querés que arranque NI a mano: systemctl mask.
 Repasá con systemctl --user list-unit-files | grep aula : no debería quedar nada."
-verificar_13() {
+verificar_9() {
     local u e
     for u in aula-eco.service aula-foto.timer; do
         e=$(_u is-enabled "$u"); [ "$e" = enabled ] && fail "$u no está habilitado" "disabled o not-found" "$e" || pass "$u no está habilitado"

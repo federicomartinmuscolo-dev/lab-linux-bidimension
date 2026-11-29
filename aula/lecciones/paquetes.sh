@@ -1,12 +1,12 @@
 # Lección del Aula · paquetes: dpkg y apt (desbloquea "paquetes")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 # Sin root: se consulta lo instalado y lo disponible, se arma y se abre un .deb de práctica, y
 # los comandos que piden root (instalar, purgar, retener) se escriben en scripts simulados.
 LECCION_ID=paquetes
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Paquetes: dpkg y apt (qué hay, de dónde viene, cómo se instala)"
 LECCION_ATOMO=paquetes
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="dpkg dpkg-query dpkg-deb apt apt-cache apt-mark"
 LECCION_REQUIERE="dpkg apt-cache dpkg-deb"
 LECCION_INSTALAR="(es una lección para Debian y Ubuntu)"
@@ -288,82 +288,59 @@ Con dpkg -l | wc -l te daba unos cuantos más: los títulos y los rc.
 dpkg -l | grep '^rc' te muestra los que quedaron a medias: un sudo apt purge los limpia."
 verificar_4() { check_numero "instalados.txt tiene la cantidad de paquetes ii" instalados.txt "$(dpkg -l 2>/dev/null | grep -c '^ii')"; }
 
-PASO_TIPO[5]=uso
-PASO_TXT[5]="Mirá la ficha de nginx en el catálogo de apt (seguramente no está instalado: no importa)."
-PASO_USO[5]='apt(-cache)? +show|apt-cache +policy|apt +policy'
-PASO_AYUDA[5]="apt tiene un subcomando para mostrar la ficha de un paquete del repositorio."
-PASO_AYUDA2[5]="dpkg -s solo ve lo instalado. apt show (o apt-cache show) lee el catálogo de los
-repositorios: sirve para mirar ANTES de instalar. apt show nginx"
-PASO_SOL[5]='apt show nginx 2>/dev/null | head -5'
-PASO_OK[5]="La ficha del repositorio: versión, de qué depende, cuánto pesa, qué es.
-dpkg -s nginx, en cambio, te decía 'is not installed'. Antes de instalar algo, apt show te
-dice qué vas a traer (y sus Depends, qué más va a venir)."
-
-PASO_TIPO[6]=respuesta
-PASO_TXT[6]="Según apt-cache policy, ¿cuál es la versión CANDIDATA de bash (la que instalaría apt)?"
-PASO_RESP[6]='@mapfile -t a < <(LC_ALL=C apt-cache policy bash 2>/dev/null); x=${a[2]#*: }; echo $x'
-PASO_AYUDA[6]="apt-cache policy muestra dos versiones arriba de todo."
-PASO_AYUDA2[6]="Installed es la que tenés; Candidate, la que pondría un apt install o un upgrade (la
-más nueva de tus repositorios, salvo preferencias). Si tu sistema está en español, dice
-Instalados y Candidato."
-PASO_SOL[6]="LC_ALL=C apt-cache policy bash | sed -n 's/^ *Candidate: //p'"
-PASO_OK[6]="Si la candidata es igual a la instalada, bash está al día (según el último apt update).
-Si fuera más nueva, apt list --upgradable la mostraría, y apt upgrade la instalaría.
-'Candidate: (none)' querría decir que ningún repositorio tiene ese paquete."
-
-PASO_TIPO[7]=respuesta
-PASO_TXT[7]="En esta carpeta hay un paquete, hola_1.0-2_all.deb. Sin instalarlo: ¿de qué paquetes
+PASO_TIPO[5]=respuesta
+PASO_TXT[5]="En esta carpeta hay un paquete, hola_1.0-2_all.deb. Sin instalarlo: ¿de qué paquetes
 DEPENDE? (los nombres, separados por coma)"
-PASO_RESP[7]='bash, coreutils|bash,coreutils|coreutils, bash|coreutils,bash|bash y coreutils|bash coreutils'
-PASO_AYUDA[7]="dpkg-deb lee la ficha de un .deb que no está instalado."
-PASO_AYUDA2[7]="dpkg-deb -I ARCHIVO muestra la ficha completa (el control); dpkg-deb -f ARCHIVO
+PASO_RESP[5]='bash, coreutils|bash,coreutils|coreutils, bash|coreutils,bash|bash y coreutils|bash coreutils'
+PASO_AYUDA[5]="dpkg-deb lee la ficha de un .deb que no está instalado."
+PASO_AYUDA2[5]="dpkg-deb -I ARCHIVO muestra la ficha completa (el control); dpkg-deb -f ARCHIVO
 Depends muestra solo ese campo."
-PASO_SOL[7]='dpkg-deb -f hola_1.0-2_all.deb Depends'
-PASO_OK[7]="bash y coreutils: si los instalás con apt install ./hola_1.0-2_all.deb, apt se fija que
+PASO_SOL[5]='dpkg-deb -f hola_1.0-2_all.deb Depends'
+PASO_OK[5]="bash y coreutils: si los instalás con apt install ./hola_1.0-2_all.deb, apt se fija que
 estén (y si no, los baja). Con dpkg -i, si faltara alguno, fallaría.
 dpkg-deb -I muestra la ficha entera: versión, arquitectura, mantenedor, descripción."
 
-PASO_TXT[8]="Guardá en contenido.txt la lista de los archivos que instalaría hola_1.0-2_all.deb."
-PASO_AYUDA[8]="dpkg-deb también lista el contenido, como tar."
-PASO_AYUDA2[8]="Un .deb tiene adentro un archivo comprimido con los archivos en su lugar final.
+PASO_TXT[6]="Guardá en contenido.txt la lista de los archivos que instalaría hola_1.0-2_all.deb."
+PASO_AYUDA[6]="dpkg-deb también lista el contenido, como tar."
+PASO_AYUDA2[6]="Un .deb tiene adentro un archivo comprimido con los archivos en su lugar final.
 dpkg-deb -c (contents) lo lista con permisos, dueño y ruta, como tar tv."
-PASO_SOL[8]='dpkg-deb -c hola_1.0-2_all.deb > contenido.txt'
-PASO_OK[8]="Instalaría /usr/local/bin/hola y su documentación en /usr/share/doc/hola, todo de root.
+PASO_SOL[6]='dpkg-deb -c hola_1.0-2_all.deb > contenido.txt'
+PASO_OK[6]="Instalaría /usr/local/bin/hola y su documentación en /usr/share/doc/hola, todo de root.
 Así se mira algo bajado de internet ANTES de instalarlo: qué archivos pone y dónde.
 (Los scripts que correría como root se ven con dpkg-deb -e, que extrae DEBIAN/.)"
-verificar_8() {
+verificar_6() {
     [ -f contenido.txt ] || { fail "existe contenido.txt" "la lista" "no existe"; return; }
     if grep -q 'usr/local/bin/hola$' contenido.txt && grep -q 'usr/share/doc/hola/LEEME$' contenido.txt; then pass "contenido.txt tiene los archivos del paquete"
     else fail "contenido.txt tiene los archivos del paquete" "usr/local/bin/hola y su documentación" "no están"; fi
 }
 
-PASO_TXT[9]="Extraé los archivos de hola_1.0-2_all.deb en la carpeta abierto/, sin instalar nada."
-PASO_AYUDA[9]="La x de dpkg-deb, como la de tar."
-PASO_AYUDA2[9]="dpkg-deb -x ARCHIVO CARPETA saca los archivos con su estructura (usr/local/bin/…)
+PASO_TXT[7]="Extraé los archivos de hola_1.0-2_all.deb en la carpeta abierto/, sin instalar nada."
+PASO_AYUDA[7]="La x de dpkg-deb, como la de tar."
+PASO_AYUDA2[7]="dpkg-deb -x ARCHIVO CARPETA saca los archivos con su estructura (usr/local/bin/…)
 adentro de la carpeta. No corre scripts ni toca el registro de dpkg."
-PASO_SOL[9]='dpkg-deb -x hola_1.0-2_all.deb abierto'
-PASO_OK[9]="abierto/usr/local/bin/hola es el programa que instalaría: podés leerlo o correrlo desde ahí.
+PASO_SOL[7]='dpkg-deb -x hola_1.0-2_all.deb abierto'
+PASO_OK[7]="abierto/usr/local/bin/hola es el programa que instalaría: podés leerlo o correrlo desde ahí.
 dpkg -l hola sigue diciendo que no está instalado: -x no pasa por el registro.
 Es la forma de sacar un archivo de un paquete sin instalarlo."
-verificar_9() {
+verificar_7() {
     check_existe "abierto/usr/local/bin/hola existe" abierto/usr/local/bin/hola f
     if [ -x abierto/usr/local/bin/hola ]; then pass "y es ejecutable"; else fail "y es ejecutable" "permiso x" "sin x"; fi
 }
 
-PASO_TXT[10]="Para el día que tengas root: escribí en mantenimiento.sh (con sudo, en este orden) los
+PASO_TXT[8]="Para el día que tengas root: escribí en mantenimiento.sh (con sudo, en este orden) los
 comandos para refrescar el catálogo, instalar tree sin que pregunte y quitar nginx JUNTO con
 su configuración. (Se revisa simulado: no se ejecuta nada.)"
-PASO_AYUDA[10]="Tres comandos de apt: el que refresca, el que instala (con -y) y el que quita con
+PASO_AYUDA[8]="Tres comandos de apt: el que refresca, el que instala (con -y) y el que quita con
 configuración incluida."
-PASO_AYUDA2[10]="apt update baja la lista de los repositorios; apt install -y tree instala sin preguntar;
+PASO_AYUDA2[8]="apt update baja la lista de los repositorios; apt install -y tree instala sin preguntar;
 remove deja la configuración, purge la borra. Uno por línea:
 sudo apt update / sudo apt install -y tree / sudo apt purge nginx"
-PASO_SOL[10]="printf 'sudo apt update\nsudo apt install -y tree\nsudo apt purge -y nginx\n' > mantenimiento.sh"
-PASO_OK[10]="Ese es el orden de siempre: update primero, porque install y upgrade usan el catálogo que
+PASO_SOL[8]="printf 'sudo apt update\nsudo apt install -y tree\nsudo apt purge -y nginx\n' > mantenimiento.sh"
+PASO_OK[8]="Ese es el orden de siempre: update primero, porque install y upgrade usan el catálogo que
 ya tenés.
 purge (o remove --purge) borra también /etc/nginx; remove la dejaba, y dpkg -l mostraría rc.
 apt-get funciona igual y es lo que se usa en scripts."
-verificar_10() {
+verificar_8() {
     [ -f mantenimiento.sh ] || { fail "existe mantenimiento.sh" "el script" "no existe"; return; }
     local c r n=0 up=0 ins=0 pur=0 sub
     while IFS=$'\t' read -r c r; do
@@ -384,29 +361,16 @@ verificar_10() {
     { [ $up -gt 0 ] && [ $up -lt "${ins#-}" ] 2>/dev/null; } && pass "el update va antes del install" || fail "el update va antes del install" "update primero" "otro orden"
 }
 
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="Instalaste un programa que trajo dependencias, y después lo quitaste. Las dependencias
-quedaron sin que nadie las use. ¿Qué subcomando de apt las quita?"
-PASO_RESP[11]='autoremove|apt autoremove|sudo apt autoremove|apt-get autoremove'
-PASO_AYUDA[11]="apt marca qué paquetes instalaste vos y cuáles vinieron 'de arrastre'."
-PASO_AYUDA2[11]="Lo que vino como dependencia queda marcado como automático (apt-mark showauto). Cuando
-ya nadie lo necesita, un subcomando de apt lo saca. Su nombre dice exactamente eso: quitar
-lo automático."
-PASO_SOL[11]='echo autoremove'
-PASO_OK[11]="apt autoremove: quita lo que vino de arrastre y ya nadie usa (apt te avisa cuando hay).
-apt-mark manual PKG marca uno como tuyo, para que autoremove no lo toque.
-Ojo antes de confirmar: leé la lista que te muestra."
-
-PASO_TXT[12]="Y en congelar.sh: el comando que hace que apt NO actualice bash, aunque salga una versión
+PASO_TXT[9]="Y en congelar.sh: el comando que hace que apt NO actualice bash, aunque salga una versión
 nueva. (Simulado.)"
-PASO_AYUDA[12]="Retener un paquete: apt-mark."
-PASO_AYUDA2[12]="apt-mark hold PKG lo retiene (dpkg -l lo muestra con hi); apt-mark unhold lo suelta;
+PASO_AYUDA[9]="Retener un paquete: apt-mark."
+PASO_AYUDA2[9]="apt-mark hold PKG lo retiene (dpkg -l lo muestra con hi); apt-mark unhold lo suelta;
 apt-mark showhold lista los retenidos. sudo apt-mark hold bash"
-PASO_SOL[12]="echo 'sudo apt-mark hold bash' > congelar.sh"
-PASO_OK[12]="Con hold, apt upgrade lo saltea (y lo avisa: 'kept back').
+PASO_SOL[9]="echo 'sudo apt-mark hold bash' > congelar.sh"
+PASO_OK[9]="Con hold, apt upgrade lo saltea (y lo avisa: 'kept back').
 Se usa cuando una versión nueva rompe algo tuyo, o con el kernel en un servidor delicado.
 Acordate de soltarlo después: un paquete retenido tampoco recibe arreglos de seguridad."
-verificar_12() {
+verificar_9() {
     [ -f congelar.sh ] || { fail "existe congelar.sh" "el script" "no existe"; return; }
     local c r ok=0
     while IFS=$'\t' read -r c r; do
