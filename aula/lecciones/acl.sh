@@ -26,8 +26,8 @@ EXTRA, una por usuario o grupo, cada una con sus propios rwx.
 
    $ getfacl informe.txt
    # file: informe.txt
-   # owner: feeder
-   # group: feeder
+   # owner: alumno
+   # group: alumno
    user::rw-              ← el dueño (los rwx de siempre)
    user:nobody:r--        ← una entrada para el USUARIO nobody
    group::r--             ← el grupo del archivo (los de siempre)
@@ -40,7 +40,7 @@ EXTRA, una por usuario o grupo, cada una con sus propios rwx.
 
 Cuando un archivo tiene ACL, ls -l lo avisa con un + al final de los permisos:
 
-   -rw-rw----+ 1 feeder feeder … informe.txt
+   -rw-rw----+ 1 alumno alumno … informe.txt
 
 El kernel las revisa así: si sos el dueño, valen los del dueño; si hay una entrada con
 TU usuario, vale esa; si no, se juntan las de tus grupos (el del archivo y los que
@@ -85,8 +85,8 @@ Ejemplos de todos los días:
 Ojo con las carpetas: para que alguien use algo de adentro, necesita x en la carpeta
 (como siempre). Darle r a un archivo no sirve si no puede atravesar el camino.
 
-   setfacl -m u:ana:x /home/feeder          ana puede ATRAVESAR tu home (no listarlo)
-   setfacl -m u:ana:r /home/feeder/informe.txt   y leer ese archivo
+   setfacl -m u:ana:x /home/alumno          ana puede ATRAVESAR tu home (no listarlo)
+   setfacl -m u:ana:r /home/alumno/informe.txt   y leer ese archivo
 
 Demos 2 y 3: setfacl -m, -x y -b, y una carpeta con dos grupos.
 EOF

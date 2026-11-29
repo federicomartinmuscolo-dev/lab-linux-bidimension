@@ -123,7 +123,7 @@ también el bit, así que funciona en todo el árbol.
                                    cree nazca con g+w (664 / 775)
 
    $ ls -ld proyecto
-   drwxrwsr-x 2 feeder equipo … proyecto     ← la s en la x del grupo
+   drwxrwsr-x 2 alumno equipo … proyecto     ← la s en la x del grupo
 
 ⚠ Lo que setgid NO hace:
 

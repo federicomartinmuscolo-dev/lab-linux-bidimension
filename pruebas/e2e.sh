@@ -63,7 +63,7 @@ espera "resultado pista2 en nivel 0 → 1" [ "$(jq -r '.kata.resultados[1] | "\(
 echo "══ sala 3: rendirse"
 bash "$R" siguiente >/dev/null 2>&1
 out=$(bash "$R" rendirse 2>&1)
-espera "rendirse muestra la solución" grep -q "Una solución" <<< "$out"
+espera "rendirse muestra la solución" grep -qE "Una (solución|forma)" <<< "$out"
 espera "rendido deja el nivel en 0" [ "$(jq -r '.kata.resultados[2] | "\(.resultado) \(.nivel_despues)"' "$E")" = "rendido 0" ]
 
 echo "══ salas 4 y 5: práctica"

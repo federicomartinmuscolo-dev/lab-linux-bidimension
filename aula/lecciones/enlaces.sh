@@ -35,8 +35,8 @@ Linux son DOS piezas separadas:
 Cada inodo lleva la cuenta de cuántos nombres apuntan a él: el CONTADOR DE ENLACES.
 
    $ ls -li datos/
-   1234 -rw-r--r-- 1 feeder feeder 30 … informe.txt
-   1240 -rw-r--r-- 2 feeder feeder 18 … config.ini
+   1234 -rw-r--r-- 1 alumno alumno 30 … informe.txt
+   1240 -rw-r--r-- 2 alumno alumno 18 … config.ini
    └inodo┘         └ contador: config.ini tiene 2 nombres
 
    Cuando borrás un nombre (rm), el contador baja. Recién cuando llega a 0, el sistema
@@ -191,7 +191,7 @@ Cómo no equivocarte nunca:
    3. Para comprobar un enlace que no funciona:  readlink -m otra/informe  te dice la
       ruta completa donde está buscando. Ahí se ve el error enseguida.
 
-¿Y una ruta ABSOLUTA (ln -s /home/feeder/sala/datos/informe.txt …)? Funciona desde
+¿Y una ruta ABSOLUTA (ln -s /home/alumno/sala/datos/informe.txt …)? Funciona desde
 cualquier lado, pero se rompe si movés la carpeta entera. Una relativa bien hecha
 sobrevive a la mudanza, porque se mueve todo junto.
 

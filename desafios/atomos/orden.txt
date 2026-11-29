@@ -1,6 +1,8 @@
 # Orden en que aparecen los átomos nuevos (uno por línea = atomos/<id>.sh).
 # El motor presenta como máximo ROGUE_NUEVOS (3) átomos nuevos por día.
-# Acto 0 · la documentación
+# Acto 0 · orientarse: moverse, mirar archivos, buscar ayuda y el mapa de carpetas
+primeros-pasos
+ver-archivos
 buscar-ayuda
 mas-ayuda
 fhs
@@ -35,6 +37,7 @@ bits-especiales
 acl
 usuarios-grupos
 # Acto IV · el sistema (sin root)
+fhs-sistema
 procesos
 systemd
 paquetes

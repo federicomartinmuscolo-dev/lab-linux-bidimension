@@ -99,7 +99,7 @@ Un .service tiene tres secciones. Esto es un servicio completo:
 
    [Service]
    Type=simple                    el programa queda corriendo (lo más común)
-   ExecStart=/home/feeder/eco.sh  ¡ruta COMPLETA! systemd no usa tu PATH ni tu carpeta
+   ExecStart=/home/alumno/eco.sh  ¡ruta COMPLETA! systemd no usa tu PATH ni tu carpeta
    Restart=on-failure             si termina con error, volver a arrancarlo
    RestartSec=3                   esperando 3 segundos
    Environment=MODO=prueba        variables de entorno

@@ -50,7 +50,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 
 ## Contrato de una lección (`aula/lecciones/<id>.sh`)
 
-Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desbloquea), `LECCION_MINUTOS`, `LECCION_COMANDOS` y `LECCION_VERSION=2` en las lecciones del estándar completo. Si la lección necesita programas que pueden no estar instalados: `LECCION_REQUIERE="setfacl getfacl"` y `LECCION_INSTALAR="sudo apt install acl"` (`aula empezar` se niega con la indicación, `aula mapa` lo marca y las pruebas la omiten en esa máquina). Las de root declaran `LECCION_LXD=1` o `LECCION_NECESITA_LAB=1` (ver "Con root", más abajo).
+Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desbloquea), `LECCION_MINUTOS`, `LECCION_COMANDOS` (los comandos que la lección ENSEÑA: de ahí sale el control de adelantos), `LECCION_VERSION` (2 o 3, ver abajo) y, si hace falta, `LECCION_ADELANTA`. Si la lección necesita programas que pueden no estar instalados: `LECCION_REQUIERE="setfacl getfacl"` y `LECCION_INSTALAR="sudo apt install acl"` (`aula empezar` se niega con la indicación, `aula mapa` lo marca y las pruebas la omiten en esa máquina). Las de root declaran `LECCION_LXD=1` o `LECCION_NECESITA_LAB=1` (ver "Con root", más abajo).
 
 **Las lecciones se citan por NOMBRE, nunca por número:** "(lección de enlaces)", "como en la lección de crear y copiar". El orden cambia cada vez que se agrega un acto (el Acto 0 y el II½ corrieron todos los números): el 2026-11-28 había 82 citas numéricas apuntando a la lección equivocada.
 
@@ -65,6 +65,17 @@ Metadatos: `LECCION_ID`, `LECCION_TITULO`, `LECCION_ATOMO` (el átomo que desblo
 | un paso del error típico | Si el tema tiene un error que "funciona" sin avisar, un paso `respuesta` que lo haga correr y pregunte qué salió. |
 
 `pruebas/aula.sh` exige todo eso en las v2 (partes ≥ 3, teoría ≥ 100 líneas, `man` en la última parte, `PASO_AYUDA2` en cada paso, `PASO_OK` ≥ 3 líneas).
+
+**Versión 3: la lección corta (el estándar desde 2026-11-29; las primeras son `primeros-pasos`, `ver-archivos`, `fhs` y `fhs-sistema`).** Las v2 de 45–55 minutos le pesaban al operador: fhs metía unas 20 carpetas y usaba `findmnt`, `tr`, `sort` y `for` antes de sus lecciones. Una v3 tiene todo lo de la v2, pero:
+
+| Regla v3 | Qué exige `pruebas/aula.sh` |
+| :-- | :-- |
+| ~30 minutos | `LECCION_MINUTOS` ≤ 35 · 6 a 9 pasos · teoría de 3 a 5 partes y 60 a 130 líneas, ≤ 90 columnas |
+| poca cosa nueva por vez | unos 5 comandos nuevos y 15 banderas como mucho; si no entra, se parte en dos lecciones (como fhs y fhs-sistema) |
+| **sin adelantos** | cada comando de `PASO_SOL` y `DEMO_CMD` ya se enseñó: el que se enseña es el de la primera lección (en orden) que lo tiene en `LECCION_COMANDOS`. Un adelanto inevitable se declara en `LECCION_ADELANTA="bash readlink"` y se explica en el lugar. En las v2 el control da avisos (hoy 18: la lista de lo que falta limpiar) |
+| ejemplos sin datos del operador | el usuario de los ejemplos es `alumno` (`/home/alumno`, `alumno alumno` en `ls -l`) y la red, `192.168.1.50/24` con router `192.168.1.1`; nunca el usuario ni la IP de la VM real |
+
+Un paso `respuesta` cuya respuesta se calcula con una tubería usa una función: `PASO_RESP` separa alternativas con `|`, así que `@head … | tail …` se rompe (`_linea42() { …; }` y `PASO_RESP[4]='@_linea42'`).
 
 | Pieza | Regla |
 | :-- | :-- |
@@ -114,6 +125,10 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 2. ✅ Modos `/cazar` (bandera nunca vista, 3 minutos con `man`) e `/inverso` (salida → comando). Falta `/partida` (8 salas, 3 vidas, jefe que combina átomos).
 3. ✅ Acto V (2026-11-28), con root en el contenedor LXD `lab`: lxd, cuentas, duenos, sudoers, docker y ssh. Acto II½ (entorno, scripts, bucles, cron, git, vim). En total: 40 lecciones (437 pasos) y 40 átomos. Falta: mount/fstab, LVM, firewall, sshd_config, systemd del sistema.
 4. ✅ Auditoría de las 40 lecciones (2026-11-28), después de que el operador se trabó en fhs por no tener explicado `findmnt` (`-T` contra `-t`) y por una demo que no mostraba nada: teoría de fhs completada, las citas entre lecciones pasaron a nombres, la regla "todo comando y bandera de los pasos está en la teoría" y la detección de líneas mudas en las demos.
+5. Lecciones progresivas y de ~30 minutos (pedido del operador, 2026-11-29: "no comerme todos los directorios en una sola aula").
+   - ✅ **Etapa 1:** versión 3 y control de adelantos en `pruebas/aula.sh`; Acto 0 nuevo con `primeros-pasos` (pwd, cd, ls, rutas, `>`) y `ver-archivos` (cat, less, head, tail, wc, `|`, `>>`), cada una con su átomo; fhs partida en `fhs` (las carpetas de todos los días, Acto 0) y `fhs-sistema` (/proc, /dev, /boot, /var/lib, findmnt; al principio del Acto IV), con sus dos átomos; buscar-ayuda y mas-ayuda sin `sed`, `col`, `tar`, `zcat` ni `cut`; el usuario y la IP de la VM fuera de las lecciones. En total: 43 lecciones (458 pasos) y 43 átomos.
+   - **Etapa 2:** partir las v2 más cargadas en v3: discos (mirar discos / crear sistemas de archivos), procesos (procesos y señales / trabajos y prioridad), cuentas, buscar-ayuda (man y --help / secciones y apropos), find-tamano e integridad-sha256 (las que más tardó el operador: 75 y 71 minutos).
+   - **Etapa 3:** pasar el resto a v3 y limpiar los 18 avisos de adelantos de las v2.
 
 ## Convenciones
 

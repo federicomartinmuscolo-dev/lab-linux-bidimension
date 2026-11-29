@@ -36,10 +36,10 @@ echo "══ aula: mapa y empezar"
 num_de() { grep -v "^#" "$RAIZ/aula/orden.txt" | grep -nx "$1" | cut -d: -f1; }
 NCOM=$(num_de comodines); NENL=$(num_de enlaces); NAWK=$(num_de awk-campos)
 out=$(bash "$AU" mapa 2>&1)
-espera "el mapa empieza por la documentación y sigue con comodines" bash -c "grep -qE '^ +1\. ○ Buscar ayuda' <<< \"\$1\" && grep -qE '^ +$NCOM\. ○ Comodines' <<< \"\$1\"" _ "$out"
+espera "el mapa empieza por primeros pasos y sigue con comodines" bash -c "grep -qE '^ +1\. ○ Primeros pasos' <<< \"\$1\" && grep -qE '^ +$NCOM\. ○ Comodines' <<< \"\$1\"" _ "$out"
 espera "el mapa lista todas las lecciones de aula/orden.txt, todas escritas" bash -c "[ \"\$(grep -cE '^ +[0-9]+\. ○' <<< \"\$1\")\" = \"\$(grep -cv '^#' \"\$2\")\" ] && ! grep -q 'en preparación' <<< \"\$1\"" _ "$out" "$RAIZ/aula/orden.txt"
 out=$(bash "$AU" empezar 2>&1)
-espera "empezar sin id arranca la primera lección del mapa (buscar-ayuda)" [ "$(jq -r '.actual.leccion' "$P")" = buscar-ayuda ]
+espera "empezar sin id arranca la primera lección del mapa (primeros-pasos)" [ "$(jq -r '.actual.leccion' "$P")" = primeros-pasos ]
 bash "$AU" salir >/dev/null 2>&1
 out=$(bash "$AU" empezar comodines 2>&1)
 espera "empezar comodines arranca esa lección" [ "$(jq -r '.actual.leccion' "$P")" = comodines ]
@@ -145,7 +145,7 @@ echo "══ candado abierto: la kata trae el átomo desbloqueado"
 out=$(bash "$RG" kata 2>&1)
 espera "la kata cuenta solo el átomo desbloqueado" [ "$(jq -c '[.kata.cola[] | select(.cuenta) | .atomo]' "$E")" = '["comodines"]' ]
 espera "las salas de relleno son del mismo átomo (lo único que estudiaste)" [ "$(jq -c '[.kata.cola[].atomo] | unique' "$E")" = '["comodines"]' ]
-espera "la kata avisa cuál es el próximo átomo con candado" grep -q "Próximo átomo nuevo: buscar-ayuda" <<< "$out"
+espera "la kata avisa cuál es el próximo átomo con candado" grep -q "Próximo átomo nuevo: primeros-pasos" <<< "$out"
 bash "$RG" abandonar >/dev/null 2>&1
 
 echo "══ un átomo ya jugado sigue en el repaso aunque no tenga lección"

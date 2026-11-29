@@ -8,7 +8,7 @@ ATOMO_ACTO="IV"
 ATOMO_COMANDOS="ps pgrep pkill kill renice sort"
 ATOMO_TIEMPO_BASE=420
 
-_USUARIOS=(root www-data postgres feeder ana)
+_USUARIOS=(root www-data postgres alumno ana)
 # comando|puede ser padre (1/0)
 _CMDS=("/usr/sbin/sshd -D|1" "/usr/sbin/cron -f|1" "-bash|1" "nginx: master process|1" "nginx: worker process|0"
        "postgres: checkpointer|0" "python3 app.py|0" "sleep 300|0" "vim notas.txt|0" "tar czf respaldo.tgz /srv|0"

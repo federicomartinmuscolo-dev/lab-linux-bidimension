@@ -20,16 +20,16 @@ de red es UNA de ellas fallando, así que conviene revisarlas en orden:
 
    1. INTERFAZ     la 'placa' por donde sale: eth0, ens33, wlan0… y lo, la de loopback
                    (la máquina hablando consigo misma)
-   2. DIRECCIÓN IP la de esta máquina en esa red: 192.168.40.131/24
+   2. DIRECCIÓN IP la de esta máquina en esa red: 192.168.1.50/24
                    (el /24 dice qué parte es la RED y qué parte es la máquina: parte 2)
    3. RUTA         por dónde mandar lo que no es de mi red: la PUERTA DE ENLACE (gateway,
-                   el router). 'default via 192.168.40.2' = todo lo demás, por ahí
+                   el router). 'default via 192.168.1.1' = todo lo demás, por ahí
    4. NOMBRE       DNS traduce www.ejemplo.com → 93.184.216.34 (parte 3)
    5. PUERTO       en la máquina de destino, qué programa atiende: 22 ssh, 80 http, 443
                    https, 53 dns. Un programa ESCUCHA en un puerto (parte 4)
 
    Una conexión es: mi IP:un puerto cualquiera  →  su IP:su puerto
-   Por ejemplo:     192.168.40.131:51734  →  140.82.112.3:443   (un navegador y GitHub)
+   Por ejemplo:     192.168.1.50:51734  →  140.82.112.3:443   (un navegador y GitHub)
 
 127.0.0.1 (y todo 127.x.x.x) es loopback: nunca sale de la máquina. Un servidor que escucha
 en 127.0.0.1 solo atiende conexiones de la misma máquina; uno que escucha en 0.0.0.0 atiende
@@ -48,13 +48,13 @@ teoria_2() {
 Una IPv4 son 32 bits, escritos como cuatro números de 0 a 255. El PREFIJO (/24) dice cuántos
 de esos bits, desde la izquierda, son la RED; el resto identifica a cada máquina en ella.
 
-   192.168.40.131/24
+   192.168.1.50/24
    11000000.10101000.00101000.10000011
    └──────── 24 bits: la red ────────┘└ 8: la máquina ┘
 
-   Con /24, las máquinas de la red son 192.168.40.X: 2^8 = 256 direcciones.
-   · la primera (192.168.40.0) es la dirección DE LA RED
-   · la última (192.168.40.255) es BROADCAST (a todos)
+   Con /24, las máquinas de la red son 192.168.1.X: 2^8 = 256 direcciones.
+   · la primera (192.168.1.0) es la dirección DE LA RED
+   · la última (192.168.1.255) es BROADCAST (a todos)
    · las del medio (1 a 254: 256 - 2 = 254) son para máquinas
 
    El prefijo también se escribe como MÁSCARA: los bits de red en 1.
@@ -326,15 +326,15 @@ Si es privada (10.x, 172.16-31.x, 192.168.x), en internet te ven con la del rout
 verificar_3() { check_eq "mi-ip.txt tiene tu IPv4 principal" "$(_ip_def)" "$(head -n1 mi-ip.txt 2>/dev/null | tr -d ' \r')"; }
 
 PASO_TIPO[4]=respuesta
-PASO_TXT[4]="Pensalo: con la dirección 192.168.40.131/24, ¿cuál es la dirección de la RED?"
-PASO_RESP[4]='192.168.40.0|192.168.40.0/24'
+PASO_TXT[4]="Pensalo: con la dirección 192.168.1.50/24, ¿cuál es la dirección de la RED?"
+PASO_RESP[4]='192.168.1.0|192.168.1.0/24'
 PASO_AYUDA[4]="/24: los primeros 24 bits (tres números) son la red."
 PASO_AYUDA2[4]="Con /24 los tres primeros números son la red y el último, la máquina. La dirección de la
 red es la que tiene la parte de máquina en cero."
-PASO_SOL[4]='echo 192.168.40.0'
-PASO_OK[4]="192.168.40.0: la red. Las máquinas van de .1 a .254, y .255 es broadcast.
-Todas las que empiezan con 192.168.40 se hablan directo; para el resto, el router.
-ip route lo muestra: la línea '192.168.40.0/24 dev …' es tu red."
+PASO_SOL[4]='echo 192.168.1.0'
+PASO_OK[4]="192.168.1.0: la red. Las máquinas van de .1 a .254, y .255 es broadcast.
+Todas las que empiezan con 192.168.1 se hablan directo; para el resto, el router.
+ip route lo muestra: la línea '192.168.1.0/24 dev …' es tu red."
 
 PASO_TIPO[5]=respuesta
 PASO_TXT[5]="Y con 10.1.1.77/26: ¿cuál es la dirección de la red? (pista: /26 deja 6 bits de máquina)"
@@ -445,7 +445,7 @@ verificar_12() {
 cierre() {
     cat <<'EOF'
   1. ¿Cuáles son las cinco piezas para que un programa hable con otro? ¿En qué orden revisás?
-  2. ¿Qué dice el /24 de 192.168.40.131/24? ¿Cómo calculás la red con un /26?
+  2. ¿Qué dice el /24 de 192.168.1.50/24? ¿Cómo calculás la red con un /26?
   3. ¿En qué orden se busca un nombre? ¿Por qué getent y dig pueden dar distinto?
   4. ¿Qué diferencia hay entre escuchar en 127.0.0.1 y en 0.0.0.0?
   5. ¿Qué diferencia hay entre ip addr add y netplan?

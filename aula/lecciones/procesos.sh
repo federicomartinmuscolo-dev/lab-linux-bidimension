@@ -23,8 +23,8 @@ memoria, archivos abiertos, una carpeta actual y una identidad. El kernel le da 
    [1] 4188
    $ ps -o pid,ppid,user,stat,cmd
        PID    PPID USER     STAT CMD
-      4120    4100 feeder   Ss   -bash
-      4188    4120 feeder   S    sleep 100       ← su padre es tu shell (4120)
+      4120    4100 alumno   Ss   -bash
+      4188    4120 alumno   S    sleep 100       ← su padre es tu shell (4120)
 
 Todo proceso tiene un padre, y así se forma un ÁRBOL. Arriba de todo está el PID 1
 (systemd en Ubuntu): lo arranca el kernel y es el antepasado de todos.
@@ -63,14 +63,14 @@ ps muestra una FOTO de los procesos. Tiene dos dialectos que conviven (por histo
    Elegir columnas y ordenar (lo más útil para scripts):
    ps -eo pid,ppid,user,%mem,%cpu,stat,cmd --sort=-%mem | head    los que más memoria usan
    ps -o pid=,cmd= -p 4188        las columnas con = no tienen título (bueno para $( ))
-   ps -u feeder                   los de un usuario
+   ps -u alumno                   los de un usuario
 
 pgrep busca procesos por NOMBRE y devuelve sus PID (como grep, pero de procesos):
 
    pgrep sleep            los PID de los que se llaman sleep (o lo contienen: 'sleepy')
    pgrep -x sleep         nombre EXACTO
    pgrep -a sleep         con la línea de comando completa
-   pgrep -u feeder bash   solo los de ese usuario
+   pgrep -u alumno bash   solo los de ese usuario
    pgrep -f 'sleep 100'   busca en la línea de comando completa, no solo el nombre
    pgrep -c sleep         cuántos hay
 

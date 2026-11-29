@@ -474,7 +474,7 @@ ruta=\$HOME
 EOF"
 PASO_OK[9]="config.txt tiene las tres líneas, con \$HOME escrito tal cual.
 Con <<'EOF' todo es literal. Sin las comillas, la tercera línea habría dicho
-ruta=/home/feeder: bash la reemplazaba antes de que cat la viera.
+ruta=/home/alumno: bash la reemplazaba antes de que cat la viera.
 Es la forma de escribir scripts o configuraciones que tienen \$ adentro."
 verificar_9() { check_contenido "config.txt tiene las tres líneas exactas" config.txt $'servidor=web01\npuerto=8080\nruta=$HOME\n'; }
 

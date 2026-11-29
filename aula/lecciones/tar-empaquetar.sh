@@ -115,9 +115,9 @@ escribís al crear decide DÓNDE van a aparecer los archivos al extraer.
 
 Las rutas absolutas pierden la / del principio:
 
-   $ tar -cf abs.tar /home/feeder/proyecto/README.md
+   $ tar -cf abs.tar /home/alumno/proyecto/README.md
    tar: Removing leading `/' from member names
-   adentro:  home/feeder/proyecto/README.md      ← relativa
+   adentro:  home/alumno/proyecto/README.md      ← relativa
 
    Es una protección: si se guardara /etc/passwd con la barra, al extraer se
    escribiría sobre TU /etc/passwd. Sin la barra, se extrae en ./etc/passwd.

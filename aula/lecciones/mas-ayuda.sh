@@ -6,6 +6,8 @@ LECCION_TITULO="Más allá de man: type, help, info y /usr/share/doc"
 LECCION_ATOMO=mas-ayuda
 LECCION_MINUTOS=50
 LECCION_COMANDOS="type help info zcat zgrep dpkg"
+# se usan con su explicación en el lugar: bash -c (demo 2) y readlink -f (parte 4 y demo 6)
+LECCION_ADELANTA="bash readlink"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: no todo lo que tipeás es un programa"
@@ -173,7 +175,8 @@ nivel:
    dpkg -L findutils | grep doc   solo su documentación
 
    Si el comando es un enlace (como ls en tu VM, que apunta a uutils), seguilo
-   primero:   dpkg -S "$(readlink -f "$(command -v ls)")"   →  rust-coreutils
+   primero con readlink -f (te da el archivo de verdad; lección de enlaces):
+              dpkg -S "$(readlink -f /usr/bin/ls)"   →  rust-coreutils
 
 El camino completo para un comando que no conocés:
 
@@ -465,13 +468,13 @@ verificar_9() {
 
 PASO_TIPO[10]=respuesta
 PASO_TXT[10]="¿De qué PAQUETE viene el programa find? (el nombre del paquete)"
-PASO_RESP[10]='@set -- $(dpkg -S "$(readlink -f "$(command -v find)")" 2>/dev/null); echo ${1%:}'
-PASO_AYUDA[10]="dpkg -S con la ruta del programa. La ruta te la da command -v find (o type)."
+PASO_RESP[10]='@set -- $(dpkg -S "$(readlink -f "$(command -v find)")" 2>/dev/null); echo ${1%:}|@dpkg -S /usr/bin/find 2>/dev/null'
+PASO_AYUDA[10]="dpkg -S con la ruta del programa. La ruta te la da type -P find (o command -v find)."
 PASO_AYUDA2[10]="Cada archivo del sistema lo instaló algún paquete, y dpkg lleva la cuenta.
-dpkg -S RUTA te dice cuál. La ruta de find la sacás con  command -v find , y las dos
-cosas se pueden juntar:  dpkg -S \"\$(command -v find)\" . El nombre del paquete va
-antes de los dos puntos."
-PASO_SOL[10]='dpkg -S "$(command -v find)" | cut -d: -f1'
+dpkg -S RUTA te dice cuál. La ruta de find la sacás con  type -P find , y después:
+dpkg -S /usr/bin/find . Contesta 'paquete: ruta': el nombre del paquete va antes de
+los dos puntos."
+PASO_SOL[10]='dpkg -S /usr/bin/find'
 PASO_OK[10]="findutils: el paquete no se llama igual que el comando. Por eso la documentación de
 find está en /usr/share/doc/findutils, no en /usr/share/doc/find.
 Con dpkg -L findutils ves todo lo que instaló: find, xargs, locate y sus páginas.

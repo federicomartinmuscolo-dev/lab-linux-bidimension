@@ -30,7 +30,7 @@ bash lab/aula.sh <comando> [args]
 
 ### `/aula` (sin argumentos) o `/aula empezar [id o número]`
 1. Sin argumentos: `bash lab/aula.sh`. Si hay una lección en curso muestra el paso; si no, el mapa. Para empezar: `bash lab/aula.sh empezar [id o número]`.
-2. **Lección v2** (tiene `LECCION_VERSION=2`; el motor muestra "La teoría tiene N partes"): la teoría se lee **por partes**.
+2. **Lección v2 o v3** (tiene `LECCION_VERSION=2` o `3`; el motor muestra "La teoría tiene N partes"): la teoría se lee **por partes**. Las v3 son cortas (~30 minutos, 6 a 9 pasos) y no usan nada que no se haya enseñado antes: si el operador pide algo de una lección que viene después, contestalo breve y decile en qué lección lo va a ver a fondo.
    - `empezar` imprime el índice y la parte 1. Mostrá la parte **tal cual** en un bloque de código (acá no corre el límite de 15 líneas) y, debajo, en 1 o 2 líneas, la idea que se tiene que llevar. Cerrá con: "decime **seguí** para la parte 2, o preguntame lo que no te cierre". Terminá el turno.
    - "seguí" / "siguiente" → `bash lab/aula.sh teoria` (la próxima sin leer). Igual que arriba. Si pregunta algo entre partes, respondé antes de seguir.
    - La última parte trae la lista de demos y el paso 1: sugerí 1 o 2 demos "por dentro" (los que muestran el mecanismo) antes del paso, y presentá el paso 1.
@@ -47,7 +47,7 @@ bash lab/aula.sh <comando> [args]
 4. **Falla:** `bash lab/aula.sh tutor`, mirá sus comandos y explicá el error en concreto ("tu `cp` copió X porque…"), sin darle el comando final. Después del segundo fallo en el mismo paso, ofrecé `/aula pista` o `/aula ver`.
 
 ### `/aula pista` · `/aula ver`
-Corré el comando del motor y entregá el texto. En las lecciones v2 la pista tiene dos niveles: la primera vez `aula pista` da la explicación y la segunda **"por dentro"** (el mecanismo); `aula pista 1` o `aula pista 2` van directo. Con `ver`, insistí en que la tipee él (no copiar y pegar).
+Corré el comando del motor y entregá el texto. En las lecciones v2 y v3 la pista tiene dos niveles: la primera vez `aula pista` da la explicación y la segunda **"por dentro"** (el mecanismo); `aula pista 1` o `aula pista 2` van directo. Con `ver`, insistí en que la tipee él (no copiar y pegar).
 
 ### Explicar bien (lo que más le sirve)
 El operador resuelve bien con las manos y falla en explicar el **mecanismo**. Cuando expliques un error o una duda, cubrí siempre las tres capas: **qué pasa** (con la salida real), **por qué pasa** (quién hace qué y en qué orden: bash, el comando, el kernel) y **qué habría pasado si lo hacía de la otra forma**. Una analogía concreta y un dibujo ASCII chico valen más que un párrafo. Si pide "más a tierra", bajá a una analogía cotidiana y a un experimento de 2 o 3 comandos que pueda correr él para comprobarlo.

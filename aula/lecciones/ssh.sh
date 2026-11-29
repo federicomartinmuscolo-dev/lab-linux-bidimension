@@ -51,7 +51,7 @@ EOF
 TEORIA_TIT[2]="Generar el par e instalar la pública"
 teoria_2() {
     cat <<'EOF'
-   ssh-keygen -t ed25519 -C "feeder@vm"           genera el par en ~/.ssh/id_ed25519 (y .pub)
+   ssh-keygen -t ed25519 -C "alumno@vm"           genera el par en ~/.ssh/id_ed25519 (y .pub)
    ssh-keygen -t ed25519 -f ./clave -N ""         en otro archivo, sin frase (-N "")
       -t ed25519   el tipo de clave (moderno y corto; rsa -b 4096 es el viejo confiable)
       -C texto     un comentario, para reconocerla (queda al final de la .pub)

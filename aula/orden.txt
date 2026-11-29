@@ -1,5 +1,7 @@
 # Orden de las lecciones del Aula. Cada lección desbloquea el átomo de LECCION_ATOMO.
 # Las que todavía no tienen archivo en aula/lecciones/ se muestran como "en preparación".
+primeros-pasos
+ver-archivos
 buscar-ayuda
 mas-ayuda
 fhs
@@ -32,6 +34,7 @@ bits-especiales
 acl
 usuarios-grupos
 # Acto IV · el sistema (sin root)
+fhs-sistema
 procesos
 systemd
 paquetes

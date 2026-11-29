@@ -15,7 +15,7 @@ Cada archivo y cada carpeta tiene, en su inodo (lección de enlaces), tres datos
 seguridad: un DUEÑO (un usuario), un GRUPO, y nueve permisos: tres para cada "clase".
 
    $ ls -l notas.txt
-   -rw-r--r-- 1 feeder feeder 120 nov 27 10:00 notas.txt
+   -rw-r--r-- 1 alumno alumno 120 nov 27 10:00 notas.txt
    │└┬┘└┬┘└┬┘   └─┬──┘ └─┬──┘
    │ │  │  │      dueño   grupo
    │ │  │  └── o  otros (other): todos los demás

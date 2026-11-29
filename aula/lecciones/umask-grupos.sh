@@ -17,7 +17,7 @@ Para el kernel no sos un nombre: sos un NÚMERO. Tu usuario es un UID, y además
 pertenecés a uno o más grupos, cada uno con su GID.
 
    $ id
-   uid=1000(feeder) gid=1000(feeder) groups=1000(feeder),4(adm),27(sudo),100(users)
+   uid=1000(alumno) gid=1000(alumno) groups=1000(alumno),4(adm),27(sudo),100(users)
    └──── vos ────┘ └─ grupo PRIMARIO ┘ └──────── TODOS tus grupos ─────────────┘
 
    uid      tu usuario, como número (el nombre es para los humanos)
@@ -31,7 +31,7 @@ Dónde está escrito:
    /etc/group    una línea por grupo:  nombre:x:GID:miembros
                  los miembros son los que lo tienen como grupo SECUNDARIO
 
-   getent passwd feeder     getent group users     (leen esos archivos, y también
+   getent passwd alumno     getent group users     (leen esos archivos, y también
                                                      directorios de red si los hay)
 
 La idea clave: cada PROCESO lleva tu identidad. Cuando abrís una terminal, el shell
@@ -60,7 +60,7 @@ Cuando creás un archivo o una carpeta:
    GRUPO   tu grupo PRIMARIO (salvo en una carpeta con setgid: lección siguiente)
 
    $ touch nuevo.txt; stat -c '%U %G' nuevo.txt
-   feeder feeder
+   alumno alumno
 
 Para cambiarlos:
 

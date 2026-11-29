@@ -89,7 +89,7 @@ La lista no tiene nada de mágico: es TEXTO, una línea por archivo.
       sha256sum *.iso *.img > huellas.sha256      ← la lista: "ubuntu.iso", sin carpeta
       sha256sum -c huellas.sha256                 ← y se verifica desde ahí mismo
 
-   ¿Y rutas absolutas (/home/feeder/descargas/…)? Funcionan desde cualquier lado, pero
+   ¿Y rutas absolutas (/home/alumno/descargas/…)? Funcionan desde cualquier lado, pero
    la lista deja de servir si movés la carpeta o se la mandás a otro. Las listas que
    publican los proyectos (SHA256SUMS) usan solo los nombres.
 

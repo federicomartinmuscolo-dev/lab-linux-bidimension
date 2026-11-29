@@ -24,8 +24,31 @@ mkdir -p "$ROGUE_HOME"
 LOG=$ROGUE_HOME/historial.log
 
 SOLO=${1:-}
-ok=0; mal=0
+ok=0; mal=0; avisos=0
 reportar() { echo "  ✘ $*"; mal=$(( mal + 1 )); }
+avisar() { echo "  · aviso: $*"; avisos=$(( avisos + 1 )); }
+
+# dónde se enseña cada comando: la primera lección (en orden) que lo tiene en LECCION_COMANDOS
+declare -A ENSENA ENSENA_ID
+n_orden=0
+while read -r lid; do
+    n_orden=$(( n_orden + 1 ))
+    [ -f "$LECCIONES/$lid.sh" ] || continue
+    for c in $(leccion_meta "$lid" LECCION_COMANDOS); do
+        [[ $c =~ ^[a-z] ]] && [ -z "${ENSENA[$c]:-}" ] && { ENSENA[$c]=$n_orden; ENSENA_ID[$c]=$lid; }
+    done
+done < <(lecciones_orden)
+# comandos_de < TEXTO → el primer comando de cada comando simple (sin lo que va entre comillas simples,
+# que suele ser el programa de awk o sed o un texto)
+comandos_de() {
+    sed -E "s/'[^']*'//g; s/\\\$\(/\n/g; s/[|;&()\`]+/\n/g" | awk '{
+        for (i = 1; i <= NF; i++) {
+            w = $i
+            if (w ~ /^(do|then|else|elif|sudo|time|!|\{|\})$/) continue
+            if (w ~ /^[A-Za-z_]+=/) continue
+            print w; break
+        } }' | grep -E '^[a-z][a-z0-9._-]*$' | sort -u
+}
 registrar_log() {   # simula el hook: cada línea de la solución como comando tipeado
     local l
     while IFS= read -r l; do
@@ -33,7 +56,9 @@ registrar_log() {   # simula el hook: cada línea de la solución como comando t
     done <<< "$1"
 }
 
+pos=0
 while read -r id; do
+    pos=$(( pos + 1 ))
     [ -n "$SOLO" ] && [ "$id" != "$SOLO" ] && continue
     [ -f "$LECCIONES/$id.sh" ] || continue
     faltan=$(leccion_faltan "$id"); if [ -n "$faltan" ]; then echo "══ $id  (omitida en esta máquina: falta $faltan)"; continue; fi
@@ -71,6 +96,24 @@ while read -r id; do
         [ "$tot" -ge 100 ] || reportar "v2: la teoría tiene $tot líneas (mínimo 100)"
         en_leccion "$id" "$SANDBOX" "teoria_$nparts" | grep -q 'man ' || reportar "v2: la última parte de la teoría no dice dónde leerlo en man"
     fi
+    if [ "$version" = 3 ]; then   # la lección corta: ~30 minutos, poca cosa nueva por vez
+        { [ "$nparts" -ge 3 ] && [ "$nparts" -le 5 ]; } || reportar "v3: la teoría tiene $nparts partes (de 3 a 5)"
+        { [ "$tot" -ge 60 ] && [ "$tot" -le 130 ]; } || reportar "v3: la teoría tiene $tot líneas (de 60 a 130)"
+        en_leccion "$id" "$SANDBOX" "teoria_$nparts" | grep -q 'man ' || reportar "v3: la última parte de la teoría no dice dónde leerlo en man"
+        [ "$(leccion_meta "$id" LECCION_MINUTOS)" -le 35 ] || reportar "v3: LECCION_MINUTOS pasa de 35"
+        anchas=$(for (( p = 1; p <= nparts; p++ )); do en_leccion "$id" "$SANDBOX" "teoria_$p"; done \
+                 | (LC_ALL=C.UTF-8; n=0; while IFS= read -r x; do [ ${#x} -gt 90 ] && n=$(( n + 1 )); done; echo $n))
+        [ "$anchas" = 0 ] || reportar "v3: $anchas líneas de teoría pasan de 90 columnas"
+    fi
+    # adelantos: un comando que se enseña en una lección POSTERIOR. En v3 es un problema (salvo que
+    # la lección lo declare en LECCION_ADELANTA y lo explique); en las otras, un aviso.
+    permitidos=" $(leccion_meta "$id" LECCION_ADELANTA) "
+    while read -r c; do
+        [ -n "$c" ] && [ -n "${ENSENA[$c]:-}" ] && [ "${ENSENA[$c]}" -gt "$pos" ] || continue
+        [[ $permitidos == *" $c "* ]] && continue
+        msg="usa $c, que se enseña después (lección de ${ENSENA_ID[$c]})"
+        if [ "$version" = 3 ]; then reportar "$msg"; else avisar "$msg"; fi
+    done < <( (source "$LECCIONES/$id.sh"; printf '%s\n' "${PASO_SOL[@]}" "${DEMO_CMD[@]}") | comandos_de )
 
     # demos: cada uno en una copia fresca, sin "command not found"
     ndemos=$( (source "$LECCIONES/$id.sh"; echo "${#DEMO_CMD[@]}") )
@@ -96,6 +139,7 @@ while read -r id; do
 
     total=$(total_pasos "$id")
     [ "$total" -ge 6 ] || reportar "tiene $total pasos (mínimo 6)"
+    [ "$version" = 3 ] && [ "$total" -gt 9 ] && reportar "v3: tiene $total pasos (máximo 9)"
     eslxd=$(leccion_meta "$id" LECCION_LXD)
     # la lección lxd arma el contenedor desde cero: en las pruebas, uno descartable
     [ "$id" = lxd ] && [[ $LAB == lab-qa* ]] && lxc delete -f "$LAB" >/dev/null 2>&1
@@ -108,7 +152,7 @@ while read -r id; do
         rclibre=${rclibre%$'\n'}
         tag="paso $k ($tipo)"
         { [ -n "$txt" ] && [ -n "$ayuda" ] && [ -n "$sol" ]; } || { reportar "$tag: falta enunciado, explicación o solución"; continue; }
-        if [ "$version" = 2 ]; then
+        if [ "$version" -ge 2 ]; then
             v2=$( (source "$LECCIONES/$id.sh"; printf '%s\x1f%s' "${PASO_AYUDA2[k]:-}" "$(printf '%s\n' "${PASO_OK[k]:-}" | grep -c .)") )
             IFS=$'\x1f' read -r -d '' ayuda2 lineas_ok <<< "$v2"; lineas_ok=${lineas_ok%$'\n'}
             [ -n "$ayuda2" ] || reportar "$tag: v2 sin PASO_AYUDA2 (la pista de 'por dentro')"
@@ -138,5 +182,5 @@ while read -r id; do
 done < <(lecciones_orden)
 
 echo
-echo "Pasos verificados: $ok · problemas: $mal"
+echo "Pasos verificados: $ok · problemas: $mal · avisos de adelantos (lecciones v2): $avisos"
 [ "$mal" -eq 0 ]

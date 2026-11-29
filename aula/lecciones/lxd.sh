@@ -18,7 +18,7 @@ teoria_1() {
 Para practicar como root sin miedo a romper tu VM, hace falta OTRO Linux donde romper.
 Hay tres maneras de tener 'otro Linux', y conviene no confundirlas:
 
-   MÁQUINA VIRTUAL (tu VM feeder en VMware)
+   MÁQUINA VIRTUAL (tu VM en VMware)
       una computadora entera simulada: su propio kernel, su BIOS, sus discos virtuales.
       Aislamiento total, pero pesada: GBs de disco, arranca en un minuto.
 
@@ -31,7 +31,7 @@ Hay tres maneras de tener 'otro Linux', y conviene no confundirlas:
       UN programa (nginx, una base de datos) con lo justo para correr. No tiene usuarios
       ni systemd adentro: es para distribuir y correr servicios, no para 'vivir' adentro.
 
-   ┌──────────── tu VM feeder (Ubuntu, kernel 6.x) ─────────────┐
+   ┌──────────── tu VM (Ubuntu, kernel 6.x) ─────────────────────┐
    │  tus procesos        ┌── contenedor lab ──┐   ┌─ nginx ─┐   │
    │  bash, aula, rogue   │ su /, sus usuarios │   │ (podman)│   │
    │                      │ su systemd, su red │   └─────────┘   │

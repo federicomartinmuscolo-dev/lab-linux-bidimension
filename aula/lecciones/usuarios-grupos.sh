@@ -13,7 +13,7 @@ LECCION_COMANDOS="getent id chage useradd usermod gpasswd awk"
 TEORIA_TIT[1]="El modelo: una cuenta es una línea en /etc/passwd"
 teoria_1() {
     cat <<'EOF'
-Para el kernel no existen 'ana' ni 'feeder': existen NÚMEROS. Cada proceso lleva un UID
+Para el kernel no existen 'ana' ni 'alumno': existen NÚMEROS. Cada proceso lleva un UID
 (user id) y una lista de GIDs (group ids), y cada archivo guarda el UID y el GID de su
 dueño (lección de umask y grupos). Los nombres son una traducción que vive en archivos
 de texto, y el más importante es /etc/passwd: una línea por cuenta, siete campos
@@ -103,15 +103,15 @@ teoria_3() {
 Los campos 3 a 8 de shadow se leen y se cambian con chage (change age). Tu propia cuenta
 la podés MIRAR sin root:
 
-   $ chage -l feeder
+   $ chage -l alumno
    Last password change                     : Sep 26, 2026
    Password expires                         : never
    Minimum number of days between password change : 0
    Maximum number of days between password change : 99999
    Number of days of warning before password expires : 7
 
-   $ passwd -S feeder
-   feeder P 2026-09-26 0 99999 7 -1
+   $ passwd -S alumno
+   alumno P 2026-09-26 0 99999 7 -1
           │     │      │   │   │  └─ días de gracia (-1: sin límite)
           │     │      └───┴───┴──── mínimo, máximo, aviso
           │     └─────────────────── último cambio

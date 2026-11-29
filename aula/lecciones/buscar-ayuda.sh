@@ -68,7 +68,7 @@ El patrón de todos los días es buscar con grep la palabra de lo que querés ha
 
    ls --help | grep -i tamaño          ¿cómo ordeno por tamaño?
    ls --help | grep -i size            lo mismo, en inglés
-   tar --help | grep -- -C             ¿qué hace -C?
+   ls --help | grep -- -C              ¿qué hace -C?
 
    -i    sin distinguir mayúsculas
    --    "acá terminan las opciones de grep": sin eso, grep creería que -C es una
@@ -262,7 +262,7 @@ Los errores que más aparecen, y POR QUÉ pasan:
     El --help de uutils está en español.
     → grep -i tamaño, o LANG=C ls --help | grep -i size
 
-  ✘ tar --help | grep -C   y grep se queja
+  ✘ ls --help | grep -C   y grep se queja
     grep toma -C como una opción suya.   → grep -- -C
 
   ✘ /-S   en man, y caés en una mención cualquiera
@@ -306,7 +306,7 @@ DEMO_TIT[1]="--help filtrado, en los dos idiomas"
 DEMO_CMD[1]='ls --help | wc -l
 ls --help | grep -iE -B1 "tamaño|by file size"
 LANG=C ls --help | grep -i -B1 "by file size"
-tar --help | grep -- " -C"'
+ls --help | grep -- " -C"'
 DEMO_TXT[1]="Unas 170 líneas que nadie va a leer enteras. Con grep aparecen solo las que
 hablan de tamaño; -B1 suma la línea de arriba, donde suele estar la opción. Con
 LANG=C, la misma ayuda en inglés. Y para buscar una opción que empieza con guion,
@@ -314,16 +314,15 @@ grep -- (si no, grep cree que -C es suya)."
 
 DEMO_TIT[2]="por dentro: man muestra un archivo comprimido"
 DEMO_CMD[2]='man -w ls
-zcat "$(man -w ls)" | head -n 6
 man -P cat ls | head -n 8'
 DEMO_TXT[2]="man -w dice dónde está la página: un archivo .gz en /usr/share/man/man1/ (la
-carpeta de la sección 1). Adentro está escrita en un lenguaje de formato viejo
-(roff: .TH, .SH NAME…). man la descomprime, la formatea y te la muestra con less.
+carpeta de la sección 1), escrito en un lenguaje de formato viejo (roff). man lo
+descomprime, lo formatea y te lo muestra con less (el .gz por dentro: lección de más ayuda).
 Con -P cat, sin less: texto plano, que podés pasar por grep."
 
 DEMO_TIT[3]="dos SYNOPSIS: GNU y uutils"
-DEMO_CMD[3]='man -P cat gnucp | col -b | sed -n "/^SYNOPSIS/,/^DESCRIPTION/p"
-man -P cat mkdir | col -b | sed -n "/^SYNOPSIS/,/^DESCRIPTION/p"'
+DEMO_CMD[3]='man gnucp | grep -A4 "^SYNOPSIS"
+man mkdir | grep -A3 "^SYNOPSIS"'
 DEMO_TXT[3]="La de cp (GNU) tiene tres líneas: tres formas de usarlo. [OPTION]... son opciones
 opcionales y repetibles; SOURCE... uno o varios orígenes. La de mkdir (uutils) dice
 lo mismo de otra forma: [-p|--parents] es una opción opcional, con su forma corta y
@@ -368,15 +367,14 @@ con ^ y espacios, y muestra su párrafo. Es lo mismo que hacés adentro de man c
 
 DEMO_TIT[8]="uutils y GNU: dos versiones del mismo comando"
 DEMO_CMD[8]='whatis tac gnutac
-tac --help | head -n 4
-info coreutils "tac invocation" | head -n 12'
+tac --help | head -n 4'
 DEMO_TXT[8]="tac es la de uutils (la que corre por defecto) y gnutac la de GNU: las dos hacen lo
 mismo. La de uutils tiene la ayuda en español. Y el manual largo de GNU está en info
 coreutils: ahí, cada comando tiene su nodo 'X invocation' con todo explicado (la
 lección de más ayuda te enseña a moverte en info)."
 
 DEMO_TIT[9]="la sección EXAMPLES"
-DEMO_CMD[9]='man -P cat find | col -b | sed -n "/^EXAMPLES/,/^[A-Z]/p" | head -n 18
+DEMO_CMD[9]='man find | grep -A16 "^EXAMPLES"
 man -P cat tac | grep -c "^EXAMPLES"'
 DEMO_TXT[9]="find trae ejemplos explicados, cada uno con su comando listo ($ find …). La de tac
 (uutils) no tiene sección EXAMPLES: el grep cuenta 0. Cuando no hay ejemplos en man,
@@ -568,15 +566,15 @@ PASO_TXT[11]="La página de find tiene una sección EXAMPLES. Buscala (/^EXAMPLE
 ejemplo.txt el PRIMER comando de ejemplo: la primera línea que empieza con \$ find
 (sin el \$ del principio)."
 PASO_AYUDA[11]="Adentro de man find:  /^EXAMPLES . El primer ejemplo tiene una explicación y,
-abajo, el comando. Podés copiarlo con el mouse, o sacarlo con man -P cat y grep."
+abajo, el comando. Podés copiarlo con el mouse, o sacarlo con grep."
 PASO_AYUDA2[11]="/^EXAMPLES salta al título (el ^ evita caer en las menciones de la palabra).
 Debajo hay un subtítulo, una explicación y una línea que empieza con \$ find: ese es
 el comando. Lo más simple: copiarlo con el mouse y pegarlo en ejemplo.txt (con nano).
-Si querés hacerlo con comandos:  man -P cat find | col -b | grep -m1 '\$ find'
-(-P cat: man no abre el paginador; col -b: limpia las negritas del formato de man;
-grep -m1: solo la PRIMERA línea que coincide). Le falta sacar el \$ y los espacios del
-principio: eso es sed, que tiene su lección; acá podés borrarlos a mano en nano."
-PASO_SOL[11]="man -P cat find | col -b | grep -m1 '\\\$ find' | sed 's/^[[:space:]]*\\\$ //' > ejemplo.txt"
+Con comandos:  man find | grep -m1 '\$ find' > ejemplo.txt   (cuando la salida de man va
+a un pipe, sale como texto plano; grep -m1: solo la PRIMERA línea que coincide; \\\$
+porque para grep un \$ solo es 'fin de línea'). El \$ y los espacios del principio
+no importan: el paso los ignora."
+PASO_SOL[11]="man find | grep -m1 '\\\$ find' > ejemplo.txt"
 PASO_OK[11]="Ese es el primer ejemplo: buscar los archivos core en /tmp y borrarlos con xargs.
 El segundo ejemplo es el mismo con -print0 y xargs -0, la versión segura que viste en
 la lección de find: la documentación ya te lo explicaba.

@@ -383,3 +383,16 @@ scp	-r	-	copiar carpetas
 scp	-P	-	otro puerto (mayúscula)
 scp	-F	-	usar otro archivo de config
 ssh-copy-id	-i	-	qué pública instalar
+pwd	-P	-	la ruta física, siguiendo los enlaces
+cd	-	(^|[;&|] *)cd +- *($|[;&|])	volver a la carpeta anterior
+cd	~	(^|[;&|] *)cd( +~/?)? *($|[;&|])	ir a la carpeta personal
+cd	..	(^|[;&|] *)cd +\.\.(/|[[:space:]]|$)	subir a la carpeta de arriba
+echo	-n	-	sin el salto de línea final
+echo	-e	-	interpreta \n, \t y compañía
+cat	-n	-	numera las líneas
+cat	-A	-	muestra lo invisible: $ al final de línea, ^I tabulaciones
+less	-N	-	numera las líneas
+less	-S	-	no corta las líneas largas (se mueve de costado)
+tail	+N	tail( +-[a-zA-Z]+)* +-n *\+[0-9]+	desde la línea N hasta el final
+uname	-r	-	la versión del kernel
+uname	-a	-	todo: kernel, máquina, versión
