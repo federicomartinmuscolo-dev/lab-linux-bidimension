@@ -1,8 +1,9 @@
-# Átomo: grep y expresiones regulares extendidas (-E -o -v -w -c, anclas, clases)
+# Átomo: expresiones regulares con grep (-E -o -v, anclas, clases, {n,}). Las opciones con texto fijo
+# (-w -c -n -r -l) están en el átomo grep.
 # Origen: Ciudadela nivel 07 (grep y ERE). Spoiler: contiene la solución.
 
 ATOMO_ID="grep-regex"
-ATOMO_TITULO="grep y expresiones regulares"
+ATOMO_TITULO="expresiones regulares con grep"
 ATOMO_ACTO="II"
 ATOMO_COMANDOS="grep sort wc"
 ATOMO_TIEMPO_BASE=540
@@ -88,10 +89,10 @@ plan() {
 
     local -a pool=()
     case $NIVEL in
-        0) TAREAS=(contar limpio) ;;
-        1) TAREAS=(contar palabra) ;;
-        2) pool=(contar ips limpio palabra emails); tomar pool 3 TAREAS ;;
-        *) TAREAS=(ips emails limpio) ;;
+        0) TAREAS=(limpio ips) ;;
+        1) TAREAS=(emails limpio) ;;
+        2) TAREAS=(contar ips emails) ;;
+        *) pool=(contar ips emails limpio); tomar pool 3 TAREAS ;;
     esac
     ordenar_tareas contar ips palabra emails limpio
     MUTANTE_APLICA=1

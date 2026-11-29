@@ -1,11 +1,13 @@
 # Lección del Aula · cut y tr (desbloquea el átomo "cut-tr")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=cut-tr
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="cut y tr: cortar columnas y transformar caracteres"
 LECCION_ATOMO=cut-tr
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="cut tr cat od file"
+# chmod +x en la demo 8 (para correr un script): se explica ahí; su lección es la de permisos
+LECCION_ADELANTA="chmod"
 
 PASSWD='root:x:0:0:root:/root:/bin/bash
 ana:x:1000:1000:Ana Pérez:/home/ana:/bin/bash
@@ -49,7 +51,6 @@ tr: una tabla de traducción, carácter por carácter
    cambia por el primero de la lista 2, el segundo por el segundo, y así.
 
    tr 'abc' 'xyz'        a → x      b → y      c → z
-   echo 'cabeza' | tr 'abc' 'xyz'    →   zxyezx
 
    Nunca cambia palabras: cambia CARACTERES sueltos. 'tr gato perro' no reemplaza la
    palabra gato: arma la tabla g→p, a→e, t→r, o→r (demo 7).
@@ -59,9 +60,6 @@ tr: una tabla de traducción, carácter por carácter
 
    tr 'a-z' 'A-Z' < nombres.txt          ✔
    tr 'a-z' 'A-Z' nombres.txt            ✘ "operando adicional"
-
-Las dos trabajan línea por línea y escriben en stdout: no modifican el archivo. Para
-guardar el resultado, > a un archivo NUEVO (nunca al mismo: lección de sort).
 EOF
 }
 
@@ -74,10 +72,8 @@ Por CAMPOS (con un separador):
    cut -d: -f1,6 f         los campos 1 y 6. Salen unidos con el MISMO separador
                            (ana:/home/ana), y siempre en el orden del archivo:
                            -f6,1 da lo mismo que -f1,6
-   cut -d, -f2- f          del campo 2 hasta el final
-   cut -d, -f-3 f          del principio hasta el 3
+   cut -d, -f2- f          del campo 2 hasta el final (-f-3: del principio al 3)
    cut -d: -f2 --complement f      todo MENOS el campo 2
-   cut -d: -f1,3 --output-delimiter=' ' f     unidos con un espacio en vez de ':'
 
 Por CARACTERES (posiciones fijas, sin separador):
 
@@ -104,14 +100,9 @@ El archivo que más vas a cortar: /etc/passwd, con 7 campos separados por ':'
    cut -d: -f1,7 /etc/passwd           usuario y su shell
    grep '^ana:' /etc/passwd | cut -d: -f6     el home de ana
 
-Las columnas separadas por espacios variables (como la salida de ls -l o ps):
-
-   1   ana     cordoba            ← entre columna y columna hay 1, 3 o 5 espacios
-   cut -d' ' -f3   te da un campo VACÍO en algunas líneas (parte 1)
-   → primero  tr -s ' '  (deja un solo espacio en cada racha), después cut:
+Columnas separadas por espacios variables ('1   ana     cordoba'): cut -d' ' -f3 da
+campos VACÍOS (parte 1). Primero tr -s ' ' (un solo espacio por racha), después cut:
      tr -s ' ' < espacios.txt | cut -d' ' -f3
-
-   (awk, en la lección de awk, trata los espacios variables solo.)
 
 Demos 1, 2, 4 y 6: campos, caracteres, la trampa de los espacios y por qué pasa.
 EOF
@@ -128,9 +119,6 @@ Las tres cosas que hace tr:
    tr '[:lower:]' '[:upper:]'   lo mismo con CLASES (más claro y portable)
    tr ' ' '_'                   cambia cada espacio por un guion bajo
    tr ':' '\n'                  cada ':' por un salto de línea: un campo por renglón
-
-   Si la segunda lista es más corta, tr repite su último carácter:
-   echo abcabc | tr 'abc' 'x'    →   xxxxxx      (a→x, b→x, c→x)
 
 2) BORRAR (-d): una sola lista, los que estén se eliminan
 
@@ -153,13 +141,8 @@ Clases que podés usar:  [:lower:] [:upper:] [:digit:] [:alpha:] [:alnum:]
                         [:space:] (espacio, tab, \n, \r…)  [:punct:] (signos)
 Secuencias:             \n salto de línea · \t tab · \r retorno (el de Windows)
 
-⚠ tr trabaja con BYTES, no con letras. Una á, una é o una ñ en UTF-8 ocupan 2 bytes,
-  y tr no las entiende como una letra: no las convierte, ni con [:lower:]:
-
-  $ echo 'Pérez ñandú' | tr 'a-z' 'A-Z'
-  PéREZ ñANDú                       ← la é, la ñ y la ú quedaron en minúscula
-
-  Para texto con acentos hay otras herramientas (sed con \U, lección de sed; o awk).
+⚠ tr trabaja con BYTES, no con letras. Una á, una é o una ñ en UTF-8 ocupan 2 bytes:
+  echo 'Pérez' | tr 'a-z' 'A-Z'  da PéREZ (la é no cambia, ni con [:lower:]).
 
 Demos 3, 7, 9 y 10: traducir y borrar, por qué tr no conoce palabras, -c, y los
 acentos.
@@ -174,9 +157,6 @@ sistemas usan el mismo:
 
    Linux, macOS     \n         (LF, "salto de línea")
    Windows          \r\n       (CR LF: "retorno de carro" + salto de línea)
-
-   El nombre viene de las máquinas de escribir: el retorno de carro (\r) volvía el
-   carro al principio del renglón, y el salto de línea (\n) bajaba un renglón.
 
 Cuando un archivo hecho en Windows llega a Linux, cada línea trae un \r de más, justo
 antes del \n. No se ve, pero está. Tres formas de verlo:
@@ -201,16 +181,9 @@ antes del \n. No se ve, pero está. Tres formas de verlo:
    pegado. Ese programa no existe. El error parece absurdo ("¡/bin/bash existe!"),
    pero está diciendo la verdad: el ^M es parte del nombre.
 
-   Lo mismo con un valor de configuración: puerto=8080\r no es el número 8080, y una
-   comparación "¿es igual a 8080?" da falso.
-
 La solución: borrar el \r.
-
    tr -d '\r' < windows.txt > unix.txt       con tr (a un archivo NUEVO)
-   sed -i 's/\r$//' archivo                  con sed, en el lugar (lección de sed)
    dos2unix archivo                          si está instalado
-
-Y al revés, si tenés que mandar un archivo a Windows: unix2dos.
 
 Demos 5 y 8: los ^M vistos de tres formas, y un script que se rompe por eso.
 EOF
@@ -222,48 +195,24 @@ teoria_5() {
 Los errores que más aparecen, y POR QUÉ pasan:
 
   ✘ cut -f1 /etc/passwd   y sale la línea entera
-    Sin -d, cut busca TABs. No encontró ninguno, y una línea sin separador sale
-    entera, sin error.
-    → cut -d: -f1 /etc/passwd
-
+    Sin -d, cut busca TABs y devuelve entera la línea que no tiene.  → cut -d: -f1
   ✘ cut -d' ' -f3   en columnas con varios espacios, y salen vacíos
-    cut corta en CADA espacio: dos seguidos dejan un campo vacío entre ellos.
-    → tr -s ' ' < f | cut -d' ' -f3     (o awk '{print $3}', lección de awk)
-
-  ✘ cut -d: -f6,1   esperando "home:usuario"
-    cut siempre devuelve los campos en el orden en que están en la línea.
-    → para reordenar columnas, awk.
-
-  ✘ tr 'a-z' 'A-Z' archivo.txt
-    tr no acepta archivos: "operando adicional".
-    → tr 'a-z' 'A-Z' < archivo.txt
-
+    Corta en CADA espacio.                    → tr -s ' ' < f | cut -d' ' -f3
+  ✘ tr 'a-z' 'A-Z' archivo.txt   "operando adicional"
+    tr no acepta archivos.                    → tr 'a-z' 'A-Z' < archivo.txt
   ✘ tr 'error' 'aviso'   para reemplazar una palabra
-    tr cambia caracteres: arma la tabla e→a, r→v, r→i, o→s, r→o, y la palabra se
-    convierte en cualquier cosa.
-    → para palabras, sed 's/error/aviso/g' (lección de sed)
-
-  ✘ tr -d '0-9-a'   y desaparecen cosas que no esperabas
-    Un guion en el medio de la lista arma un rango: '9-a' son todos los caracteres
-    entre el 9 y la a.
-    → el guion siempre al final:  tr -d '0-9a-'
-
+    tr cambia caracteres, no palabras.        → sed (lección de sed)
+  ✘ tr -d '0-9-a'   borra de más
+    Un guion en el medio arma un rango.       → el guion al final: '0-9a-'
   ✘ /bin/bash^M: bad interpreter
-    El script tiene finales de línea de Windows.
-    → tr -d '\r' < s.sh > s2.sh   ·   sed -i 's/\r$//' s.sh   ·   dos2unix s.sh
-
-  ✘ tr '[:lower:]' '[:upper:]'   y la ñ y los acentos no cambian
-    tr trabaja con bytes, y esas letras ocupan más de uno.
+    Finales de línea de Windows.              → tr -d '\r' < s.sh > s2.sh
 
 Machete:
 
-  cut -d: -f1 f           campo 1          cut -d: -f1,6 f      campos 1 y 6
-  cut -d, -f2- f          del 2 al final   cut -c1-8 f          caracteres 1 a 8
+  cut -d: -f1,6 f   campos 1 y 6 · -f2- del 2 al final · -c1-8 caracteres 1 a 8
   cut -d: -f2 --complement f               todo menos el campo 2
-  tr 'a-z' 'A-Z' < f      mayúsculas       tr -d '0-9' < f      borrar dígitos
-  tr -s ' ' < f           un espacio por racha
-  tr ':' '\n' < f         un campo por línea
-  tr -cd '0-9\n' < f      dejar solo los dígitos
+  tr 'a-z' 'A-Z' < f   mayúsculas · tr -d '0-9' borrar · tr -s ' ' apretar
+  tr ':' '\n' < f   un campo por línea  ·  tr -cd '0-9\n' < f   solo los dígitos
   tr -d '\r' < f > g      de Windows a Unix
   cat -A f · od -c f · file f       ver los invisibles
 
@@ -349,7 +298,9 @@ chmod +x arreglado.sh
 ./arreglado.sh"
 DEMO_TXT[8]="El sistema lee la primera línea para saber con qué programa correr el script, y
 encuentra '/bin/bash' con un \\r pegado: ese programa no existe. Por eso el error dice
-'/bin/bash^M: bad interpreter'. Sin los \\r, el mismo script funciona."
+'/bin/bash^M: bad interpreter'. Sin los \\r, el mismo script funciona. (chmod +x le da
+permiso de ejecución al archivo, para poder correrlo con ./: lo ves en la lección de
+permisos.)"
 
 DEMO_TIT[9]="tr -c: quedarse solo con lo que querés"
 DEMO_CMD[9]="echo 'Tel: (011) 4555-1234' | tr -cd '0-9\\n'
@@ -500,20 +451,6 @@ PASO_OK[9]="Cada línea con 6 campos: el de la x desapareció y los demás queda
 -f1,3- da lo mismo ('el 1 y del 3 al final'). --complement es más cómodo cuando la
 columna está en el medio y no sabés cuántas hay después."
 verificar_9() { check_contenido "sin-pass.txt no tiene el campo 2" sin-pass.txt "$(sed 's/^\([^:]*\):[^:]*:/\1:/' <<< "$PASSWD")"$'\n'; }
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="¿Qué imprime  echo hoooola | tr -s o ?"
-PASO_RESP[10]='hola'
-PASO_AYUDA[10]="Probalo. -s aprieta las rachas del carácter indicado."
-PASO_AYUDA2[10]="Con -s, tr mira el texto de izquierda a derecha y, cuando un carácter de la lista
-aparece varias veces SEGUIDAS, deja una sola copia. 'hoooola' tiene una racha de
-cuatro o: queda una."
-PASO_SOL[10]='echo hoooola | tr -s o'
-PASO_OK[10]="hola: la racha de cuatro o quedó en una.
--s solo aprieta rachas SEGUIDAS: 'hoola ola' daría 'hola ola', porque la segunda o está
-sola.
-Sirve para limpiar espacios, guiones o líneas vacías repetidas (tr -s '\\n'). Y es la
-pieza que hizo funcionar a cut en el paso 7."
 
 cierre() {
     cat <<'EOF'

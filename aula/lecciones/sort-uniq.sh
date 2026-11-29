@@ -1,10 +1,10 @@
 # Lección del Aula · sort y uniq (desbloquea el átomo "sort-uniq")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=sort-uniq
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="sort y uniq: ordenar, contar y rankear"
 LECCION_ATOMO=sort-uniq
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="sort uniq cut head tail"
 
 VENTAS='fecha,vendedor,producto,cantidad,monto
@@ -23,9 +23,8 @@ VENTAS='fecha,vendedor,producto,cantidad,monto
 TEORIA_TIT[1]="El modelo: sort compara de a dos, uniq solo mira al vecino"
 teoria_1() {
     cat <<'EOF'
-Dos herramientas chicas que juntas hacen análisis de datos de verdad. Para usarlas
-sin sorpresas hay que entender cómo trabaja cada una por dentro, porque trabajan
-MUY distinto.
+Dos herramientas chicas que juntas hacen análisis de datos, y que trabajan MUY
+distinto por dentro.
 
 sort: lee TODO y después ordena
 
@@ -58,10 +57,6 @@ la otra, y recién ahí uniq las puede juntar.
 sort -u hace las dos cosas de una (ordenar y sacar repetidas). uniq solo vale la pena
 cuando querés lo que sort -u no hace: CONTAR (-c) o separar las repetidas de las
 únicas (-d, -u).
-
-Este estilo de trabajo es la filosofía de Unix: cada herramienta hace UNA cosa bien
-y se conectan con pipes. cut corta una columna, sort ordena, uniq cuenta, head se
-queda con las primeras. El ranking de la parte 4 es eso: seis piezas chicas.
 EOF
 }
 
@@ -80,8 +75,7 @@ si empatan, el segundo, y así.
    9                               1000
 
    ¿Por qué 100 antes que 9? Como TEXTO, "100" empieza con '1' y "9" con '9', y '1'
-   va antes que '9'. Ahí se decide: el resto ni se mira. Es lo mismo que "árbol" va
-   antes que "barco", aunque "árbol" tenga más letras.
+   va antes que '9'. Ahí se decide: el resto ni se mira, como en un diccionario.
 
 Las opciones que cambian la regla:
 
@@ -103,9 +97,8 @@ El idioma también decide (y sorprende)
    $ printf 'b\nA\na\nB\n' | sort             →   a A b B
    $ printf 'b\nA\na\nB\n' | LC_ALL=C sort    →   A B a b
 
-   LC_ALL=C delante de un comando le cambia el idioma solo a ese comando. En
-   scripts se usa para que el orden sea el mismo en cualquier máquina. Para el día a
-   día no hace falta: solo acordate de que existe cuando un orden "no tiene sentido".
+   LC_ALL=C delante de un comando le cambia el idioma solo a ese comando: acordate
+   de que existe cuando un orden "no tiene sentido".
 
 Demos 1 y 9: texto contra número, y el idioma.
 EOF
@@ -143,11 +136,6 @@ El detalle que más confunde: -k5 contra -k5,5
    es "b" en las dos: empatan, y sort desempata comparando la línea entera (x < y).
    Regla práctica: escribí SIEMPRE -kN,N. Nunca te equivocás.
 
-Varias claves: si la primera empata, decide la segunda.
-
-   sort -t, -k2,2 -k5,5nr ventas.csv      por vendedor, y dentro de cada vendedor,
-                                          por monto de mayor a menor
-
 -o: guardar en un archivo, incluso en el MISMO que lee
 
    sort -n -o numeros.txt numeros.txt     ✔ ordena "en el lugar"
@@ -172,21 +160,14 @@ Las opciones de uniq (siempre sobre una entrada YA ordenada):
    uniq -u        solo las que aparecían UNA vez
    uniq -i        ignora mayúsculas al comparar
 
-head y tail, para quedarte con un pedazo:
-
-   head -n 3          las 3 primeras líneas
-   tail -n 3          las 3 últimas
-   tail -n +2         desde la línea 2 hasta el final: "saltear la cabecera"
-   head -n -1         todas menos la última
-
-El ranking: "¿quién aparece más?"
+El ranking: "¿quién aparece más?" (tail -n +2 saltea la cabecera: lección de ver
+archivos; cut -d, -f2 se queda con la columna 2, cortando en las comas)
 
    cut -d, -f2 ventas.csv | tail -n +2 | sort | uniq -c | sort -rn | head -n 3
 
 Leelo como una cadena de montaje, mirando qué pasa en cada estación:
 
    cut -d, -f2        vendedor ana beto ana carla ana beto dani ana beto carla
-                      (solo la columna 2, con la cabecera "vendedor" incluida)
    tail -n +2         ana beto ana carla ana beto dani ana beto carla
                       (sin la cabecera)
    sort               ana ana ana ana beto beto beto carla carla dani
@@ -199,9 +180,6 @@ Leelo como una cadena de montaje, mirando qué pasa en cada estación:
 
    Cambiá la columna y la pregunta cambia: -f3 son los productos más vendidos, la
    columna 1 de un log de acceso son las IPs que más pidieron. La receta es la misma.
-
-Un detalle de uniq -c: el número va con espacios adelante para alinear ("      4
-ana"). Si después tenés que procesar esa salida, acordate de que esos espacios están.
 
 Si te trabás armando un ranking, construilo de a una estación: agregá un comando,
 mirá la salida, agregá el siguiente. Así ves dónde se rompe. Demo 5.
@@ -222,34 +200,20 @@ Los errores que más aparecen, y POR QUÉ pasan:
     → sort archivo | uniq   (o sort -u)
 
   ✘ sort -n ventas.csv  y la cabecera queda primera
-    "monto" no es un número: para -n vale 0.
-    → tail -n +2 ventas.csv | sort -n …
-
+    "monto" no es un número: para -n vale 0.      → tail -n +2 ventas.csv | sort -n
   ✘ sort -t, -k2  y el orden sale "raro"
-    -k2 toma desde la columna 2 hasta el final de la línea.
-    → -k2,2  (empieza y termina en la 2)
-
+    -k2 toma desde la columna 2 hasta el final.    → -k2,2
   ✘ sort -k5,5n  en un CSV, sin -t,
-    Sin -t, las columnas se separan por espacios: en un CSV toda la línea es UNA
-    columna, y no hay columna 5.
-    → sort -t, -k5,5n
-
+    Sin -t, las columnas se separan por espacios.  → sort -t, -k5,5n
   ✘ sort archivo > archivo
-    bash vacía el archivo antes de que sort lo lea. Queda vacío, sin ningún error.
-    → sort -o archivo archivo
-
-  ✘ el ranking ordenado al revés o como texto
-    Después de uniq -c hay que ordenar por el NÚMERO: sort -rn, no sort.
+    bash lo vacía antes de que sort lo lea.        → sort -o archivo archivo
 
 Machete:
 
-  sort f              texto, A→Z           sort -n f       números, menor → mayor
-  sort -rn f          números, mayor → menor               sort -h f   2K < 1G
-  sort -u f           ordenado y sin repetir               sort -f f   sin mayúsculas
-  sort -t, -k5,5n f   por la columna 5, como número
-  sort -o f f         ordenar un archivo en el lugar
+  sort f  texto · sort -n  números · sort -rn  mayor primero · sort -h  2K < 1G
+  sort -u f           ordenado y sin repetir     sort -f f   sin mayúsculas
+  sort -t, -k5,5n f   por la columna 5, como número      sort -o f f   en el lugar
   sort | uniq -c      contar cada valor    uniq -d   repetidos    uniq -u   únicos
-  tail -n +2          sin la cabecera      head -n 3   las primeras 3
   … | sort | uniq -c | sort -rn | head    EL RANKING
 
 Dónde leerlo:
@@ -271,12 +235,13 @@ preparar() {
 
 # ── demos ───────────────────────────────────────────────────────────────────
 DEMO_TIT[1]="texto contra número"
-DEMO_CMD[1]='sort numeros.txt | tr "\n" " "; echo
-sort -n numeros.txt | tr "\n" " "; echo
-sort -rn numeros.txt | tr "\n" " "; echo'
+DEMO_UNO[1]=1
+DEMO_CMD[1]='echo como texto: $(sort numeros.txt)
+echo con -n: $(sort -n numeros.txt)
+echo con -rn: $(sort -rn numeros.txt)'
 DEMO_TXT[1]="Como texto, '1000' va antes que '25' porque '1' < '2' y ahí se decide. Con -n se
-comparan los valores. Con -rn, al revés. (El tr pone todo en una línea para leerlo
-fácil.)"
+comparan los valores. Con -rn, al revés. (El echo con \$( ) pone cada resultado en una
+línea, para compararlos: lo vas a ver en la lección de scripts.)"
 
 DEMO_TIT[2]="uniq solo ve vecinos"
 DEMO_CMD[2]='uniq suscriptos.txt
@@ -329,14 +294,14 @@ sort -n copia.txt > copia.txt
 wc -l copia.txt
 cp numeros.txt copia.txt
 sort -n -o copia.txt copia.txt
-cat copia.txt | tr "\n" " "; echo'
+wc -l copia.txt'
 DEMO_TXT[8]="Ningún error, y copia.txt quedó con 0 líneas. Bash abrió copia.txt con > (y lo
 vació) ANTES de arrancar sort: cuando sort fue a leerlo, ya no había nada. Con -o el
 archivo lo maneja sort, que lo lee entero y recién al final escribe el resultado."
 
 DEMO_TIT[9]="el idioma cambia el orden"
-DEMO_CMD[9]="printf 'b\nA\na\nB\n' | sort | tr '\n' ' '; echo
-printf 'b\nA\na\nB\n' | LC_ALL=C sort | tr '\n' ' '; echo"
+DEMO_CMD[9]="printf 'b\nA\na\nB\n' | sort
+printf 'b\nA\na\nB\n' | LC_ALL=C sort"
 DEMO_TXT[9]="Con el idioma del sistema, mayúsculas y minúsculas se intercalan. Con LC_ALL=C (el
 orden de la tabla ASCII) todas las mayúsculas van primero. Si un orden te parece
 'raro', puede ser esto. En scripts, LC_ALL=C da el mismo orden en cualquier máquina."
@@ -390,118 +355,105 @@ La regla de la lección de redirecciones, otra vez: la redirección va primero.
 Para sort la solución es -o:  sort -n -o copia.txt copia.txt . Ahí el archivo lo
 maneja sort, que lo lee entero antes de escribir (demo 8)."
 
-PASO_TIPO[4]=respuesta
-PASO_TXT[4]="¿Cuántas ventas tiene ventas.csv SIN contar la cabecera?"
-PASO_RESP[4]='10'
-PASO_AYUDA[4]="tail -n +2 empieza desde la segunda línea. Contá con wc -l."
-PASO_AYUDA2[4]="tail -n 2 serían las 2 ÚLTIMAS líneas; con el + adelante, tail -n +2 cambia el
-significado: 'desde la línea 2 hasta el final'. Es decir, todo menos la primera, que
-en un CSV es la cabecera. Después wc -l cuenta las líneas que pasaron."
-PASO_SOL[4]='tail -n +2 ventas.csv | wc -l'
-PASO_OK[4]="10. tail -n +2 se saltea la primera línea, y wc -l cuenta las que quedan.
-Si hubieras contado ventas.csv entero, te daba 11: la cabecera también es una línea.
-tail -n +2 es el 'saltear cabecera' universal, y lo vas a necesitar antes de cada sort
--n de un CSV. Su opuesto es head -n -1: todas menos la última."
-
-PASO_TXT[5]="Guardá en por-monto.csv las ventas SIN la cabecera, ordenadas por monto (columna 5)
+PASO_TXT[4]="Guardá en por-monto.csv las ventas SIN la cabecera, ordenadas por monto (columna 5)
 de MENOR a MAYOR."
-PASO_AYUDA[5]="Primero sacá la cabecera, después sort con separador coma (-t,) y la clave de la
+PASO_AYUDA[4]="Primero sacá la cabecera, después sort con separador coma (-t,) y la clave de la
 columna 5 como número (-k5,5n)."
-PASO_AYUDA2[5]="Para que sort ordene por una columna necesita dos datos: dónde se corta cada
+PASO_AYUDA2[4]="Para que sort ordene por una columna necesita dos datos: dónde se corta cada
 columna (-t, porque es un CSV) y cuál es la clave (-k5,5: empieza y termina en la 5).
 La n pegada a la clave dice que esa columna se compara como número. Y la cabecera la
 sacás antes con tail -n +2, porque 'monto' para -n vale 0."
-PASO_SOL[5]='tail -n +2 ventas.csv | sort -t, -k5,5n > por-monto.csv'
-PASO_OK[5]="De 1000 a 250000, sin la cabecera.
+PASO_SOL[4]='tail -n +2 ventas.csv | sort -t, -k5,5n > por-monto.csv'
+PASO_OK[4]="De 1000 a 250000, sin la cabecera.
 -t, le dijo a sort que las columnas se cortan en las comas, y -k5,5n que compare solo
 la columna 5, como número.
 Sin -t, sort habría buscado columnas separadas por espacios, y en un CSV no hay: la
 línea entera era una sola columna. Sin la n, 15000 iba antes que 4000 (orden de
 texto)."
-verificar_5() {
+verificar_4() {
     [ -f por-monto.csv ] || { fail "existe por-monto.csv" "un archivo" "no existe"; return; }
     check_conjunto "tiene las 10 ventas y no la cabecera" por-monto.csv "$(tail -n +2 <<< "$VENTAS")"
     local m; m=$(cut -d, -f5 por-monto.csv | tr '\n' ' ')
     check_eq "los montos van de menor a mayor" "$(cut -d, -f5 por-monto.csv | sort -n | tr '\n' ' ')" "$m"
 }
 
-PASO_TXT[6]="Guardá en productos.txt los productos DISTINTOS de ventas.csv (columna 3), uno por
+PASO_TXT[5]="Guardá en productos.txt los productos DISTINTOS de ventas.csv (columna 3), uno por
 línea, sin repetir y sin la palabra de la cabecera."
-PASO_AYUDA[6]="cut -d, -f3 saca la columna; tail -n +2, la cabecera; sort -u ordena y saca
+PASO_AYUDA[5]="cut -d, -f3 saca la columna; tail -n +2, la cabecera; sort -u ordena y saca
 repetidos."
-PASO_AYUDA2[6]="Es una cadena de tres estaciones: cut se queda con la columna 3 de cada línea
+PASO_AYUDA2[5]="Es una cadena de tres estaciones: cut se queda con la columna 3 de cada línea
 (cortando en las comas), tail le saca la primera ('producto'), y sort -u las ordena
 para que las iguales queden juntas y deja una copia de cada una."
-PASO_SOL[6]='cut -d, -f3 ventas.csv | tail -n +2 | sort -u > productos.txt'
-PASO_OK[6]="cable, monitor, mouse y teclado: cuatro productos distintos.
+PASO_SOL[5]='cut -d, -f3 ventas.csv | tail -n +2 | sort -u > productos.txt'
+PASO_OK[5]="cable, monitor, mouse y teclado: cuatro productos distintos.
 sort -u es lo mismo que sort | uniq: ordena, y después deja una copia de cada línea.
 Funciona porque al ordenar las repetidas quedan juntas.
 El orden de las estaciones importa poco acá, pero el tail tiene que ir antes del sort:
 si no, 'producto' se mezcla con los demás y ya no es la primera línea."
-verificar_6() {
+verificar_5() {
     check_conjunto "productos.txt tiene los 4 productos" productos.txt $'teclado\nmouse\nmonitor\ncable'
     check_eq "sin repetir" 4 "$(grep -c . productos.txt 2>/dev/null)"
 }
 
-PASO_TIPO[7]=respuesta
-PASO_TXT[7]="¿Cuántas líneas devuelve  uniq suscriptos.txt  (sin sort)?"
-PASO_RESP[7]='6'
-PASO_AYUDA[7]="Corrélo y contá, o pasalo por wc -l. Después compará con  sort suscriptos.txt |
+PASO_TIPO[6]=respuesta
+PASO_TXT[6]="¿Cuántas líneas devuelve  uniq suscriptos.txt  (sin sort)?"
+PASO_RESP[6]='6'
+PASO_AYUDA[6]="Corrélo y contá, o pasalo por wc -l. Después compará con  sort suscriptos.txt |
 uniq ."
-PASO_AYUDA2[7]="uniq lee de a una línea y la compara SOLO con la anterior. Mirá el orden de
+PASO_AYUDA2[6]="uniq lee de a una línea y la compara SOLO con la anterior. Mirá el orden de
 suscriptos.txt: ana, beto, ana, ana, carla, beto, dani. ¿Cuántas veces cambia la
 línea respecto de la de arriba? Cada cambio es una línea en la salida."
-PASO_SOL[7]='uniq suscriptos.txt | wc -l'
-PASO_OK[7]="6 en vez de 4 direcciones distintas. uniq solo juntó las dos ana que estaban
+PASO_SOL[6]='uniq suscriptos.txt | wc -l'
+PASO_OK[6]="6 en vez de 4 direcciones distintas. uniq solo juntó las dos ana que estaban
 seguidas; la ana del principio y las dos beto quedaron separadas.
 uniq no recuerda lo que vio antes: compara con la vecina de arriba y nada más.
 Sin sort antes, uniq 'miente' sin dar ningún error. Es la trampa del desafío."
 
-PASO_TXT[8]="Guardá en repetidos.txt las direcciones de suscriptos.txt que aparecen MÁS DE UNA
+PASO_TXT[7]="Guardá en repetidos.txt las direcciones de suscriptos.txt que aparecen MÁS DE UNA
 VEZ (cada una, una sola vez)."
-PASO_AYUDA[8]="sort para juntarlas y una opción de uniq que deja solo las repetidas."
-PASO_AYUDA2[8]="Después de sort, todas las copias de una dirección quedan seguidas. uniq tiene
+PASO_AYUDA[7]="sort para juntarlas y una opción de uniq que deja solo las repetidas."
+PASO_AYUDA2[7]="Después de sort, todas las copias de una dirección quedan seguidas. uniq tiene
 una opción que, de cada grupo de líneas iguales seguidas, imprime una sola copia, y
 SOLO si el grupo tenía más de una línea (las 'duplicadas'). Buscala en man uniq."
-PASO_SOL[8]='sort suscriptos.txt | uniq -d > repetidos.txt'
-PASO_OK[8]="ana y beto, una vez cada una. uniq -d imprime una copia de cada grupo que tenía
+PASO_SOL[7]='sort suscriptos.txt | uniq -d > repetidos.txt'
+PASO_OK[7]="ana y beto, una vez cada una. uniq -d imprime una copia de cada grupo que tenía
 repetidas.
 Su opuesto es uniq -u: solo las que aparecían una sola vez (carla y dani).
 Sin el sort, uniq -d no habría encontrado a beto (sus dos copias estaban separadas)."
-verificar_8() {
+verificar_7() {
     check_conjunto "repetidos.txt tiene las direcciones repetidas" repetidos.txt $'ana@x.com\nbeto@x.com'
     check_eq "cada una una sola vez" 2 "$(grep -c . repetidos.txt 2>/dev/null)"
 }
 
-PASO_TXT[9]="Guardá en top.txt los 3 vendedores con MÁS ventas (cantidad de líneas), de mayor a
+PASO_TXT[8]="Guardá en top.txt los 3 vendedores con MÁS ventas (cantidad de líneas), de mayor a
 menor, cada línea con la cantidad y el nombre (por ejemplo: 4 ana)."
-PASO_AYUDA[9]="Es el ranking de la teoría con la columna del vendedor (2): cut, saltear
+PASO_AYUDA[8]="Es el ranking de la teoría con la columna del vendedor (2): cut, saltear
 cabecera, sort, uniq -c, sort -rn y head -n 3."
-PASO_AYUDA2[9]="Armalo de a una estación, mirando la salida cada vez (demo 5): la columna 2, sin
+PASO_AYUDA2[8]="Armalo de a una estación, mirando la salida cada vez (demo 5): la columna 2, sin
 cabecera, ordenada (para que uniq pueda contar), contada con uniq -c (queda 'N
 nombre'), ordenada otra vez pero por ese número y de mayor a menor (-rn), y las 3
 primeras."
-PASO_SOL[9]='cut -d, -f2 ventas.csv | tail -n +2 | sort | uniq -c | sort -rn | head -n 3 > top.txt'
-PASO_OK[9]="4 ana, 3 beto y 2 carla: seis comandos chicos, una respuesta.
+PASO_SOL[8]='cut -d, -f2 ventas.csv | tail -n +2 | sort | uniq -c | sort -rn | head -n 3 > top.txt'
+PASO_OK[8]="4 ana, 3 beto y 2 carla: seis comandos chicos, una respuesta.
 Hay DOS sort con trabajos distintos: el primero junta los nombres iguales para que
 uniq -c los pueda contar; el segundo ordena por la cantidad que puso uniq -c.
 Este patrón sirve para IPs de un log, usuarios, errores, lo que sea: cambia la columna
 y la receta es la misma."
-verificar_9() {
+verificar_8() {
     [ -f top.txt ] || { fail "existe top.txt" "un archivo" "no existe"; return; }
     check_eq "top.txt tiene el top 3 con cantidad y nombre" "4 ana|3 beto|2 carla" "$(sed -e 's/^[[:space:]]*//' -e 's/[[:space:]][[:space:]]*/ /g' top.txt | paste -sd'|')"
 }
 
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="¿Qué vendedor hizo la venta de MAYOR monto?"
-PASO_RESP[10]='ana'
-PASO_AYUDA[10]="Ordená las ventas (sin cabecera) por la columna 5 numérica e invertida, quedate
+PASO_TIPO[9]=respuesta
+PASO_TXT[9]="¿Qué vendedor hizo la venta de MAYOR monto?"
+PASO_RESP[9]='ana'
+PASO_AYUDA[9]="Ordená las ventas (sin cabecera) por la columna 5 numérica e invertida, quedate
 con la primera línea y mirá el vendedor (o cortalo con cut)."
-PASO_AYUDA2[10]="Es el paso 5 dado vuelta: -k5,5nr ordena por la columna 5 como número y de
+PASO_AYUDA2[9]="Es el paso 4 dado vuelta: -k5,5nr ordena por la columna 5 como número y de
 mayor a menor, así la venta más grande queda arriba. head -n 1 se queda con esa
 línea y cut -d, -f2 saca el vendedor."
-PASO_SOL[10]='tail -n +2 ventas.csv | sort -t, -k5,5nr | head -n 1 | cut -d, -f2'
-PASO_OK[10]="ana, con el monitor de 250000.
+PASO_SOL[9]='tail -n +2 ventas.csv | sort -t, -k5,5nr | head -n 1 | cut -d, -f2'
+PASO_OK[9]="ana, con el monitor de 250000.
 Fijate que la r puede ir pegada a la clave: -k5,5nr invierte solo esa columna. Con
 varias claves, cada una puede tener su propio orden.
 Si te hubieras olvidado la n, como texto '8000' le ganaba a '250000' ('8' > '2'), y
@@ -512,8 +464,7 @@ cierre() {
   1. ¿Por qué  sort numeros.txt  pone 100 antes que 9? ¿Qué opción lo arregla?
   2. ¿Por qué uniq casi siempre va después de sort? ¿Qué compara uniq exactamente?
   3. ¿Qué diferencia hay entre  -k5  y  -k5,5 ?
-  4. ¿Por qué  sort f > f  deja el archivo vacío? ¿Cómo lo hacés bien?
-  5. Escribí de memoria el ranking: las 5 IPs que más aparecen en la columna 1 de un
+  4. Escribí de memoria el ranking: las 5 IPs que más aparecen en la columna 1 de un
      log.
 EOF
 }

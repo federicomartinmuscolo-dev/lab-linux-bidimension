@@ -14,6 +14,7 @@ tee-entrada
 tar-empaquetar
 integridad-sha256
 diff-parche
+grep
 grep-regex
 sort-uniq
 cut-tr

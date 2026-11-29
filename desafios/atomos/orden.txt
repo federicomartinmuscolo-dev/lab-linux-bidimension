@@ -17,6 +17,7 @@ tar-empaquetar
 integridad-sha256
 diff-parche
 # Acto II · texto y datos
+grep
 grep-regex
 sort-uniq
 cut-tr

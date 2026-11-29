@@ -1,10 +1,10 @@
 # Lección del Aula · diff y patch (desbloquea el átomo "diff-parche")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=diff-parche
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="diff, patch y comparar archivos"
 LECCION_ATOMO=diff-parche
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="diff patch cmp"
 
 ORIG='# configuración de la app
@@ -50,48 +50,30 @@ Pensalo como pedir indicaciones para ir de una casa a otra:
               cambiá la línea 3, borrá la 5,
               agregá una al final
 
-Si das vuelta el orden, diff te da el camino de VUELTA: las mismas diferencias, con
-las instrucciones invertidas. Por eso el orden importa, y la convención es siempre
-la misma: primero el viejo, después el nuevo.
+Si das vuelta el orden, diff te da el camino de VUELTA. Por eso la convención es
+siempre la misma: primero el viejo, después el nuevo.
 
-¿Cómo lo calcula? Busca la secuencia más larga de líneas que los dos archivos tienen
-en común, en el mismo orden. Esas líneas no se tocan (son el "contexto"). Todo lo
-demás es lo que hay que borrar o agregar.
-
-Dos consecuencias que conviene tener claras desde el principio:
+Las líneas que los dos tienen en común, en el mismo orden, no se tocan (son el
+"contexto"). Y dos consecuencias:
 
    1. diff trabaja por LÍNEAS. Si cambiás una sola letra, para diff cambió la línea
       entera: "sale la vieja, entra la nueva".
-   2. Para diff, un espacio al final de una línea ya es una diferencia. Dos archivos
-      que en pantalla se ven iguales pueden ser distintos (lo vemos en la parte 4).
+   2. Un espacio al final de una línea ya es una diferencia (parte 4).
 
-Y además de instrucciones, diff da una RESPUESTA, en su código de salida:
-
+Además, diff da una RESPUESTA en su código de salida ($?):
       0  son iguales      1  son distintos      2  hubo un error (ej.: no existe)
 
-Fijate que "distintos" devuelve 1, que para el shell es "falló". No es un error de
-diff: es su respuesta. Esto es lo que usan los scripts (parte 4).
-
-La gran idea de hoy:  el diff, guardado en un archivo, es un PARCHE. Se lo podés
-mandar a otra persona, y con patch esa persona aplica tus instrucciones a SU copia
-del archivo viejo. Así se compartió el código durante décadas, y así funciona git
-por debajo.
+La gran idea de hoy: el diff, guardado en un archivo, es un PARCHE. Con patch, otra
+persona aplica tus instrucciones a SU copia del archivo viejo. Así funciona git por
+debajo.
 EOF
 }
 
 TEORIA_TIT[2]="Leer un diff: el formato normal y el unificado"
 teoria_2() {
     cat <<'EOF'
-Ejemplo real, con dos versiones de una configuración:
-
-   app.conf.orig                      app.conf.nuevo
-   1 # configuración de la app        1 # configuración de la app
-   2 host=localhost                   2 host=localhost
-   3 puerto=8080                      3 puerto=443
-   4 modo=desarrollo                  4 modo=produccion
-   5 log=/var/log/app.log             5 log=/var/log/app.log
-   6 usuarios_max=50                  6 usuarios_max=50
-                                      7 tls=activado
+Ejemplo real: app.conf.nuevo es app.conf.orig con el puerto (8080 → 443) y el modo
+cambiados, y una línea más al final (tls=activado).
 
 1) El formato NORMAL (diff a b), corto y pensado para máquinas viejas:
 
@@ -124,17 +106,11 @@ Ejemplo real, con dos versiones de una configuración:
     usuarios_max=50
    +tls=activado
 
-   La cabecera del bloque:  @@ -1,6 +1,7 @@
-      -1,6   en el viejo, el bloque empieza en la línea 1 y abarca 6 líneas
-      +1,7   en el nuevo, empieza en la 1 y abarca 7 (una más: entró tls)
+   @@ -1,6 +1,7 @@: en el viejo, el bloque arranca en la línea 1 y abarca 6; en el
+   nuevo, 7. Lo que importa para leerlo es el primer carácter: espacio, - o +.
 
-   El primer carácter de cada línea es lo único que importa para leerlo: espacio,
-   - o +. Un cambio siempre se ve como un par: una línea que sale y otra que entra.
-
-Otras vistas útiles:
-   diff -q a b          solo dice SI difieren ("Files a and b differ")
-   diff -y a b          lado a lado ( | cambiada, < solo en a, > solo en b)
-   diff -r dir1 dir2    compara carpetas enteras, archivo por archivo
+Otras vistas:  diff -q a b  solo dice SI difieren · diff -y a b  lado a lado ·
+               diff -r dir1 dir2  compara carpetas enteras
 
 Demos 1, 2 y 3: los tres formatos con estos mismos archivos.
 EOF
@@ -160,9 +136,8 @@ con -) dentro del archivo, y aplica el cambio donde las encuentra.
                                            …
    patch:  Hunk #1 succeeded at 3 (offset 2 lines).
 
-"offset 2 lines" quiere decir: lo encontré 2 líneas más abajo de lo que decía el
-parche, y lo apliqué igual. Por eso un parche sigue sirviendo aunque el archivo haya
-cambiado en OTRAS partes.
+"offset 2 lines": lo encontró 2 líneas más abajo y lo aplicó igual. Por eso un parche
+sigue sirviendo aunque el archivo haya cambiado en OTRAS partes.
 
 ¿Y si el contexto no coincide? Si alguien ya tocó esas mismas líneas, patch no
 adivina:
@@ -181,12 +156,7 @@ Las opciones que vas a usar:
    patch -R f < p            al REVÉS: deshace un parche ya aplicado (cada + pasa a
                              ser - y viceversa). Tu botón de deshacer.
    patch -N f < p            si el parche YA estaba aplicado, lo saltea en vez de
-                             preguntarte. Útil en scripts.
-   patch -p1 < p             para parches de git, que nombran los archivos a/ruta y
-                             b/ruta: -p1 saca el primer nivel ("a/") de la ruta.
-
-Si aplicás un parche que ya estaba aplicado, patch lo detecta ("Reversed (or
-previously applied) patch detected!"): encuentra las líneas + donde esperaba las -.
+                             preguntarte ("Reversed (or previously applied) patch")
 
 Demos 4, 5 y 8: el offset, el rechazo con su .rej, y simular, aplicar, repetir y
 deshacer.
@@ -196,16 +166,9 @@ EOF
 TEORIA_TIT[4]="Comparar en scripts: códigos de salida, cmp y los invisibles"
 teoria_4() {
     cat <<'EOF'
-En un script no querés LEER un diff: querés una respuesta, sí o no. Para eso está el
-código de salida (parte 1):
-
-   if diff -q actual.conf respaldo.conf > /dev/null; then
-       echo "sin cambios"
-   else
-       echo "¡la configuración cambió!"
-   fi
-
-   if ejecuta el comando y mira solo su código: 0 es "sí", cualquier otro es "no".
+A veces no querés LEER un diff: querés una respuesta, sí o no. Para eso está el
+código de salida: lo mirás con echo $? justo después (y los scripts, con if: lección
+de scripts).
 
 cmp: la pregunta más directa
 
@@ -230,14 +193,11 @@ Los invisibles: cuando "parece igual" pero no lo es
 
    Si querés que diff los ignore:
    diff -w a b                     ignora TODOS los espacios y tabulaciones
-   diff -b a b                     ignora cambios en la CANTIDAD de espacios
    diff --strip-trailing-cr a b    ignora el \r de Windows
 
-Muchos archivos contra uno: en vez de un diff por archivo, un bucle con cmp -s:
-
-   for f in versiones/*.conf; do cmp -s "$f" base.conf && echo "$f igual"; done
-
-   (o sha256sum de todos y mirar qué huellas se repiten: lección de sha256)
+Muchos archivos contra uno: cmp -s con cada uno, y && para anotar solo los iguales:
+   cmp -s versiones/v1.conf base.conf && echo v1.conf >> iguales.txt
+   (con un bucle for lo hacés de una para todos: lección de bucles)
 
 Demos 7 y 9: los códigos de salida y los invisibles.
 EOF
@@ -253,46 +213,26 @@ Los errores que más aparecen, y POR QUÉ pasan:
     entra (o patch te avisa "Reversed patch detected").
     → diff -u VIEJO NUEVO, siempre en ese orden.
 
-  ✘ un script que corta porque diff "falló"
-    Con set -e, diff devuelve 1 cuando hay diferencias y el script se detiene. No es
-    un error: es la respuesta "son distintos".
-    → usalo dentro de un if, o  diff a b || true  si solo querés mirar.
-
   ✘ diff dice que son distintos y a la vista son iguales
-    Espacios al final, tabulaciones o \r de Windows.
-    → cat -A para verlos · diff -w o --strip-trailing-cr para ignorarlos.
-
+    Espacios al final, tabulaciones o \r de Windows.   → cat -A para verlos
   ✘ patch se queda esperando
-    Le faltó el < : patch lee el parche de stdin, y stdin es el teclado.
-    → patch archivo < cambios.patch   (Ctrl+C para salir)
-
+    Le faltó el < : patch lee el parche de la entrada, que es el teclado. Ctrl+C.
   ✘ aparecieron archivos .rej y .orig
-    Un bloque no entró porque su contexto no coincidió. El .rej tiene lo que falta
-    aplicar a mano; el .orig, el archivo como estaba antes.
-
-  ✘ aplicar el mismo parche dos veces
-    La segunda vez patch encuentra el resultado en vez del original.
-    → patch -N lo saltea; --dry-run antes te avisa.
+    Un bloque no entró: el .rej tiene lo que falta aplicar a mano; el .orig, el antes.
 
 Machete:
 
-  diff a b                  formato normal (c, a, d; < y >)
-  diff -u a b               unificado (-, +, contexto, @@)
-  diff -q a b               solo si difieren        diff -y a b    lado a lado
-  diff -r d1 d2             carpetas                diff -w a b    sin espacios
+  diff a b  normal (c a d; < >) · diff -u a b  unificado (- + @@) · -q si difieren
   diff -u viejo nuevo > p   crear un parche
-  patch f < p               aplicar                 patch -R f < p   deshacer
-  patch --dry-run f < p     simular                 patch -N f < p   saltear si ya está
+  patch f < p  aplicar · patch -R f < p  deshacer · --dry-run simular · -N saltear
   cmp -s a b; echo $?       0 iguales · 1 distintos · 2 error
   cat -A f                  ver espacios, tabs (^I) y \r (^M)
 
 Dónde leerlo:
 
-  man diff    →  /-u   /-q   /-w   /--strip-trailing-cr
-              →  /EXIT STATUS     (el 0, 1 y 2; puede decir "Exit status")
-  man patch   →  /-R   /--dry-run   /-N   /-p
+  man diff    →  /-u   /-q   /-w   /EXIT STATUS
+  man patch   →  /-R   /--dry-run   /-N
   man cmp     →  /-s
-  info diff   →  el manual completo de diffutils, con el formato unificado explicado
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -311,6 +251,7 @@ preparar() {
     cp base.conf versiones/v2.conf
     sed 's/^ip=10.0.0.5$/ip=10.0.0.5   /' base.conf > versiones/v3.conf
     cp base.conf versiones/v4.conf
+    printf '%s\n' "${SERV/Listen 80/Listen 9090}" > tocado.conf   # para la demo 5: alguien ya tocó Listen
 }
 
 # ── demos ───────────────────────────────────────────────────────────────────
@@ -341,7 +282,7 @@ aplicó igual: 'succeeded at 3 (offset 2 lines)'. Por eso un parche sobrevive a
 cambios en OTRAS partes del archivo."
 
 DEMO_TIT[5]="por dentro: un parche que no entra (.rej y .orig)"
-DEMO_CMD[5]='sed "s/Listen 80/Listen 9090/" servidor.conf > tocado.conf
+DEMO_CMD[5]='grep Listen tocado.conf
 patch tocado.conf < arreglo.patch
 ls tocado.conf*
 cat tocado.conf.rej'
@@ -455,13 +396,13 @@ PASO_TIPO[4]=respuesta
 PASO_TXT[4]="El error típico: generar el diff con el orden dado vuelta. Mirá el resultado de
     diff -u app.conf.nuevo app.conf.orig
 ¿Qué valor de puerto ENTRA (en la línea que empieza con +)? (solo el número)"
-PASO_RESP[4]='8080|puerto=8080'
+PASO_RESP[4]='8080|puerto=8080|+puerto=8080'
 PASO_AYUDA[4]="Corrélo y buscá la línea +puerto. Pensá cuál de los dos archivos es ahora el
 'viejo' para diff."
 PASO_AYUDA2[4]="diff siempre describe cómo convertir el PRIMER archivo en el SEGUNDO. Si el
 primero es app.conf.nuevo (puerto=443) y el segundo app.conf.orig (puerto=8080),
 las instrucciones dicen: sale 443, entra 8080. Es el camino de vuelta."
-PASO_SOL[4]="diff -u app.conf.nuevo app.conf.orig | grep '^+puerto' | cut -d= -f2"
+PASO_SOL[4]="diff -u app.conf.nuevo app.conf.orig | grep '^+puerto'"
 PASO_OK[4]="8080: con el orden al revés, diff te dio el camino de VUELTA, del nuevo al viejo.
 Ese parche, aplicado a tu app.conf.orig, intentaría sacar un puerto=443 que no está:
 patch fallaría o te avisaría 'Reversed patch detected'.
@@ -528,11 +469,13 @@ PASO_AYUDA[9]="Compará base.conf contra cada uno (diff -q o cmp -s) y anotá lo
 escribir iguales.txt a mano. Otra vía: sha256sum de todos, y mirás qué huellas
 coinciden."
 PASO_AYUDA2[9]="Para 'idéntico' alcanza con el código de salida: cmp -s no imprime nada y
-devuelve 0 si son iguales byte por byte. Un bucle  for f in versiones/*.conf  más
-cmp -s y && te imprime solo los iguales (basename RUTA te da solo el nombre, sin la
-carpeta: basename versiones/v2.conf → v2.conf). Ojo con uno que PARECE igual: mirá los
-cuatro con cat -A."
-PASO_SOL[9]='for f in versiones/*.conf; do cmp -s "$f" base.conf && basename "$f"; done > iguales.txt'
+devuelve 0 si son iguales byte por byte, y && corre lo que sigue solo si dio 0. Uno por
+archivo:  cmp -s versiones/v1.conf base.conf && echo v1.conf >> iguales.txt  (y así con
+los cuatro). Ojo con uno que PARECE igual: mirá los cuatro con cat -A."
+PASO_SOL[9]='cmp -s versiones/v1.conf base.conf && echo v1.conf >> iguales.txt
+cmp -s versiones/v2.conf base.conf && echo v2.conf >> iguales.txt
+cmp -s versiones/v3.conf base.conf && echo v3.conf >> iguales.txt
+cmp -s versiones/v4.conf base.conf && echo v4.conf >> iguales.txt'
 PASO_OK[9]="v2 y v4. v3 PARECE igual, pero tiene espacios al final de una línea: para cmp
 (byte por byte) eso ya es otro archivo.
 Si lo hubieras decidido mirando con cat, habrías puesto v3 también: los espacios al
@@ -540,29 +483,13 @@ final no se ven. cat -A versiones/v3.conf los muestra antes del \$.
 Este es el error típico del desafío: confiar en lo que se ve."
 verificar_9() { check_conjunto "iguales.txt tiene los archivos idénticos a base.conf" iguales.txt $'v2.conf\nv4.conf'; }
 
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="versiones/v3.conf difiere de base.conf solo en espacios. Si comparás IGNORANDO los
-espacios, ¿diff dice que son iguales? (si o no)"
-PASO_RESP[10]='si|sí'
-PASO_AYUDA[10]="diff tiene una opción para ignorar los espacios (parte 4 de la teoría). Fijate qué
-imprime y el código."
-PASO_AYUDA2[10]="Con -w, diff compara cada línea como si no tuviera espacios ni tabulaciones:
-'ip=10.0.0.5   ' y 'ip=10.0.0.5' pasan a ser la misma. Si no queda ninguna
-diferencia, no imprime nada y devuelve 0."
-PASO_SOL[10]='diff -w -q base.conf versiones/v3.conf > /dev/null && echo si || echo no'
-PASO_OK[10]="Sí: con -w diff ignoró los espacios y no encontró diferencias (código 0).
-Pero cmp, sin esa opción, los seguiría viendo distintos: depende de qué pregunta
-hacés. ¿El CONTENIDO es el mismo? -w. ¿Es el mismo ARCHIVO, byte por byte? cmp.
-Para los \r de Windows la opción es --strip-trailing-cr."
-
 cierre() {
     cat <<'EOF'
   1. ¿Por qué importa el orden en  diff viejo nuevo ? ¿Qué pasa si lo das vuelta?
   2. ¿Qué significan las líneas con -, con + y con espacio en un diff -u?
      ¿Para qué le sirven a patch las de espacio?
   3. ¿Cómo deshacés un parche que ya aplicaste? ¿Y cómo probás uno sin aplicarlo?
-  4. ¿Qué te devuelve cmp -s y por qué es útil en un script?
-  5. Dos archivos se ven iguales con cat pero cmp dice que difieren. ¿Qué puede ser
+  4. Dos archivos se ven iguales con cat pero cmp dice que difieren. ¿Qué puede ser
      y cómo lo comprobás?
 EOF
 }
