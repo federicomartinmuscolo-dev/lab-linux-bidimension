@@ -64,6 +64,7 @@ GPT contra MBR (label: gpt o label: dos):
    gpt   hasta 128 particiones y discos de más de 2 TB: lo de las máquinas con UEFI
    dos   la tabla vieja (MBR): hasta 4 primarias, o 3 y una extendida; discos de hasta
          2 TB. Todavía aparece en máquinas viejas y en algunos pendrives
+   sfdisk -l lo dice en la línea Disklabel type; lsblk -o NAME,PTTYPE, en todos los discos
 
 Dónde leerlo:
 
