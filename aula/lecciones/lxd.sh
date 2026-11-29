@@ -146,7 +146,7 @@ Machete:
 
 Dónde leerlo:
 
-  lxc help · lxc help exec · lxc help file   (lxc no tiene man: su ayuda es esta)
+  lxc help · lxc help exec · lxc help file   (man lxc no existe: su ayuda es lxc help)
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
