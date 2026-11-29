@@ -53,7 +53,8 @@ vim-comandos
 permisos
 permisos-carpetas
 chmod-letras
-umask-grupos
+identidad
+umask
 bits-especiales
 acl
 usuarios-grupos
