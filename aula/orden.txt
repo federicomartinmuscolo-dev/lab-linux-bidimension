@@ -17,6 +17,7 @@ enlaces-simbolicos
 find-tamano
 find-acciones
 flujos-redireccion
+pipes
 tee-entrada
 tar-empaquetar
 integridad-sha256
