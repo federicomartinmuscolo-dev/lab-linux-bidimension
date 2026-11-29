@@ -1,10 +1,10 @@
 # Lección del Aula · binarios y codificación (desbloquea el átomo "binarios")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=binarios
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Binarios y codificación: file, base64, strings, xxd"
 LECCION_ATOMO=binarios
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="file base64 strings xxd od tr"
 
 _PNG_B64="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
@@ -32,13 +32,10 @@ extensión UTF-8). Un archivo que dice "hola" y termina en salto de línea es es
       bytes en hex     68   6f   6c   61   0a
       carácter          h    o    l    a   \n  (salto de línea, invisible)
 
-      Las letras con acento y la ñ ocupan 2 bytes en UTF-8: por eso tr se confunde
-      con ellas (lección de cut y tr).
+      (Las letras con acento y la ñ ocupan 2 bytes en UTF-8.)
 
-¿Y la extensión, el .txt o el .png? Es solo parte del NOMBRE. Linux no la mira para
-nada: podés llamar "foto.jpg" a un programa, o "notas.txt" a una imagen, y el
-archivo es exactamente el mismo. La extensión es una etiqueta que alguien escribió,
-y puede mentir.
+¿Y la extensión, el .txt o el .png? Es solo parte del NOMBRE: Linux no la mira, y
+puede mentir. "foto.jpg" puede ser un programa.
 
 Para saber qué es un archivo DE VERDAD hay que mirar sus bytes. Casi todos los
 formatos empiezan con una firma fija, sus "números mágicos":
@@ -50,10 +47,7 @@ formatos empiezan con una firma fija, sus "números mágicos":
 
 Esta lección son las herramientas para mirar bytes (parte 2), para pasar bytes como
 texto (base64, parte 3), y la diferencia entre codificar, ofuscar y cifrar (parte 4).
-
-En ciberseguridad esto es el día a día: un adjunto "factura.pdf" que en realidad es
-un ejecutable, una clave olvidada adentro de un binario, una contraseña "protegida"
-con base64. Todo se descubre mirando los bytes.
+En ciberseguridad es el día a día: un "factura.pdf" que es un ejecutable.
 EOF
 }
 
@@ -67,9 +61,7 @@ file: "¿qué es esto?"
 
    $ file muestras/vacaciones.txt
    muestras/vacaciones.txt: PNG image data, 1 x 1, 8-bit/color RGBA
-   $ file -b f        sin el nombre adelante     file -i f    el tipo MIME (image/png)
-   $ file -L /usr/bin/ls     -L sigue los enlaces simbólicos (sin -L te dice "symbolic
-                             link to …", que también es cierto)
+   $ file -b f   sin el nombre adelante · file -L f   sigue los enlaces simbólicos
 
 xxd: los bytes, tal cual
 
@@ -86,10 +78,7 @@ xxd: los bytes, tal cual
    -b      en BITS en vez de hex (lo vas a usar en la parte 3)
    -r      al revés: de hex a binario. Con -p:  xxd -p f | xxd -r -p  devuelve f
 
-od: la alternativa POSIX (existe en cualquier Unix)
-
-   od -c f               cada byte como carácter (\n, \r, \0 se ven escritos)
-   od -A x -t x1z f      posición en hex, bytes en hex y el texto: como xxd
+od, la alternativa POSIX:  od -c f  muestra cada byte como carácter (\n, \r, \0)
 
 strings: el texto que hay escondido en un binario
 
@@ -103,7 +92,6 @@ strings: el texto que hay escondido en un binario
    version 1.0.3
    $ strings -n 10 f             solo secuencias de 10 o más (menos ruido)
 
-   Lo primero que se corre sobre un ejecutable sospechoso: strings f | less
 
 Demos 1, 2, 4 y 8: file, xxd, strings, y file por dentro.
 EOF
@@ -141,7 +129,6 @@ Cómo lo hace, paso a paso, con el texto "hol":
    printf 'hola'  | base64     aG9sYQ==      (4 bytes: sobran 1 → dos =)
    printf 'holaa' | base64     aG9sYWE=      (5 bytes: sobran 2 → un =)
 
-   Por eso tantos textos en base64 terminan en = o ==: es una pista para reconocerlo.
 
 Las opciones:
    base64 f            codifica (corta la salida en líneas de 76 caracteres)
@@ -154,8 +141,8 @@ Las opciones:
    printf 'hola' | base64     aG9sYQ==      ← h o l a
    echo 'hola'   | base64     aG9sYQo=      ← h o l a \n    (¡otro resultado!)
 
-   Si tenés que codificar un texto EXACTO (una credencial, una clave), printf sin \n,
-   o echo -n. Lo mismo vale para <<< (lección de tee), que también agrega el \n.
+   Para codificar un texto EXACTO (una credencial), printf sin 
+, o echo -n.
 
 Demos 3, 6 y 7: ida y vuelta, los bits reagrupados, y el byte de más de echo.
 EOF
@@ -183,23 +170,15 @@ Las tres cosas "esconden" un texto, pero solo una lo protege:
    CIFRAR (AES, ChaCha20, GPG…)
       Transforma los bytes con un algoritmo y una CLAVE secreta. Sin la clave, no se
       puede volver atrás en un tiempo razonable. Esto sí protege.
-         gpg -c archivo          cifra con una contraseña
-         openssl enc -aes-256-cbc -pbkdf2 -in f -out f.enc
+         gpg -c archivo          cifra con una contraseña (openssl también)
 
-   (Y un HASH, como el de la lección de sha256, es otra cosa: no se puede volver
-   atrás de ninguna forma. No esconde el dato: lo resume para verificarlo.)
+   (Un HASH, lección de sha256, es otra cosa: no se vuelve atrás; resume el dato.)
 
 Por qué importa en la vida real:
 
    · La autenticación "Basic" de HTTP manda  Authorization: Basic YWRtaW46c2VjcmV0bw==
      Eso es base64 de "admin:secreto". Sin HTTPS, cualquiera que vea el tráfico lo
      decodifica en un segundo.
-   · Los tokens JWT son tres pedazos de base64 separados por puntos: el contenido se
-     lee con base64 -d. Lo que los protege es la FIRMA, no la codificación.
-   · Un script malicioso suele traer su código "escondido" en base64 para que no lo
-     detecte un grep. Un analista lo decodifica y lo lee.
-   · Un adjunto "informe.pdf" que file identifica como ejecutable o como zip es la
-     señal clásica de un ataque.
 
 Regla: si algo no pidió una CLAVE para leerse, no estaba protegido.
 
@@ -212,42 +191,22 @@ teoria_5() {
     cat <<'EOF'
 Los errores que más aparecen, y POR QUÉ pasan:
 
-  ✘ confiar en la extensión
-    "foto.jpg" puede ser cualquier cosa: la extensión es parte del nombre.
-    → file foto.jpg   (mira los números mágicos)
-
-  ✘ echo 'texto' | base64   para codificar algo exacto
-    echo agrega un \n al final, que también se codifica: aG9sYQo= en vez de aG9sYQ==.
-    → printf 'texto' | base64   o   echo -n 'texto' | base64
-
-  ✘ cat binario   para ver qué tiene
-    Llena la terminal de basura (y a veces la desconfigura: arreglala con reset).
-    → strings binario · xxd binario | less · file binario
-
+  ✘ confiar en la extensión                  → file foto.jpg (mira los números mágicos)
+  ✘ echo 'texto' | base64  para algo exacto
+    echo agrega un \n que también se codifica. → printf 'texto' | base64
+  ✘ cat binario  para ver qué tiene
+    Llena la terminal de basura (reset la arregla).  → strings · xxd | less · file
   ✘ creer que base64 o ROT13 protegen algo
-    No tienen clave: se deshacen con un comando.
-    → para proteger, cifrar con una clave (gpg, openssl)
-
-  ✘ base64 -d  y "invalid input"
-    El texto tiene algo que no es del alfabeto, o le cortaste un pedazo.
-
-  ✘ file /usr/bin/algo  dice "symbolic link"
-    Es un enlace (lección de enlaces).   → file -L lo sigue hasta el archivo real
-
-  ✘ comparar firmas en hex con mayúsculas y espacios
-    xxd muestra '1f8b 0800'; una firma se escribe '1f8b0800'.
-    → xxd -p -l 4 f   (plano, sin espacios)
+    No tienen clave.                          → cifrar con una clave (gpg, openssl)
+  ✘ comparar firmas con espacios ('1f8b 0800')  → xxd -p -l 4 f  (plano: 1f8b0800)
 
 Machete:
 
-  file f                    qué es (por el contenido)   file -L   siguiendo enlaces
-  xxd f | less              volcado hex                 xxd -l 16 f   los primeros 16
-  xxd -p -l 4 f             la firma, plana             xxd -b f      en bits
-  xxd -p f | xxd -r -p      de hex a binario (ida y vuelta)
-  od -c f                   cada byte como carácter     od -A x -t x1z f   como xxd
-  strings f                 el texto escondido          strings -n 10 f    menos ruido
-  printf 'x' | base64       codificar exacto            base64 -w0 f   en una línea
-  base64 -d f               decodificar
+  file f   qué es (por el contenido)      xxd -l 16 f   los primeros 16 bytes en hex
+  xxd -p -l 4 f   la firma, plana         xxd -b f  en bits    xxd -r -p  de hex a bytes
+  strings f   el texto escondido (-n 10: menos ruido)        od -c f   byte por byte
+  printf 'x' | base64   codificar exacto     base64 -w0   en una línea
+  base64 -d f            decodificar
   tr 'A-Za-z' 'N-ZA-Mn-za-m'   ROT13 (ida y vuelta)
 
   Firmas:  PNG 89504e47 · gzip 1f8b · PDF 25504446 · ELF 7f454c46 · zip 504b
@@ -466,64 +425,35 @@ Esto pasa de verdad: claves y tokens 'olvidados' adentro de programas y firmware
 Por eso nunca se guarda una clave en el código: con strings la ve cualquiera."
 verificar_7() { check_numero "clave.txt tiene solo el valor de la clave" clave.txt dragon42; }
 
-PASO_TIPO[8]=uso
-PASO_TXT[8]="Mirá los primeros 16 bytes de paquete.gz en hexadecimal (con xxd o con od)."
-PASO_USO[8]='(xxd|od|hexdump).*paquete\.gz'
-PASO_AYUDA[8]="xxd con la opción que limita cuántos bytes mostrar."
-PASO_AYUDA2[8]="xxd muestra todo el archivo, 16 bytes por fila: la posición, los bytes en hex y
-el texto. Con una opción de 'largo' (length) y un número, se detiene después de esa
-cantidad de bytes."
-PASO_SOL[8]='xxd -l 16 paquete.gz'
-PASO_OK[8]="1f 8b al principio: la firma de gzip. A la derecha, la mayoría salen como puntos:
-no son caracteres imprimibles.
-Con la tabla de números mágicos en la cabeza, leés el tipo de cualquier archivo en sus
-primeros bytes.
-Con od:  od -A x -t x1z -N 16 paquete.gz  muestra lo mismo."
-
-PASO_TXT[9]="Escribí en firma.txt los primeros 4 bytes de paquete.gz en hexadecimal, en
+PASO_TXT[8]="Escribí en firma.txt los primeros 4 bytes de paquete.gz en hexadecimal, en
 minúsculas y sin espacios (8 caracteres, como 0a1b2c3d)."
-PASO_AYUDA[9]="xxd tiene un modo 'plano' que imprime solo el hex, sin posición ni texto, y otro
+PASO_AYUDA[8]="xxd tiene un modo 'plano' que imprime solo el hex, sin posición ni texto, y otro
 para limitar la cantidad de bytes."
-PASO_AYUDA2[9]="Lo que viste en el paso 8 tiene posición, espacios y texto. -p (plain) saca todo
+PASO_AYUDA2[8]="xxd -l 4 paquete.gz muestra posición, espacios y texto. -p (plain) saca todo
 eso y deja solo los dígitos hex, pegados. Combinado con -l 4, son exactamente 4
 bytes: 8 dígitos."
-PASO_SOL[9]='xxd -p -l 4 paquete.gz > firma.txt'
-PASO_OK[9]="1f8b0800: la firma de gzip (1f 8b), el método de compresión (08, deflate) y las
+PASO_SOL[8]='xxd -p -l 4 paquete.gz > firma.txt'
+PASO_OK[8]="1f8b0800: la firma de gzip (1f 8b), el método de compresión (08, deflate) y las
 banderas (00).
 Así se guardan y comparan firmas en un script: if [ \"\$(xxd -p -l 2 f)\" = 1f8b ];
 then es un gzip.
 xxd -r -p hace el camino al revés: de hex a bytes (demo 9)."
-verificar_9() { check_numero "firma.txt tiene los 4 primeros bytes en hex" firma.txt 1f8b0800; }
+verificar_8() { check_numero "firma.txt tiene los 4 primeros bytes en hex" firma.txt 1f8b0800; }
 
-PASO_TXT[10]="secreto.rot13 está 'cifrado' con ROT13 (cada letra corrida 13 lugares). Guardá el
+PASO_TXT[9]="secreto.rot13 está 'cifrado' con ROT13 (cada letra corrida 13 lugares). Guardá el
 texto descifrado en secreto.txt"
-PASO_AYUDA[10]="tr con dos conjuntos: A-Za-z se traduce a N-ZA-Mn-za-m (la teoría lo tiene).
+PASO_AYUDA[9]="tr con dos conjuntos: A-Za-z se traduce a N-ZA-Mn-za-m (la teoría lo tiene).
 Respetá mayúsculas y minúsculas."
-PASO_AYUDA2[10]="tr arma una tabla letra por letra (lección de cut y tr). La lista A-Za-z son las 52
+PASO_AYUDA2[9]="tr arma una tabla letra por letra (lección de cut y tr). La lista A-Za-z son las 52
 letras; N-ZA-Mn-za-m son las mismas, pero empezando 13 lugares más adelante y dando la
 vuelta. Como 13 + 13 = 26, la misma tabla que 'cifra' también 'descifra'. tr lee de
 stdin: el archivo entra con <."
-PASO_SOL[10]="tr 'A-Za-z' 'N-ZA-Mn-za-m' < secreto.rot13 > secreto.txt"
-PASO_OK[10]="'Nos vemos en el Puerto 8080'. El mismo tr que lo ofuscó lo desofuscó: correr 13
+PASO_SOL[9]="tr 'A-Za-z' 'N-ZA-Mn-za-m' < secreto.rot13 > secreto.txt"
+PASO_OK[9]="'Nos vemos en el Puerto 8080'. El mismo tr que lo ofuscó lo desofuscó: correr 13
 lugares dos veces da la vuelta completa al alfabeto.
 Los números quedaron igual: ROT13 solo toca letras.
 No hizo falta ninguna clave: ofuscar no es cifrar (parte 4)."
-verificar_10() { check_contenido "secreto.txt tiene el texto descifrado" secreto.txt "$SECRETO"$'\n'; }
-
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="Para cerrar: ¿base64 sirve para proteger una contraseña? (si o no)"
-PASO_RESP[11]='no'
-PASO_AYUDA[11]="Pensá en el paso 3: ¿te pidió alguna clave para leerlo?"
-PASO_AYUDA2[11]="Proteger quiere decir que sin un secreto (una clave) no se pueda leer. base64
-tiene una regla pública y ninguna clave: cualquiera con base64 -d lo deshace, como
-hiciste en el paso 3."
-PASO_SOL[11]='echo no   # base64 es una codificación: se revierte sin ninguna clave'
-PASO_OK[11]="No. base64 es una codificación: sirve para transportar bytes como texto, y se
-revierte sin ninguna clave.
-Codificar (base64), ofuscar (ROT13) y cifrar (AES, con una clave) son tres cosas
-distintas, y solo la última protege.
-Si en una auditoría encontrás contraseñas en base64, es lo mismo que encontrarlas en
-texto plano."
+verificar_9() { check_contenido "secreto.txt tiene el texto descifrado" secreto.txt "$SECRETO"$'\n'; }
 
 cierre() {
     cat <<'EOF'
