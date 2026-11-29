@@ -1,10 +1,10 @@
 # Lección del Aula · permisos: rwx, chmod octal y simbólico (desbloquea "permisos")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=permisos
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Permisos: rwx, chmod octal y simbólico"
 LECCION_ATOMO=permisos
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="chmod stat ls"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
@@ -186,51 +186,32 @@ EOF
 TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
   ✘ chmod 777 archivo   "para que funcione"
-    Funciona porque le das todo a todos, incluido escribir. Casi siempre alcanza
-    con 755 (programas y carpetas) o 644 (archivos).
-
-  ✘ ls -l carpeta   para ver los permisos de la carpeta
-    Muestra los de lo que tiene adentro.   → ls -ld carpeta
-
+    Le das todo a todos, incluido escribir.   → 755 (programas y carpetas) o 644
+  ✘ ls -l carpeta   para ver los permisos de la carpeta    → ls -ld carpeta
   ✘ "tengo r en el archivo y no lo puedo leer"
-    Falta x en alguna carpeta del camino.   → namei -l /ruta/completa
-
+    Falta x en alguna carpeta del camino.     → namei -l /ruta/completa
   ✘ "el archivo es de solo lectura y lo borraron igual"
-    Borrar depende de w en la CARPETA, no en el archivo. (La lección siguiente
-    muestra cómo protegerlo: el sticky bit.)
-
-  ✘ ./script.sh   y "Permission denied"
-    Le falta x.   → chmod u+x script.sh   (o bash script.sh, que solo necesita r)
-
+    Borrar depende de w en la CARPETA (la lección de bits especiales lo protege).
+  ✘ ./script.sh   y "Permission denied"       → chmod u+x script.sh
   ✘ chmod -R 644 proyecto/   y no podés entrar a ninguna carpeta
-    Las carpetas perdieron la x.   → chmod -R u=rwX,go=rX proyecto/
-
-  ✘ chmod u=rw, g=r f   (con espacio después de la coma)
-    Son dos argumentos: chmod toma "g=r" como nombre de archivo.   → sin espacios
-
+    Las carpetas perdieron la x.              → chmod -R u=rwX,go=rX proyecto/
+  ✘ chmod u=rw, g=r f   (con espacio después de la coma)   → sin espacios
   ✘ creer que el permiso del grupo te sirve si sos el dueño
     Si sos el dueño, valen SOLO los del dueño.
 
 Machete:
 
   ls -l f · ls -ld d · stat -c '%A %a' f     ver permisos
-  r=4 w=2 x=1                                 sumar por clase: u g o
-  644 600 755 700 750 640                     los de todos los días
-  chmod 640 f                                 octal: el resultado completo
-  chmod u+x f · go-w · o= · a+r               simbólico: cambiar una parte
-  chmod u=rw,g=r,o= f                         varias partes, con coma
+  r=4 w=2 x=1 · 644 600 755 700 750 640       sumar por clase: u g o
+  chmod 640 f   octal · chmod u+x f · go-w · o= · a+r   simbólico
   chmod -R u=rwX,go=rX d/                     carpetas 755, archivos 644
-  chmod --reference=modelo f                  copiar permisos
   namei -l /ruta                              los permisos de todo el camino
 
 Dónde leerlo:
 
   man chmod   →  /SYMBOLIC   (en la versión GNU: man gnuchmod, más completa)
-  info coreutils 'Mode Structure'   ·   info coreutils 'Symbolic Modes'
-  man namei   →  /-l
+  info coreutils 'Symbolic Modes'   ·   man namei   →  /-l
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -463,53 +444,21 @@ verificar_8() {
     check_eq "todos los archivos de web/ tienen 644" 0 "$malas"
 }
 
-PASO_TIPO[9]=respuesta
-PASO_TXT[9]="Pensalo antes de probarlo: en una carpeta con permisos 555 (sin w), ¿podés BORRAR
-un archivo tuyo que tiene permiso de escritura (666)? (si o no)"
-PASO_RESP[9]='no'
-PASO_AYUDA[9]="Borrar, ¿es cambiar el archivo, o cambiar la lista de la carpeta?"
-PASO_AYUDA2[9]="rm no toca el contenido del archivo: saca su nombre de la lista de la carpeta.
-Cambiar esa lista es escribir en la carpeta, y eso es la w de la carpeta. Los permisos
-del archivo no entran en la cuenta."
-PASO_SOL[9]='echo no'
-PASO_OK[9]="No: borrar es sacar un nombre de la lista de la carpeta, y eso necesita w en la
-CARPETA. Los permisos del archivo no importan (demo 4).
-Al revés también vale: un archivo de solo lectura (444) en una carpeta con w se borra
-sin problema. rm te pregunta 'remove write-protected file?', pero si decís sí, lo borra.
-Para proteger archivos en una carpeta compartida existe el sticky bit: la lección
-siguiente."
-
-PASO_TXT[10]="Dejá solo-lectura/ para que se pueda entrar y leer lo de adentro, pero que NADIE
+PASO_TXT[9]="Dejá solo-lectura/ para que se pueda entrar y leer lo de adentro, pero que NADIE
 (ni vos) pueda crear ni borrar archivos ahí."
-PASO_AYUDA[10]="Para todos: r y x, sin w."
-PASO_AYUDA2[10]="r para listar, x para entrar, y ninguna w, que es la que permite crear y borrar
+PASO_AYUDA[9]="Para todos: r y x, sin w."
+PASO_AYUDA2[9]="r para listar, x para entrar, y ninguna w, que es la que permite crear y borrar
 entradas en la lista. Las tres clases iguales: r-x = 4+1 = 5."
-PASO_SOL[10]='chmod 555 solo-lectura'
-PASO_OK[10]="555: r-xr-xr-x. Se puede entrar y leer, y nadie crea ni borra nada adentro (salvo
+PASO_SOL[9]='chmod 555 solo-lectura'
+PASO_OK[9]="555: r-xr-xr-x. Se puede entrar y leer, y nadie crea ni borra nada adentro (salvo
 root).
 Ojo: el archivo de adentro sigue siendo 644, así que su CONTENIDO lo podés cambiar
 (echo >> archivo.txt funciona). Lo que no podés es crear, borrar o renombrar.
 Proteger la carpeta y proteger el archivo son dos cosas distintas."
-verificar_10() {
+verificar_9() {
     check_eq "solo-lectura tiene 555" 555 "$(stat -c %a solo-lectura 2>/dev/null)"
     check_existe "solo-lectura/archivo.txt sigue ahí" solo-lectura/archivo.txt f
 }
-
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="Sacale la x a script.sh (chmod u-x script.sh) y probá  bash script.sh . ¿Funciona?
-(si o no)"
-PASO_RESP[11]='si|sí'
-PASO_AYUDA[11]="Corrélo. ¿Quién ejecuta el script en ese caso: el kernel, o bash?"
-PASO_AYUDA2[11]="Con ./script.sh el kernel tiene que ejecutar el archivo, y para eso pide x. Con
-bash script.sh, el programa que se ejecuta es bash (que sí tiene x), y bash abre el
-script para LEERLO, línea por línea. Para leer alcanza con r."
-PASO_SOL[11]='chmod u-x script.sh; bash script.sh > /dev/null && echo si || echo no'
-PASO_OK[11]="Sí: bash script.sh funciona con solo r, porque el que se ejecuta es bash y el
-script es un archivo que bash lee.
-Por eso sacarle la x a un script no es una protección: cualquiera que lo pueda leer lo
-puede correr con bash.
-./script.sh, en cambio, necesita x: lo ejecuta el kernel, mirando la línea #! (lección
-14)."
 
 cierre() {
     cat <<'EOF'

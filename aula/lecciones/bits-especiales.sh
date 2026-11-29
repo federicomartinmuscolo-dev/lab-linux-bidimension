@@ -1,10 +1,10 @@
 # Lección del Aula · bits especiales: setuid, setgid y sticky (desbloquea "bits-especiales")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=bits-especiales
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Bits especiales: setuid, setgid y sticky"
 LECCION_ATOMO=bits-especiales
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="chmod stat find ls"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
@@ -173,101 +173,32 @@ Demo 7: una carpeta pública, y /tmp.
 EOF
 }
 
-TEORIA_TIT[5]="Poner, sacar y buscar los bits"
+TEORIA_TIT[5]="Poner, sacar y buscar los bits; errores típicos y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Con letras:
-
-   chmod u+s programa       setuid             chmod u-s    sacarlo
-   chmod g+s carpeta        setgid             chmod g-s    sacarlo
-   chmod +t carpeta         sticky (= o+t)     chmod -t     sacarlo
-
-Con números, el cuarto dígito adelante:
-
-   chmod 4755 programa      setuid + rwxr-xr-x
-   chmod 2775 carpeta       setgid + rwxrwxr-x
-   chmod 1777 carpeta       sticky + rwxrwxrwx
-   chmod 3770 carpeta       setgid + sticky + rwxrwx---
-
+Poner y sacar:  chmod u+s · g+s · +t  (u-s · g-s · -t)   o el cuarto dígito adelante:
+   chmod 4755 programa (setuid) · 2775 carpeta (setgid) · 1777 carpeta (sticky)
    stat -c %a te da los cuatro dígitos cuando hay bits (2775); si no hay, tres (755).
 
-⚠ La trampa: en una CARPETA, chmod con tres dígitos NO saca el setgid.
+⚠ En una CARPETA, chmod con tres dígitos NO saca el setgid: chmod 755 equipo deja 2755.
+  Para sacarlo: chmod g-s equipo (o chmod 00755). En un ARCHIVO, 755 sí lo saca.
 
-   $ chmod 2775 equipo
-   $ chmod 755 equipo
-   $ stat -c %a equipo
-   2755                        ← el setgid sigue ahí
-
-   Para las carpetas, chmod respeta el setgid que no nombraste (es a propósito: así
-   un chmod de rutina no rompe una carpeta de equipo). Para sacarlo, hay que decirlo:
-   chmod g-s equipo   (o con cinco dígitos: chmod 00755 equipo). En un ARCHIVO, en
-   cambio, chmod 755 sí saca el setuid y el setgid.
-
-Buscar archivos por sus bits, con find -perm:
-
+Buscar por bits, con find -perm (2>/dev/null tira los "Permission denied"):
    find / -perm -4000 -type f      los que tienen setuid
-   find / -perm -2000 -type d      las carpetas con setgid
-   find . -perm /6000              los que tienen setuid O setgid (cualquiera)
-   find . -perm -6000              los que tienen los DOS
+   -perm -MODO  TODOS esos bits · -perm /MODO  ALGUNO · -perm MODO  EXACTAMENTE esos
 
-   -perm -MODO   tiene TODOS esos bits (y puede tener más)
-   -perm /MODO   tiene ALGUNO de esos bits
-   -perm MODO    tiene EXACTAMENTE esos permisos, ni uno más
-
-   El 2>/dev/null en find / es para tirar los "Permission denied" de las carpetas
-   que no podés leer (lección de redirecciones).
-
-Demos 5, 6 y 9: la S mayúscula, el chmod que no saca el setgid, y find -perm.
-EOF
-}
-
-TEORIA_TIT[6]="Errores típicos, machete y dónde leerlo"
-teoria_6() {
-    cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
-  ✘ chmod 755 equipo   para "limpiar" una carpeta, y el setgid sigue
-    En carpetas, chmod conserva el setgid que no nombrás.
-    → chmod g-s equipo   (o chmod 00755 equipo)
-
-  ✘ drwxrwSr-x   (S mayúscula) en una carpeta de equipo
-    Tiene el setgid pero el grupo no tiene x: los del grupo no pueden entrar.
-    → chmod g+x carpeta
-
-  ✘ chmod u+s mi-script.sh   esperando que corra como otro
-    Linux ignora el setuid en los scripts.
-
-  ✘ traer archivos a la carpeta de equipo con mv, y quedan con el grupo viejo
-    mv no crea un archivo nuevo: conserva su grupo.
-    → cp (y borrar el original), o chgrp después
-
-  ✘ setgid en la carpeta, pero el grupo igual no puede editar lo que se crea
-    El grupo se hereda; los permisos no.   → umask 002 en los miembros
-
-  ✘ carpeta pública con 777 sin sticky, y alguien borró todo
-    Con w en la carpeta, cualquiera borra cualquier cosa.   → chmod 1777
-
-  ✘ find / -perm 4000   y no encuentra nada
-    Sin - ni /, es "exactamente 4000" (setuid y ningún otro permiso).
-    → find / -perm -4000
-
-Machete:
-
-  4 setuid · 2 setgid · 1 sticky       el cuarto dígito, adelante
-  s/S en la x del dueño                 setuid (S: sin x)
-  s/S en la x del grupo                 setgid (S: sin x)
-  t/T en la x de otros                  sticky (T: sin x)
-  chmod u+s · g+s · +t                  poner      chmod u-s · g-s · -t    sacar
-  chmod 2775 d                          carpeta de equipo (con chgrp y umask 002)
-  chmod 1777 d                          carpeta pública (como /tmp)
-  stat -c %a                            los 4 dígitos
-  find / -perm -4000 -type f 2>/dev/null     auditar los setuid
-  find . -perm /6000                    setuid o setgid
+Errores típicos:
+  ✘ drwxrwSr-x (S mayúscula): setgid sin x del grupo, nadie entra   → chmod g+x
+  ✘ chmod u+s mi-script.sh   esperando que corra como otro: Linux lo ignora en scripts
+  ✘ mv a la carpeta de equipo y queda el grupo viejo: mv no crea un archivo nuevo
+  ✘ setgid en la carpeta, y el grupo igual no puede editar: el grupo se hereda, los
+    permisos no                                                      → umask 002
+  ✘ carpeta pública 777 sin sticky, y alguien borró todo             → chmod 1777
+  ✘ find / -perm 4000   y no encuentra nada: es "exactamente"        → -perm -4000
 
 Dónde leerlo:
 
   man gnuchmod  →  /SETUID AND SETGID   ·   /RESTRICTED DELETION
-  info coreutils 'Mode Structure'       (los 12 bits, explicados)
   man find      →  /-perm mode          (la diferencia entre -, / y nada)
 
 Con esto ya podés ir a los pasos: aula paso
@@ -499,21 +430,6 @@ verificar_9() {
     [ -f con-setuid.txt ] || { fail "existe con-setuid.txt" "un archivo" "no existe"; return; }
     check_conjunto "con-setuid.txt tiene los setuid de /usr/bin" con-setuid.txt "$(find /usr/bin -perm -4000 -type f 2>/dev/null)"
 }
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Ponele setuid a script.sh (chmod u+s script.sh) y ejecutalo. ¿Corre con TU UID? (si
-o no)"
-PASO_RESP[10]='si|sí'
-PASO_AYUDA[10]="El script imprime el UID con el que corre. Comparalo con id -u."
-PASO_AYUDA2[10]="Dos razones se juntan: Linux ignora el setuid en los scripts (por seguridad), y
-además el dueño del script sos vos, así que aunque no lo ignorara, 'correr como el
-dueño' sería correr como vos."
-PASO_SOL[10]='chmod u+s script.sh; [ "$(./script.sh | grep -o "[0-9]*$")" = "$(id -u)" ] && echo si || echo no'
-PASO_OK[10]="Sí: corrió con tu UID. Linux ignora el setuid en los scripts.
-Si no lo ignorara, alguien podría cambiar el entorno (variables, el PATH) y hacer que
-un script setuid de root ejecute otra cosa como root.
-El setuid solo funciona en programas compilados, y solo es peligroso si el dueño es
-root."
 
 cierre() {
     cat <<'EOF'

@@ -1,10 +1,10 @@
 # Lección del Aula · dueños, grupos y umask (desbloquea "umask-grupos")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=umask-grupos
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Dueños, grupos y umask: id, chgrp, chown y sg"
 LECCION_ATOMO=umask-grupos
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="id umask chgrp chown sg stat"
 LECCION_REQUIERE="sg"
 LECCION_INSTALAR="sudo apt install util-linux-extra"
@@ -193,48 +193,28 @@ EOF
 TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
   ✘ chown otro-usuario archivo   y "Operation not permitted"
-    Solo root puede cambiar el dueño.   → pedile a root, o copialo y que el otro lo
-    copie de vuelta (la copia es de quien la hace)
-
+    Solo root puede cambiar el dueño.          → pedíselo a root
   ✘ chgrp root archivo   y "Operation not permitted"
-    Solo podés pasar archivos a grupos en los que estás.   → id -Gn para ver cuáles
-
+    Solo a grupos en los que estás.            → id -Gn para ver cuáles
   ✘ chgrp equipo informe.txt   y el grupo sigue sin poder escribir
-    El grupo cambió, los permisos no.   → chmod g+w informe.txt
-
-  ✘ umask 077   en la terminal, y una hora después nada se puede compartir
-    La umask quedó cambiada para todo ese shell.   → ( umask 077; comando )
-
+    El grupo cambió, los permisos no.          → chmod g+w informe.txt
+  ✘ umask 077   en la terminal, y después nada se puede compartir
+    Quedó cambiada para todo ese shell.        → ( umask 077; comando )
   ✘ "pongo umask 000 y los archivos no salen ejecutables"
-    La umask solo apaga bits; los programas no piden x para archivos.   → chmod +x
-
-  ✘ me agregaron a un grupo y sigo sin acceso
-    Tu shell arrancó con la lista vieja.   → newgrp GRUPO, o salir y volver a entrar
-
-  ✘ calcular la umask "restando" con dígitos que no se pueden restar
-    Es apagar bits: 666 con umask 027 da 640 (no 639).
+    La umask solo apaga bits.                  → chmod +x
+  ✘ me agregaron a un grupo y sigo sin acceso  → newgrp GRUPO, o salir y volver a entrar
 
 Machete:
 
   id · id -un · id -gn · id -Gn         todo · usuario · grupo primario · grupos
-  groups                                tus grupos (= id -Gn)
-  getent passwd USR · getent group GRP  las líneas de /etc/passwd y /etc/group
-  stat -c '%U %G %n' f · ls -n f        dueño y grupo · con números
   chgrp GRUPO f · chown :GRUPO f        cambiar el grupo (a uno tuyo)
-  chown USR[:GRP] f                     cambiar el dueño (solo root)
-  umask · umask -S · umask 027          ver · ver en letras · cambiar
-  ( umask 077; mkdir d )                una umask solo para un comando
+  umask · umask -S · ( umask 077; mkdir d )   ver · en letras · solo para un comando
   sg GRUPO -c 'cmd' · newgrp GRUPO      un comando · un shell, con otro grupo
 
 Dónde leerlo:
 
-  help umask           (umask es un builtin: lección de más ayuda)
-  man id · man chgrp · man chown        (o las gnu: man gnuchown, más completa)
-  man sg · man newgrp
-  man 5 group          el formato de /etc/group
+  help umask (es un builtin) · man id · man chgrp · man chown · man sg · man 5 group
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -443,19 +423,6 @@ verificar_9() {
     check_eq "equipo.txt nació con el grupo users" users "$(stat -c %G equipo.txt 2>/dev/null)"
     if usado '(^| )(sg|newgrp) '; then pass "usaste sg (o newgrp)"; else fail "usaste sg (o newgrp)" "un sg o newgrp en tu historial" "no lo veo (¿chgrp?)"; fi
 }
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Pensalo: con umask 000, ¿con qué permisos nace un archivo creado con touch? (octal)"
-PASO_RESP[10]='666'
-PASO_AYUDA[10]="La umask no apaga nada. ¿Qué permisos PIDE touch al crear un archivo?"
-PASO_AYUDA2[10]="El resultado es lo que pide el programa menos lo que apague la umask. Con umask
-000 no se apaga nada, así que queda exactamente lo que pidió touch. Los programas,
-para un archivo de datos, piden lectura y escritura para todos, pero nunca ejecución."
-PASO_SOL[10]='echo 666'
-PASO_OK[10]="666: rw-rw-rw-. Sin x, aunque la umask no apague nada: touch nunca pidió x.
-La umask solo APAGA bits; no puede dar lo que el programa no pidió. Por eso un archivo
-nuevo nunca nace ejecutable: hay que hacer chmod +x.
-Y por eso umask 000 es una mala idea: todo lo que crees, cualquiera lo puede escribir."
 
 cierre() {
     cat <<'EOF'

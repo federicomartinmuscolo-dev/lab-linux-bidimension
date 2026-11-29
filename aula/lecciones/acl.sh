@@ -1,10 +1,10 @@
 # Lección del Aula · ACL: permisos para alguien más (desbloquea "acl")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=acl
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="ACL: permisos para alguien más (getfacl, setfacl)"
 LECCION_ATOMO=acl
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="getfacl setfacl chmod cp"
 LECCION_REQUIERE="setfacl getfacl"
 LECCION_INSTALAR="sudo apt install acl"
@@ -175,79 +175,32 @@ Demo 6: una carpeta con ACL por defecto, y lo que heredan sus hijos.
 EOF
 }
 
-TEORIA_TIT[5]="Copias y respaldos: la ACL se pierde fácil"
+TEORIA_TIT[5]="Copias y respaldos, errores típicos y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-La ACL vive en el inodo del archivo (como los rwx). Eso tiene consecuencias:
-
+La ACL vive en el inodo del archivo (como los rwx). Por eso:
    mv archivo otra/        se conserva: mismo inodo (lección de crear y copiar)
    cp archivo copia        ✘ se PIERDE: la copia es un archivo nuevo, sin ACL
-   cp -p / cp -a           ✔ se conserva (cp -a: la opción de los respaldos)
-   tar -cf x.tar …         ✘ por defecto no la guarda
-   tar --acls -cf …        ✔ la guarda (y --acls también al extraer)
+   cp -a · tar --acls      ✔ se conserva
+   getfacl -R d > r.txt · setfacl --restore=r.txt     respaldar y restaurar solo las ACL
 
-Respaldar y restaurar solo las ACL, sin tocar el contenido:
-
-   getfacl -R carpeta > acl-respaldo.txt      todas las ACL del árbol, como texto
-   setfacl --restore=acl-respaldo.txt         las vuelve a poner como estaban
-
-   El archivo de respaldo es el mismo formato que muestra getfacl: se puede leer y
-   editar. Y se restaura parado en el mismo lugar desde donde se hizo (las rutas son
-   relativas, como en la lista de sha256: lección de sha256).
-
-Ver qué archivos tienen ACL en un árbol:
-
-   getfacl -R -s carpeta        -s (skip): solo los que tienen ACL extendida
-   ls -l | grep '+ '            el + en ls -l
-
-Demos 7 y 8: cp contra cp -a, y el respaldo de las ACL.
-EOF
-}
-
-TEORIA_TIT[6]="Errores típicos, machete y dónde leerlo"
-teoria_6() {
-    cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
+Errores típicos:
   ✘ setfacl -m u:ana:rw f   y ana igual no puede escribir
-    La máscara está más baja (chmod la bajó).   → getfacl f (mirá #effective)
-    y  setfacl -m m::rw f
-
-  ✘ chmod g-w f   y "el grupo sigue pudiendo escribir según getfacl"
-    Con ACL, chmod g cambia la MÁSCARA, no group::. getfacl muestra group:: igual,
-    pero con #effective recortado.
-
+    La máscara está más baja (chmod la bajó).  → getfacl f (#effective) · setfacl -m m::rw f
   ✘ le diste r a un archivo y el otro igual no puede leerlo
     Le falta x en alguna carpeta del camino.   → setfacl -m u:ana:x en cada carpeta
-
   ✘ la ACL por defecto no hace nada con lo que ya estaba
-    Solo actúa al CREAR.   → setfacl -R -m … para lo existente
-
-  ✘ la carpeta tiene ACL por defecto, pero no se puede entrar
-    Falta la ACL de la carpeta misma (sin -d).   → setfacl -m g:X:rwx carpeta
-
-  ✘ copiaste con cp y desapareció el +
-    cp sin opciones no conserva la ACL.   → cp -a
-
-  ✘ setfacl -x u:ana:r f   y error
-    -x va sin los permisos.   → setfacl -x u:ana f
+    Solo actúa al CREAR.                       → setfacl -R -m … para lo existente
+  ✘ copiaste con cp y desapareció el +        → cp -a
+  ✘ setfacl -x u:ana:r f   y error             → -x va sin permisos: setfacl -x u:ana f
 
 Machete:
-
-  getfacl f                         ver la ACL     ls -l: un + al final
-  setfacl -m u:USR:rw f             un usuario     g:GRP:rwx   un grupo
-  setfacl -m u:a:r,g:b:rw f         varias entradas, con coma
-  setfacl -x u:USR f                sacar una      setfacl -b f   borrar todas
-  setfacl -m m::rw f                subir la máscara
-  setfacl -d -m g:GRP:rwx d         ACL por defecto (la heredan los nuevos)
-  setfacl -R -m g:GRP:rX d          recursivo (X: x solo a carpetas)
-  cp -a · tar --acls                copiar o empaquetar CON la ACL
-  getfacl -R d > r.txt · setfacl --restore=r.txt     respaldar y restaurar
+  getfacl f · setfacl -m u:USR:rw f · g:GRP:rwx · -x u:USR · -b (borrar todas) · m::rw
+  setfacl -d -m g:GRP:rwx d    ACL por defecto (la heredan los nuevos)
 
 Dónde leerlo:
 
   man setfacl  →  /-m  /-x  /-b  /-d  /--restore   y la sección ACL ENTRIES
-  man getfacl  →  /-s  /-R
   man 5 acl    →  /ACCESS CHECK ALGORITHM   (cómo decide el kernel, y la máscara)
 
 Con esto ya podés ir a los pasos: aula paso
@@ -365,159 +318,114 @@ verificar_2() {
     else fail "informe.txt tiene la entrada user:nobody:r--" "una entrada de ACL para nobody, solo lectura" "$(getfacl -p --omit-header informe.txt 2>/dev/null | grep '^user:nobody' || echo 'ninguna')"; fi
 }
 
-PASO_TIPO[3]=respuesta
-PASO_TXT[3]="Mirá ls -l informe.txt. ¿Qué carácter apareció al final de los permisos?"
-PASO_RESP[3]='+|un +|mas|más|el +'
-PASO_AYUDA[3]="Compará con ls -l de un archivo sin ACL."
-PASO_AYUDA2[3]="ls -l no tiene lugar para mostrar todas las entradas de una ACL, así que solo avisa
-que existen, con un carácter pegado a los permisos. Para verlas, getfacl."
-PASO_SOL[3]='echo +'
-PASO_OK[3]="Un +: 'este archivo tiene ACL extendida, mirala con getfacl'.
-Y fijate algo más: la columna del grupo en ls -l ahora muestra la MÁSCARA, no group::.
-Acá coinciden (r--), pero no siempre: es el tema de la parte 3."
-
-PASO_TXT[4]="Dale al GRUPO users permiso de lectura y escritura sobre informe.txt, sin cambiar el
+PASO_TXT[3]="Dale al GRUPO users permiso de lectura y escritura sobre informe.txt, sin cambiar el
 grupo del archivo."
-PASO_AYUDA[4]="Igual que el paso 2, con una entrada de grupo: g:NOMBRE:PERMISOS."
-PASO_AYUDA2[4]="El grupo del archivo sigue siendo el tuyo; users se suma como un SEGUNDO grupo con
+PASO_AYUDA[3]="Igual que el paso 2, con una entrada de grupo: g:NOMBRE:PERMISOS."
+PASO_AYUDA2[3]="El grupo del archivo sigue siendo el tuyo; users se suma como un SEGUNDO grupo con
 sus propios permisos. -m agrega la entrada sin tocar la de nobody. La forma:
 setfacl -m g:___:___ informe.txt"
-PASO_SOL[4]='setfacl -m g:users:rw informe.txt'
-PASO_OK[4]="Ahora informe.txt tiene group:users:rw-, además de nobody. La máscara subió a rw- para
+PASO_SOL[3]='setfacl -m g:users:rw informe.txt'
+PASO_OK[3]="Ahora informe.txt tiene group:users:rw-, además de nobody. La máscara subió a rw- para
 que la nueva entrada entre.
 Con chgrp users, el archivo habría dejado de ser de tu grupo; con la ACL, tiene dos
 grupos a la vez.
 Es lo que resuelve 'dos equipos en el mismo archivo' sin inventar un grupo nuevo."
-verificar_4() {
+verificar_3() {
     if getfacl -p informe.txt 2>/dev/null | grep -q '^group:users:rw-'; then pass "informe.txt tiene la entrada group:users:rw-"
     else fail "informe.txt tiene la entrada group:users:rw-" "una entrada para el grupo users con rw" "$(getfacl -p --omit-header informe.txt 2>/dev/null | grep '^group:users' || echo 'ninguna')"; fi
     check_eq "el grupo del archivo no cambió" "$(id -gn)" "$(stat -c %G informe.txt 2>/dev/null)"
 }
 
-PASO_TIPO[5]=respuesta
-PASO_TXT[5]="El error típico. Corré  chmod g-w informe.txt  y mirá getfacl. ¿Qué permisos
+PASO_TIPO[4]=respuesta
+PASO_TXT[4]="El error típico. Corré  chmod g-w informe.txt  y mirá getfacl. ¿Qué permisos
 EFECTIVOS tiene ahora el grupo users? (en letras, como rw-)"
-PASO_RESP[5]='r--|r'
-PASO_AYUDA[5]="Buscá la línea de group:users en getfacl: al lado aparece #effective."
-PASO_AYUDA2[5]="Con ACL, la columna del grupo que toca chmod no es group:: sino la MÁSCARA. chmod
+PASO_RESP[4]='r--|r'
+PASO_AYUDA[4]="Buscá la línea de group:users en getfacl: al lado aparece #effective."
+PASO_AYUDA2[4]="Con ACL, la columna del grupo que toca chmod no es group:: sino la MÁSCARA. chmod
 g-w bajó la máscara a r--, y la máscara es el tope de las entradas del medio:
 group:users sigue escrita con rw-, pero vale lo recortado."
-PASO_SOL[5]="chmod g-w informe.txt; getfacl -p informe.txt 2>/dev/null | grep '^group:users' | grep -o 'effective:...' | cut -d: -f2"
-PASO_OK[5]="r--: la entrada sigue diciendo rw-, pero la máscara la recorta (#effective:r--).
+PASO_SOL[4]="chmod g-w informe.txt; getfacl -p informe.txt 2>/dev/null | grep '^group:users' | grep -o 'effective:...' | cut -d: -f2"
+PASO_OK[4]="r--: la entrada sigue diciendo rw-, pero la máscara la recorta (#effective:r--).
 chmod g-w no le sacó la w a 'el grupo': bajó la máscara, y con ella a todas las entradas
 del medio (users, nobody, y el grupo del archivo).
 Es el 'le di permiso con setfacl y no funciona' de siempre: mirá la máscara."
 
-PASO_TXT[6]="Arreglalo: subí la máscara de informe.txt para que users vuelva a poder escribir (sin
+PASO_TXT[5]="Arreglalo: subí la máscara de informe.txt para que users vuelva a poder escribir (sin
 tocar las entradas)."
-PASO_AYUDA[6]="La máscara también es una entrada: m::PERMISOS."
-PASO_AYUDA2[6]="La entrada de users sigue siendo rw-; lo que la recorta es la máscara. setfacl
+PASO_AYUDA[5]="La máscara también es una entrada: m::PERMISOS."
+PASO_AYUDA2[5]="La entrada de users sigue siendo rw-; lo que la recorta es la máscara. setfacl
 -m m::rw la sube a rw-, y entonces lo efectivo de users vuelve a ser rw-. (Con chmod g+w
 también la subías: con ACL, chmod g es la máscara.)"
-PASO_SOL[6]='setfacl -m m::rw informe.txt'
-PASO_OK[6]="mask::rw- de nuevo, y group:users ya no tiene #effective recortado: puede escribir.
+PASO_SOL[5]='setfacl -m m::rw informe.txt'
+PASO_OK[5]="mask::rw- de nuevo, y group:users ya no tiene #effective recortado: puede escribir.
 chmod g+w informe.txt hacía lo mismo, porque con ACL la columna del grupo de chmod es la
 máscara.
 Regla: si una entrada de la ACL 'no funciona', lo primero es mirar la máscara."
-verificar_6() {
+verificar_5() {
     if getfacl -p informe.txt 2>/dev/null | grep -qx 'mask::rw-'; then pass "la máscara de informe.txt es rw-"
     else fail "la máscara de informe.txt es rw-" "mask::rw-" "$(getfacl -p informe.txt 2>/dev/null | grep '^mask::' || echo 'ninguna')"; fi
 }
 
-PASO_TXT[7]="Sacale a nobody el acceso a informe.txt (solo esa entrada: la de users se queda)."
-PASO_AYUDA[7]="-x saca una entrada. Se escribe sin los permisos."
-PASO_AYUDA2[7]="-m es agregar o cambiar; -x es sacar UNA entrada, nombrando a quién: u:nobody (sin
+PASO_TXT[6]="Sacale a nobody el acceso a informe.txt (solo esa entrada: la de users se queda)."
+PASO_AYUDA[6]="-x saca una entrada. Se escribe sin los permisos."
+PASO_AYUDA2[6]="-m es agregar o cambiar; -x es sacar UNA entrada, nombrando a quién: u:nobody (sin
 :r al final, porque no importa qué permisos tenía). -b borraría todas, incluida la de
 users."
-PASO_SOL[7]='setfacl -x u:nobody informe.txt'
-PASO_OK[7]="La entrada de nobody desapareció y la de users quedó.
+PASO_SOL[6]='setfacl -x u:nobody informe.txt'
+PASO_OK[6]="La entrada de nobody desapareció y la de users quedó.
 Con setfacl -x u:nobody:r daba error: -x va sin los permisos.
 Si quisieras dejar el archivo sin ninguna ACL: setfacl -b (el paso final)."
-verificar_7() {
+verificar_6() {
     local acl; acl=$(getfacl -p --omit-header informe.txt 2>/dev/null)
     if grep -q '^user:nobody' <<< "$acl"; then fail "no queda la entrada de nobody" "sin user:nobody" "sigue estando"; else pass "no queda la entrada de nobody"; fi
     if grep -q '^group:users:' <<< "$acl"; then pass "la entrada de users sigue"; else fail "la entrada de users sigue" "group:users" "se borró"; fi
 }
 
-PASO_TXT[8]="Hacé que compartida/ sea de users también: que los de users puedan entrar y escribir
+PASO_TXT[7]="Hacé que compartida/ sea de users también: que los de users puedan entrar y escribir
 en ella HOY, y que todo lo que se cree adentro de ahora en más les dé rwx (ACL por
 defecto)."
-PASO_AYUDA[8]="Dos setfacl: uno con -d (la que heredan los nuevos) y otro sin -d (la de la
+PASO_AYUDA[7]="Dos setfacl: uno con -d (la que heredan los nuevos) y otro sin -d (la de la
 carpeta misma). Con g:users:rwx en los dos."
-PASO_AYUDA2[8]="La ACL por defecto (-d) no se aplica a la carpeta: es la plantilla para lo que se
+PASO_AYUDA2[7]="La ACL por defecto (-d) no se aplica a la carpeta: es la plantilla para lo que se
 cree adentro. Para que users pueda entrar ya mismo, la carpeta necesita su propia
 entrada. Son dos comandos, o uno solo con las dos entradas:
 setfacl -m g:users:rwx,d:g:users:rwx compartida"
-PASO_SOL[8]='setfacl -m g:users:rwx compartida
+PASO_SOL[7]='setfacl -m g:users:rwx compartida
 setfacl -d -m g:users:rwx compartida'
-PASO_OK[8]="compartida/ tiene group:users:rwx (para usarla hoy) y default:group:users:rwx (para lo
+PASO_OK[7]="compartida/ tiene group:users:rwx (para usarla hoy) y default:group:users:rwx (para lo
 que se cree mañana).
 Con solo -d, users no podía ni entrar: la por defecto no se aplica a la carpeta misma.
 Es la versión con ACL del setgid de la lección anterior: el setgid hereda el grupo; la
 ACL por defecto hereda permisos para quien digas."
-verificar_8() {
+verificar_7() {
     local acl; acl=$(getfacl -p --omit-header compartida 2>/dev/null)
     if grep -q '^group:users:rwx' <<< "$acl"; then pass "compartida/ tiene group:users:rwx"; else fail "compartida/ tiene group:users:rwx" "la entrada para la carpeta misma" "no está"; fi
     if grep -q '^default:group:users:rwx' <<< "$acl"; then pass "compartida/ tiene la ACL por defecto para users"; else fail "compartida/ tiene la ACL por defecto para users" "default:group:users:rwx" "no está"; fi
 }
 
-PASO_TXT[9]="Creá compartida/nuevo.txt y comprobá con getfacl que heredó la entrada de users."
-PASO_AYUDA[9]="touch, y después getfacl del archivo nuevo."
-PASO_AYUDA2[9]="Lo que se crea adentro de una carpeta con ACL por defecto nace con esas entradas.
-Fijate el #effective: touch pidió 666 (sin x), así que la máscara del archivo nuevo
-recorta la x de users."
-PASO_SOL[9]='touch compartida/nuevo.txt'
-PASO_OK[9]="nuevo.txt nació con group:users:rwx, recortada a rw- por su máscara (#effective:rw-):
-touch no pidió x, y está bien que un archivo de texto no la tenga.
-Una carpeta creada adentro tendría rwx efectivo y, además, las entradas default, para
-seguir pasándolas.
-Ojo: lo que ya estaba en la carpeta antes del -d no cambió (para eso, setfacl -R -m)."
-verificar_9() {
-    check_existe "existe compartida/nuevo.txt" compartida/nuevo.txt f
-    if getfacl -p compartida/nuevo.txt 2>/dev/null | grep -q '^group:users:'; then pass "nuevo.txt heredó la entrada de users"
-    else fail "nuevo.txt heredó la entrada de users" "group:users en su ACL" "no la tiene (¿la ACL por defecto está?)"; fi
-}
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Copiá informe.txt a copia.txt con cp, sin opciones. ¿La copia tiene ACL (el + en ls -l)?
+PASO_TIPO[8]=respuesta
+PASO_TXT[8]="Copiá informe.txt a copia.txt con cp, sin opciones. ¿La copia tiene ACL (el + en ls -l)?
 (si o no)"
-PASO_RESP[10]='no'
-PASO_AYUDA[10]="Corrélo y compará ls -l de los dos."
-PASO_AYUDA2[10]="La ACL vive en el inodo del archivo. cp crea un inodo NUEVO y, sin opciones, copia
+PASO_RESP[8]='no'
+PASO_AYUDA[8]="Corrélo y compará ls -l de los dos."
+PASO_AYUDA2[8]="La ACL vive en el inodo del archivo. cp crea un inodo NUEVO y, sin opciones, copia
 el contenido y poco más: los permisos pasados por la umask, y nada de ACL."
-PASO_SOL[10]='cp informe.txt copia.txt; ls -l copia.txt | grep -q "^.\{10\}+" && echo si || echo no'
-PASO_OK[10]="No: copia.txt no tiene el +. cp sin opciones no copia la ACL.
+PASO_SOL[8]='cp informe.txt copia.txt; ls -l copia.txt | grep -q "^.\{10\}+" && echo si || echo no'
+PASO_OK[8]="No: copia.txt no tiene el +. cp sin opciones no copia la ACL.
 Con cp -a (o -p) se conservaba. Y en un respaldo con tar, hace falta --acls al crear y
 al extraer.
 mv, en cambio, la conserva: mover no crea un archivo nuevo."
 
-PASO_TXT[11]="Respaldá las ACL de compartida/ (con todo lo de adentro) en acl-respaldo.txt, con
-getfacl."
-PASO_AYUDA[11]="getfacl recursivo, y la salida a un archivo con >."
-PASO_AYUDA2[11]="getfacl -R recorre la carpeta y escribe la ACL de cada cosa, en el mismo formato
-que ves en pantalla (con # file: arriba de cada una). Ese texto es el respaldo, y se
-restaura con setfacl --restore=archivo, parado en el mismo lugar."
-PASO_SOL[11]='getfacl -R compartida > acl-respaldo.txt'
-PASO_OK[11]="acl-respaldo.txt tiene las ACL de compartida/ y de nuevo.txt, como texto.
-Si alguien las rompe (un setfacl -b por error, una copia mal hecha), las devolvés con
-setfacl --restore=acl-respaldo.txt , parado acá.
-Es un respaldo chico y rápido: no copia los datos, solo los permisos."
-verificar_11() {
-    [ -f acl-respaldo.txt ] || { fail "existe acl-respaldo.txt" "un archivo" "no existe"; return; }
-    if grep -q '^# file: compartida$' acl-respaldo.txt && grep -q '^# file: compartida/nuevo.txt$' acl-respaldo.txt; then pass "acl-respaldo.txt tiene las ACL de compartida/ y de lo de adentro"
-    else fail "acl-respaldo.txt tiene las ACL de compartida/ y de lo de adentro" "las líneas # file: de cada uno" "falta alguna (¿fue recursivo?)"; fi
-}
-
-PASO_TXT[12]="Para terminar: dejá informe.txt sin NINGUNA ACL, como al principio."
-PASO_AYUDA[12]="Hay una opción de setfacl que borra toda la ACL de una vez."
-PASO_AYUDA2[12]="-x saca una entrada; -b (de 'base') saca todas las extra y deja solo los tres
+PASO_TXT[9]="Para terminar: dejá informe.txt sin NINGUNA ACL, como al principio."
+PASO_AYUDA[9]="Hay una opción de setfacl que borra toda la ACL de una vez."
+PASO_AYUDA2[9]="-x saca una entrada; -b (de 'base') saca todas las extra y deja solo los tres
 permisos clásicos. Después, ls -l ya no muestra el +."
-PASO_SOL[12]='setfacl -b informe.txt'
-PASO_OK[12]="informe.txt volvió a ser un archivo común: sin +, con solo user::, group:: y other::.
+PASO_SOL[9]='setfacl -b informe.txt'
+PASO_OK[9]="informe.txt volvió a ser un archivo común: sin +, con solo user::, group:: y other::.
 Fijate en ls -l que el grupo quedó con los permisos que tenía la máscara: al borrar la
 ACL, la máscara pasa a ser el group:: clásico.
 Antes de un -b en algo importante: getfacl > respaldo, por las dudas."
-verificar_12() {
+verificar_9() {
     if getfacl -p --omit-header informe.txt 2>/dev/null | grep -qE '^(user|group):[^:]|^mask::'; then fail "informe.txt no tiene ACL extendida" "solo user::, group::, other::" "todavía tiene entradas extra"
     else pass "informe.txt no tiene ACL extendida"; fi
 }

@@ -1,13 +1,15 @@
 # Lección del Aula · cuentas: usuarios y grupos (desbloquea "usuarios-grupos")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 # Sin root: se lee /etc/passwd y copias de shadow y group; los comandos de alta se escriben
 # en un script y el Aula los revisa con comandos simulados (no se ejecuta nada de verdad).
 LECCION_ID=usuarios-grupos
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Cuentas: usuarios y grupos (passwd, shadow, group, useradd)"
 LECCION_ATOMO=usuarios-grupos
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="getent id chage useradd usermod gpasswd awk"
+# passwd -S (el estado de la contraseña) se explica en la parte 3; passwd tiene su lección con root
+LECCION_ADELANTA="passwd"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: una cuenta es una línea en /etc/passwd"
@@ -180,47 +182,29 @@ EOF
 TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
   ✘ usermod -G docker eva   y eva perdió sudo
-    -G reemplaza la lista de secundarios.   → usermod -aG docker eva
-
+    -G reemplaza la lista de secundarios.     → usermod -aG docker eva
   ✘ useradd eva   y eva no tiene home, y su shell es /bin/sh
-    useradd hace lo mínimo.   → useradd -m -s /bin/bash eva
-
-  ✘ useradd -G devs, docker eva   y error
-    La lista va con coma y SIN espacios: devs,docker
-
+    useradd hace lo mínimo.                   → useradd -m -s /bin/bash eva
+  ✘ useradd -G devs, docker eva   y error     → la lista con coma y SIN espacios
   ✘ sumaste a eva a un grupo y 'id' (en su sesión) no lo muestra
-    El grupo se carga al entrar.   → que vuelva a entrar, o newgrp
-
-  ✘ 'las cuentas de personas son las de /home'
-    El home es lo que diga el campo 6; lo que cuenta es el UID (≥ 1000).
-
-  ✘ grep ana /etc/passwd   y aparece mariana, o no aparece una cuenta de LDAP
-    → getent passwd ana   (o grep '^ana:')
-
-  ✘ userdel eva   y quedó /home/eva con todo adentro
-    → userdel -r eva (y antes, un respaldo si hace falta)
+    El grupo se carga al entrar.              → que vuelva a entrar, o newgrp
+  ✘ grep ana /etc/passwd   y aparece mariana  → getent passwd ana   (o grep '^ana:')
+  ✘ userdel eva   y quedó /home/eva           → userdel -r eva
 
 Machete:
 
-  getent passwd USR · getent group GRP      la línea, venga de donde venga
-  id USR · groups USR                       UID, GID y grupos
+  getent passwd USR · getent group GRP · id USR · groups USR
   awk -F: '$3 >= 1000' /etc/passwd          cuentas de personas
-  awk -F: '$7 !~ /(nologin|false)$/' …      cuentas que pueden entrar
   chage -l USR · passwd -S USR              vencimiento y estado de la contraseña
   useradd -m -s /bin/bash -G a,b USR        alta (+ passwd USR)
   usermod -aG GRP USR · gpasswd -d USR GRP  sumar a un grupo, sacar de un grupo
-  usermod -L / -U USR · chage -M 90 USR     bloquear, vencimiento
-  userdel -r USR · groupadd -g GID GRP
 
 Dónde leerlo:
 
   man 5 passwd · man 5 shadow · man 5 group      el formato de cada campo
-  man useradd  →  /-m, --create-home   /-G, --groups
-  man usermod  →  /-a, --append   (la advertencia sobre -G está ahí)
-  man chage    →  /-l   /-M   ·   man login.defs →  /UID_MIN
+  man useradd  →  /-m   /-G      man usermod  →  /-a   (la advertencia sobre -G)
+  man chage    →  /-l   /-M      man login.defs →  /UID_MIN
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -318,134 +302,96 @@ PASO_OK[1]="Ese número es lo que el kernel guarda como dueño de cada archivo q
 Si tu cuenta es la primera persona de la máquina, es 1000 (UID_MIN de /etc/login.defs).
 Si alguien renombrara tu cuenta, tus archivos seguirían siendo tuyos: van por el número."
 
-PASO_TIPO[2]=uso
-PASO_TXT[2]="Mirá tu línea de passwd preguntando como pregunta el sistema (no con grep)."
-PASO_USO[2]='getent +passwd'
-PASO_AYUDA[2]="getent BASE NOMBRE, con la base passwd."
-PASO_AYUDA2[2]="getent consulta las bases del sistema (passwd, group, hosts…) por el mismo camino
-que usan los programas, según /etc/nsswitch.conf: archivos, LDAP, lo que haya.
-La forma: getent passwd ___"
-PASO_SOL[2]='getent passwd "$USER"'
-PASO_OK[2]="Tus siete campos: nombre, x, UID, GID, comentario, home y shell.
-En esta máquina da lo mismo que grep '^tu-usuario:' /etc/passwd, pero en un servidor
-con LDAP, getent también ve las cuentas que no están en el archivo.
-Lo mismo para grupos: getent group NOMBRE."
-
-PASO_TIPO[3]=respuesta
-PASO_TXT[3]="En passwd.txt (una copia de otra máquina): ¿qué shell tiene bruno?"
-PASO_RESP[3]='/bin/zsh|zsh'
-PASO_AYUDA[3]="Es el último campo de su línea."
-PASO_AYUDA2[3]="Los campos se separan con dos puntos y la shell es el séptimo. Buscá la línea que
+PASO_TIPO[2]=respuesta
+PASO_TXT[2]="En passwd.txt (una copia de otra máquina): ¿qué shell tiene bruno?"
+PASO_RESP[2]='/bin/zsh|zsh'
+PASO_AYUDA[2]="Es el último campo de su línea."
+PASO_AYUDA2[2]="Los campos se separan con dos puntos y la shell es el séptimo. Buscá la línea que
 EMPIEZA con bruno: (con el ^ y los dos puntos, para no encontrar otro nombre que lo
 contenga)."
-PASO_SOL[3]="grep '^bruno:' passwd.txt | cut -d: -f7"
-PASO_OK[3]="/bin/zsh: es lo que corre cuando bruno entra.
+PASO_SOL[2]="grep '^bruno:' passwd.txt | cut -d: -f7"
+PASO_OK[2]="/bin/zsh: es lo que corre cuando bruno entra.
 grep '^bruno:' es la forma segura: grep bruno solo también encontraría a 'brunoso'.
 Para cambiarla (con root): usermod -s /bin/bash bruno, o chsh."
 
-PASO_TXT[4]="Guardá en sistema.txt los nombres de las cuentas de passwd.txt con UID MENOR que 1000
+PASO_TXT[3]="Guardá en sistema.txt los nombres de las cuentas de passwd.txt con UID MENOR que 1000
 (uno por línea)."
-PASO_AYUDA[4]="Comparar números en una columna: awk con -F:."
-PASO_AYUDA2[4]="awk separa por dos puntos con -F:, y \$3 es el UID. Una condición sin acción imprime la
+PASO_AYUDA[3]="Comparar números en una columna: awk con -F:."
+PASO_AYUDA2[3]="awk separa por dos puntos con -F:, y \$3 es el UID. Una condición sin acción imprime la
 línea entera; con {print \$1}, solo el nombre. La forma:
 awk -F: '\$3 ___ 1000 {print \$1}' passwd.txt > sistema.txt"
-PASO_SOL[4]="awk -F: '\$3 < 1000 {print \$1}' passwd.txt > sistema.txt"
-PASO_OK[4]="Seis: root, daemon, bin, www-data, backup y sshd.
+PASO_SOL[3]="awk -F: '\$3 < 1000 {print \$1}' passwd.txt > sistema.txt"
+PASO_OK[3]="Seis: root, daemon, bin, www-data, backup y sshd.
 nobody (65534) no entra, aunque también es una cuenta de sistema: el rango es una
 convención, y nobody es la excepción famosa.
 Con cut no se podía: cut corta, pero no compara números."
-verificar_4() { check_conjunto "sistema.txt tiene las cuentas con UID < 1000" sistema.txt "$(awk -F: '$3 < 1000 {print $1}' passwd.txt)"; }
+verificar_3() { check_conjunto "sistema.txt tiene las cuentas con UID < 1000" sistema.txt "$(awk -F: '$3 < 1000 {print $1}' passwd.txt)"; }
 
-PASO_TXT[5]="Guardá en login.txt los nombres de las cuentas de passwd.txt que PUEDEN ENTRAR: las que
+PASO_TXT[4]="Guardá en login.txt los nombres de las cuentas de passwd.txt que PUEDEN ENTRAR: las que
 no tienen nologin ni false como shell."
-PASO_AYUDA[5]="Una condición sobre el campo 7. En awk, !~ es 'no coincide con'."
-PASO_AYUDA2[5]="nologin aparece como /usr/sbin/nologin (y a veces /sbin/nologin); false, como
+PASO_AYUDA[4]="Una condición sobre el campo 7. En awk, !~ es 'no coincide con'."
+PASO_AYUDA2[4]="nologin aparece como /usr/sbin/nologin (y a veces /sbin/nologin); false, como
 /bin/false. Con una regex que mire el final del campo 7 cubrís todas:
 awk -F: '\$7 !~ /(nologin|false)\$/ {print \$1}'  (también sirve un grep -v y un cut)"
-PASO_SOL[5]="awk -F: '\$7 !~ /(nologin|false)\$/ {print \$1}' passwd.txt > login.txt"
-PASO_OK[5]="Cuatro: root, ana, bruno y dario.
+PASO_SOL[4]="awk -F: '\$7 !~ /(nologin|false)\$/ {print \$1}' passwd.txt > login.txt"
+PASO_OK[4]="Cuatro: root, ana, bruno y dario.
 carla tiene UID de persona (1002) pero nologin: es una cuenta deshabilitada para entrar.
 Y root sí puede: tener UID 0 no le cambia la shell. (En Ubuntu se le bloquea la
-contraseña, que es otra cosa: el campo 2 de shadow, paso 7.)"
-verificar_5() { check_conjunto "login.txt tiene las cuentas que pueden entrar" login.txt "$(awk -F: '$7 !~ /(nologin|false)$/ {print $1}' passwd.txt)"; }
+contraseña, que es otra cosa: el campo 2 de shadow, paso 5.)"
+verificar_4() { check_conjunto "login.txt tiene las cuentas que pueden entrar" login.txt "$(awk -F: '$7 !~ /(nologin|false)$/ {print $1}' passwd.txt)"; }
 
-PASO_TIPO[6]=respuesta
-PASO_TXT[6]="¿Cuál es el directorio personal de dario, según passwd.txt?"
-PASO_RESP[6]='/srv/dario|/srv/dario/'
-PASO_AYUDA[6]="El campo 6. No supongas: leelo."
-PASO_AYUDA2[6]="El home es el sexto campo de la línea, y es lo que use el sistema (cd sin nada, ~, el
-lugar donde busca .bashrc). No tiene por qué estar en /home."
-PASO_SOL[6]="grep '^dario:' passwd.txt | cut -d: -f6"
-PASO_OK[6]="/srv/dario: no siempre es /home/NOMBRE.
-Para dario, ~ y cd sin argumentos llevan ahí, y ahí se busca su .bashrc.
-Además, su grupo primario es el 100 (users), no uno propio: también lo dice su línea."
-
-PASO_TIPO[7]=respuesta
-PASO_TXT[7]="En shadow.txt: ¿qué cuentas de PERSONAS (ana, bruno, carla, dario) no pueden entrar
+PASO_TIPO[5]=respuesta
+PASO_TXT[5]="En shadow.txt: ¿qué cuentas de PERSONAS (ana, bruno, carla, dario) no pueden entrar
 con contraseña? (los nombres, separados por espacio)"
-PASO_RESP[7]='bruno carla|carla bruno|bruno, carla|carla, bruno|bruno y carla|carla y bruno|bruno,carla|carla,bruno'
-PASO_AYUDA[7]="Mirá el campo 2 de cada una: ¿con qué empieza?"
-PASO_AYUDA2[7]="Un hash ( \$6\$… ) es una contraseña. Un ! adelante del hash es una cuenta BLOQUEADA
+PASO_RESP[5]='bruno carla|carla bruno|bruno, carla|carla, bruno|bruno y carla|carla y bruno|bruno,carla|carla,bruno'
+PASO_AYUDA[5]="Mirá el campo 2 de cada una: ¿con qué empieza?"
+PASO_AYUDA2[5]="Un hash ( \$6\$… ) es una contraseña. Un ! adelante del hash es una cuenta BLOQUEADA
 (usermod -L o passwd -l): el hash sigue ahí, pero no coincide nunca. Un ! solo es una
 cuenta sin contraseña utilizable."
-PASO_SOL[7]="awk -F: '\$2 ~ /^[!*]/ {print \$1}' shadow.txt | grep -vxE 'root|daemon'"
-PASO_OK[7]="bruno y carla. bruno está bloqueado: tiene !\$6\$…, y usermod -U le sacaría el ! y
+PASO_SOL[5]="awk -F: '\$2 ~ /^[!*]/ {print \$1}' shadow.txt | grep -vxE 'root|daemon'"
+PASO_OK[5]="bruno y carla. bruno está bloqueado: tiene !\$6\$…, y usermod -U le sacaría el ! y
 volvería a entrar con su contraseña de siempre.
 carla tiene solo !: nunca le pusieron contraseña (y además tiene nologin).
 Ojo: bloquear la contraseña no impide entrar con una clave SSH. Para eso, nologin o
 chage -E (que la cuenta venza)."
 
-PASO_TIPO[8]=respuesta
-PASO_TXT[8]="En shadow.txt: ¿cada cuántos días, como MÁXIMO, tiene que cambiar su contraseña dario?"
-PASO_RESP[8]='30'
-PASO_AYUDA[8]="Contá los campos de shadow: el máximo es el quinto."
-PASO_AYUDA2[8]="Los campos 3 a 6 son: último cambio, mínimo, máximo y aviso (man 5 shadow). Para
+PASO_TIPO[6]=respuesta
+PASO_TXT[6]="En shadow.txt: ¿cada cuántos días, como MÁXIMO, tiene que cambiar su contraseña dario?"
+PASO_RESP[6]='30'
+PASO_AYUDA[6]="Contá los campos de shadow: el máximo es el quinto."
+PASO_AYUDA2[6]="Los campos 3 a 6 son: último cambio, mínimo, máximo y aviso (man 5 shadow). Para
 dario: 20415 (último cambio), 1 (mínimo), ___ (máximo), 14 (aviso)."
-PASO_SOL[8]="grep '^dario:' shadow.txt | cut -d: -f5"
-PASO_OK[8]="30: la contraseña de dario dura un mes; 14 días antes empieza a avisar.
+PASO_SOL[6]="grep '^dario:' shadow.txt | cut -d: -f5"
+PASO_OK[6]="30: la contraseña de dario dura un mes; 14 días antes empieza a avisar.
 Se pone con chage -M 30 dario, y el mínimo de 1 día con chage -m 1 (para que no la
 cambie y la vuelva a poner al instante).
 Su campo 8 (20800) es otra cosa: el día en que vence la CUENTA entera (chage -E)."
 
-PASO_TIPO[9]=uso
-PASO_TXT[9]="Mirá cuándo vence la contraseña de TU cuenta, con el comando que muestra la 'edad' de
-las contraseñas."
-PASO_USO[9]='chage +(-l|--list)|passwd +(-S|--status)'
-PASO_AYUDA[9]="change age: chage, con la opción de listar."
-PASO_AYUDA2[9]="Cambiar los valores es de root, pero MIRAR tu propia cuenta no: chage -l TU_USUARIO
-(o passwd -S, más corto). Son los campos 3 a 8 de tu línea en shadow, que no podés leer
-directo."
-PASO_SOL[9]='chage -l "$USER"'
-PASO_OK[9]="Si dice 'never' y 99999, tu contraseña no vence: es lo que trae Ubuntu por defecto
-(PASS_MAX_DAYS en /etc/login.defs).
-En un servidor de empresa suele haber 90 o 180 días, y eso se pone con chage -M.
-Cambiar login.defs solo afecta a las cuentas que se creen después."
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Pensalo con group.txt: bruno está en devs y docker. Alguien corre  usermod -G web bruno
+PASO_TIPO[7]=respuesta
+PASO_TXT[7]="Pensalo con group.txt: bruno está en devs y docker. Alguien corre  usermod -G web bruno
 ¿En cuántos grupos SECUNDARIOS queda bruno?"
-PASO_RESP[10]='1|uno|uno solo|en 1'
-PASO_AYUDA[10]="¿-G suma o reemplaza?"
-PASO_AYUDA2[10]="man usermod, en -G: la lista nueva REEMPLAZA a la anterior; si el usuario estaba en
+PASO_RESP[7]='1|uno|uno solo|en 1'
+PASO_AYUDA[7]="¿-G suma o reemplaza?"
+PASO_AYUDA2[7]="man usermod, en -G: la lista nueva REEMPLAZA a la anterior; si el usuario estaba en
 un grupo que no está en la lista, lo sacan. Para sumar hace falta -a (append)."
-PASO_SOL[10]='echo 1'
-PASO_OK[10]="Uno: web. -G reemplazó la lista entera, y bruno salió de devs y de docker.
+PASO_SOL[7]='echo 1'
+PASO_OK[7]="Uno: web. -G reemplazó la lista entera, y bruno salió de devs y de docker.
 Es el error más caro: con usermod -G docker vos, te sacás de sudo y te quedás sin root.
 Siempre usermod -aG GRUPO USUARIO (o gpasswd -a USUARIO GRUPO)."
 
-PASO_TXT[11]="Para el día que tengas root: escribí en alta.sh el comando que crea la cuenta eva, CON su
+PASO_TXT[8]="Para el día que tengas root: escribí en alta.sh el comando que crea la cuenta eva, CON su
 home, con /bin/bash como shell y en los grupos secundarios devs y docker. (El Aula lo
 revisa con comandos simulados: no se crea nada.)"
-PASO_AYUDA[11]="useradd, con una opción para cada cosa: el home, la shell y los grupos."
-PASO_AYUDA2[11]="useradd por defecto no crea el home y usa /bin/sh. -m crea el home, -s pone la shell,
+PASO_AYUDA[8]="useradd, con una opción para cada cosa: el home, la shell y los grupos."
+PASO_AYUDA2[8]="useradd por defecto no crea el home y usa /bin/sh. -m crea el home, -s pone la shell,
 -G la lista de grupos secundarios (con coma y sin espacios). La forma:
 echo 'useradd -m -s ___ -G ___,___ eva' > alta.sh"
-PASO_SOL[11]="echo 'useradd -m -s /bin/bash -G devs,docker eva' > alta.sh"
-PASO_OK[11]="Con root, eso crearía eva con /home/eva (copiado de /etc/skel), bash, y en devs y
+PASO_SOL[8]="echo 'useradd -m -s /bin/bash -G devs,docker eva' > alta.sh"
+PASO_OK[8]="Con root, eso crearía eva con /home/eva (copiado de /etc/skel), bash, y en devs y
 docker. Su grupo primario sería uno nuevo llamado eva (USERGROUPS_ENAB en login.defs).
 Faltaría passwd eva: sin contraseña, no puede entrar.
 adduser eva hace casi lo mismo preguntando; en el examen y en scripts, useradd."
-verificar_11() {
+verificar_8() {
     [ -f alta.sh ] || { fail "alta.sh tiene el comando" "un archivo alta.sh" "no existe"; return; }
     local c r
     IFS=$'\t' read -r c r < <(simular alta.sh useradd | grep '^useradd')
@@ -457,16 +403,16 @@ verificar_11() {
     check_eq "la cuenta se llama eva" eva "${POS[-1]-}"
 }
 
-PASO_TXT[12]="Y en sumar.sh: el comando que SUMA a dario al grupo docker, sin sacarlo de los grupos
+PASO_TXT[9]="Y en sumar.sh: el comando que SUMA a dario al grupo docker, sin sacarlo de los grupos
 en los que ya está."
-PASO_AYUDA[12]="usermod, con -G y la opción que hace que sume en vez de reemplazar."
-PASO_AYUDA2[12]="usermod -G solo reemplaza la lista (paso 10). Con -a (append) se agrega a la lista que
+PASO_AYUDA[9]="usermod, con -G y la opción que hace que sume en vez de reemplazar."
+PASO_AYUDA2[9]="usermod -G solo reemplaza la lista (paso 7). Con -a (append) se agrega a la lista que
 ya tiene. Van juntas: -aG GRUPO. También sirve gpasswd -a USUARIO GRUPO."
-PASO_SOL[12]="echo 'usermod -aG docker dario' > sumar.sh"
-PASO_OK[12]="usermod -aG docker dario lo suma a docker y lo deja en sudo.
+PASO_SOL[9]="echo 'usermod -aG docker dario' > sumar.sh"
+PASO_OK[9]="usermod -aG docker dario lo suma a docker y lo deja en sudo.
 gpasswd -a dario docker y adduser dario docker (en Debian) hacen lo mismo.
 Y recordá: el grupo nuevo le vale a dario recién cuando vuelva a entrar (o con newgrp)."
-verificar_12() {
+verificar_9() {
     [ -f sumar.sh ] || { fail "sumar.sh tiene el comando" "un archivo sumar.sh" "no existe"; return; }
     local c r ok=0 motivo="ninguna llamada a usermod, gpasswd ni adduser"
     while IFS=$'\t' read -r c r; do
