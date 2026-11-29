@@ -1,11 +1,14 @@
 # Lección del Aula · crear, mover, copiar y borrar (desbloquea el átomo "crear-copiar")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=crear-copiar
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Crear, mover, copiar y borrar"
 LECCION_ATOMO=crear-copiar
-LECCION_MINUTOS=45
+LECCION_MINUTOS=30
 LECCION_COMANDOS="mkdir touch mv cp rm rmdir"
+# find (mostrar el árbol), stat (la fecha) y ln -s (un enlace, en la demo 7) se usan en las demos
+# con su explicación; sus lecciones vienen después
+LECCION_ADELANTA="find stat ln"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: una carpeta es una lista de nombres"
@@ -185,60 +188,23 @@ EOF
 TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
   ✘ cp -r proyecto copia   (por segunda vez)   y aparece copia/proyecto
-    Si el destino existe como carpeta, cp mete el origen ADENTRO.
-    → cp -r proyecto/. copia/   para volcar el contenido
-
-  ✘ cp -r carpeta/* respaldo/   y faltan los ocultos
-    El * no ve los nombres que empiezan con punto.
-    → cp -r carpeta/. respaldo/   (o cp -a, para conservar todo)
-
-  ✘ mkdir a/b/c   y "No such file or directory"
-    mkdir no crea los padres que faltan.
-    → mkdir -p a/b/c
-
-  ✘ un respaldo con todas las fechas de hoy
-    cp sin opciones crea archivos nuevos.
-    → cp -a  (o cp -p para archivos sueltos)
-
-  ✘ mv nuevo.txt informe.txt   y el informe viejo se perdió
-    mv y cp pisan el destino sin preguntar.
-    → mv -i  o  mv -n   (cp -i  o  cp --update=none)
-
-  ✘ mv informe.txt archivo   y en vez de moverlo a la carpeta, lo renombró
-    La carpeta archivo/ no existía.
-    → mv informe.txt archivo/   (con la barra: si no existe, da error)
-
-  ✘ rm -r temp*   y se fue algo que no querías
-    El comodín abarcó más de lo que pensabas.
-    → echo rm -r temp*  primero
-
-  ✘ rmdir carpeta   y "Directory not empty"
-    rmdir solo borra carpetas vacías: está haciendo su trabajo.
-    → si de verdad querés borrar todo: rm -r (mirando antes qué hay adentro)
+    Si el destino existe como carpeta, cp mete el origen ADENTRO.  → cp -r proyecto/. copia/
+  ✘ mkdir a/b/c   y "No such file or directory"                    → mkdir -p a/b/c
+  ✘ un respaldo con todas las fechas de hoy: cp crea archivos nuevos → cp -a
+  ✘ mv nuevo.txt informe.txt   y el informe viejo se perdió: mv y cp pisan sin preguntar
+                                                                     → mv -i  o  mv -n
+  ✘ mv informe.txt archivo   y lo renombró: la carpeta no existía  → mv informe.txt archivo/
+  ✘ rmdir carpeta   y "Directory not empty": solo borra vacías     → rm -r (mirando antes)
 
 Machete:
-
-  mkdir -p a/b/c              crear con padres      mkdir -p x/{a,b}   varias
-  touch f                     crear vacío o actualizar la fecha
-  mv a b                      renombrar             mv a dir/          mover adentro
-  mv -i · mv -n · mv -b       preguntar · no pisar · respaldar el pisado
-  cp f g                      copiar                cp -r d e          una carpeta
-  cp -r d/. e/                el contenido de d en e (ocultos incluidos)
-  cp -a d e                   respaldo: conserva fechas, permisos y enlaces
-  rm f · rm -r d · rm -i f    borrar · carpeta · preguntando
-  rmdir d                     borrar carpeta vacía (la segura)
-  echo rm -r patrón           ver qué borraría, ANTES
+  mkdir -p a/b/c · mkdir -p x/{a,b} · touch f · mv a b · mv a dir/ · mv -i · mv -n
+  cp f g · cp -r d e · cp -r d/. e/ (el contenido, ocultos incluidos) · cp -a d e (respaldo)
+  rm f · rm -r d · rm -i f · rmdir d · echo rm -r patrón  (ver qué borraría, ANTES)
 
 Dónde leerlo:
 
-  man cp     →  /-a     /-p     /-r     /--update
-  man mv     →  /-i     /-n     /-b
-  man mkdir  →  /-p
-  man rm     →  /-r     /-i     /-I     /-f
-  info coreutils  →  el manual completo de todos estos (cp y mv tienen capítulo propio)
+  man cp → /-a /-r /--update · man mv → /-i /-n · man mkdir → /-p · man rm → /-r /-i
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -389,146 +355,112 @@ verificar_2() {
     for d in 01 02 03; do check_existe "existe backup/2026/$d" "backup/2026/$d" d; done
 }
 
-PASO_TXT[3]="Creá dos archivos vacíos: sitio/index.html y sitio/css/estilo.css, en un solo
-comando."
-PASO_AYUDA[3]="touch crea archivos vacíos y acepta varios nombres a la vez."
-PASO_AYUDA2[3]="touch recibe una lista de nombres y, para cada uno que no exista, crea un archivo
-vacío (y lo anota en su carpeta). Las carpetas tienen que existir: touch no crea
-carpetas. sitio/ y sitio/css/ ya las creaste en el paso 1."
-PASO_SOL[3]='touch sitio/index.html sitio/css/estilo.css'
-PASO_OK[3]="Los dos archivos, vacíos.
-touch crea el archivo si no existe; si existe, no lo toca por dentro: solo le cambia la
-fecha de modificación (demo 10).
-Si sitio/css/ no existiera, touch fallaba: no crea carpetas. Para eso, mkdir -p
-antes."
-verificar_3() {
-    check_existe "existe sitio/index.html" sitio/index.html f
-    check_existe "existe sitio/css/estilo.css" sitio/css/estilo.css f
-}
-
-PASO_TXT[4]="Renombrá notas.txt a notas-2026.txt"
-PASO_AYUDA[4]="En Linux no hay un comando aparte para renombrar: renombrar es mover a otro nombre
+PASO_TXT[3]="Renombrá notas.txt a notas-2026.txt"
+PASO_AYUDA[3]="En Linux no hay un comando aparte para renombrar: renombrar es mover a otro nombre
 en la misma carpeta."
-PASO_AYUDA2[4]="Renombrar es cambiar el nombre en la lista de la carpeta, sin tocar los datos. Eso
+PASO_AYUDA2[3]="Renombrar es cambiar el nombre en la lista de la carpeta, sin tocar los datos. Eso
 es exactamente lo que hace mv cuando el destino NO es una carpeta existente: el origen
 pasa a llamarse como el destino. La forma:  mv VIEJO NUEVO"
-PASO_SOL[4]='mv notas.txt notas-2026.txt'
-PASO_OK[4]="notas.txt pasó a llamarse notas-2026.txt, con el mismo contenido.
+PASO_SOL[3]='mv notas.txt notas-2026.txt'
+PASO_OK[3]="notas.txt pasó a llamarse notas-2026.txt, con el mismo contenido.
 mv no copió nada: cambió el nombre en la carpeta. El inodo es el mismo (ls -i lo
 muestra), y por eso es instantáneo aunque el archivo pese 10 GB.
-Ojo: si notas-2026.txt ya hubiera existido, mv lo pisaba sin preguntar (paso 12)."
-verificar_4() {
+Ojo: si notas-2026.txt ya hubiera existido, mv lo pisaba sin preguntar (paso 9)."
+verificar_3() {
     check_falta "notas.txt ya no está" notas.txt
     check_existe "existe notas-2026.txt" notas-2026.txt f
     [ -f notas-2026.txt ] && check_eq "conserva su contenido" "ideas para el año" "$(cat notas-2026.txt)"
 }
 
-PASO_TXT[5]="Mové notas-2026.txt adentro de backup/2026/01/"
-PASO_AYUDA[5]="Mismo comando que el paso anterior: cuando el destino es una carpeta que existe, mv
-mete el archivo adentro con el mismo nombre."
-PASO_AYUDA2[5]="La regla del destino: si es una carpeta que YA existe, el origen va adentro, con
-su mismo nombre. backup/2026/01 existe (paso 2). La barra final dice 'esto tiene que
-ser una carpeta': si no existiera, mv daría error en vez de renombrar."
-PASO_SOL[5]='mv notas-2026.txt backup/2026/01/'
-PASO_OK[5]="notas-2026.txt está ahora en backup/2026/01/, con su nombre.
-Es el mismo mv del paso anterior: la diferencia la hizo que el destino fuera una
-carpeta existente.
-La barra final es una buena costumbre: si la carpeta no existiera, mv da error en vez
-de crear un archivo llamado '01'."
-verificar_5() {
-    check_existe "está en backup/2026/01/notas-2026.txt" backup/2026/01/notas-2026.txt f
-    check_falta "ya no está en la raíz" notas-2026.txt
-}
-
-PASO_TXT[6]="Hacé una copia completa de la carpeta proyecto llamada proyecto-copia."
-PASO_AYUDA[6]="cp copia archivos; para copiar una carpeta con todo lo que tiene adentro necesita
+PASO_TXT[4]="Hacé una copia completa de la carpeta proyecto llamada proyecto-copia."
+PASO_AYUDA[4]="cp copia archivos; para copiar una carpeta con todo lo que tiene adentro necesita
 una opción de recursivo. Como proyecto-copia no existe, se crea con el contenido."
-PASO_AYUDA2[6]="Sin -r, cp se niega a copiar una carpeta ('omitting directory'). Con -r recorre
+PASO_AYUDA2[4]="Sin -r, cp se niega a copiar una carpeta ('omitting directory'). Con -r recorre
 la carpeta y todo lo que tiene adentro. Y como proyecto-copia no existe, la regla del
 destino dice que la copia pasa a LLAMARSE proyecto-copia."
-PASO_SOL[6]='cp -r proyecto proyecto-copia'
-PASO_OK[6]="proyecto-copia es una copia completa, .config incluido.
+PASO_SOL[4]='cp -r proyecto proyecto-copia'
+PASO_OK[4]="proyecto-copia es una copia completa, .config incluido.
 Como proyecto-copia no existía, cp -r la creó con el contenido de proyecto. Al copiar
 la carpeta entera no hay comodín que se salte los ocultos.
 Ahora proyecto-copia SÍ existe. Fijate qué pasa si corrés lo mismo otra vez: es el
 paso siguiente."
-verificar_6() {
+verificar_4() {
     check_existe "existe proyecto-copia/src/main.c" proyecto-copia/src/main.c f
     check_existe "la copia incluye el oculto .config" proyecto-copia/.config f
     check_falta "no hay una carpeta proyecto adentro de la copia" proyecto-copia/proyecto
     check_existe "el original sigue en su lugar" proyecto/src/main.c f
 }
 
-PASO_TIPO[7]=respuesta
-PASO_TXT[7]="Ahora corré OTRA VEZ exactamente el mismo comando del paso anterior. ¿Dónde quedó
+PASO_TIPO[5]=respuesta
+PASO_TXT[5]="Ahora corré OTRA VEZ exactamente el mismo comando del paso anterior. ¿Dónde quedó
 esta segunda copia? Respondé con la ruta de la carpeta nueva que apareció."
-PASO_RESP[7]='proyecto-copia/proyecto'
-PASO_AYUDA[7]="Esta vez el destino ya existía. Mirá qué hay adentro de proyecto-copia con ls."
-PASO_AYUDA2[7]="Aplicá la regla del destino: ¿proyecto-copia es ahora una carpeta que existe?
+PASO_RESP[5]='proyecto-copia/proyecto'
+PASO_AYUDA[5]="Esta vez el destino ya existía. Mirá qué hay adentro de proyecto-copia con ls."
+PASO_AYUDA2[5]="Aplicá la regla del destino: ¿proyecto-copia es ahora una carpeta que existe?
 Sí. Entonces cp no la reemplaza ni la mezcla: mete el origen ADENTRO, con su nombre
 original. ¿Cómo se llamaba el origen?"
-PASO_SOL[7]='cp -r proyecto proyecto-copia && ls -d proyecto-copia/proyecto'
-PASO_OK[7]="proyecto-copia/proyecto: una carpeta adentro de otra.
+PASO_SOL[5]='cp -r proyecto proyecto-copia && ls -d proyecto-copia/proyecto'
+PASO_OK[5]="proyecto-copia/proyecto: una carpeta adentro de otra.
 Mismo comando, otro resultado: la primera vez el destino no existía (se creó como
 copia), la segunda sí existía (cp metió el origen adentro).
 Es la trampa número uno de cp -r y mv, y la principal del desafío. En un script
 corrido dos veces, te deja copias anidadas sin ningún error."
 
-PASO_TXT[8]="Borrá la carpeta duplicada proyecto-copia/proyecto, y SOLO esa."
-PASO_AYUDA[8]="rm solo borra archivos; para una carpeta con contenido necesita la opción de
+PASO_TXT[6]="Borrá la carpeta duplicada proyecto-copia/proyecto, y SOLO esa."
+PASO_AYUDA[6]="rm solo borra archivos; para una carpeta con contenido necesita la opción de
 recursivo. Escribí la ruta completa y mirala dos veces antes del Enter."
-PASO_AYUDA2[8]="rm -r recorre la carpeta y saca cada nombre, de adentro hacia afuera, hasta
+PASO_AYUDA2[6]="rm -r recorre la carpeta y saca cada nombre, de adentro hacia afuera, hasta
 borrar la carpeta misma. No hay papelera. La ruta exacta es la que respondiste en el
-paso 7. Antes del rm, podés verificarla con  ls -d proyecto-copia/proyecto"
-PASO_SOL[8]='rm -r proyecto-copia/proyecto'
-PASO_OK[8]="La copia duplicada desapareció, y el resto de proyecto-copia sigue intacto.
+paso 5. Antes del rm, podés verificarla con  ls -d proyecto-copia/proyecto"
+PASO_SOL[6]='rm -r proyecto-copia/proyecto'
+PASO_OK[6]="La copia duplicada desapareció, y el resto de proyecto-copia sigue intacto.
 rm -r no tiene papelera. Una costumbre sana: ls -d RUTA antes de rm -r RUTA, o echo
 rm -r RUTA para ver la lista exacta.
 Un espacio de más (rm -r proyecto-copia/ proyecto) y te llevabas el ORIGINAL (demo
 9)."
-verificar_8() {
+verificar_6() {
     check_falta "proyecto-copia/proyecto ya no existe" proyecto-copia/proyecto
     check_existe "el resto de proyecto-copia sigue ahí" proyecto-copia/src/main.c f
 }
 
-PASO_TXT[9]="La carpeta deploy/ ya existe y está vacía. Copiá adentro TODO el contenido de
+PASO_TXT[7]="La carpeta deploy/ ya existe y está vacía. Copiá adentro TODO el contenido de
 proyecto/, ocultos incluidos, sin que aparezca una carpeta deploy/proyecto."
-PASO_AYUDA[9]="Si copiás 'proyecto' a una carpeta que existe, aparece deploy/proyecto (el paso
+PASO_AYUDA[7]="Si copiás 'proyecto' a una carpeta que existe, aparece deploy/proyecto (el paso
 7). Si usás proyecto/*, el * no ve .config. La salida: copiar la carpeta '.' de
 adentro de proyecto (proyecto/.), que es la carpeta misma con todo su contenido."
-PASO_AYUDA2[9]="Cada carpeta tiene adentro una entrada llamada '.' que es ella misma. Cuando cp
+PASO_AYUDA2[7]="Cada carpeta tiene adentro una entrada llamada '.' que es ella misma. Cuando cp
 copia 'proyecto/.', copia esa carpeta '.', pero como el nombre es '.', no crea una
 subcarpeta nueva en el destino: vuelca lo que tiene adentro. Y no es un comodín, así
 que no se saltea los ocultos."
-PASO_SOL[9]='cp -r proyecto/. deploy/'
-PASO_OK[9]="deploy/ tiene README.md, .config y src/, sin ninguna deploy/proyecto.
+PASO_SOL[7]='cp -r proyecto/. deploy/'
+PASO_OK[7]="deploy/ tiene README.md, .config y src/, sin ninguna deploy/proyecto.
 proyecto/. significa 'el contenido de proyecto, todo'. Es la forma segura de volcar
 una carpeta en otra que ya existe.
 Con proyecto/* te faltaba .config: el * de bash no ve los ocultos, y ni cp ni vos lo
 notaban."
-verificar_9() {
+verificar_7() {
     check_existe "deploy/README.md" deploy/README.md f
     check_existe "deploy/.config (el oculto)" deploy/.config f
     check_existe "deploy/src/util.c" deploy/src/util.c f
     check_falta "no hay deploy/proyecto" deploy/proyecto
 }
 
-PASO_TXT[10]="Hacé un respaldo de fotos_viejas/ llamado fotos_respaldo que conserve las fechas
+PASO_TXT[8]="Hacé un respaldo de fotos_viejas/ llamado fotos_respaldo que conserve las fechas
 originales de los archivos (son de 2020)."
-PASO_AYUDA[10]="cp -r copia, pero los archivos nuevos quedan con la fecha de hoy. Hay una opción
+PASO_AYUDA[8]="cp -r copia, pero los archivos nuevos quedan con la fecha de hoy. Hay una opción
 que conserva fechas y permisos, y otra que hace eso y además es recursiva (pensada
 para respaldos)."
-PASO_AYUDA2[10]="cp crea inodos nuevos, y un inodo nuevo nace con la fecha de ahora. Para que
+PASO_AYUDA2[8]="cp crea inodos nuevos, y un inodo nuevo nace con la fecha de ahora. Para que
 la copia tenga la fecha del original, cp tiene que copiar también esa parte de la
 ficha. La opción de 'archivo' (archive) lo hace, y además es recursiva y copia los
 enlaces como enlaces: una sola letra."
-PASO_SOL[10]='cp -a fotos_viejas fotos_respaldo'
-PASO_OK[10]="fotos_respaldo tiene los archivos con su fecha de 2020.
+PASO_SOL[8]='cp -a fotos_viejas fotos_respaldo'
+PASO_OK[8]="fotos_respaldo tiene los archivos con su fecha de 2020.
 cp -a = recursivo + conservar todo (fechas, permisos, dueño si sos root, enlaces como
 enlaces).
 Con cp -r, todos quedaban con la fecha de hoy: un respaldo incremental los vería como
 'nuevos', y find -mtime (lección de find) te diría que se modificaron hoy."
-verificar_10() {
+verificar_8() {
     local f
     for f in viaje.jpg mapa.png; do
         if [ -f "fotos_respaldo/$f" ]; then
@@ -539,34 +471,19 @@ verificar_10() {
     done
 }
 
-PASO_TXT[11]="Borrá la carpeta basura/ con todo lo que tiene adentro."
-PASO_AYUDA[11]="rmdir no puede: la carpeta no está vacía. Necesitás borrar recursivamente."
-PASO_AYUDA2[11]="rmdir solo borra carpetas vacías, y basura/ tiene archivos y una subcarpeta. rm
--r recorre todo: borra cada archivo, cada subcarpeta (ya vacía) y al final la carpeta
-misma. Probá primero rmdir basura, para ver cómo se niega."
-PASO_SOL[11]='rm -r basura'
-PASO_OK[11]="basura/ desapareció, con todo lo que tenía adentro.
-rm -r borró de adentro hacia afuera: los archivos, la subcarpeta y al final basura/.
-rm -rf hace lo mismo sin preguntar nunca: con un comodín mal escrito o un espacio de
-más, es la forma más rápida de perder datos."
-verificar_11() {
-    check_falta "basura/ ya no existe" basura
-    check_existe "todo lo demás sigue en su lugar" proyecto/README.md f
-}
-
-PASO_TIPO[12]=respuesta
-PASO_TXT[12]="El error típico. Corré estos tres comandos:
+PASO_TIPO[9]=respuesta
+PASO_TXT[9]="El error típico. Corré estos tres comandos:
     echo 'el informe importante' > informe.txt
     echo 'un borrador' > nuevo.txt
     mv nuevo.txt informe.txt
 ¿Qué dice ahora informe.txt? (copiá el texto)"
-PASO_RESP[12]='un borrador'
-PASO_AYUDA[12]="Corrélos y mirá con  cat informe.txt . ¿mv te preguntó algo?"
-PASO_AYUDA2[12]="mv mueve nuevo.txt a un destino que se llama informe.txt. Ese destino existe,
+PASO_RESP[9]='un borrador'
+PASO_AYUDA[9]="Corrélos y mirá con  cat informe.txt . ¿mv te preguntó algo?"
+PASO_AYUDA2[9]="mv mueve nuevo.txt a un destino que se llama informe.txt. Ese destino existe,
 pero es un ARCHIVO, no una carpeta: no hay 'adentro'. mv hace lo único que puede:
 reemplazarlo. Y por defecto no pregunta."
-PASO_SOL[12]="echo 'el informe importante' > informe.txt; echo 'un borrador' > nuevo.txt; mv nuevo.txt informe.txt; cat informe.txt"
-PASO_OK[12]="'un borrador': el informe importante se perdió, y mv no te preguntó nada.
+PASO_SOL[9]="echo 'el informe importante' > informe.txt; echo 'un borrador' > nuevo.txt; mv nuevo.txt informe.txt; cat informe.txt"
+PASO_OK[9]="'un borrador': el informe importante se perdió, y mv no te preguntó nada.
 mv y cp pisan un archivo existente sin aviso. No hay papelera ni deshacer.
 Para que no pase: mv -i (pregunta), mv -n (no pisa nunca) o mv -b (guarda el pisado
 como informe.txt~). En cp: cp -i o cp --update=none (demo 8)."

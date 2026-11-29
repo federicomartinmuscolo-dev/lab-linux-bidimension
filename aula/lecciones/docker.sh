@@ -3,10 +3,10 @@
 # arma en los dos primeros pasos: así no se instala nada en tu VM ni se toca lab. En las pruebas,
 # el contenedor es otro ($DOCKER).
 LECCION_ID=docker
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Docker: imágenes, contenedores, puertos, volúmenes y un Dockerfile"
 LECCION_ATOMO=docker
-LECCION_MINUTOS=55
+LECCION_MINUTOS=30
 LECCION_COMANDOS="docker lxc curl"
 LECCION_REQUIERE="lxc"
 LECCION_INSTALAR="hacé primero la lección lxd (aula empezar lxd)"
@@ -295,82 +295,60 @@ PASO_OK[5]="Alpine: una distro mínima (unos 8 MB) muy usada como base de imáge
 (trae sh) ni casi nada: lo justo para nginx.
 Afuera (en docker) es Ubuntu; adentro de web, Alpine. Mismo kernel, otra distribución."
 
-PASO_TIPO[6]=respuesta
-PASO_TXT[6]="Y adentro de web: ¿qué versión de kernel dice uname -r?"
-PASO_RESP[6]='@uname -r'
-PASO_AYUDA[6]="docker exec web uname -r, y comparalo con el de tu VM."
-PASO_AYUDA2[6]="Ni LXD ni Docker traen kernel. Tu VM, el contenedor docker y el contenedor web usan uno
-solo: el de la VM."
-PASO_SOL[6]='lxc exec $DOCKER -- docker exec web uname -r'
-PASO_OK[6]="El de tu VM: tres niveles (VM, contenedor LXD, contenedor de Docker) y un solo kernel.
-Por eso un contenedor no puede correr otro sistema operativo (Windows): solo otra distro de
-Linux. Y por eso son tan livianos."
-
-PASO_TXT[7]="Ahora tu propia web: copiá index.html (está en tu sandbox) a /srv/sitio/ adentro de docker, y
+PASO_TXT[6]="Ahora tu propia web: copiá index.html (está en tu sandbox) a /srv/sitio/ adentro de docker, y
 corré otro nginx:alpine llamado sitio, en el puerto 8081, que sirva esa carpeta en solo lectura."
-PASO_AYUDA[7]="lxc file push para el archivo; y docker run con -v ORIGEN:DESTINO:ro."
-PASO_AYUDA2[7]="lxc exec docker -- mkdir -p /srv/sitio  y  lxc file push index.html docker/srv/sitio/
+PASO_AYUDA[6]="lxc file push para el archivo; y docker run con -v ORIGEN:DESTINO:ro."
+PASO_AYUDA2[6]="lxc exec docker -- mkdir -p /srv/sitio  y  lxc file push index.html docker/srv/sitio/
 nginx sirve /usr/share/nginx/html. Adentro de docker:
 docker run -d --name sitio -p 8081:80 -v /srv/sitio:/usr/share/nginx/html:ro nginx:alpine"
-PASO_SOL[7]='lxc exec $DOCKER -- mkdir -p /srv/sitio && lxc file push index.html $DOCKER/srv/sitio/ && lxc exec $DOCKER -- docker run -d --name sitio -p 8081:80 -v /srv/sitio:/usr/share/nginx/html:ro nginx:alpine >/dev/null; sleep 2'
-PASO_OK[7]="curl localhost:8081 (adentro de docker) da 'hola docker': tu archivo, servido por nginx.
+PASO_SOL[6]='lxc exec $DOCKER -- mkdir -p /srv/sitio && lxc file push index.html $DOCKER/srv/sitio/ && lxc exec $DOCKER -- docker run -d --name sitio -p 8081:80 -v /srv/sitio:/usr/share/nginx/html:ro nginx:alpine >/dev/null; sleep 2'
+PASO_OK[6]="curl localhost:8081 (adentro de docker) da 'hola docker': tu archivo, servido por nginx.
 El archivo vive en /srv/sitio, afuera del contenedor: podés borrar y recrear sitio, y la página
 sigue. Con :ro, nginx no puede modificarlo. Así se separan los datos del programa."
-verificar_7() {
+verificar_6() {
     if _dk 'curl -s localhost:8081' | grep -q 'hola docker'; then pass "localhost:8081 sirve tu página"; else fail "localhost:8081 sirve tu página" "hola docker" "otra cosa o nada"; fi
     check_eq "el volumen es de solo lectura" false "$(_dk "docker inspect -f '{{range .Mounts}}{{.RW}}{{end}}' sitio")"
 }
 
-PASO_TXT[8]="Hacé tu imagen: en /root/saludo (adentro de docker) un Dockerfile que parta de alpine y, al
+PASO_TXT[7]="Hacé tu imagen: en /root/saludo (adentro de docker) un Dockerfile que parta de alpine y, al
 arrancar, imprima 'hola desde mi imagen'. Construila como saludo:1.0."
-PASO_AYUDA[8]="Dos instrucciones alcanzan: FROM y CMD. Después docker build con -t."
-PASO_AYUDA2[8]="El Dockerfile:   FROM alpine   y   CMD [\"echo\", \"hola desde mi imagen\"]
+PASO_AYUDA[7]="Dos instrucciones alcanzan: FROM y CMD. Después docker build con -t."
+PASO_AYUDA2[7]="El Dockerfile:   FROM alpine   y   CMD [\"echo\", \"hola desde mi imagen\"]
 En /root/saludo: docker build -t saludo:1.0 .   (el punto: el Dockerfile está acá).
 Probala: docker run --rm saludo:1.0"
-PASO_SOL[8]="lxc exec \$DOCKER -- bash -c 'mkdir -p /root/saludo && printf \"FROM alpine\nCMD [\\\"echo\\\", \\\"hola desde mi imagen\\\"]\n\" > /root/saludo/Dockerfile && docker build -q -t saludo:1.0 /root/saludo' >/dev/null 2>&1"
-PASO_OK[8]="docker images muestra saludo:1.0, y docker run --rm saludo:1.0 imprime tu mensaje.
+PASO_SOL[7]="lxc exec \$DOCKER -- bash -c 'mkdir -p /root/saludo && printf \"FROM alpine\nCMD [\\\"echo\\\", \\\"hola desde mi imagen\\\"]\n\" > /root/saludo/Dockerfile && docker build -q -t saludo:1.0 /root/saludo' >/dev/null 2>&1"
+PASO_OK[7]="docker images muestra saludo:1.0, y docker run --rm saludo:1.0 imprime tu mensaje.
 FROM: de qué imagen partís. CMD: qué corre al arrancar. Si hubieras puesto RUN echo …, se
 imprimía una vez al CONSTRUIR, y el contenedor no haría nada al arrancar.
 Pesa casi lo mismo que alpine: comparte sus capas.
 Si viste 'DEPRECATED: The legacy builder': el constructor nuevo (BuildKit) viene aparte,
 en el paquete docker-buildx (apt install docker-buildx). Con el viejo también funciona."
-verificar_8() { check_eq "saludo:1.0 imprime lo pedido" "hola desde mi imagen" "$(_dk 'docker run --rm saludo:1.0')"; }
+verificar_7() { check_eq "saludo:1.0 imprime lo pedido" "hola desde mi imagen" "$(_dk 'docker run --rm saludo:1.0')"; }
 
-PASO_TIPO[9]=respuesta
-PASO_TXT[9]="Mirá los logs de web (docker logs web). ¿Qué código HTTP devolvió nginx a los pedidos de curl?"
-PASO_RESP[9]='200'
-PASO_AYUDA[9]="Cada línea del log de acceso de nginx tiene el pedido y el código de respuesta."
-PASO_AYUDA2[9]="docker logs web muestra lo que nginx escribe en su salida: arriba, lo del arranque; abajo,
+PASO_TIPO[8]=respuesta
+PASO_TXT[8]="Mirá los logs de web (docker logs web). ¿Qué código HTTP devolvió nginx a los pedidos de curl?"
+PASO_RESP[8]='200'
+PASO_AYUDA[8]="Cada línea del log de acceso de nginx tiene el pedido y el código de respuesta."
+PASO_AYUDA2[8]="docker logs web muestra lo que nginx escribe en su salida: arriba, lo del arranque; abajo,
 una línea por pedido: IP, fecha, \"GET / HTTP/1.1\", el CÓDIGO y los bytes."
-PASO_SOL[9]='echo 200'
-PASO_OK[9]="200: bien. En Docker, los programas escriben sus logs en la salida, y docker logs los junta
+PASO_SOL[8]='echo 200'
+PASO_OK[8]="200: bien. En Docker, los programas escriben sus logs en la salida, y docker logs los junta
 (como journalctl con los servicios de systemd).
 docker logs -f web los sigue en vivo; docker logs --since 5m, solo los últimos minutos."
 
-PASO_TXT[10]="Limpieza: pará y borrá los contenedores web y sitio (la imagen saludo:1.0 se queda)."
-PASO_AYUDA[10]="docker rm, con la opción que los para antes."
-PASO_AYUDA2[10]="docker rm borra contenedores parados; con -f, los para y los borra. Acepta varios nombres:
+PASO_TXT[9]="Limpieza: pará y borrá los contenedores web y sitio (la imagen saludo:1.0 se queda)."
+PASO_AYUDA[9]="docker rm, con la opción que los para antes."
+PASO_AYUDA2[9]="docker rm borra contenedores parados; con -f, los para y los borra. Acepta varios nombres:
 docker rm -f web sitio"
-PASO_SOL[10]='lxc exec $DOCKER -- docker rm -f web sitio >/dev/null'
-PASO_OK[10]="docker ps -a ya no muestra web ni sitio. Las imágenes siguen (docker images): borrar un
+PASO_SOL[9]='lxc exec $DOCKER -- docker rm -f web sitio >/dev/null'
+PASO_OK[9]="docker ps -a ya no muestra web ni sitio. Las imágenes siguen (docker images): borrar un
 contenedor no borra su imagen. /srv/sitio también sigue: era un volumen.
 Para borrar imágenes sin uso: docker image prune."
-verificar_10() {
+verificar_9() {
     local n; n=$(_dk "docker ps -a --format '{{.Names}}'" | grep -cxE 'web|sitio')
     check_eq "web y sitio ya no existen" 0 "$n"
     if _dk "docker images --format '{{.Repository}}:{{.Tag}}'" | grep -qx 'saludo:1.0'; then pass "la imagen saludo:1.0 sigue"; else fail "la imagen saludo:1.0 sigue" "saludo:1.0" "no está"; fi
 }
-
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="Para cerrar: estar en el grupo docker es, en la práctica, como tener qué permiso?"
-PASO_RESP[11]='root|sudo|ser root|administrador|admin'
-PASO_AYUDA[11]="El servicio de Docker corre como root, y docker run -v puede montar cualquier carpeta."
-PASO_AYUDA2[11]="Con docker run -v /:/host alpine, el contenedor ve TODO el disco de la máquina como root.
-Cualquiera que pueda hablarle a Docker puede hacer eso."
-PASO_SOL[11]='echo root'
-PASO_OK[11]="Root, igual que el grupo lxd. Por eso el grupo docker se da solo a quien ya tendría sudo, y
-por eso podman sin root (rootless) es más seguro para el día a día.
-El contenedor docker se queda armado: lo usa el desafío docker."
 
 cierre() {
     cat <<'EOF'

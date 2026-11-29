@@ -2,11 +2,11 @@
 # Versión 2. Se hace ADENTRO del contenedor lab, como root (LECCION_LXD=1). Escenario: ana y bruno
 # (con contraseña) y el grupo soporte, con bruno adentro. Romper sudo acá no rompe tu VM.
 LECCION_ID=sudoers
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_LXD=1
 LECCION_TITULO="sudo y sudoers: visudo, sudoers.d, reglas por comando y NOPASSWD"
 LECCION_ATOMO=sudoers
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="sudo visudo su"
 LECCION_INSTALAR="hacé primero la lección lxd (aula empezar lxd)"
 
@@ -371,17 +371,6 @@ solo tiene un Defaults: no le da ningún permiso.
 Para una baja completa: sacarla de los grupos, borrar sus archivos de sudoers.d, y revisar
 con grep -r ana /etc/sudoers /etc/sudoers.d."
 verificar_9() { if _sudo_l ana | grep -q 'not allowed'; then pass "ana ya no puede usar sudo"; else fail "ana ya no puede usar sudo" "not allowed to run sudo" "todavía tiene reglas"; fi; }
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Para cerrar: ¿qué permisos, en octal, tiene que tener un archivo de /etc/sudoers.d?"
-PASO_RESP[10]='440|0440'
-PASO_AYUDA[10]="Solo lectura, para el dueño (root) y su grupo."
-PASO_AYUDA2[10]="ls -l /etc/sudoers.d: -r--r----- es r-- r-- ---. Convertilo a octal (lección de permisos).
-visudo -f lo deja así solo."
-PASO_SOL[10]='echo 0440'
-PASO_OK[10]="0440 (r--r-----), de root:root. Si alguien más pudiera escribirlo, podría darse sudo.
-sudo revisa esto y se queja (o ignora el archivo) si los permisos son flojos.
-Lo que hiciste quedó en lab: la próxima vez que empieces, vuelve a 'limpio'."
 
 cierre() {
     cat <<'EOF'

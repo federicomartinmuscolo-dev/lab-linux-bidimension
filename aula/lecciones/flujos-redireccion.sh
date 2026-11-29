@@ -1,10 +1,10 @@
 # Lección del Aula · redirecciones y pipes (desbloquea el átomo "flujos-redireccion")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=flujos-redireccion
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Redirecciones: > >> 2> 2>&1 | y here-doc"
 LECCION_ATOMO=flujos-redireccion
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="> >> 2> 2>&1 | << wc"
 
 SONDA_OK='OK conexión a la base
@@ -137,7 +137,7 @@ Seguilo paso a paso:
 
    cmd 2>&1 > /dev/null | grep ERROR
       la 2 va adonde está la 1 (el pipe) y después la 1 va a la basura:
-      por el caño pasan SOLO los errores. Es el paso 8.
+      por el caño pasan SOLO los errores. Es el paso 7.
 
 Si alguna vez dudás de qué quedó dónde, no adivines: preguntale al sistema. Con
 /proc/self/fd/N ves adónde apunta la manguera N de un programa (demo 6).
@@ -196,57 +196,24 @@ EOF
 TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
-  ✘ ./sonda > f   y los errores siguen en pantalla
-    > redirige solo la manguera 1.
-    → ./sonda > f 2>&1   (o &> f) para las dos
-
+  ✘ ./sonda > f   y los errores siguen en pantalla: > es solo la 1   → > f 2>&1  (o &> f)
   ✘ ./sonda 2>&1 > f   y los errores siguen en pantalla
-    2>&1 copió el destino de la 1 cuando todavía era la pantalla.
-    → primero > f, después 2>&1
-
-  ✘ cmd > registro.txt   todos los días, y el registro solo tiene lo de hoy
-    > vacía el archivo antes de escribir.
-    → cmd >> registro.txt
-
-  ✘ un archivo que quedó vacío aunque "no pasó nada"
-    El comando falló, pero bash ya lo había vaciado con >.
-    → >> si agregás; noclobber como red de seguridad
-
-  ✘ ./sonda | grep ERROR   no encuentra nada
-    Los errores van por la 2, y el pipe lleva la 1.
-    → ./sonda 2>&1 | grep ERROR
-
-  ✘ cmd 2 > errores.txt   y en el archivo hay un "2"
-    Con espacio, el 2 es un argumento del comando, no la manguera.
-    → cmd 2> errores.txt
-
-  ✘ un here-document que escribió tu carpeta en vez de $HOME
-    Sin comillas, bash reemplaza las variables adentro.
-    → << 'EOF'
-
-  ✘ wc -l archivo   y sale el nombre al lado del número
-    wc nombra el archivo que abrió.   → wc -l < archivo  (entra por stdin, sin nombre)
+    2>&1 copió el destino de la 1 cuando todavía era la pantalla.  → primero > f
+  ✘ cmd > registro.txt   todos los días, y solo queda lo de hoy      → cmd >> registro.txt
+  ✘ ./sonda | grep ERROR   no encuentra nada: el pipe lleva la 1    → ./sonda 2>&1 | grep
+  ✘ cmd 2 > errores.txt   y hay un "2" en el archivo: con espacio es un argumento → 2>
+  ✘ un here-document que reemplazó las variables                     → << 'EOF'
+  ✘ wc -l archivo   y sale el nombre al lado                         → wc -l < archivo
 
 Machete:
-
-  cmd > f            datos a f (vacía antes)     cmd >> f       datos al final de f
-  cmd 2> f           errores a f                 cmd 2> /dev/null   tirar errores
-  cmd > f 2>&1       todo a f                    cmd &> f       lo mismo (bash)
-  cmd > /dev/null    ver solo los errores
-  cmd1 | cmd2        datos al otro programa      cmd 2>&1 | cmd2    datos y errores
-  cmd 2>&1 > /dev/null | cmd2                    solo los errores al otro programa
-  > f                crear o vaciar un archivo   set -o noclobber   no pisar con >
-  cat > f << 'EOF' … EOF                         escribir varias líneas literales
-  readlink /proc/self/fd/1                       adónde apunta la manguera 1
+  cmd > f  (vacía antes) · >> f  al final · 2> f  errores · 2> /dev/null  tirarlos
+  cmd > f 2>&1  todo a f (o &> f) · cmd1 | cmd2 · cmd 2>&1 | cmd2  datos y errores
+  cmd 2>&1 > /dev/null | cmd2   solo los errores al otro · set -o noclobber  no pisar
+  cat > f << 'EOF' … EOF        escribir varias líneas literales
 
 Dónde leerlo:
 
-  man bash  →  /^REDIRECTION        toda la sección (adentro: /Here Documents)
-            →  /^ *Pipelines         el pipe y el orden respecto de las redirecciones
-            →  /noclobber
-  man 4 null   →  /dev/null y sus parientes (/dev/zero)
+  man bash  →  /^REDIRECTION  (adentro: /Here Documents)  ·  /^ *Pipelines  ·  /noclobber
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -351,160 +318,132 @@ que van por la 2.
 Si salida.txt ya hubiera existido, > lo vaciaba antes de escribir, sin preguntar."
 verificar_1() { check_contenido "salida.txt tiene la salida normal" salida.txt "$SONDA_OK"$'\n'; }
 
-PASO_TIPO[2]=respuesta
-PASO_TXT[2]="En el paso anterior, ¿qué siguió apareciendo en la pantalla: la salida normal o
-los errores?"
-PASO_RESP[2]='errores|los errores|error|stderr|la de errores|salida de errores|la salida de errores'
-PASO_AYUDA[2]="Volvé a correr el comando del paso 1 y mirá."
-PASO_AYUDA2[2]="Con > salida.txt cambiaste adónde va UNA manguera, la 1. La otra salida, la 2,
-quedó enchufada donde estaba desde el principio: la terminal."
-PASO_SOL[2]='{ ./sonda > /dev/null; } 2>&1 | grep -q ERROR && echo errores'
-PASO_OK[2]="Los errores: siguieron en pantalla porque van por la manguera 2, que no
-redirigiste.
-Tienen su propio canal justamente para que no se mezclen con los datos que guardás.
-Si mañana guardás un listado en un archivo, no querés 'error: permiso denegado' en el
-medio."
-
-PASO_TXT[3]="Guardá SOLO los errores de ./sonda en errores.txt"
-PASO_AYUDA[3]="Mismo operador de redirección, pero con el número del canal de errores adelante."
-PASO_AYUDA2[3]="El número delante del > dice QUÉ manguera redirigís: sin número es la 1, con 2
+PASO_TXT[2]="Guardá SOLO los errores de ./sonda en errores.txt"
+PASO_AYUDA[2]="Mismo operador de redirección, pero con el número del canal de errores adelante."
+PASO_AYUDA2[2]="El número delante del > dice QUÉ manguera redirigís: sin número es la 1, con 2
 es la de errores. El número va pegado al >, sin espacio: con espacio, el 2 sería un
 argumento más de ./sonda (demo 7)."
-PASO_SOL[3]='./sonda 2> errores.txt'
-PASO_OK[3]="errores.txt tiene las 3 líneas ERROR.
+PASO_SOL[2]='./sonda 2> errores.txt'
+PASO_OK[2]="errores.txt tiene las 3 líneas ERROR.
 2> redirigió la manguera 2. Ahora la salida normal fue la que quedó en pantalla: al
 revés que en el paso 1.
 2> sin espacio entre el 2 y el >. Con '2 >', ./sonda recibía un '2' como argumento y
 la 1 iba al archivo."
-verificar_3() { check_contenido "errores.txt tiene los errores" errores.txt "$SONDA_ERR"$'\n'; }
+verificar_2() { check_contenido "errores.txt tiene los errores" errores.txt "$SONDA_ERR"$'\n'; }
 
-PASO_RC_LIBRE[4]=1
-PASO_TXT[4]="Agregá la salida normal de ./sonda al FINAL de registro.txt, sin perder lo que ya
+PASO_RC_LIBRE[3]=1
+PASO_TXT[3]="Agregá la salida normal de ./sonda al FINAL de registro.txt, sin perder lo que ya
 tiene."
-PASO_AYUDA[4]="> borra el archivo antes de escribir. Hay otro operador que agrega al final."
-PASO_AYUDA2[4]="Bash abre el archivo en un 'modo' según el operador: > lo abre para escribir
+PASO_AYUDA[3]="> borra el archivo antes de escribir. Hay otro operador que agrega al final."
+PASO_AYUDA2[3]="Bash abre el archivo en un 'modo' según el operador: > lo abre para escribir
 desde cero (lo vacía), >> lo abre para escribir al final (lo que había, queda). Las
 dos lo hacen antes de arrancar el comando. Elegí el que no vacía."
-PASO_SOL[4]='./sonda >> registro.txt'
-PASO_OK[4]="registro.txt tiene las 2 líneas de antes y abajo las 5 nuevas.
+PASO_SOL[3]='./sonda >> registro.txt'
+PASO_OK[3]="registro.txt tiene las 2 líneas de antes y abajo las 5 nuevas.
 >> abrió el archivo para agregar al final, sin vaciarlo.
 Si ponías >, el registro anterior se perdía sin aviso: bash lo vaciaba antes de que
 ./sonda escribiera nada. Red de seguridad para eso: set -o noclobber."
-verificar_4() { check_contenido "registro.txt tiene lo anterior y después la salida nueva" registro.txt "$REGISTRO"$'\n'"$SONDA_OK"$'\n'; }
+verificar_3() { check_contenido "registro.txt tiene lo anterior y después la salida nueva" registro.txt "$REGISTRO"$'\n'"$SONDA_OK"$'\n'; }
 
-PASO_TXT[5]="Guardá TODO lo que imprime ./sonda (normal y errores) en todo.txt"
-PASO_AYUDA[5]="Mandá stdout al archivo y después decí que el canal 2 vaya adonde va el 1. El
+PASO_TXT[4]="Guardá TODO lo que imprime ./sonda (normal y errores) en todo.txt"
+PASO_AYUDA[4]="Mandá stdout al archivo y después decí que el canal 2 vaya adonde va el 1. El
 orden importa (teoría parte 3 y demo 2). Bash también tiene un atajo de dos
 caracteres."
-PASO_AYUDA2[5]="Bash procesa las redirecciones de izquierda a derecha. Primero enchufá la 1 en
+PASO_AYUDA2[4]="Bash procesa las redirecciones de izquierda a derecha. Primero enchufá la 1 en
 todo.txt. Después, 2>&1 copia el destino ACTUAL de la 1 (que ya es todo.txt) a la 2.
 Si lo escribís al revés, la copia se hace cuando la 1 todavía es la pantalla."
-PASO_SOL[5]='./sonda > todo.txt 2>&1'
-PASO_OK[5]="todo.txt tiene las 8 líneas, normales y errores.
+PASO_SOL[4]='./sonda > todo.txt 2>&1'
+PASO_OK[4]="todo.txt tiene las 8 líneas, normales y errores.
 > todo.txt mandó la 1 al archivo, y después 2>&1 copió ese destino a la 2. Las dos
 mangueras, al mismo archivo.
 &> todo.txt hace lo mismo en bash. Las dos formas son correctas; la primera funciona
 en cualquier shell."
-verificar_5() { check_conjunto "todo.txt tiene las 8 líneas (normales y errores)" todo.txt "$SONDA_OK"$'\n'"$SONDA_ERR"; }
+verificar_4() { check_conjunto "todo.txt tiene las 8 líneas (normales y errores)" todo.txt "$SONDA_OK"$'\n'"$SONDA_ERR"; }
 
-PASO_TIPO[6]=respuesta
-PASO_TXT[6]="Pensalo antes de probarlo: con  ./sonda 2>&1 > solo.txt , ¿qué termina en
+PASO_TIPO[5]=respuesta
+PASO_TXT[5]="Pensalo antes de probarlo: con  ./sonda 2>&1 > solo.txt , ¿qué termina en
 solo.txt: la salida normal, los errores o las dos? Después comprobalo."
-PASO_RESP[6]='normal|la normal|salida normal|la salida normal|stdout|solo la normal|solo la salida normal'
-PASO_AYUDA[6]="Leé las redirecciones de izquierda a derecha: cuando bash procesa 2>&1, ¿adónde
+PASO_RESP[5]='normal|la normal|salida normal|la salida normal|stdout|solo la normal|solo la salida normal'
+PASO_AYUDA[5]="Leé las redirecciones de izquierda a derecha: cuando bash procesa 2>&1, ¿adónde
 apunta el canal 1 en ese momento?"
-PASO_AYUDA2[6]="Seguí los dos pasos con un dibujo: al principio, 1 → pantalla y 2 → pantalla.
+PASO_AYUDA2[5]="Seguí los dos pasos con un dibujo: al principio, 1 → pantalla y 2 → pantalla.
 Paso 1, 2>&1: la 2 va adonde está la 1, o sea, la pantalla (no cambió nada). Paso 2,
 > solo.txt: la 1 va al archivo. ¿Y la 2? Se quedó con lo que copió en el paso 1."
-PASO_SOL[6]='{ ./sonda 2>&1 > solo.txt; } > /dev/null 2>&1; grep -q ERROR solo.txt && echo las dos || echo normal'
-PASO_OK[6]="Solo la normal. 2>&1 copió el destino ACTUAL de la 1, que era la pantalla. Que
+PASO_SOL[5]='{ ./sonda 2>&1 > solo.txt; } > /dev/null 2>&1; grep -q ERROR solo.txt && echo las dos || echo normal'
+PASO_OK[5]="Solo la normal. 2>&1 copió el destino ACTUAL de la 1, que era la pantalla. Que
 después la 1 se fuera a un archivo no cambió esa copia.
 No es un 'atado': es una copia del momento. Por eso el orden de las redirecciones es
 parte del comando, no un detalle.
 Si dudás, preguntale al sistema: demo 6, con /proc/self/fd."
 
-PASO_TXT[7]="Descartá los errores y contá cuántas líneas de salida normal produce ./sonda.
+PASO_TXT[6]="Descartá los errores y contá cuántas líneas de salida normal produce ./sonda.
 Guardá SOLO el número en cuenta.txt"
-PASO_AYUDA[7]="Los errores van a /dev/null, la salida normal entra por un pipe a wc -l, y la
+PASO_AYUDA[6]="Los errores van a /dev/null, la salida normal entra por un pipe a wc -l, y la
 salida de wc va al archivo."
-PASO_AYUDA2[7]="Tres mangueras para conectar, en una línea: la 2 de ./sonda al agujero negro
+PASO_AYUDA2[6]="Tres mangueras para conectar, en una línea: la 2 de ./sonda al agujero negro
 (2> /dev/null), la 1 de ./sonda al caño (|) que la lleva a la 0 de wc -l, y la 1 de
 wc al archivo (> cuenta.txt). Cada redirección va pegada al comando cuya manguera
 cambia."
-PASO_SOL[7]='./sonda 2> /dev/null | wc -l > cuenta.txt'
-PASO_OK[7]="cuenta.txt dice 5.
+PASO_SOL[6]='./sonda 2> /dev/null | wc -l > cuenta.txt'
+PASO_OK[6]="cuenta.txt dice 5.
 Tres redirecciones en una línea: 2> para descartar los errores de sonda, | para
 encadenar, y > para guardar lo que imprimió wc.
 Sin el 2> /dev/null los errores igual no se contaban (no entran al caño), pero te
 ensuciaban la pantalla."
-verificar_7() { check_numero "cuenta.txt tiene la cantidad de líneas normales" cuenta.txt 5; }
+verificar_6() { check_numero "cuenta.txt tiene la cantidad de líneas normales" cuenta.txt 5; }
 
-PASO_TXT[8]="Ahora al revés: contá cuántas líneas de ERROR produce ./sonda pasándolas por un
+PASO_TXT[7]="Ahora al revés: contá cuántas líneas de ERROR produce ./sonda pasándolas por un
 pipe, y guardá solo el número en cuenta-errores.txt"
-PASO_AYUDA[8]="El pipe solo lleva stdout: para que los errores entren, tenés que mandar el canal
+PASO_AYUDA[7]="El pipe solo lleva stdout: para que los errores entren, tenés que mandar el canal
 2 adonde va el 1 ANTES del |. Después, o descartás la salida normal, o te quedás solo
 con las líneas que dicen ERROR (grep -c cuenta líneas que coinciden)."
-PASO_AYUDA2[8]="bash arma el caño primero: la 1 de ./sonda ya apunta al pipe. Entonces 2>&1
+PASO_AYUDA2[7]="bash arma el caño primero: la 1 de ./sonda ya apunta al pipe. Entonces 2>&1
 copia ese destino a la 2 (los errores entran al caño), y DESPUÉS > /dev/null saca a
-la 1 del caño. Al caño quedan solo los errores. Es el orden 'al revés' del paso 6,
+la 1 del caño. Al caño quedan solo los errores. Es el orden 'al revés' del paso 5,
 usado a propósito."
-PASO_SOL[8]='./sonda 2>&1 > /dev/null | wc -l > cuenta-errores.txt'
-PASO_OK[8]="cuenta-errores.txt dice 3.
+PASO_SOL[7]='./sonda 2>&1 > /dev/null | wc -l > cuenta-errores.txt'
+PASO_OK[7]="cuenta-errores.txt dice 3.
 Acá el orden 2>&1 > /dev/null juega a favor: la 2 copió el destino de la 1 (el caño)
 y después la 1 se fue a la basura. Por el caño viajaron solo los errores.
 Otra solución, más simple de leer:  ./sonda 2>&1 | grep -c ERROR > cuenta-errores.txt"
-verificar_8() { check_numero "cuenta-errores.txt tiene la cantidad de errores" cuenta-errores.txt 3; }
+verificar_7() { check_numero "cuenta-errores.txt tiene la cantidad de errores" cuenta-errores.txt 3; }
 
-PASO_TXT[9]="Creá config.txt con un solo comando (un here-document), con estas tres líneas
+PASO_TXT[8]="Creá config.txt con un solo comando (un here-document), con estas tres líneas
 EXACTAS:
     servidor=web01
     puerto=8080
     ruta=\$HOME
 La tercera línea tiene que decir literalmente \$HOME (el texto, no tu carpeta)."
-PASO_AYUDA[9]="cat > config.txt << PALABRA … PALABRA. Si la palabra de cierre va entre comillas,
+PASO_AYUDA[8]="cat > config.txt << PALABRA … PALABRA. Si la palabra de cierre va entre comillas,
 bash no expande nada adentro (demo 4)."
-PASO_AYUDA2[9]="bash junta las líneas hasta la palabra de cierre y se las da a cat por la manguera
+PASO_AYUDA2[8]="bash junta las líneas hasta la palabra de cierre y se las da a cat por la manguera
 0; cat las copia a su 1, que va a config.txt. Sin comillas en la palabra, bash
 reemplazaría \$HOME por tu carpeta ANTES de dárselas a cat. Con la palabra entre
 comillas simples ('EOF'), las deja literales."
-PASO_SOL[9]="cat > config.txt <<'EOF'
+PASO_SOL[8]="cat > config.txt <<'EOF'
 servidor=web01
 puerto=8080
 ruta=\$HOME
 EOF"
-PASO_OK[9]="config.txt tiene las tres líneas, con \$HOME escrito tal cual.
+PASO_OK[8]="config.txt tiene las tres líneas, con \$HOME escrito tal cual.
 Con <<'EOF' todo es literal. Sin las comillas, la tercera línea habría dicho
 ruta=/home/alumno: bash la reemplazaba antes de que cat la viera.
 Es la forma de escribir scripts o configuraciones que tienen \$ adentro."
-verificar_9() { check_contenido "config.txt tiene las tres líneas exactas" config.txt $'servidor=web01\npuerto=8080\nruta=$HOME\n'; }
+verificar_8() { check_contenido "config.txt tiene las tres líneas exactas" config.txt $'servidor=web01\npuerto=8080\nruta=$HOME\n'; }
 
-PASO_TXT[10]="Guardá en lineas.txt SOLO el número de líneas que tiene ahora registro.txt (sin el
-nombre del archivo al lado)."
-PASO_AYUDA[10]="wc -l ARCHIVO pone el nombre al lado. Si el archivo le llega por la entrada
-estándar, wc no sabe cómo se llama. Probá las dos formas y compará."
-PASO_AYUDA2[10]="Con wc -l registro.txt, wc abre el archivo él mismo y lo nombra en la salida.
-Con < registro.txt, el que abre el archivo es bash, que lo enchufa en la manguera 0 de
-wc: wc solo ve datos que llegan, sin nombre. Y la 1 de wc va a lineas.txt."
-PASO_SOL[10]='wc -l < registro.txt > lineas.txt'
-PASO_OK[10]="lineas.txt tiene solo el número, sin el nombre.
-< conecta el archivo a la manguera 0. wc no supo cómo se llamaba el archivo: solo
-contó las líneas que le llegaron.
-Es la redirección de ENTRADA, la que vas a ver a fondo en la próxima lección."
-verificar_10() { check_numero "lineas.txt tiene solo la cantidad de líneas de registro.txt" lineas.txt "$(grep -c '' registro.txt)"; }
-
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="El error típico, por dentro. Corré estos dos comandos:
+PASO_TIPO[9]=respuesta
+PASO_TXT[9]="El error típico, por dentro. Corré estos dos comandos:
     cp registro.txt prueba.txt
     ls archivo-que-no-existe > prueba.txt
 ls falla y no escribe nada. ¿Cuántas líneas tiene ahora prueba.txt? (un número)"
-PASO_RESP[11]='0|cero|ninguna'
-PASO_AYUDA[11]="Corrélos y contá con  wc -l prueba.txt . ¿Cuándo abrió bash prueba.txt: antes o
+PASO_RESP[9]='0|cero|ninguna'
+PASO_AYUDA[9]="Corrélos y contá con  wc -l prueba.txt . ¿Cuándo abrió bash prueba.txt: antes o
 después de saber si ls iba a fallar?"
-PASO_AYUDA2[11]="Bash aplica el > en el paso 2 del modelo: abre prueba.txt para escribir desde
+PASO_AYUDA2[9]="Bash aplica el > en el paso 2 del modelo: abre prueba.txt para escribir desde
 cero (lo vacía). Recién en el paso 3 arranca ls, que falla y no escribe nada en su
 manguera 1. El archivo ya estaba vacío."
-PASO_SOL[11]='cp registro.txt prueba.txt; ls archivo-que-no-existe > prueba.txt 2>/dev/null; wc -l < prueba.txt'
-PASO_OK[11]="Cero: prueba.txt quedó vacío aunque ls no escribió nada.
+PASO_SOL[9]='cp registro.txt prueba.txt; ls archivo-que-no-existe > prueba.txt 2>/dev/null; wc -l < prueba.txt'
+PASO_OK[9]="Cero: prueba.txt quedó vacío aunque ls no escribió nada.
 Bash lo vació al aplicar el >, ANTES de arrancar ls. Cuando ls falló, ya no había
 vuelta atrás.
 Por eso > con un archivo importante es peligroso: si el comando falla, perdés lo que

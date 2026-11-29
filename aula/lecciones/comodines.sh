@@ -1,11 +1,13 @@
 # Lección del Aula · comodines del shell (desbloquea el átomo "comodines")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=comodines
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Comodines del shell: * ? [ ]"
 LECCION_ATOMO=comodines
-LECCION_MINUTOS=40
+LECCION_MINUTOS=30
 LECCION_COMANDOS="echo ls mv cp mkdir touch"
+# bash -c (la demo 1: un programita que cuenta sus argumentos) se explica ahí
+LECCION_ADELANTA="bash"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: bash reemplaza el patrón ANTES de que arranque el comando"
@@ -122,13 +124,9 @@ teoria_3() {
 
    Con ls solo da un error raro. Con otros comandos puede ser peor:
       touch dia[1-3].txt      sin archivos que coincidan, crea UN archivo llamado
-                              literalmente  dia[1-3].txt  (paso 11)
+                              literalmente  dia[1-3].txt  (paso 9)
 
-   bash tiene dos opciones para cambiar esto (shopt):
-      shopt -s nullglob   el patrón sin coincidencias desaparece (queda vacío)
-      shopt -s failglob   bash corta el comando con un error "no match"
-   Por defecto las dos están apagadas, y así las vas a encontrar en el examen y en
-   cualquier servidor. Si las prendiste para probar:  shopt -u nullglob failglob
+   (shopt -s nullglob hace que desaparezca; por defecto está apagado.)
 
 3) Las COMILLAS apagan la expansión
 
@@ -193,57 +191,22 @@ EOF
 TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
-  ✘ app-[10-12].log   para los meses 10 a 12
-    Un [ ] es UN carácter: [10-12] es uno de {0, 1, 2}.
-    → app-1[0-2].log
-
-  ✘ cp -r carpeta/* respaldo/   y faltan archivos
-    El * no ve los ocultos (los que empiezan con punto).
-    → cp -r carpeta/. respaldo/
-
-  ✘ mv *.png png/   y Retrato.PNG se queda
-    Los comodines distinguen mayúsculas.
-    → mv *.[pP][nN][gG] png/   o   mv *.png *.PNG png/
-
-  ✘ touch dia[1-3].txt   para crear tres archivos
-    Los comodines no inventan nombres; sin coincidencias, el patrón queda literal y
-    se crea UN archivo llamado dia[1-3].txt.
-    → touch dia{1..3}.txt
-
-  ✘ "no such file: *.gif"
-    Ningún archivo coincidió y bash pasó el texto del patrón.
-    → mirá antes con echo; si en un script querés que desaparezca: shopt -s nullglob
-
-  ✘ rm -r temp*   y se fue también temp-guardar/
-    El * abarca todo lo que empiece con temp.
-    → echo temp*  antes. Siempre.
-
-  ✘ find -name *.log   sin comillas
-    bash expande el * en la carpeta actual antes de que find lo vea.
-    → find -name '*.log'
-
-  ✘ img*.jpg   y esperabas que no incluyera img10.jpg
-    * es "cualquier cantidad". Para un solo carácter: img?.jpg
+  ✘ app-[10-12].log   para 10 a 12: un [ ] es UN carácter      → app-1[0-2].log
+  ✘ cp -r carpeta/* respaldo/   y faltan los ocultos           → cp -r carpeta/. respaldo/
+  ✘ mv *.png png/   y Retrato.PNG se queda (distingue mayúsculas) → *.[pP][nN][gG]
+  ✘ touch dia[1-3].txt   y aparece UN archivo con ese nombre: sin coincidencias, el
+    patrón queda literal                                       → touch dia{1..3}.txt
+  ✘ rm -r temp*   y se fue también temp-guardar/               → echo temp* antes. Siempre
+  ✘ find -name *.log   sin comillas: bash expande antes        → find -name '*.log'
 
 Machete:
-
-  *          cualquier cosa (también nada)     ?        un carácter
-  [abc]      uno de esos                       [a-z]    uno del rango
-  [!0-9]     uno que no sea dígito             [[:upper:]]   una mayúscula
-  .*         los ocultos (el punto, escrito)   */*.txt  un nivel más abajo
-  echo PATRÓN               ver en qué se convierte, ANTES de usarlo
-  '*'  "*"                  comillas: sin expansión
-  {a,b} {1..5} {01..12}     llaves: generan nombres (no buscan)
-  shopt -s nullglob · failglob · dotglob · globstar     (por defecto apagadas)
+  *  cualquier cosa · ?  un carácter · [abc] [a-z] [!0-9] [[:upper:]]  uno de esos
+  .*  los ocultos · */*.txt  un nivel abajo · echo PATRÓN  ver en qué se convierte
+  '*' "*"  sin expansión · {a,b} {1..5} {01..12}  llaves: generan nombres (no buscan)
 
 Dónde leerlo:
 
-  man bash  →  /Pathname Expansion      los comodines y las reglas de los ocultos
-            →  /Pattern Matching        qué significa cada símbolo
-            →  /Brace Expansion         las llaves
-            →  /nullglob                (failglob, dotglob y globstar, en la misma lista)
+  man bash  →  /Pathname Expansion   /Pattern Matching   /Brace Expansion   /nullglob
   man 7 glob   →  la referencia completa (si está instalada)
 
 Con esto ya podés ir a los pasos: aula paso
@@ -357,164 +320,132 @@ escribirlo.
 Fijate que wc no contó nada 'de comodines': contó las líneas que imprimió ls, que a su
 vez imprimió los nombres que le pasó bash."
 
-PASO_TIPO[3]=respuesta
-PASO_TXT[3]="¿Cuántos archivos de fotos/ coinciden con el patrón img?.*  ?"
-PASO_RESP[3]='3'
-PASO_AYUDA[3]="? vale exactamente un carácter. Probá el patrón con echo o con ls -d y contá."
-PASO_AYUDA2[3]="Leé el patrón carácter por carácter: 'i', 'm', 'g', después UN carácter
-cualquiera (el ?), después un punto, y después cualquier cosa (*). En img10.jpg,
-entre 'img' y el punto hay dos caracteres: el ? no alcanza."
-PASO_SOL[3]='ls -d fotos/img?.* | wc -l'
-PASO_OK[3]="Tres: img1.jpg, img2.jpg e img3.png.
-img10.jpg e img11.png quedan afuera: tienen DOS caracteres entre 'img' y el punto, y
-? vale por uno solo.
-Con img*.* entraban los cinco: * acepta cualquier cantidad. Elegir entre ? y * es
-elegir qué tan exacto querés ser."
-
-PASO_TXT[4]="Creá la carpeta fotos/png y mové ahí TODOS los PNG de fotos/, estén en minúsculas o
+PASO_TXT[3]="Creá la carpeta fotos/png y mové ahí TODOS los PNG de fotos/, estén en minúsculas o
 en mayúsculas (.png o .PNG). El resto de los archivos no se mueve."
-PASO_AYUDA[4]="Los comodines distinguen mayúsculas: *.png no encuentra Retrato.PNG. Con
+PASO_AYUDA[3]="Los comodines distinguen mayúsculas: *.png no encuentra Retrato.PNG. Con
 corchetes podés aceptar las dos formas de cada letra: [pP] es 'p o P'. mkdir crea la
 carpeta y mv ARCHIVOS… CARPETA/ mueve varios archivos de una vez."
-PASO_AYUDA2[4]="bash compara cada nombre con el patrón letra por letra, y 'p' no es 'P'. Un [pP]
+PASO_AYUDA2[3]="bash compara cada nombre con el patrón letra por letra, y 'p' no es 'P'. Un [pP]
 acepta cualquiera de las dos en ese lugar. Tres corchetes seguidos, uno por letra,
 cubren png, PNG, Png y cualquier mezcla. Probá antes:  echo fotos/*.[pP][nN][gG]"
-PASO_SOL[4]='mkdir fotos/png
+PASO_SOL[3]='mkdir fotos/png
 mv fotos/*.[pP][nN][gG] fotos/png/'
-PASO_OK[4]="Los tres PNG están en fotos/png, Retrato.PNG incluido.
+PASO_OK[3]="Los tres PNG están en fotos/png, Retrato.PNG incluido.
 Con [pP][nN][gG] cubriste png, PNG y cualquier mezcla. Otra opción válida: dos patrones
 en el mismo comando, *.png *.PNG.
 Con *.png solo, Retrato.PNG se quedaba en fotos/ sin ningún aviso: bash no 'sabe' que
 querías las dos formas."
-verificar_4() {
+verificar_3() {
     check_existe "existe la carpeta fotos/png" fotos/png d
     check_conjunto_txt "fotos/png tiene los PNG" "$(ls -A fotos/png 2>/dev/null)" $'img3.png\nimg11.png\nRetrato.PNG'
     check_eq "no quedan PNG sueltos en fotos/" 0 "$(find fotos -maxdepth 1 -type f -iname '*.png' | wc -l)"
     check_eq "los otros archivos siguen en fotos/" 5 "$(find fotos -maxdepth 1 -type f | wc -l)"
 }
 
-PASO_TIPO[5]=respuesta
-PASO_TXT[5]="Ahora contá TODOS los .jpg de fotos/, ocultos incluidos. ¿Cuántos son?"
-PASO_RESP[5]='4'
-PASO_AYUDA[5]="Para que un patrón encuentre ocultos, el punto inicial tiene que estar escrito en
+PASO_TIPO[4]=respuesta
+PASO_TXT[4]="Ahora contá TODOS los .jpg de fotos/, ocultos incluidos. ¿Cuántos son?"
+PASO_RESP[4]='4'
+PASO_AYUDA[4]="Para que un patrón encuentre ocultos, el punto inicial tiene que estar escrito en
 el patrón: .*.jpg . Podés poner dos patrones en el mismo comando."
-PASO_AYUDA2[5]="bash tiene una regla fija: un punto al principio del nombre solo coincide con
+PASO_AYUDA2[4]="bash tiene una regla fija: un punto al principio del nombre solo coincide con
 un punto escrito en el patrón, nunca con * ni con ?. Entonces necesitás dos patrones:
 uno para los visibles (*.jpg) y otro que empiece con punto (.*.jpg). ls -d evita que
 ls entre en carpetas."
-PASO_SOL[5]='ls -d fotos/*.jpg fotos/.*.jpg | wc -l'
-PASO_OK[5]="Cuatro: los 3 visibles más .oculta.jpg.
+PASO_SOL[4]='ls -d fotos/*.jpg fotos/.*.jpg | wc -l'
+PASO_OK[4]="Cuatro: los 3 visibles más .oculta.jpg.
 El segundo patrón, con el punto escrito, encontró al oculto. bash expandió cada patrón
 por separado y le pasó a ls la lista completa.
 Ese punto inicial es la trampa número uno de los respaldos con *: cp -r carpeta/*
 deja afuera los ocultos (lección de crear y copiar)."
 
-PASO_TXT[6]="Creá logs/q4 y mové ahí los logs del cuarto trimestre: app-10.log, app-11.log y
+PASO_TXT[5]="Creá logs/q4 y mové ahí los logs del cuarto trimestre: app-10.log, app-11.log y
 app-12.log, con UN solo patrón (sin escribir los tres nombres)."
-PASO_AYUDA[6]="Los tres empiezan con 'app-1' y después tienen un carácter entre 0 y 2. Un [ ] es
+PASO_AYUDA[5]="Los tres empiezan con 'app-1' y después tienen un carácter entre 0 y 2. Un [ ] es
 un solo carácter, así que el rango va solo sobre la última cifra. Probalo antes con
 echo."
-PASO_AYUDA2[6]="Pensalo carácter por carácter: 'app-', después un 1 que es igual en los tres,
+PASO_AYUDA2[5]="Pensalo carácter por carácter: 'app-', después un 1 que es igual en los tres,
 después UN carácter que puede ser 0, 1 o 2, y después '.log'. El corchete va solo en
 la posición que cambia. Antes del mv:  echo logs/app-1___.log"
-PASO_SOL[6]='mkdir logs/q4
+PASO_SOL[5]='mkdir logs/q4
 mv logs/app-1[0-2].log logs/q4/'
-PASO_OK[6]="Los tres meses del cuarto trimestre están en logs/q4.
+PASO_OK[5]="Los tres meses del cuarto trimestre están en logs/q4.
 app-1[0-2].log: el 1 es fijo y el corchete cubre la segunda cifra.
 Con app-[10-12].log no se movía nada: para bash es UN carácter de {0, 1, 2}, y mv
 recibía el patrón literal y se quejaba de que no existe (demo 3)."
-verificar_6() {
+verificar_5() {
     check_existe "existe la carpeta logs/q4" logs/q4 d
     check_conjunto_txt "logs/q4 tiene los meses 10, 11 y 12" "$(ls -A logs/q4 2>/dev/null)" $'app-10.log\napp-11.log\napp-12.log'
     check_eq "en logs/ quedan los meses 01 a 09" 9 "$(find logs -maxdepth 1 -name 'app-0*.log' | wc -l)"
     check_existe "logs/sistema.log sigue en su lugar" logs/sistema.log f
 }
 
-PASO_TXT[7]="Creá logs/q1 y mové ahí los logs de enero, febrero y marzo (app-01.log a
+PASO_TXT[6]="Creá logs/q1 y mové ahí los logs de enero, febrero y marzo (app-01.log a
 app-03.log), otra vez con un solo patrón."
-PASO_AYUDA[7]="Ahora la cifra fija es el 0 y la que cambia va del 1 al 3."
-PASO_AYUDA2[7]="Mismo razonamiento que el paso 6: 'app-', un 0 fijo, UN carácter del rango que
+PASO_AYUDA[6]="Ahora la cifra fija es el 0 y la que cambia va del 1 al 3."
+PASO_AYUDA2[6]="Mismo razonamiento que el paso 5: 'app-', un 0 fijo, UN carácter del rango que
 cambia (1 al 3) y '.log'. Ojo con usar * en lugar del corchete: app-0* también
 abarca del 04 al 09."
-PASO_SOL[7]='mkdir logs/q1
+PASO_SOL[6]='mkdir logs/q1
 mv logs/app-0[1-3].log logs/q1/'
-PASO_OK[7]="Enero, febrero y marzo, en logs/q1.
+PASO_OK[6]="Enero, febrero y marzo, en logs/q1.
 Mismo truco, otro rango: un 0 fijo y [1-3] para la cifra que cambia.
 Si hubieras puesto app-0*.log, te llevabas todo el año hasta septiembre: * no sabe
 dónde parar."
-verificar_7() {
+verificar_6() {
     check_existe "existe la carpeta logs/q1" logs/q1 d
     check_conjunto_txt "logs/q1 tiene los meses 01, 02 y 03" "$(ls -A logs/q1 2>/dev/null)" $'app-01.log\napp-02.log\napp-03.log'
     check_eq "en logs/ quedan los meses 04 a 09" 6 "$(find logs -maxdepth 1 -name 'app-0*.log' | wc -l)"
 }
 
-PASO_TXT[8]="Creá docs/backup y COPIÁ ahí (sin moverlos) todos los .txt de docs/ cuyo nombre NO
+PASO_TXT[7]="Creá docs/backup y COPIÁ ahí (sin moverlos) todos los .txt de docs/ cuyo nombre NO
 empiece con un número."
-PASO_AYUDA[8]="[!0-9] es 'un carácter que no sea un dígito'. Ponelo al principio del patrón y
+PASO_AYUDA[7]="[!0-9] es 'un carácter que no sea un dígito'. Ponelo al principio del patrón y
 seguí con *.txt. Para copiar en vez de mover: cp."
-PASO_AYUDA2[8]="El ! justo después del [ invierte el conjunto: [!0-9] es cualquier carácter
+PASO_AYUDA2[7]="El ! justo después del [ invierte el conjunto: [!0-9] es cualquier carácter
 MENOS un dígito. Al principio del patrón, describe la primera letra del nombre. Después
 * para el resto y .txt para el final."
-PASO_SOL[8]='mkdir docs/backup
+PASO_SOL[7]='mkdir docs/backup
 cp docs/[!0-9]*.txt docs/backup/'
-PASO_OK[8]="a.txt, b.txt y Z.txt, copiados. 1.txt y 2.txt quedaron afuera.
+PASO_OK[7]="a.txt, b.txt y Z.txt, copiados. 1.txt y 2.txt quedaron afuera.
 [!0-9] y [^0-9] son lo mismo en bash: 'cualquier carácter que no sea un dígito'.
 Fijate que notas.md no entró: no termina en .txt. Y los originales siguen en docs/,
 porque cp copia."
-verificar_8() {
+verificar_7() {
     check_existe "existe la carpeta docs/backup" docs/backup d
     check_conjunto_txt "docs/backup tiene los .txt que no empiezan con número" "$(ls -A docs/backup 2>/dev/null)" $'a.txt\nb.txt\nZ.txt'
     check_eq "los originales siguen en docs/ (era copiar)" 5 "$(find docs -maxdepth 1 -name '*.txt' | wc -l)"
 }
 
-PASO_TIPO[9]=uso
-PASO_RC_LIBRE[9]=1
-PASO_TXT[9]="Probá qué pasa cuando un patrón no coincide con nada: listá con ls los .gif de
-fotos/ (no hay ninguno). Leé bien el mensaje de error."
-PASO_USO[9]='ls .*\*\.gif'
-PASO_AYUDA[9]="Es un comando normal de ls con un patrón *.gif. Va a fallar: el objetivo es leer
-el error."
-PASO_AYUDA2[9]="bash busca archivos que terminen en .gif, no encuentra ninguno y, por defecto,
-le pasa a ls el TEXTO del patrón, con el asterisco. ls busca un archivo que se llame
-literalmente así. Fijate qué nombre aparece en el error."
-PASO_SOL[9]='ls fotos/*.gif'
-PASO_OK[9]="ls se quejó de 'fotos/*.gif', con el asterisco: como no hubo coincidencias, bash le
-pasó el patrón literal.
-Con ls solo es un error raro. Con touch o con un script, ese texto literal se usa como
-nombre de archivo (el paso que viene).
-Si en un script preferís que desaparezca: shopt -s nullglob (demo 6). Pero por defecto
-está apagado en todos lados."
-
-PASO_TXT[10]="Creá en docs/ los archivos vacíos dia1.txt, dia2.txt, dia3.txt, dia4.txt y
+PASO_TXT[8]="Creá en docs/ los archivos vacíos dia1.txt, dia2.txt, dia3.txt, dia4.txt y
 dia5.txt con un solo comando corto (sin escribir los cinco nombres)."
-PASO_AYUDA[10]="Un comodín no sirve: solo encuentra archivos que YA existen. Lo que genera
+PASO_AYUDA[8]="Un comodín no sirve: solo encuentra archivos que YA existen. Lo que genera
 nombres nuevos son las llaves: {1..5} se convierte en 1 2 3 4 5. touch crea archivos
 vacíos."
-PASO_AYUDA2[10]="Las llaves no buscan en el disco: arman texto. dia{1..5}.txt se convierte, antes
+PASO_AYUDA2[8]="Las llaves no buscan en el disco: arman texto. dia{1..5}.txt se convierte, antes
 de ejecutar nada, en cinco palabras: dia1.txt dia2.txt … dia5.txt. touch recibe esas
 cinco y crea cada una. La forma:  touch docs/dia{_.._}.txt"
-PASO_SOL[10]='touch docs/dia{1..5}.txt'
-PASO_OK[10]="Los cinco archivos, creados con un solo comando.
+PASO_SOL[8]='touch docs/dia{1..5}.txt'
+PASO_OK[8]="Los cinco archivos, creados con un solo comando.
 Las llaves generan texto aunque no exista nada; los comodines filtran lo que existe.
 Probá:  echo dia{1..5}.txt  y vas a ver las cinco palabras.
 Con dia[1-5].txt no funcionaba, y el paso siguiente te muestra qué pasa en ese caso."
-verificar_10() {
+verificar_8() {
     local k
     for k in 1 2 3 4 5; do check_existe "existe docs/dia$k.txt" "docs/dia$k.txt" f; done
 }
 
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="El error típico. Corré este comando (no hay ningún mes1.txt, mes2.txt ni mes3.txt):
+PASO_TIPO[9]=respuesta
+PASO_TXT[9]="El error típico. Corré este comando (no hay ningún mes1.txt, mes2.txt ni mes3.txt):
     touch docs/mes[1-3].txt
 y mirá qué apareció en docs/ (ls docs). ¿Cuántos archivos nuevos que empiezan con
 'mes' se crearon? (si alguna vez activaste nullglob, antes:  shopt -u nullglob)"
-PASO_RESP[11]='1|uno'
-PASO_AYUDA[11]="Corrélo y mirá con  ls docs . Fijate el NOMBRE exacto del archivo nuevo."
-PASO_AYUDA2[11]="bash ve el comodín [1-3] y busca archivos que se llamen mes1.txt, mes2.txt o
+PASO_RESP[9]='1|uno'
+PASO_AYUDA[9]="Corrélo y mirá con  ls docs . Fijate el NOMBRE exacto del archivo nuevo."
+PASO_AYUDA2[9]="bash ve el comodín [1-3] y busca archivos que se llamen mes1.txt, mes2.txt o
 mes3.txt. No hay ninguno, así que deja el patrón tal cual: touch recibe UNA palabra,
 'docs/mes[1-3].txt', y crea un archivo con ese nombre, corchetes incluidos."
-PASO_SOL[11]="touch docs/mes[1-3].txt; ls docs | grep -c '^mes'"
-PASO_OK[11]="Uno, y con un nombre raro: 'mes[1-3].txt', con los corchetes adentro.
+PASO_SOL[9]="touch docs/mes[1-3].txt; ls docs | grep -c '^mes'"
+PASO_OK[9]="Uno, y con un nombre raro: 'mes[1-3].txt', con los corchetes adentro.
 bash no encontró coincidencias y le pasó el patrón literal a touch, que lo usó como
 nombre. Sin ningún error.
 Para borrarlo, con comillas (así bash no intenta expandirlo):  rm 'docs/mes[1-3].txt'

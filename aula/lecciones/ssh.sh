@@ -3,11 +3,11 @@
 # adentro, el usuario ubuntu no tiene contraseña y solo se entra con clave. Las claves, el config
 # y el known_hosts de la práctica viven en el sandbox: tu ~/.ssh no se toca.
 LECCION_ID=ssh
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_NECESITA_LAB=1
 LECCION_TITULO="ssh con claves: ssh-keygen, authorized_keys, config, scp y known_hosts"
 LECCION_ATOMO=ssh
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="ssh ssh-keygen scp ssh-copy-id"
 LECCION_REQUIERE="ssh ssh-keygen scp"
 LECCION_INSTALAR="sudo apt install openssh-client (y hacé primero la lección lxd)"

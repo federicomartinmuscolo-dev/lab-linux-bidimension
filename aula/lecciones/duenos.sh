@@ -2,11 +2,11 @@
 # Versión 2. Se hace ADENTRO del contenedor lab, como root (LECCION_LXD=1). Escenario: ana, bruno,
 # el grupo web, una web en /srv/web (de root), /srv/compartida y archivos huérfanos en /srv/viejo.
 LECCION_ID=duenos
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_LXD=1
 LECCION_TITULO="Dueños con root: chown, chgrp, -R, enlaces y archivos huérfanos"
 LECCION_ATOMO=duenos
-LECCION_MINUTOS=40
+LECCION_MINUTOS=30
 LECCION_COMANDOS="chown chgrp chmod find stat su"
 LECCION_INSTALAR="hacé primero la lección lxd (aula empezar lxd)"
 
@@ -344,16 +344,6 @@ verificar_9() {
     check_eq "no queda nada huérfano" "" "$(_huerfanos)"
     check_eq "/srv/viejo es de bruno" bruno:bruno "$(_due /srv/viejo/sub/c.txt)"
 }
-
-PASO_TIPO[10]=respuesta
-PASO_TXT[10]="Para cerrar: ¿qué opción de chown hace que cambie el enlace y no su destino?"
-PASO_RESP[10]='-h|--no-dereference|h'
-PASO_AYUDA[10]="La usaste en el paso 6."
-PASO_AYUDA2[10]="man chown, buscá /dereference: la opción que NO sigue los enlaces."
-PASO_SOL[10]='echo -h'
-PASO_OK[10]="-h (--no-dereference). Y con -R, chown no sigue los enlaces a carpetas (-P, por defecto):
-nunca le agregues -L a un chown -R si no sabés a dónde apuntan.
-Todo esto quedó en lab: la próxima vez que empieces la lección, vuelve a 'limpio'."
 
 cierre() {
     cat <<'EOF'

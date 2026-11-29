@@ -1,10 +1,10 @@
 # Lección del Aula · buscar con find (desbloquea el átomo "find-tamano")
-# Versión 2: teoría por partes, demos "por dentro", pista en dos niveles y "qué pasó" completo.
+# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
 LECCION_ID=find-tamano
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_TITULO="Buscar con find: tipo, nombre, tamaño, -exec"
 LECCION_ATOMO=find-tamano
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="find xargs mv cp wc"
 
 # ── teoría ──────────────────────────────────────────────────────────────────
@@ -190,60 +190,23 @@ EOF
 TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
 teoria_5() {
     cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
-  ✘ find . -name *.log   (sin comillas)
-    bash expande *.log en TU carpeta antes de que find lo vea.
-    → find . -name '*.log'
-
-  ✘ find -size -1k   y no encuentra un archivo de 500 bytes
-    find redondea hacia arriba: 500 bytes = 1k, y 1 no es menos que 1.
-    → -size -1024c   (bytes, sin redondeo)
-
-  ✘ find -size +2048c   y falta el archivo de 2048 justos
-    + es "más de", estricto.   → -size +2047c, o pensá bien el borde
-
+  ✘ find . -name *.log   (sin comillas): bash lo expande antes      → '*.log'
+  ✘ find -size -1k   y no encuentra uno de 500 bytes: redondea a 1k  → -size -1024c
   ✘ find . -name '*.log' -o -name '*.tmp' -print   y faltan los .log
-    El "y" pesa más que el "o": el -print quedó solo con el segundo.
-    → find . \( -name '*.log' -o -name '*.tmp' \) -print
-
-  ✘ find dir -delete -name 'x*'   y se borró todo
-    -delete se ejecuta donde está: antes de la pregunta.
-    → probá sin -delete, y ponelo AL FINAL
-
-  ✘ -exec mv {} destino/ +   y find se queja
-    Con +, el {} tiene que ir al final.
-    → -exec mv -t destino/ {} +
-
-  ✘ find … | xargs rm   y falla con nombres con espacios
-    xargs corta en los espacios.   → find … -print0 | xargs -0 rm
-
-  ✘ find sin -type f   y se mueven o copian carpetas enteras
-    Una carpeta también puede cumplir el tamaño o el nombre.
-    → -type f, siempre que hablás de archivos
+    El "y" pesa más que el "o".    → find . \( -name '*.log' -o -name '*.tmp' \) -print
+  ✘ find dir -delete -name 'x*'   y se borró todo: -delete va AL FINAL (y probado antes)
+  ✘ -exec mv {} destino/ +   y find se queja: con +, el {} al final  → mv -t destino/ {} +
+  ✘ find … | xargs rm   y falla con espacios            → find … -print0 | xargs -0 rm
 
 Machete:
-
-  find d                         todo el árbol         find d -maxdepth 1   un nivel
-  find d -type f · -type d       archivos · carpetas
-  find d -name '*.log'           por nombre            -iname   sin mayúsculas
-  find d -size +10M              más de 10 MiB         -size -1024c   menos de 1 KiB
-  find d -mtime +30              modificados hace más de 30 días
-  find d -empty                  vacíos                ! -name 'x'   negar
-  find d \( -name a -o -name b \)     a o b
-  find d … -exec cmd {} \;       una vez por cada uno
-  find d … -exec cmd {} +        una sola vez con todos
-  find d … -exec mv -t dest/ {} +     mover todos de una
-  find d … -print0 | xargs -0 cmd     a prueba de espacios
-  find d … -delete               borrar (¡al final, y probado antes!)
+  find d -maxdepth 1 · -type f / -type d · -name '*.log' · -iname · ! -name 'x'
+  -size +10M · -size -1024c · -mtime +30 · -empty · \( -name a -o -name b \)
+  -exec cmd {} \;  (uno por vez) · -exec cmd {} +  (todos de una) · -print0 | xargs -0 cmd
 
 Dónde leerlo:
 
-  man find   →  /-size     (con la explicación del redondeo)
-             →  /-exec     /-print0     /-mtime     /-empty     /-delete
-             →  /OPERATORS (el orden de ! , -a, -o y los paréntesis)
-  man xargs  →  /-0
-  man mv     →  /-t
+  man find   →  /-size  (el redondeo)  /-exec  /-print0  /-mtime  /OPERATORS
+  man xargs  →  /-0     ·     man mv  →  /-t
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -326,175 +289,148 @@ después preguntó por el nombre. No quedó nada. Por eso: probar sin -delete, y
 al final."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
-PASO_TIPO[1]=uso
-PASO_TXT[1]="Listá con find TODO lo que hay dentro de almacen/ (archivos, carpetas, ocultos)."
-PASO_USO[1]='find +(\./)?almacen'
-PASO_AYUDA[1]="find DÓNDE, sin condiciones: muestra todo el árbol."
-PASO_AYUDA2[1]="Sin preguntas, find recorre almacen/ entero y a cada cosa le aplica la acción por
-defecto, -print: mostrar su ruta. No hay nada que filtre, así que sale todo, las
-subcarpetas y lo oculto incluidos. La forma:  find ___"
-PASO_SOL[1]='find almacen'
-PASO_OK[1]="Todo el árbol, con rutas completas.
-Ahí está .cache.bin, que ls almacen no te mostraba, y todo lo que hay adentro de las
-subcarpetas.
-Lo 'oculto' es una convención del * de bash y de ls: find la ignora y recorre todo."
-
-PASO_TIPO[2]=respuesta
-PASO_TXT[2]="¿Cuántos ARCHIVOS regulares hay en almacen/, contando subcarpetas y ocultos?"
-PASO_RESP[2]='9'
-PASO_AYUDA[2]="Hay un test de tipo para quedarte solo con archivos regulares. Para contar, pasale
+PASO_TIPO[1]=respuesta
+PASO_TXT[1]="¿Cuántos ARCHIVOS regulares hay en almacen/, contando subcarpetas y ocultos?"
+PASO_RESP[1]='9'
+PASO_AYUDA[1]="Hay un test de tipo para quedarte solo con archivos regulares. Para contar, pasale
 la salida a wc -l con un pipe."
-PASO_AYUDA2[2]="A cada cosa que recorre, find le pregunta '¿sos un archivo regular?' (-type f).
+PASO_AYUDA2[1]="A cada cosa que recorre, find le pregunta '¿sos un archivo regular?' (-type f).
 Las carpetas responden que no y quedan afuera. Cada ruta que sale es una línea, y wc
 -l cuenta líneas."
-PASO_SOL[2]='find almacen -type f | wc -l'
-PASO_OK[2]="Nueve archivos.
+PASO_SOL[1]='find almacen -type f | wc -l'
+PASO_OK[1]="Nueve archivos.
 -type f descartó las carpetas. Sin él habrías contado también almacen, sub, vacio,
 vacio2, interno y profundo: 15.
 Pensá en -type f como un filtro que va primero: casi toda búsqueda de archivos lo
 necesita."
 
-PASO_TIPO[3]=respuesta
-PASO_TXT[3]="¿Cuántos archivos .log hay en todo almacen/?"
-PASO_RESP[3]='4'
-PASO_AYUDA[3]="-name con un patrón. Acordate de las comillas (demo 2)."
-PASO_AYUDA2[3]="-name compara el NOMBRE de cada cosa (no la ruta entera) con el patrón. El patrón
+PASO_TIPO[2]=respuesta
+PASO_TXT[2]="¿Cuántos archivos .log hay en todo almacen/?"
+PASO_RESP[2]='4'
+PASO_AYUDA[2]="-name con un patrón. Acordate de las comillas (demo 2)."
+PASO_AYUDA2[2]="-name compara el NOMBRE de cada cosa (no la ruta entera) con el patrón. El patrón
 lo tiene que comparar find, archivo por archivo: por eso va entre comillas, para que
 bash no lo expanda antes con lo que hay en tu carpeta."
-PASO_SOL[3]='find almacen -name "*.log" | wc -l'
-PASO_OK[3]="Cuatro: a.log, b.log, c.log y sub/d.log.
+PASO_SOL[2]='find almacen -name "*.log" | wc -l'
+PASO_OK[2]="Cuatro: a.log, b.log, c.log y sub/d.log.
 El * de -name lo comparó find con el nombre de cada cosa que recorrió, también adentro
 de las subcarpetas.
 Acá sin comillas también habría funcionado, de casualidad: en la carpeta donde estás no
 hay ningún .log. El paso que sigue te muestra qué pasa cuando sí hay."
 
-PASO_TIPO[4]=respuesta
-PASO_TXT[4]="El error típico. Corré estos dos comandos (el primero crea un .log en TU carpeta):
+PASO_TIPO[3]=respuesta
+PASO_TXT[3]="El error típico. Corré estos dos comandos (el primero crea un .log en TU carpeta):
     touch prueba.log
     find almacen -name *.log | wc -l
 ¿Qué número da ahora, sin las comillas?"
-PASO_RESP[4]='0|cero'
-PASO_AYUDA[4]="Corrélos. Después mirá qué recibió find de verdad:  echo find almacen -name *.log"
-PASO_AYUDA2[4]="Sin comillas, bash ve el * antes que nadie y lo expande en la carpeta donde estás
+PASO_RESP[3]='0|cero'
+PASO_AYUDA[3]="Corrélos. Después mirá qué recibió find de verdad:  echo find almacen -name *.log"
+PASO_AYUDA2[3]="Sin comillas, bash ve el * antes que nadie y lo expande en la carpeta donde estás
 parado. Ahí hay un archivo que coincide: prueba.log. Entonces find recibe
 -name prueba.log, y busca en almacen/ archivos que se llamen exactamente así."
-PASO_SOL[4]='touch prueba.log; find almacen -name *.log | wc -l'
-PASO_OK[4]="Cero: find buscó archivos llamados exactamente 'prueba.log' en almacen/, y no hay.
+PASO_SOL[3]='touch prueba.log; find almacen -name *.log | wc -l'
+PASO_OK[3]="Cero: find buscó archivos llamados exactamente 'prueba.log' en almacen/, y no hay.
 bash expandió *.log con los archivos de TU carpeta antes de que find arrancara. Las
 comillas no son para find: son para que bash NO toque el patrón.
 Lo peligroso es que en el paso anterior 'funcionaba' sin comillas. Un comando que
 anda o no según la carpeta donde estás es un error esperando a pasar."
 
-PASO_TIPO[5]=respuesta
-PASO_TXT[5]="¿Cuántos archivos pesan MÁS de 2048 bytes?"
-PASO_RESP[5]='4'
-PASO_AYUDA[5]="-size con + y la unidad de bytes (c). Sumale -type f."
-PASO_AYUDA2[5]="-size +2048c pregunta 'más de 2048 bytes', estricto: 2048 justos no entra. En
+PASO_TIPO[4]=respuesta
+PASO_TXT[4]="¿Cuántos archivos pesan MÁS de 2048 bytes?"
+PASO_RESP[4]='4'
+PASO_AYUDA[4]="-size con + y la unidad de bytes (c). Sumale -type f."
+PASO_AYUDA2[4]="-size +2048c pregunta 'más de 2048 bytes', estricto: 2048 justos no entra. En
 bytes (c) no hay redondeo. Y -type f evita que se cuele una carpeta que por casualidad
 pese más."
-PASO_SOL[5]='find almacen -type f -size +2048c | wc -l'
-PASO_OK[5]="Cuatro: c.log, informe final.pdf, .cache.bin y f.dat.
+PASO_SOL[4]='find almacen -type f -size +2048c | wc -l'
+PASO_OK[4]="Cuatro: c.log, informe final.pdf, .cache.bin y f.dat.
 b.log pesa justo 2048: 'más de' lo deja afuera. Así funcionan los bordes en find: + y
 - son estrictos.
 Si querés 'de 2048 en adelante': -size +2047c."
 
-PASO_TIPO[6]=respuesta
-PASO_TXT[6]="Pensalo antes de ejecutarlo: ¿cuántos archivos encuentra
-find almacen -type f -size -1k ? Después comprobalo."
-PASO_RESP[6]='1'
-PASO_AYUDA[6]="Leé el aviso del redondeo en la teoría (aula teoria 2) o mirá el demo 3."
-PASO_AYUDA2[6]="Con k, find primero redondea cada tamaño HACIA ARRIBA a KiB enteras: 1 byte, 100
-o 500 son '1k'; 0 bytes es '0k'. Después compara: -1k es 'menos de 1', o sea 0. ¿Qué
-archivos de almacen/ tienen 0 bytes?"
-PASO_SOL[6]='find almacen -type f -size -1k | wc -l'
-PASO_OK[6]="Uno: solo el archivo vacío (sub/e.tmp).
-a.log (500 bytes) y 'viejo backup.tmp' (100) pesan menos de 1 KiB, pero find los
-redondeó a 1k antes de comparar, y 1 no es menos que 1.
-Para 'menos de 1 KiB' de verdad: -size -1024c. En bytes no hay redondeo."
-
-PASO_TXT[7]="Mové a cuarentena/ todos los archivos .tmp de almacen/ (están en distintas carpetas
+PASO_TXT[5]="Mové a cuarentena/ todos los archivos .tmp de almacen/ (están en distintas carpetas
 y uno tiene un espacio en el nombre), usando find."
-PASO_AYUDA[7]="find encuentra los .tmp y -exec ejecuta mv por cada uno: {} es la ruta encontrada
+PASO_AYUDA[5]="find encuentra los .tmp y -exec ejecuta mv por cada uno: {} es la ruta encontrada
 y el comando termina con \\; . find pasa la ruta entera como UN argumento, así que el
 espacio no rompe nada."
-PASO_AYUDA2[7]="Por cada .tmp que encuentra, find arma el comando mv reemplazando {} por la ruta,
+PASO_AYUDA2[5]="Por cada .tmp que encuentra, find arma el comando mv reemplazando {} por la ruta,
 y lo ejecuta directamente, sin pasar por bash: la ruta 'almacen/viejo backup.tmp'
 llega a mv como un solo argumento, con el espacio adentro. El \\; marca el final del
 comando. (Con +, mv -t: es el paso que sigue.)"
-PASO_SOL[7]='find almacen -name "*.tmp" -exec mv {} cuarentena/ \;'
-PASO_OK[7]="Los dos .tmp están en cuarentena/, el del espacio incluido.
+PASO_SOL[5]='find almacen -name "*.tmp" -exec mv {} cuarentena/ \;'
+PASO_OK[5]="Los dos .tmp están en cuarentena/, el del espacio incluido.
 Con -exec no hay problema de espacios: find no pasa por el shell para armar los
 argumentos, así que cada ruta llega entera.
 Con  find … | xargs mv  se rompía: xargs corta en los espacios (demo 5)."
-verificar_7() {
+verificar_5() {
     check_conjunto_txt "cuarentena/ tiene los .tmp" "$(ls -A cuarentena 2>/dev/null | grep -v '^grandes$')" $'e.tmp\nviejo backup.tmp'
     check_eq "no quedan .tmp en almacen/" 0 "$(find almacen -name '*.tmp' | wc -l)"
 }
 
-PASO_TXT[8]="Creá cuarentena/grandes y COPIÁ ahí todos los archivos de almacen/ de más de 4000
+PASO_TXT[6]="Creá cuarentena/grandes y COPIÁ ahí todos los archivos de almacen/ de más de 4000
 bytes, usando -exec con + (una sola ejecución de cp)."
-PASO_AYUDA[8]="Con + el {} tiene que ir al final, pero cp quiere el destino al final… cp tiene
+PASO_AYUDA[6]="Con + el {} tiene que ir al final, pero cp quiere el destino al final… cp tiene
 una opción que pone el destino PRIMERO: -t DESTINO. Entonces: -exec cp -t DESTINO {} +"
-PASO_AYUDA2[8]="Con +, find junta todas las rutas y las pone en el lugar del {}, que tiene que
+PASO_AYUDA2[6]="Con +, find junta todas las rutas y las pone en el lugar del {}, que tiene que
 ser lo último. cp normalmente es 'cp ORIGENES… DESTINO', con el destino al final, y eso
 choca. Con -t DESTINO el destino va primero y los orígenes pueden ir al final, donde
 find los quiere."
-PASO_SOL[8]='mkdir cuarentena/grandes
+PASO_SOL[6]='mkdir cuarentena/grandes
 find almacen -type f -size +4000c -exec cp -t cuarentena/grandes {} +'
-PASO_OK[8]="Los tres archivos de más de 4000 bytes, copiados con UNA sola ejecución de cp.
+PASO_OK[6]="Los tres archivos de más de 4000 bytes, copiados con UNA sola ejecución de cp.
 -t puso el destino primero, y el {} quedó al final, donde + lo necesita.
 -t es la llave para combinar mv o cp con {} + y con xargs (es lo que usaste en la
 kata). Sin -type f, una carpeta que pesara más de 4000 también se copiaba."
-verificar_8() {
+verificar_6() {
     check_existe "existe cuarentena/grandes" cuarentena/grandes d
     check_conjunto_txt "cuarentena/grandes tiene los archivos de más de 4000 bytes" "$(ls -A cuarentena/grandes 2>/dev/null)" $'informe final.pdf\n.cache.bin\nf.dat'
     check_eq "los originales siguen en almacen/ (era copiar)" 3 "$(find almacen -type f -size +4000c | wc -l)"
 }
 
-PASO_TIPO[9]=uso
-PASO_TXT[9]="Contá las líneas de todos los .log de almacen/ pasándole los nombres a wc -l con
+PASO_TIPO[7]=uso
+PASO_TXT[7]="Contá las líneas de todos los .log de almacen/ pasándole los nombres a wc -l con
 -print0 y xargs -0."
-PASO_USO[9]='-print0.*\|.*xargs +-0'
-PASO_AYUDA[9]="find … -print0 | xargs -0 COMANDO : xargs arma la línea de comando con los nombres
+PASO_USO[7]='-print0.*\|.*xargs +-0'
+PASO_AYUDA[7]="find … -print0 | xargs -0 COMANDO : xargs arma la línea de comando con los nombres
 que le llegan por el pipe."
-PASO_AYUDA2[9]="-print0 hace que find escriba cada ruta terminada en el byte nulo (\\0) en vez
+PASO_AYUDA2[7]="-print0 hace que find escriba cada ruta terminada en el byte nulo (\\0) en vez
 de un salto de línea. xargs lee lo que le llega por el pipe, lo corta (con -0, solo en
 los \\0) y arma UN comando con todas las rutas al final: wc -l ruta1 ruta2…"
-PASO_SOL[9]='find almacen -name "*.log" -print0 | xargs -0 wc -l'
-PASO_OK[9]="wc -l recibió las cuatro rutas de una vez, armadas por xargs.
+PASO_SOL[7]='find almacen -name "*.log" -print0 | xargs -0 wc -l'
+PASO_OK[7]="wc -l recibió las cuatro rutas de una vez, armadas por xargs.
 Son archivos de ceros sin saltos de línea, por eso wc dice 0: lo importante es el
 mecanismo, que no se rompe con espacios ni con saltos de línea en los nombres.
 -print0 | xargs -0 y -exec … + hacen casi lo mismo. xargs es más flexible (por ejemplo,
 -P corre varios en paralelo)."
 
-PASO_TXT[10]="Borrá con find todas las carpetas VACÍAS que haya dentro de almacen/ (hay una
+PASO_TXT[8]="Borrá con find todas las carpetas VACÍAS que haya dentro de almacen/ (hay una
 vacía adentro de otra)."
-PASO_AYUDA[10]="Combiná el tipo carpeta con el test de vacío, y la acción de borrar. Probá
+PASO_AYUDA[8]="Combiná el tipo carpeta con el test de vacío, y la acción de borrar. Probá
 primero sin la acción para ver qué encuentra."
-PASO_AYUDA2[10]="Tres piezas, en este orden: -type d (solo carpetas), -empty (vacías) y -delete
+PASO_AYUDA2[8]="Tres piezas, en este orden: -type d (solo carpetas), -empty (vacías) y -delete
 al FINAL, para que solo borre las que pasaron las dos preguntas. Con -delete, find
 recorre de abajo hacia arriba: primero lo de adentro. Corrélo primero sin -delete."
-PASO_SOL[10]='find almacen -type d -empty -delete'
-PASO_OK[10]="No quedan carpetas vacías, y las que tenían algo siguen.
+PASO_SOL[8]='find almacen -type d -empty -delete'
+PASO_OK[8]="No quedan carpetas vacías, y las que tenían algo siguen.
 -delete trabaja de abajo hacia arriba: borró interno, entonces vacio2 quedó vacía, y
 cuando find llegó a ella también la borró.
 Con -delete ANTES de las preguntas, find borraba todo lo que recorría (demo 7). Por eso
 va al final, y siempre se prueba antes sin él."
-verificar_10() {
+verificar_8() {
     check_eq "no quedan carpetas vacías en almacen/" 0 "$(find almacen -type d -empty | wc -l)"
     check_existe "las carpetas con contenido siguen (almacen/sub)" almacen/sub/d.log f
 }
 
-PASO_TIPO[11]=respuesta
-PASO_TXT[11]="¿Cuántos archivos de almacen/ se modificaron por última vez hace MÁS de 30 días?"
-PASO_RESP[11]='2'
-PASO_AYUDA[11]="Hay un test de find que cuenta días desde la última modificación, con + para
+PASO_TIPO[9]=respuesta
+PASO_TXT[9]="¿Cuántos archivos de almacen/ se modificaron por última vez hace MÁS de 30 días?"
+PASO_RESP[9]='2'
+PASO_AYUDA[9]="Hay un test de find que cuenta días desde la última modificación, con + para
 'más de'."
-PASO_AYUDA2[11]="-mtime mira la fecha de modificación de cada archivo y la convierte en días
+PASO_AYUDA2[9]="-mtime mira la fecha de modificación de cada archivo y la convierte en días
 (enteros) hasta hoy. +30 es 'más de 30 días', -30 'menos de 30'. Sumale -type f, como
 siempre que hablás de archivos."
-PASO_SOL[11]='find almacen -type f -mtime +30 | wc -l'
-PASO_OK[11]="Dos: a.log y c.log, que tienen 90 días.
+PASO_SOL[9]='find almacen -type f -mtime +30 | wc -l'
+PASO_OK[9]="Dos: a.log y c.log, que tienen 90 días.
 -mtime cuenta días; -mmin cuenta minutos. Por eso importa conservar las fechas en un
 respaldo (lección de crear y copiar): si no, todo parece de hoy.
 Combinados con -delete limpian logs viejos:  find /var/log/app -name '*.log' -mtime

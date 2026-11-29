@@ -2,11 +2,11 @@
 # Versión 2. Se hace ADENTRO del contenedor lab, como root (LECCION_LXD=1): cada vez que la
 # empezás, lab vuelve a su snapshot limpio y se arma el escenario (bruno, carla, dario, viejo).
 LECCION_ID=cuentas
-LECCION_VERSION=2
+LECCION_VERSION=3
 LECCION_LXD=1
 LECCION_TITULO="Cuentas con root: useradd, usermod, passwd, chage, groupadd, userdel"
 LECCION_ATOMO=cuentas
-LECCION_MINUTOS=50
+LECCION_MINUTOS=30
 LECCION_COMANDOS="useradd usermod passwd chpasswd chage groupadd gpasswd userdel id getent"
 LECCION_INSTALAR="hacé primero la lección lxd (aula empezar lxd)"
 
@@ -246,127 +246,94 @@ verificar_1() {
     else fail "ana tiene su carpeta personal (con lo de /etc/skel)" "/home/ana con .bashrc" "no está"; fi
 }
 
-PASO_TIPO[2]=respuesta
-PASO_TXT[2]="¿Qué UID recibió ana?"
-PASO_RESP[2]='@en_lab "id -u ana"'
-PASO_AYUDA[2]="id te lo dice."
-PASO_AYUDA2[2]="id ana muestra uid=NÚMERO(ana) gid=… groups=…. useradd le dio el siguiente UID libre a
-partir de UID_MIN (1000 en login.defs)."
-PASO_SOL[2]='id -u ana'
-PASO_OK[2]="El siguiente libre después de los que ya había (ubuntu tiene 1000, y el escenario creó a
-bruno, carla, dario y viejo). Con -u 1500 lo elegías vos.
-Es ese número, no el nombre, lo que queda guardado como dueño de cada archivo de ana."
-
-PASO_TXT[3]="Ponele una contraseña a ana (la que quieras)."
-PASO_AYUDA[3]="passwd la pide dos veces; chpasswd la toma de la entrada."
-PASO_AYUDA2[3]="passwd ana te la pide sin mostrarla. Para un script: echo 'ana:LaClave123!' | chpasswd
+PASO_TXT[2]="Ponele una contraseña a ana (la que quieras)."
+PASO_AYUDA[2]="passwd la pide dos veces; chpasswd la toma de la entrada."
+PASO_AYUDA2[2]="passwd ana te la pide sin mostrarla. Para un script: echo 'ana:LaClave123!' | chpasswd
 (pero queda en el historial). Después, el campo 2 de getent shadow ana es un hash."
-PASO_SOL[3]="echo 'ana:Prueba123!' | chpasswd"
-PASO_OK[3]="El '!' de shadow se convirtió en un hash (\$y\$…: yescrypt). La contraseña en sí no está en
+PASO_SOL[2]="echo 'ana:Prueba123!' | chpasswd"
+PASO_OK[2]="El '!' de shadow se convirtió en un hash (\$y\$…: yescrypt). La contraseña en sí no está en
 ningún lado: al entrar, se calcula el hash de lo que tipeás y se compara.
 passwd -S ana ahora dice P (tiene contraseña)."
-verificar_3() { local h; h=$(_shadow ana 2); if [[ $h == \$* ]]; then pass "ana tiene contraseña (un hash en shadow)"; else fail "ana tiene contraseña (un hash en shadow)" "un hash que empieza con \$" "${h:-nada}"; fi; }
+verificar_2() { local h; h=$(_shadow ana 2); if [[ $h == \$* ]]; then pass "ana tiene contraseña (un hash en shadow)"; else fail "ana tiene contraseña (un hash en shadow)" "un hash que empieza con \$" "${h:-nada}"; fi; }
 
-PASO_TXT[4]="Creá el grupo devs con el GID 2000."
-PASO_AYUDA[4]="groupadd, con la opción del número."
-PASO_AYUDA2[4]="groupadd NOMBRE usa el siguiente GID libre; -g lo elige: groupadd -g 2000 devs. Sirve para que
+PASO_TXT[3]="Creá el grupo devs con el GID 2000."
+PASO_AYUDA[3]="groupadd, con la opción del número."
+PASO_AYUDA2[3]="groupadd NOMBRE usa el siguiente GID libre; -g lo elige: groupadd -g 2000 devs. Sirve para que
 un grupo tenga el MISMO número en varias máquinas (por ejemplo, con carpetas compartidas por red)."
-PASO_SOL[4]='groupadd -g 2000 devs'
-PASO_OK[4]="getent group devs → devs:x:2000: (todavía sin miembros).
+PASO_SOL[3]='groupadd -g 2000 devs'
+PASO_OK[3]="getent group devs → devs:x:2000: (todavía sin miembros).
 Elegir el GID importa cuando hay archivos compartidos entre máquinas: lo que viaja es el
 número, y en cada máquina tiene que significar el mismo grupo."
-verificar_4() { check_eq "devs existe con el GID 2000" 2000 "$(en_lab 'getent group devs | cut -d: -f3' 2>/dev/null)"; }
+verificar_3() { check_eq "devs existe con el GID 2000" 2000 "$(en_lab 'getent group devs | cut -d: -f3' 2>/dev/null)"; }
 
-PASO_TXT[5]="bruno está en el grupo ventas. Sumalo también a devs, sin sacarlo de ventas."
-PASO_AYUDA[5]="usermod, con -G y la opción que suma (o gpasswd)."
-PASO_AYUDA2[5]="usermod -G sola REEMPLAZA la lista de secundarios (bruno saldría de ventas). Con -a, suma:
+PASO_TXT[4]="bruno está en el grupo ventas. Sumalo también a devs, sin sacarlo de ventas."
+PASO_AYUDA[4]="usermod, con -G y la opción que suma (o gpasswd)."
+PASO_AYUDA2[4]="usermod -G sola REEMPLAZA la lista de secundarios (bruno saldría de ventas). Con -a, suma:
 usermod -aG devs bruno. O: gpasswd -a bruno devs."
-PASO_SOL[5]='usermod -aG devs bruno'
-PASO_OK[5]="id bruno: ventas y devs. Con usermod -G devs bruno (sin -a), habría quedado solo en devs.
+PASO_SOL[4]='usermod -aG devs bruno'
+PASO_OK[4]="id bruno: ventas y devs. Con usermod -G devs bruno (sin -a), habría quedado solo en devs.
 Si bruno estuviera conectado, el grupo nuevo le valdría recién al volver a entrar (o con
 newgrp devs)."
-verificar_5() { check_eq "bruno está en devs y en ventas" "devs ventas " "$(_secundarios bruno)"; }
+verificar_4() { check_eq "bruno está en devs y en ventas" "devs ventas " "$(_secundarios bruno)"; }
 
-PASO_TXT[6]="carla está en ventas y en soporte. Pasó a soporte de tiempo completo: dejala SOLO en soporte."
-PASO_AYUDA[6]="Acá sí sirve que -G reemplace. O sacarla de un grupo solo."
-PASO_AYUDA2[6]="usermod -G soporte carla reemplaza la lista por 'soporte' (lo que querés ahora). Otra forma,
+PASO_TXT[5]="carla está en ventas y en soporte. Pasó a soporte de tiempo completo: dejala SOLO en soporte."
+PASO_AYUDA[5]="Acá sí sirve que -G reemplace. O sacarla de un grupo solo."
+PASO_AYUDA2[5]="usermod -G soporte carla reemplaza la lista por 'soporte' (lo que querés ahora). Otra forma,
 más precisa: gpasswd -d carla ventas (la saca de ventas y no toca nada más)."
-PASO_SOL[6]='gpasswd -d carla ventas >/dev/null'
-PASO_OK[6]="id carla: solo soporte (más su grupo primario, carla).
+PASO_SOL[5]='gpasswd -d carla ventas >/dev/null'
+PASO_OK[5]="id carla: solo soporte (más su grupo primario, carla).
 Las dos formas sirven: usermod -G reemplaza todo de una; gpasswd -d saca de un grupo solo
 y es más seguro cuando la persona está en muchos."
-verificar_6() { check_eq "carla está solo en soporte" "soporte " "$(_secundarios carla)"; }
+verificar_5() { check_eq "carla está solo en soporte" "soporte " "$(_secundarios carla)"; }
 
-PASO_TXT[7]="Hacé que la contraseña de ana venza cada 90 días, y que le avise 7 días antes."
-PASO_AYUDA[7]="chage, con el máximo de días y el aviso."
-PASO_AYUDA2[7]="chage -M DÍAS es el máximo (campo 5 de shadow); -W DÍAS, el aviso (campo 6). Se pueden juntar:
+PASO_TXT[6]="Hacé que la contraseña de ana venza cada 90 días, y que le avise 7 días antes."
+PASO_AYUDA[6]="chage, con el máximo de días y el aviso."
+PASO_AYUDA2[6]="chage -M DÍAS es el máximo (campo 5 de shadow); -W DÍAS, el aviso (campo 6). Se pueden juntar:
 chage -M 90 -W 7 ana. chage -l ana los muestra."
-PASO_SOL[7]='chage -M 90 -W 7 ana'
-PASO_OK[7]="chage -l ana: Maximum 90, warning 7. Desde el último cambio, a los 83 días empieza a
+PASO_SOL[6]='chage -M 90 -W 7 ana'
+PASO_OK[6]="chage -l ana: Maximum 90, warning 7. Desde el último cambio, a los 83 días empieza a
 avisar, y a los 90 la obliga a cambiarla al entrar.
 Para todas las cuentas NUEVAS: PASS_MAX_DAYS y PASS_WARN_AGE en /etc/login.defs."
-verificar_7() { check_eq "máximo 90 días, aviso 7" "90 7" "$(_shadow ana 5) $(_shadow ana 6)"; }
+verificar_6() { check_eq "máximo 90 días, aviso 7" "90 7" "$(_shadow ana 5) $(_shadow ana 6)"; }
 
-PASO_TXT[8]="Bloqueá la contraseña de bruno (que no pueda entrar con ella, pero sin borrarla)."
-PASO_AYUDA[8]="usermod o passwd tienen una opción de bloqueo."
-PASO_AYUDA2[8]="usermod -L bruno (o passwd -l bruno) le agrega un ! adelante al hash: ninguna contraseña
-coincide. usermod -U lo saca y vuelve la de antes."
-PASO_SOL[8]='usermod -L bruno'
-PASO_OK[8]="El hash de bruno ahora empieza con '!'. passwd -S bruno dice L.
-Ojo: bloquea solo la CONTRASEÑA. Si bruno tuviera una clave de ssh, igual entraría: para
-eso, nologin (el paso que sigue) o chage -E 1."
-verificar_8() { local h; h=$(_shadow bruno 2); if [[ $h == '!$'* ]]; then pass "la contraseña de bruno está bloqueada (! adelante del hash)"; else fail "la contraseña de bruno está bloqueada (! adelante del hash)" "!\$…" "${h:0:6}…"; fi; }
-
-PASO_TXT[9]="dario ya no tiene que poder entrar al sistema, pero su cuenta tiene que seguir existiendo."
-PASO_AYUDA[9]="Cambiale la shell por la que rechaza el ingreso."
-PASO_AYUDA2[9]="La shell (campo 7) es lo que corre al entrar. /usr/sbin/nologin muestra un mensaje y corta.
+PASO_TXT[7]="dario ya no tiene que poder entrar al sistema, pero su cuenta tiene que seguir existiendo."
+PASO_AYUDA[7]="Cambiale la shell por la que rechaza el ingreso."
+PASO_AYUDA2[7]="La shell (campo 7) es lo que corre al entrar. /usr/sbin/nologin muestra un mensaje y corta.
 usermod -s /usr/sbin/nologin dario"
-PASO_SOL[9]='usermod -s /usr/sbin/nologin dario'
-PASO_OK[9]="dario sigue existiendo (sus archivos, sus tareas de cron), pero no puede abrir una sesión: ni
+PASO_SOL[7]='usermod -s /usr/sbin/nologin dario'
+PASO_OK[7]="dario sigue existiendo (sus archivos, sus tareas de cron), pero no puede abrir una sesión: ni
 con contraseña ni con ssh.
 Es lo que se hace cuando alguien se va de la empresa y todavía hay que revisar sus cosas."
-verificar_9() { check_eq "dario tiene nologin" /usr/sbin/nologin "$(en_lab 'getent passwd dario | cut -d: -f7' 2>/dev/null)"; }
+verificar_7() { check_eq "dario tiene nologin" /usr/sbin/nologin "$(en_lab 'getent passwd dario | cut -d: -f7' 2>/dev/null)"; }
 
-PASO_TXT[10]="Borrá la cuenta viejo JUNTO con su carpeta personal."
-PASO_AYUDA[10]="userdel, con la opción que también saca el home."
-PASO_AYUDA2[10]="userdel viejo saca la cuenta pero deja /home/viejo (con dueño 'huérfano'). userdel -r viejo
+PASO_TXT[8]="Borrá la cuenta viejo JUNTO con su carpeta personal."
+PASO_AYUDA[8]="userdel, con la opción que también saca el home."
+PASO_AYUDA2[8]="userdel viejo saca la cuenta pero deja /home/viejo (con dueño 'huérfano'). userdel -r viejo
 saca también el home."
-PASO_SOL[10]='userdel -r viejo 2>/dev/null'
-PASO_OK[10]="viejo ya no está en passwd, shadow ni group, y /home/viejo desapareció.
+PASO_SOL[8]='userdel -r viejo 2>/dev/null'
+PASO_OK[8]="viejo ya no está en passwd, shadow ni group, y /home/viejo desapareció.
 Sin -r, /home/viejo habría quedado con dueño 'un número sin nombre': cualquier cuenta nueva
 que recibiera ese UID heredaría sus archivos. Antes de borrar, find / -xdev -user viejo."
-verificar_10() {
+verificar_8() {
     check_eq "viejo ya no existe" "" "$(en_lab 'getent passwd viejo' 2>/dev/null)"
     if en_lab 'test -e /home/viejo' 2>/dev/null; then fail "/home/viejo ya no está" "borrado" "sigue ahí"; else pass "/home/viejo ya no está"; fi
 }
 
-PASO_TXT[11]="Creá la cuenta de sistema svc-backup para un servicio: UID de sistema, sin poder entrar y
+PASO_TXT[9]="Creá la cuenta de sistema svc-backup para un servicio: UID de sistema, sin poder entrar y
 SIN carpeta en /home."
-PASO_AYUDA[11]="useradd tiene una opción de 'cuenta de sistema'; y otra para no crear el home."
-PASO_AYUDA2[11]="useradd -r da un UID menor que 1000. -s /usr/sbin/nologin para que nadie entre. -M para
+PASO_AYUDA[9]="useradd tiene una opción de 'cuenta de sistema'; y otra para no crear el home."
+PASO_AYUDA2[9]="useradd -r da un UID menor que 1000. -s /usr/sbin/nologin para que nadie entre. -M para
 no crear home. La forma: useradd -r -s /usr/sbin/nologin -M svc-backup"
-PASO_SOL[11]='useradd -r -s /usr/sbin/nologin -M svc-backup'
-PASO_OK[11]="svc-backup tiene un UID de sistema (menor que 1000), nologin y no tiene /home.
+PASO_SOL[9]='useradd -r -s /usr/sbin/nologin -M svc-backup'
+PASO_OK[9]="svc-backup tiene un UID de sistema (menor que 1000), nologin y no tiene /home.
 El servicio de respaldo correría con esa identidad: si alguien lo explota, no es root y no
 puede entrar como persona. Así están www-data, sshd o postgres."
-verificar_11() {
+verificar_9() {
     local u; u=$(en_lab 'id -u svc-backup' 2>/dev/null)
     if [ -n "$u" ] && (( u < 1000 )); then pass "svc-backup tiene UID de sistema ($u)"; else fail "svc-backup tiene UID de sistema" "menor que 1000" "${u:-no existe}"; fi
     check_eq "svc-backup no puede entrar" /usr/sbin/nologin "$(en_lab 'getent passwd svc-backup | cut -d: -f7' 2>/dev/null)"
     if en_lab 'test -e /home/svc-backup' 2>/dev/null; then fail "svc-backup no tiene carpeta en /home" "sin /home/svc-backup" "existe"; else pass "svc-backup no tiene carpeta en /home"; fi
 }
-
-PASO_TIPO[12]=respuesta
-PASO_TXT[12]="Para cerrar: ¿cómo se llama el grupo PRIMARIO que recibió ana al crearla?"
-PASO_RESP[12]='@en_lab "id -gn ana"'
-PASO_AYUDA[12]="id -gn te lo dice; o el campo 4 de su línea de passwd y el grupo con ese GID."
-PASO_AYUDA2[12]="Con USERGROUPS_ENAB yes (login.defs), useradd crea un grupo con el mismo nombre de la
-persona y lo hace su primario. id -gn ana muestra su nombre."
-PASO_SOL[12]='id -gn ana'
-PASO_OK[12]="ana: un grupo propio, con ella sola. Es el esquema de Debian/Ubuntu: cada persona tiene
-su grupo, y los equipos son grupos secundarios (devs, ventas).
-Con useradd -g devs ana, su primario habría sido devs. Lo que hiciste quedó solo en lab: la
-próxima vez que empieces esta lección, vuelve a 'limpio'."
 
 cierre() {
     cat <<'EOF'
