@@ -34,7 +34,7 @@ espera "rogue estado muestra los átomos con candado" grep -q "falta su lección
 echo "══ aula: mapa y empezar"
 # los números del mapa salen de aula/orden.txt (cambian si se agrega una lección)
 num_de() { grep -v "^#" "$RAIZ/aula/orden.txt" | grep -nx "$1" | cut -d: -f1; }
-NCOM=$(num_de comodines); NENL=$(num_de enlaces); NAWK=$(num_de awk-campos)
+NCOM=$(num_de comodines); NENL=$(num_de enlaces); NAWK=$(num_de awk-filtros)
 out=$(bash "$AU" mapa 2>&1)
 espera "el mapa empieza por primeros pasos y sigue con comodines" bash -c "grep -qE '^ +1\. ○ Primeros pasos' <<< \"\$1\" && grep -qE '^ +$NCOM\. ○ Comodines' <<< \"\$1\"" _ "$out"
 espera "el mapa lista todas las lecciones de aula/orden.txt, todas escritas" bash -c "[ \"\$(grep -cE '^ +[0-9]+\. ○' <<< \"\$1\")\" = \"\$(grep -cv '^#' \"\$2\")\" ] && ! grep -q 'en preparación' <<< \"\$1\"" _ "$out" "$RAIZ/aula/orden.txt"
@@ -73,7 +73,7 @@ echo "══ paso 4 (estado), reset y tutor"
 bash "$AU" check >/dev/null 2>&1; rc=$?
 espera "paso 4: check falla sin resolver" [ $rc = 1 ]
 out=$(bash "$AU" tutor 2>&1)
-espera "tutor muestra enunciado, solución y verificador" bash -c "grep -q '## Enunciado' <<< \"\$1\" && grep -q 'mkdir fotos/png' <<< \"\$1\" && grep -q 'FAIL' <<< \"\$1\"" _ "$out"
+espera "tutor muestra enunciado, solución y verificador" bash -c "grep -q '## Enunciado' <<< \"\$1\" && grep -q 'mkdir logs/q4' <<< \"\$1\" && grep -q 'FAIL' <<< \"\$1\"" _ "$out"
 rm -rf "$SB/fotos"
 bash "$AU" reset >/dev/null 2>&1
 espera "reset regenera el sandbox roto" [ -f "$SB/fotos/img1.jpg" ]
@@ -97,30 +97,30 @@ out=$(bash "$AU" paso 2>&1)
 espera "después del último paso pide cerrar" grep -q "aula cerrar" <<< "$out"
 out=$(bash "$AU" cerrar 2>&1)
 espera "cerrar aprueba la lección" [ "$(jq -r '.lecciones.comodines.estado' "$P")" = aprobada ]
-espera "cerrar anota qué desbloquea" [ "$(jq -r '.lecciones.comodines.desbloquea' "$P")" = comodines ]
+espera "cerrar anota qué desbloquea (la parte 1 de una serie: nada)" [ "$(jq -r '.lecciones.comodines.desbloquea' "$P")" = "" ]
 espera "cerrar muestra las preguntas de cierre" grep -q '\[10-12\]' <<< "$out"
 espera "cerrar apaga el registro" [ ! -e "$TMP/home/aula-activa" ]
 espera "no queda lección en curso" [ "$(jq -r '.actual' "$P")" = null ]
 out=$(bash "$AU" mapa 2>&1)
 espera "el mapa marca la lección aprobada y propone la siguiente" bash -c "grep -q 'aprobada el' <<< \"\$1\" && grep -q 'crear-copiar' <<< \"\$1\"" _ "$out"
-espera "el mapa muestra el id de cada lección" bash -c "grep -qE '^ +$NAWK\. ○ .*awk-campos' <<< \"\$1\" && grep -qE '✔ .*comodines .*aprobada el' <<< \"\$1\"" _ "$(sed 's/\x1b\[[0-9;]*m//g' <<< "$out")"
+espera "el mapa muestra el id de cada lección" bash -c "grep -qE '^ +$NAWK\. ○ .*awk-filtros' <<< \"\$1\" && grep -qE '✔ .*comodines .*aprobada el' <<< \"\$1\"" _ "$(sed 's/\x1b\[[0-9;]*m//g' <<< "$out")"
 bash "$AU" empezar "$NENL" >/dev/null 2>&1
 espera "empezar acepta el número del mapa ($NENL = enlaces)" [ "$(jq -r '.actual.leccion' "$P")" = enlaces ]
-espera "empezar con un número inexistente falla sin cambiar la lección" bash -c "! bash '$AU' empezar 99 >/dev/null 2>&1 && [ \"\$(jq -r '.actual.leccion' '$P')\" = enlaces ]"
+espera "empezar con un número inexistente falla sin cambiar la lección" bash -c "! bash '$AU' empezar 999 >/dev/null 2>&1 && [ \"\$(jq -r '.actual.leccion' '$P')\" = enlaces ]"
 bash "$AU" empezar comodines >/dev/null 2>&1
 espera "se puede rehacer una lección aprobada por su id" bash -c "[ \"\$(jq -r '.actual.leccion' '$P')\" = comodines ] && [ \"\$(jq -r '.lecciones.comodines.estado' '$P')\" = aprobada ]"
 
 echo "══ lección v2: teoría por partes y pista en dos niveles"
 out=$(bash "$AU" empezar tee-entrada 2>&1)
-espera "empezar v2 muestra el índice y la parte 1, sin el paso todavía" bash -c "grep -q 'La teoría tiene 5 partes' <<< \"\$1\" && grep -q 'Teoría 1/5' <<< \"\$1\" && ! grep -q 'Paso 1/' <<< \"\$1\"" _ "$out"
+espera "empezar v2 muestra el índice y la parte 1, sin el paso todavía" bash -c "grep -q 'La teoría tiene 4 partes' <<< \"\$1\" && grep -q 'Teoría 1/4' <<< \"\$1\" && ! grep -q 'Paso 1/' <<< \"\$1\"" _ "$out"
 espera "queda anotada la parte 1 como leída" [ "$(jq '.actual.teoria' "$P")" = 1 ]
 out=$(bash "$AU" teoria 2>&1)
-espera "teoria sin número muestra la parte siguiente" grep -q 'Teoría 2/5' <<< "$out"
+espera "teoria sin número muestra la parte siguiente" grep -q 'Teoría 2/4' <<< "$out"
 bash "$AU" teoria 1 >/dev/null 2>&1
 espera "releer una parte anterior no retrocede lo leído" [ "$(jq '.actual.teoria' "$P")" = 2 ]
 espera "una parte inexistente da error" bash -c "! bash '$AU' teoria 9 >/dev/null 2>&1"
-out=$(bash "$AU" teoria 5 2>&1)
-espera "la última parte lleva a los demos y al paso 1" bash -c "grep -q 'Terminaste la teoría' <<< \"\$1\" && grep -q 'Paso 1/9' <<< \"\$1\"" _ "$out"
+out=$(bash "$AU" teoria 4 2>&1)
+espera "la última parte lleva a los demos y al paso 1" bash -c "grep -q 'Terminaste la teoría' <<< \"\$1\" && grep -q 'Paso 1/6' <<< \"\$1\"" _ "$out"
 out=$(bash "$AU" pista 2>&1)
 espera "la primera pista es el nivel 1 y ofrece el 2" bash -c "grep -q 'Explicación del paso 1' <<< \"\$1\" && grep -q 'por dentro' <<< \"\$1\"" _ "$out"
 out=$(bash "$AU" pista 2>&1)
@@ -128,7 +128,7 @@ espera "la segunda pista es el nivel 2 (por dentro)" grep -q 'Por dentro · paso
 out=$(bash "$AU" pista 1 2>&1)
 espera "pista 1 vuelve al nivel 1" grep -q 'Explicación del paso 1' <<< "$out"
 out=$(bash "$AU" tutor 2>&1)
-espera "tutor muestra la pista de nivel 2 y la teoría leída" bash -c "grep -q 'Por dentro (pista nivel 2)' <<< \"\$1\" && grep -q 'teoría leída: 5 de 5' <<< \"\$1\"" _ "$out"
+espera "tutor muestra la pista de nivel 2 y la teoría leída" bash -c "grep -q 'Por dentro (pista nivel 2)' <<< \"\$1\" && grep -q 'teoría leída: 4 de 4' <<< \"\$1\"" _ "$out"
 
 echo "══ salir sin aprobar"
 out=$(bash "$AU" cerrar 2>&1)
@@ -140,6 +140,23 @@ bash "$AU" empezar comodines >/dev/null 2>&1
 out=$(bash "$AU" salir 2>&1)
 espera "salir de una lección ya aprobada la deja aprobada" bash -c "[ \"\$(jq -r '.lecciones.comodines.estado' '$P')\" = aprobada ] && grep -q 'sigue aprobada' <<< \"\$1\"" _ "$out"
 espera "salir sin lección en curso no falla" bash "$AU" salir
+
+echo "══ la última parte de la serie desbloquea el desafío"
+# comodines (parte 1) no desbloquea nada; comodines-reglas (parte 2) desbloquea el átomo comodines
+solr() { ( source "$RAIZ/aula/lecciones/comodines-reglas.sh"; eval "printf '%s' \"\${$1[$2]:-}\"" ); }
+bash "$AU" empezar comodines-reglas >/dev/null 2>&1
+total=$(jq '.actual.total' "$P")
+for (( k = 1; k <= total; k++ )); do
+    if [ "$(solr PASO_TIPO "$k")" = respuesta ]; then
+        r=$(solr PASO_RESP "$k"); bash "$AU" responder "${r%%|*}" >/dev/null 2>&1 || mal "comodines-reglas paso $k: la respuesta no pasó"
+    else
+        s=$(solr PASO_SOL "$k"); ( cd "$SB" && eval "$s" ) >/dev/null 2>&1
+        while IFS= read -r l; do printf '%s\t0\t%s\t%s\n' "$(date +%s)" "$SB" "$l" >> "$TMP/home/historial.log"; done <<< "$s"
+        bash "$AU" check >/dev/null 2>&1 || mal "comodines-reglas paso $k: check no pasó"
+    fi
+done
+out=$(bash "$AU" cerrar 2>&1)
+espera "cerrar la última parte desbloquea el desafío de la serie" bash -c "[ \"\$(jq -r '.lecciones[\"comodines-reglas\"].desbloquea' '$P')\" = comodines ] && grep -q \"Desbloqueaste el desafío 'comodines'\" <<< \"\$1\"" _ "$out"
 
 echo "══ candado abierto: la kata trae el átomo desbloqueado"
 out=$(bash "$RG" kata 2>&1)
@@ -163,7 +180,7 @@ espera "aula bitacora crea el archivo del día" [ -f "$B" ]
 espera "con la fecha puesta y la sección de preguntas" bash -c "grep -q '^# Bitácora · $HOY' '$B' && grep -q '^## Preguntas de hoy' '$B' && grep -q '^## La trampa del día' '$B'"
 espera "cerrar guardó en qué pasos pediste ayuda" [ "$(jq -c '.lecciones.comodines | [.con_pista, .con_solucion]' "$P")" = '[[3],[3]]' ]
 espera "pregunta por el paso donde miraste la solución, con su enunciado" bash -c "grep -q 'paso 3\*\*: miraste la solución' '$B' && grep -q 'img?' '$B'"
-espera "si sobra lugar, suma una pregunta de cierre de la lección" grep -q 'touch dia{1..3}.txt' "$B"
+espera "si sobra lugar, suma una pregunta de cierre de la lección" grep -qF 'app-[10-12].log' "$B"
 espera "siempre cierra con explicar algo que salió bien" grep -q 'te salió BIEN' "$B"
 espera "como mucho 5 preguntas" [ "$(grep -cE '^[0-9]+\. ' "$B")" -le 5 ]
 espera "sin terminal no abre el editor y dice cómo abrirla" grep -q 'nano' <<< "$out"
