@@ -1,12 +1,13 @@
-# Lección del Aula · scripts de bash II: for, while, case, funciones y set -euo pipefail
-# (desbloquea "bucles"). Versión 2. Como en la lección de scripts, el Aula corre tus scripts con
-# varios casos y mira la salida y el código de salida.
+# Lección del Aula · bucles, parte 1 de 2: for y while read (sin desafío propio: lo desbloquea
+# funciones). Versión 4 (cápsula). Como en la lección de scripts, el Aula corre tus scripts con
+# varios casos y mira la salida y el código de salida. Parte 2: case, funciones y set -euo pipefail.
 LECCION_ID=bucles
-LECCION_VERSION=3
-LECCION_TITULO="Scripts de bash II: for, while read, case, funciones y set -euo pipefail"
-LECCION_ATOMO=bucles
-LECCION_MINUTOS=30
-LECCION_COMANDOS="bash for while read case"
+LECCION_VERSION=4
+LECCION_TITULO="Bucles 1/2: repetir con for y con while read"
+LECCION_ATOMO=
+LECCION_MINUTOS=25
+LECCION_COMANDOS="for while read"
+LECCION_APRENDES='for x in LISTA: repetir para cada uno; for f in *: los archivos, aunque tengan espacios; while CMD: repetir mientras CMD dé 0; while IFS= read -r línea, con < archivo: línea por línea; la trampa del pipe: el while corre en un hijo'
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="Repetir: for"
@@ -84,121 +85,26 @@ Demo 2: while read con IFS=:, y la trampa del pipe con un contador.
 EOF
 }
 
-TEORIA_TIT[3]="Elegir entre casos (case) y ordenar el código (funciones)"
+TEORIA_TIT[3]="Errores típicos, machete y dónde leerlo"
 teoria_3() {
     cat <<'EOF'
-case compara un valor con varios PATRONES (comodines, no regex):
-
-   case "$1" in
-       start)        echo "arrancando" ;;
-       stop|halt)    echo "parando" ;;          | separa alternativas
-       *.txt)        echo "es un texto" ;;
-       *)            echo "uso: $0 start|stop" >&2; exit 2 ;;     * es 'cualquier otro'
-   esac
-
-   Cada caso termina con ;; . Es lo que usan los scripts de servicios clásicos.
-
-Las FUNCIONES (lección de entorno) ordenan un script: cada tarea con su nombre.
-
-   es_numero() {
-       [[ $1 =~ ^-?[0-9]+$ ]]            el código de la función es el del último comando
-   }
-   saludar() {
-       local nombre=$1                   local: la variable vive solo adentro de la función
-       echo "hola, $nombre"
-       return 0                          return: el código de salida de la FUNCIÓN (exit
-   }                                     terminaría todo el script)
-
-   if es_numero "$x"; then …             una función se usa como cualquier comando
-   saludar Ana
-
-   Adentro de una función, $1 $2 $# son SUS argumentos (no los del script).
-
-Demo 3: case con alternativas y comodines, y una función que devuelve verdadero o falso.
-EOF
-}
-
-TEORIA_TIT[4]="Scripts robustos: set -euo pipefail, here-docs y trap"
-teoria_4() {
-    cat <<'EOF'
-Por defecto, bash SIGUE aunque un comando falle. En un script de respaldo, eso es peligroso:
-
-   cd /no-existe                 falla…
-   rm -rf *                      …y borra todo en la carpeta en la que ESTABAS
-
-Las tres opciones que se ponen al principio de casi todo script serio:
-
-   set -e            terminar apenas un comando falle (salvo en if, &&, ||)
-   set -u            error si usás una variable que no existe (atrapa los errores de tipeo:
-                     rm -rf "$DIR_TEMPORAL/" con la variable mal escrita sería rm -rf /)
-   set -o pipefail   un pipe falla si falla CUALQUIERA de sus partes (no solo la última)
-
-   #!/bin/bash
-   set -euo pipefail
-
-Here-docs: escribir un bloque de texto (un archivo de configuración, un mensaje) sin un
-echo por línea:
-
-   cat > config.ini <<EOF
-   [servidor]
-   nombre=$1
-   puerto=${2:-8080}
-   EOF
-      las variables SE EXPANDEN; con <<'EOF' (entre comillas), quedan literales
-
-trap: hacer algo al salir, pase lo que pase (limpiar temporales):
-
-   tmp=$(mktemp -d)
-   trap 'rm -rf "$tmp"' EXIT          al terminar (bien, mal o con Ctrl+C), se borra
-
-Para encontrar errores antes de que pasen: bash -n script.sh (solo revisa la sintaxis),
-bash -x script.sh (muestra cada línea al correr) y shellcheck (si lo instalás: señala
-comillas que faltan y trampas clásicas).
-
-Demo 4: el mismo script con y sin set -euo pipefail.
-EOF
-}
-
-TEORIA_TIT[5]="Errores típicos, machete y dónde leerlo"
-teoria_5() {
-    cat <<'EOF'
-Los errores que más aparecen, y POR QUÉ pasan:
-
   ✘ for f in $(ls)   y los nombres con espacios se parten
     → for f in *   (y "$f" adentro)
-
   ✘ for linea in $(cat archivo)   y recorre PALABRAS, no líneas
     → while IFS= read -r linea; do …; done < archivo
-
   ✘ un contador adentro de  cmd | while read …  vale 0 después del done
     El while corrió en un hijo (es parte del pipe).   → done < <(cmd)
-
-  ✘ case "$1" in start) … ;;   sin el *) del final   y con un error de tipeo no hace nada
-    → siempre un *) con el uso y exit 2
-
-  ✘ exit adentro de una función   y se cierra todo el script
-    → return, para salir de la función
-
-  ✘ un script de limpieza sigue después de un cd que falló
-    → set -e, o cd "$d" || exit 1
-
-  ✘ set -u   y 'unbound variable' con $1 cuando no hay argumentos
-    → "${1:-}" (vacío si no está) o revisá $# antes
 
 Machete:
 
   for x in a b c; do …; done · for f in *.txt · for (( i=1; i<=n; i++ )) · break · continue
   while CMD; do …; done · until CMD · while IFS= read -r l; do …; done < archivo
   while IFS=: read -r a b resto; do …; done < archivo · done < <(comando)
-  case "$x" in pat1|pat2) …;; *.txt) …;; *) …;; esac
-  f() { local v=$1; …; return N; } · ${f%.ext} ${f#pref} ${f##*/} ${f%.*}
-  set -euo pipefail · trap 'CMD' EXIT · cat > archivo <<EOF … EOF · bash -n / -x
 
 Dónde leerlo:
 
-  man bash  →  /^ +for name   /^ +while list   /^ +case word   (en Compound Commands)
-               /^FUNCTIONS   /^ +Here Documents   /^ +Parameter Expansion
-  help for · help while · help read · help case · help set · help trap
+  man bash  →  /^ +for name   /^ +while list   (en Compound Commands)
+  help for · help while · help read
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -247,26 +153,6 @@ DEMO_TXT[2]="IFS=: partió cada línea en sus campos, y _ se tragó los que no i
 contador quedó en 0: el while corrió en un hijo, y su n murió con él. Con done < archivo, el
 while corre en tu shell: n vale 6."
 
-DEMO_TIT[3]="case con alternativas y comodines, y una función verdadero/falso"
-DEMO_UNO[3]=1
-DEMO_CMD[3]='tipo() { case "$1" in *.jpeg|*.jpg) echo foto ;; *.txt) echo texto ;; *) echo otra ;; esac; }
-for f in a.jpg b.txt c.mp3; do echo "$f: $(tipo "$f")"; done
-es_numero() { [[ $1 =~ ^-?[0-9]+$ ]]; }
-for x in 42 -7 hola; do es_numero "$x" && echo "$x: número" || echo "$x: no"; done'
-DEMO_TXT[3]="case usa COMODINES (*.jpg), no regex, y | separa alternativas. es_numero no imprime nada: su
-'respuesta' es su código de salida (el del [[ ]]), por eso se usa con && y ||, o con if."
-
-DEMO_TIT[4]="el mismo script, con y sin set -euo pipefail"
-DEMO_UNO[4]=1
-DEMO_CMD[4]='printf "cd /no-existe 2>/dev/null\necho \"sigo, en: \$(pwd)\"\n" > sin.sh
-printf "set -euo pipefail\ncd /no-existe 2>/dev/null\necho \"sigo, en: \$(pwd)\"\n" > con.sh
-bash sin.sh; echo "código: $?"
-bash con.sh; echo "código: $?"
-bash -c "set -u; echo \$NO_EXISTE" 2>&1 | head -1'
-DEMO_TXT[4]="Sin set -e, el script siguió después del cd fallido (y en la carpeta equivocada). Con set -e,
-se cortó ahí, con un código de error. set -u convierte una variable inexistente en un error
-en vez de un texto vacío."
-
 # ── pasos ───────────────────────────────────────────────────────────────────
 PASO_TXT[1]="Creá lista.sh: que imprima cada argumento que recibe en su propia línea, con un guion
 adelante (- ARG). Un argumento con espacios va entero en una línea."
@@ -307,105 +193,36 @@ Con awk -F: '\$7 == \"/bin/bash\"' era lo mismo (lección de awk); el while sirv
 línea tenés que hacer algo más que imprimir (crear una carpeta, mandar un mail…)."
 verificar_3() { check_eq "imprime los que usan /bin/bash" "$(printf 'root\nana\ncarla')" "$(bash con-bash.sh 2>/dev/null)"; }
 
-PASO_TXT[4]="Creá servicio.sh con case: start → arrancando, stop → parando, status → corriendo. Cualquier otra
-cosa (o nada): 'uso: servicio.sh start|stop|status' a stderr y código 2."
-PASO_AYUDA[4]="case \"\$1\" in start) …;; stop) …;; status) …;; *) …;; esac"
-PASO_AYUDA2[4]="El *) del final atrapa todo lo demás (también el argumento vacío): ahí va el echo … >&2 y
-el exit 2. Con \"\${1:-}\" en vez de \"\$1\", anda también con set -u."
-PASO_SOL[4]="printf '#!/bin/bash\ncase \"\${1:-}\" in\n    start)  echo arrancando ;;\n    stop)   echo parando ;;\n    status) echo corriendo ;;\n    *)      echo \"uso: servicio.sh start|stop|status\" >&2; exit 2 ;;\nesac\n' > servicio.sh; chmod +x servicio.sh"
-PASO_OK[4]="Tres casos y un 'todo lo demás'. Así eran los scripts de /etc/init.d antes de systemd.
-Sin el *), ./servicio.sh strat (mal tipeado) no hacía nada y salía con 0: nadie se enteraba.
-case usa comodines: start|begin) acepta las dos palabras."
-verificar_4() {
-    check_eq "start" "arrancando|0" "$(_c servicio.sh start)"
-    check_eq "stop" "parando|0" "$(_c servicio.sh stop)"
-    check_eq "status" "corriendo|0" "$(_c servicio.sh status)"
-    check_eq "otra cosa termina con 2" "|2" "$(_c servicio.sh reiniciame)"
-    check_eq "sin argumento termina con 2" "|2" "$(_c servicio.sh)"
-}
-
-PASO_TXT[5]="Creá numeros.sh: con una función es_numero (que diga, con su código de salida, si su argumento
-es un entero), imprimí para cada argumento del script: 'X: número' o 'X: no'."
-PASO_AYUDA[5]="La función puede ser solo un [[ \$1 =~ regex ]]: su código es el del [[ ]]."
-PASO_AYUDA2[5]="es_numero() { [[ \$1 =~ ^-?[0-9]+\$ ]]; }   y después:
-for x in \"\$@\"; do if es_numero \"\$x\"; then echo \"\$x: número\"; else echo \"\$x: no\"; fi; done"
-PASO_SOL[5]="printf '#!/bin/bash\nes_numero() { [[ \$1 =~ ^-?[0-9]+\$ ]]; }\nfor x in \"\$@\"; do\n    if es_numero \"\$x\"; then echo \"\$x: número\"; else echo \"\$x: no\"; fi\ndone\n' > numeros.sh; chmod +x numeros.sh"
-PASO_OK[5]="./numeros.sh 42 -7 hola 3.5 → 42 y -7 son números; hola y 3.5, no (3.5 no es entero).
-Una función que 'responde' con su código de salida se usa en if como cualquier comando.
-Adentro de es_numero, \$1 es SU argumento, no el del script."
-verificar_5() { check_eq "dice cuáles son enteros" "$(printf '42: número\n-7: número\nhola: no\n3.5: no')|0" "$(_c numeros.sh 42 -7 hola 3.5)"; }
-
-PASO_TXT[6]="Creá regresiva.sh: que reciba un número N y cuente para atrás de N a 1, uno por línea, y al
+PASO_TXT[4]="Creá regresiva.sh: que reciba un número N y cuente para atrás de N a 1, uno por línea, y al
 final imprima ¡ya! (con un while)."
-PASO_AYUDA[6]="while [ \"\$n\" -gt 0 ]; do …; n=\$(( n - 1 )); done"
-PASO_AYUDA2[6]="n=\$1; while [ \"\$n\" -gt 0 ]; do echo \"\$n\"; n=\$(( n - 1 )); done; echo '¡ya!'
+PASO_AYUDA[4]="while [ \"\$n\" -gt 0 ]; do …; n=\$(( n - 1 )); done"
+PASO_AYUDA2[4]="n=\$1; while [ \"\$n\" -gt 0 ]; do echo \"\$n\"; n=\$(( n - 1 )); done; echo '¡ya!'
 Ojo con olvidarte de restar: el while no termina nunca (Ctrl+C)."
-PASO_SOL[6]="printf '#!/bin/bash\nn=\$1\nwhile [ \"\$n\" -gt 0 ]; do\n    echo \"\$n\"\n    n=\$(( n - 1 ))\ndone\necho \"¡ya!\"\n' > regresiva.sh; chmod +x regresiva.sh"
-PASO_OK[6]="./regresiva.sh 3 → 3, 2, 1, ¡ya!. El while repite mientras [ \"\$n\" -gt 0 ] salga bien.
+PASO_SOL[4]="printf '#!/bin/bash\nn=\$1\nwhile [ \"\$n\" -gt 0 ]; do\n    echo \"\$n\"\n    n=\$(( n - 1 ))\ndone\necho \"¡ya!\"\n' > regresiva.sh; chmod +x regresiva.sh"
+PASO_OK[4]="./regresiva.sh 3 → 3, 2, 1, ¡ya!. El while repite mientras [ \"\$n\" -gt 0 ] salga bien.
 Con for (( i = \$1; i >= 1; i-- )) era lo mismo; while sirve mejor cuando no sabés cuántas
 vueltas van a ser (esperar a que aparezca un archivo, reintentar una conexión)."
-verificar_6() {
+verificar_4() {
     check_eq "regresiva.sh 3" "$(printf '3\n2\n1\n¡ya!')|0" "$(_c regresiva.sh 3)"
     check_eq "regresiva.sh 1" "$(printf '1\n¡ya!')|0" "$(_c regresiva.sh 1)"
 }
 
-PASO_TXT[7]="fragil.sh hace un cd a una carpeta que no existe, y SIGUE: crea paso-peligroso.txt donde esté.
-Arreglalo sin cambiar sus comandos: que se corte apenas algo falle (y que tampoco acepte variables
-que no existen ni pipes a medias)."
-PASO_AYUDA[7]="Una línea al principio, después del shebang."
-PASO_AYUDA2[7]="set -euo pipefail en la segunda línea. -e corta al primer error; -u, con variables
-inexistentes; -o pipefail, si falla cualquier parte de un pipe."
-PASO_SOL[7]="sed -i '1a set -euo pipefail' fragil.sh; rm -f paso-peligroso.txt"
-PASO_OK[7]="Ahora fragil.sh termina con error en el cd, y paso-peligroso.txt nunca se crea.
-Sin set -e, un script de limpieza con cd fallido sigue borrando… en la carpeta equivocada.
-La regla: todo script que toca cosas importantes empieza con set -euo pipefail."
-verificar_7() {
-    grep -q 'set -euo pipefail\|set -eu -o pipefail\|set -e -u -o pipefail' fragil.sh && pass "fragil.sh tiene set -euo pipefail" || fail "fragil.sh tiene set -euo pipefail" "la línea set" "no está"
-    local d; d=$(mktemp -d); cp fragil.sh "$d/"; ( cd "$d" && bash fragil.sh >/dev/null 2>&1 ); local rc=$?
-    [ "$rc" != 0 ] && pass "termina con error" || fail "termina con error" "un código distinto de 0" "0"
-    [ -e "$d/paso-peligroso.txt" ] && fail "ya no crea paso-peligroso.txt" "que se corte antes" "lo creó" || pass "ya no crea paso-peligroso.txt"
-    rm -rf "$d"
-}
-
-PASO_TXT[8]="Creá config.sh: que reciba un NOMBRE y un PUERTO (si no te pasan el puerto, 8080) y escriba
-config.ini con un here-doc, exactamente así:
-[servidor]
-nombre=NOMBRE
-puerto=PUERTO"
-PASO_AYUDA[8]="cat > config.ini <<EOF … EOF, y \${2:-8080} para el valor por defecto."
-PASO_AYUDA2[8]="Adentro de un here-doc sin comillas (<<EOF), las variables se expanden: nombre=\$1 y
-puerto=\${2:-8080}. El EOF de cierre va solo en su línea, al principio."
-PASO_SOL[8]="printf '#!/bin/bash\ncat > config.ini <<EOF\n[servidor]\nnombre=\$1\npuerto=\${2:-8080}\nEOF\n' > config.sh; chmod +x config.sh"
-PASO_OK[8]="./config.sh web 9000 → config.ini con nombre=web y puerto=9000; sin el puerto, 8080.
-Con <<'EOF' (entre comillas), habría escrito literalmente \$1 y \${2:-8080}.
-Así se generan configuraciones desde un script (para nginx, para systemd, para lo que sea)."
-verificar_8() {
-    local d; d=$(mktemp -d); cp config.sh "$d/"
-    ( cd "$d" && bash config.sh web 9000 >/dev/null 2>&1 )
-    check_eq "config.sh web 9000" "$(printf '[servidor]\nnombre=web\npuerto=9000')" "$(cat "$d/config.ini" 2>/dev/null)"
-    ( cd "$d" && bash config.sh api >/dev/null 2>&1 )
-    check_eq "config.sh api (puerto por defecto)" "$(printf '[servidor]\nnombre=api\npuerto=8080')" "$(cat "$d/config.ini" 2>/dev/null)"
-    rm -rf "$d"
-}
-
-PASO_TIPO[9]=respuesta
-PASO_TXT[9]="Pensalo: ¿qué imprime  for x in \"a b\" c; do echo \"[\$x]\"; done ?  (las dos líneas, en una,
+PASO_TIPO[5]=respuesta
+PASO_TXT[5]="Pensalo: ¿qué imprime  for x in \"a b\" c; do echo \"[\$x]\"; done ?  (las dos líneas, en una,
 separadas por un espacio)"
-PASO_RESP[9]='[a b] [c]'
-PASO_AYUDA[9]="¿Cuántas palabras tiene la lista, contando que una está entre comillas?"
-PASO_AYUDA2[9]="Las comillas hacen que \"a b\" sea UNA palabra de la lista. Son dos vueltas: una con 'a b' y
+PASO_RESP[5]='[a b] [c]'
+PASO_AYUDA[5]="¿Cuántas palabras tiene la lista, contando que una está entre comillas?"
+PASO_AYUDA2[5]="Las comillas hacen que \"a b\" sea UNA palabra de la lista. Son dos vueltas: una con 'a b' y
 otra con 'c'."
-PASO_SOL[9]="for x in \"a b\" c; do echo \"[\$x]\"; done | paste -sd' '"
-PASO_OK[9]="[a b] y [c]: dos vueltas. Sin las comillas (for x in a b c), serían tres: [a] [b] [c].
+PASO_SOL[5]="for x in \"a b\" c; do echo \"[\$x]\"; done | paste -sd' '"
+PASO_OK[5]="[a b] y [c]: dos vueltas. Sin las comillas (for x in a b c), serían tres: [a] [b] [c].
 Es la misma regla de \"\$@\" y de \"\$f\": las comillas deciden qué es UNA palabra.
 Cuando dudes, bash -x script.sh te muestra cada vuelta con sus valores."
 
 cierre() {
     cat <<'EOF'
-  1. ¿Por qué for f in * y no for f in $(ls)? ¿Por qué "$@" con comillas?
-  2. ¿Cómo leés un archivo línea por línea, y por qué no con for x in $(cat archivo)?
-  3. ¿Por qué un contador adentro de cmd | while read vale 0 después?
-  4. ¿Para qué sirve el *) en un case?
-  5. ¿Qué hace cada parte de set -euo pipefail, y por qué va en todo script importante?
+  1. ¿Por qué  for f in $(ls)  se rompe con nombres con espacios? ¿Qué usás en cambio?
+  2. ¿Cómo leés un archivo línea por línea? ¿Para qué sirven IFS= y -r?
+  3. ¿Por qué un contador adentro de  cmd | while read  vale 0 después del done?
 EOF
 }

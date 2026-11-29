@@ -42,6 +42,7 @@ alias-bashrc
 scripts
 scripts-if
 bucles
+funciones
 cron
 git
 vim
