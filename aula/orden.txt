@@ -74,6 +74,8 @@ timers
 paquetes
 apt
 red
+nombres
+puertos
 discos
 # Acto V · con root, en el contenedor lab (LXD)
 lxd

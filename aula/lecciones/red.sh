@@ -1,15 +1,14 @@
-# Lección del Aula · red: direcciones, rutas, nombres y puertos (desbloquea "red")
-# Versión 3: la lección corta (~30 min). Teoría por partes, demos "por dentro", pista en dos niveles.
-# Sin root: se mira la configuración, se calculan redes, se levanta un servidor web de prueba en
-# 127.0.0.1 y los cambios de configuración (ip addr add…) se escriben en un script simulado.
+# Lección del Aula · red, parte 1 de 3: interfaz, dirección, ruta y prefijo (sin desafío propio: lo
+# desbloquea puertos). Versión 4 (cápsula). Parte 2: nombres y DNS (nombres). Parte 3: puertos.
 LECCION_ID=red
-LECCION_VERSION=3
-LECCION_TITULO="Red: direcciones, rutas, nombres y puertos (ip, ss, curl)"
-LECCION_ATOMO=red
-LECCION_MINUTOS=30
-LECCION_COMANDOS="ip ss curl getent dig resolvectl"
-LECCION_REQUIERE="ip ss curl python3"
-LECCION_INSTALAR="sudo apt install iproute2 curl python3"
+LECCION_VERSION=4
+LECCION_TITULO="Red 1/3: interfaz, dirección, ruta por defecto, y qué es /24"
+LECCION_ATOMO=
+LECCION_MINUTOS=25
+LECCION_COMANDOS="ip"
+LECCION_REQUIERE="ip"
+LECCION_INSTALAR="sudo apt install iproute2"
+LECCION_APRENDES='los cinco datos: interfaz, dirección, ruta, nombre y puerto; ip -br a: las interfaces y sus direcciones; ip r: la ruta por defecto (la puerta de enlace); /24: los primeros 24 bits son la RED; la dirección de red y cuántas máquinas caben'
 
 # ── teoría ──────────────────────────────────────────────────────────────────
 TEORIA_TIT[1]="El modelo: interfaz, dirección, ruta, nombre y puerto"
@@ -21,12 +20,12 @@ de red es UNA de ellas fallando, así que conviene revisarlas en orden:
    1. INTERFAZ     la 'placa' por donde sale: eth0, ens33, wlan0… y lo, la de loopback
                    (la máquina hablando consigo misma)
    2. DIRECCIÓN IP la de esta máquina en esa red: 192.168.1.50/24
-                   (el /24 dice qué parte es la RED y qué parte es la máquina: parte 2)
+                   (el /24 dice qué parte es la RED y qué parte es la máquina: hoy)
    3. RUTA         por dónde mandar lo que no es de mi red: la PUERTA DE ENLACE (gateway,
                    el router). 'default via 192.168.1.1' = todo lo demás, por ahí
-   4. NOMBRE       DNS traduce www.ejemplo.com → 93.184.216.34 (parte 3)
+   4. NOMBRE       DNS traduce www.ejemplo.com → 93.184.216.34 (parte 2)
    5. PUERTO       en la máquina de destino, qué programa atiende: 22 ssh, 80 http, 443
-                   https, 53 dns. Un programa ESCUCHA en un puerto (parte 4)
+                   https, 53 dns. Un programa ESCUCHA en un puerto (parte 3)
 
    Una conexión es: mi IP:un puerto cualquiera  →  su IP:su puerto
    Por ejemplo:     192.168.1.50:51734  →  140.82.112.3:443   (un navegador y GitHub)
@@ -78,115 +77,23 @@ Demo 2: ip route, la ruta por defecto, y qué ruta usaría para un destino.
 EOF
 }
 
-TEORIA_TIT[3]="Nombres: /etc/hosts, DNS y quién pregunta"
+TEORIA_TIT[3]="Errores típicos, machete y dónde leerlo"
 teoria_3() {
     cat <<'EOF'
-Cuando un programa pide la IP de un nombre, el sistema busca en el orden que dice
-/etc/nsswitch.conf (línea hosts:). En Ubuntu, normalmente:
-
-   hosts: files dns        primero /etc/hosts, después DNS
-
-   /etc/hosts        una tabla a mano: '127.0.0.1 localhost'. Gana sobre DNS
-   /etc/resolv.conf  a qué servidor DNS preguntar (nameserver X). En Ubuntu suele decir
-                     127.0.0.53: es systemd-resolved, un intermediario local que a su
-                     vez pregunta a los DNS de verdad (resolvectl status los muestra)
-
-Preguntar:
-
-   getent hosts localhost     como pregunta el SISTEMA (hosts + DNS, en el orden de nsswitch)
-   resolvectl query ejemplo.com   a través de systemd-resolved
-   dig ejemplo.com            directo al DNS (no mira /etc/hosts). +short: solo la IP
-   dig ejemplo.com MX         otros tipos de registro: MX (correo), NS, TXT, AAAA (IPv6)
-   dig @1.1.1.1 ejemplo.com   a un servidor DNS elegido
-
-   Si getent resuelve y dig no (o al revés), el nombre está en /etc/hosts. Si nada resuelve
-   pero ping a la IP anda, el problema es DNS, no la red.
-
-El nombre de esta máquina: hostname (o hostnamectl, que lo cambia con root).
-
-Demo 3: /etc/hosts, resolv.conf y getent.
-EOF
-}
-
-TEORIA_TIT[4]="Puertos: quién escucha, y probar un servicio"
-teoria_4() {
-    cat <<'EOF'
-ss (socket statistics) muestra las conexiones y los puertos abiertos:
-
-   ss -tln          TCP (-t), solo los que ESCUCHAN (-l), números sin traducir (-n)
-   ss -uln          lo mismo en UDP
-   ss -tlnp         + qué programa (-p). Los de otros usuarios solo los ves con root
-   ss -tn           las conexiones TCP establecidas
-   ss -tln sport = :22     filtrar por puerto
-   ss -Htln         sin la línea de títulos (-H): mejor para pasarlo a awk o a sort
-
-   Local Address:Port  dice dónde escucha:  0.0.0.0:22 en todas las IPv4 · [::]:22 en todas
-   las IPv6 · 127.0.0.1:631 solo desde esta máquina.
-
-   (netstat -tlnp es el viejo; hace lo mismo, y en muchos sistemas ya no viene.)
-
-Los nombres de los puertos conocidos están en /etc/services (22 ssh, 80 http…). Los puertos
-menores que 1024 solo los puede abrir root: por eso tus pruebas van en 8000, 8080, 8088…
-
-Probar un servicio web:
-
-   curl http://127.0.0.1:8088/          la página, en la terminal
-   curl -o pagina.html URL              a un archivo  (-O: con el nombre de la URL)
-   curl -I URL                          solo los encabezados de la respuesta
-   curl -s -o /dev/null -w '%{http_code}\n' URL     solo el código: 200 bien, 404 no
-                                        existe, 301/302 redirección, 500 error del servidor
-   curl -v URL                          todo el diálogo (para diagnosticar)
-
-Un servidor web de prueba, sin instalar nada:
-
-   python3 -m http.server 8088 --bind 127.0.0.1     sirve la carpeta actual
-
-Demo 4: un servidor de prueba, ss y curl.
-EOF
-}
-
-TEORIA_TIT[5]="Configurar (con root), diagnosticar, errores típicos y dónde leerlo"
-teoria_5() {
-    cat <<'EOF'
-Cambiar la red pide root. Dos maneras, que no hay que confundir:
-
-TEMPORAL, con ip (se pierde al reiniciar):
-   sudo ip addr add 10.20.30.40/24 dev eth1       agregar una dirección (del: sacarla)
-   sudo ip link set eth1 up    (o down)           levantar o bajar la interfaz
-   sudo ip route add default via 10.20.30.1       la puerta de enlace
-
-PERMANENTE, en Ubuntu con netplan (YAML en /etc/netplan/):
-   network:
-     version: 2
-     ethernets:
-       eth1:
-         addresses: [10.20.30.40/24]
-         routes: [{to: default, via: 10.20.30.1}]
-         nameservers: {addresses: [1.1.1.1]}
-   sudo netplan try   (si no confirmás en 120 s, vuelve atrás)   ·   sudo netplan apply
-   sudo hostnamectl set-hostname servidor1    cambiar el nombre de la máquina
-   Demo 5: lo que diría el simulador con unos comandos de ip.
-
-Diagnosticar, en orden:  ip -br a  →  ip r  →  ping -c1 1.1.1.1  →  getent hosts NOMBRE
-(si la IP anda y el nombre no, es DNS)  →  ss -tln · curl -v
-
-Errores típicos:
-  ✘ 'Connection refused': nadie escucha en ese puerto          → ss -tln en el destino
-  ✘ anda en la máquina pero no desde afuera: escucha en 127.0.0.1  → 0.0.0.0 (o su IP)
-  ✘ 'Temporary failure in name resolution': DNS                → resolvectl status
-  ✘ 'Permission denied' en el puerto 80: los < 1024 son de root → otro puerto, o sudo
-  ✘ ip addr add …   y después de reiniciar no está: es temporal  → netplan
+  ✘ ifconfig   y 'command not found'
+    Es la herramienta vieja.   → ip a (y ip r para las rutas)
+  ✘ confundir la dirección de la máquina con la de la red
+    192.168.1.50/24 es una máquina; su red es 192.168.1.0/24.
+  ✘ 'Network is unreachable': no hay ruta para ese destino   → ip r (¿hay default?)
 
 Machete:
-  ip -br a · ip a show dev X · ip r · ip r get 1.1.1.1 · ss -tln · ss -tlnp
-  getent hosts N · resolvectl query N · dig N +short
-  curl -o f URL · curl -I · curl -s -o /dev/null -w '%{http_code}' URL
-  /etc/hosts · /etc/resolv.conf · /etc/services · /etc/netplan/
+
+  ip -br a · ip a show dev X · ip r · ip r get 1.1.1.1
+  /24 = 255.255.255.0: 254 máquinas · /16 = 255.255.0.0 · /32 una sola dirección
 
 Dónde leerlo:
 
-  man ip-address · man ip-route · man ss → /-l /-t /-p · man curl → /-o /-w /-I
-  man resolvectl · man 5 hosts · man netplan
+  man ip-address · man ip-route   (ip a es ip address, ip r es ip route)
 
 Con esto ya podés ir a los pasos: aula paso
 EOF
@@ -217,36 +124,6 @@ ip route get 127.0.0.1'
 DEMO_TXT[2]="La línea default via X es la puerta de enlace: todo lo que no es de una red conocida va
 ahí. Las otras líneas son las redes 'pegadas' a cada interfaz. ip route get responde qué
 haría el kernel con un destino: por qué interfaz, por qué router y con qué IP de origen."
-
-DEMO_TIT[3]="/etc/hosts, resolv.conf y getent"
-DEMO_CMD[3]='grep -v "^#" /etc/hosts | grep .
-grep -E "^(nameserver|search)" /etc/resolv.conf
-grep "^hosts:" /etc/nsswitch.conf
-getent hosts localhost'
-DEMO_TXT[3]="/etc/hosts tiene la tabla a mano (localhost, el nombre de la máquina). resolv.conf dice a
-qué DNS preguntar. nsswitch.conf, en qué orden: 'files dns' es primero /etc/hosts. getent
-siguió ese camino y resolvió localhost desde el archivo, sin tocar la red."
-
-DEMO_TIT[4]="por dentro: un servidor de prueba, ss y curl"
-DEMO_UNO[4]=1
-DEMO_CMD[4]='python3 -m http.server 8099 --bind 127.0.0.1 >/dev/null 2>&1 & s=$!
-sleep 1
-ss -tln | grep -E "State|:8099"
-curl -s http://127.0.0.1:8099/clave.txt
-curl -s -o /dev/null -w "código: %{http_code}\n" http://127.0.0.1:8099/no-existe
-kill $s'
-DEMO_TXT[4]="python3 levantó un servidor web que sirve esta carpeta en 127.0.0.1:8099. ss lo mostró
-escuchando (LISTEN). curl bajó un archivo, y para una ruta que no existe el servidor
-contestó 404. Al terminar el proceso, el puerto se cerró."
-
-DEMO_TIT[5]="lo que diría el simulador con unos comandos de ip"
-DEMO_UNO[5]=1
-DEMO_CMD[5]='printf "sudo ip addr add 10.20.30.40/24 dev eth9\nsudo ip link set eth9 up\n" > prueba.sh
-cat prueba.sh
-ip() { echo "  ip recibió: $*"; }; sudo() { "$@"; }; source prueba.sh'
-DEMO_TXT[5]="Con ip y sudo reemplazados por grabadoras, no se tocó la red: solo se anotaron los
-argumentos. Así revisa el Aula el último paso. En una máquina de verdad (con root), eso le
-pondría una dirección a eth9 hasta el próximo reinicio."
 
 # ── pasos ───────────────────────────────────────────────────────────────────
 PASO_TIPO[1]=respuesta
@@ -283,94 +160,21 @@ Todas las que empiezan con 192.168.1 se hablan directo; para el resto, el router
 ip route lo muestra: la línea '192.168.1.0/24 dev …' es tu red."
 
 PASO_TIPO[4]=respuesta
-PASO_TXT[4]="¿Qué servidor DNS usa este sistema según /etc/resolv.conf?"
-PASO_RESP[4]='@mapfile -t a < <(grep -m1 "^nameserver" /etc/resolv.conf); x=${a[0]#nameserver}; echo $x'
-PASO_AYUDA[4]="Es la línea nameserver."
-PASO_AYUDA2[4]="resolv.conf dice a qué servidor preguntar los nombres. En Ubuntu suele ser 127.0.0.53
-(systemd-resolved, un intermediario local); en WSL, uno que arma Windows."
-PASO_SOL[4]="grep -m1 '^nameserver' /etc/resolv.conf | awk '{print \$2}'"
-PASO_OK[4]="Si es 127.0.0.53, es systemd-resolved: los DNS de verdad los ves con resolvectl status.
-Si los nombres no resuelven pero la red anda, mirá esto primero.
-/etc/hosts gana sobre DNS: una línea ahí 'tapa' lo que diga el DNS."
-
-PASO_TXT[5]="Levantá un servidor web de prueba que sirva ESTA carpeta en 127.0.0.1, puerto 8088, en
-segundo plano."
-PASO_AYUDA[5]="python3 trae un servidor web en el módulo http.server; con & queda en segundo plano."
-PASO_AYUDA2[5]="python3 -m http.server PUERTO sirve la carpeta actual. Con --bind 127.0.0.1 escucha solo
-en loopback (nadie de afuera lo ve). Redirigí su salida para que no te llene la terminal:
-python3 -m http.server 8088 --bind 127.0.0.1 >/dev/null 2>&1 &"
-PASO_SOL[5]='python3 -m http.server 8088 --bind 127.0.0.1 >/dev/null 2>&1 & sleep 1'
-PASO_RC_LIBRE[5]=1
-PASO_OK[5]="Hay un programa escuchando en 127.0.0.1:8088 (TCP).
-Es un servicio como cualquier otro: un proceso con un puerto abierto. Con --bind 0.0.0.0
-se vería desde otras máquinas (si el firewall deja).
-Si el puerto estaba ocupado, python3 dice 'Address already in use': elegí otro."
-verificar_5() { if _escucha 8088; then pass "algo escucha en el puerto 8088"; else fail "algo escucha en el puerto 8088" "un servidor en 127.0.0.1:8088" "nadie escucha ahí"; fi; }
-
-PASO_TXT[6]="Guardá en puertos.txt los números de puerto TCP que están escuchando en esta máquina (solo
-los números, sin repetir, ordenados de menor a mayor)."
-PASO_AYUDA[6]="ss muestra los que escuchan; después hay que recortar el número y ordenar."
-PASO_AYUDA2[6]="ss -tln: TCP, escuchando, en números. La cuarta columna es DIRECCIÓN:PUERTO (también
-[::]:22). Con -H no imprime el título; con awk tomás la columna; con sed 's/.*://' te quedás
-con el puerto; sort -un ordena como números y saca repetidos."
-PASO_SOL[6]="ss -Htln | awk '{print \$4}' | sed 's/.*://' | sort -un > puertos.txt"
-PASO_OK[6]="Ahí está el 8088 de tu servidor, y los de los servicios de la máquina (53 de DNS local,
-22 si hay ssh…).
-Con ss -tlnp verías también qué programa tiene cada uno (los de otros usuarios, con sudo).
-Un puerto que no esperabas escuchando es lo primero que mira una auditoría de seguridad."
-verificar_6() { check_conjunto "puertos.txt tiene los puertos TCP que escuchan" puertos.txt "$(ss -Htln 2>/dev/null | awk '{print $4}' | sed 's/.*://' | sort -un)"; }
-
-PASO_TXT[7]="Con curl, bajá el archivo clave.txt de tu servidor a la carpeta descargas/ (creala), con
-el mismo nombre."
-PASO_AYUDA[7]="curl con una URL de tu servidor, y una opción para guardar en un archivo."
-PASO_AYUDA2[7]="La URL es http://127.0.0.1:8088/clave.txt. curl -o RUTA guarda en ese archivo (-O lo
-guardaría con el nombre de la URL, en la carpeta actual). Algo así:
-mkdir -p descargas && curl -s -o descargas/clave.txt http://127.0.0.1:8088/clave.txt"
-PASO_SOL[7]='mkdir -p descargas && curl -s -o descargas/clave.txt http://127.0.0.1:8088/clave.txt'
-PASO_OK[7]="descargas/clave.txt llegó por la red (aunque sea la misma máquina): pasó por TCP, por el
-puerto 8088, y el servidor lo leyó de esta carpeta.
-Con curl -s no muestra la barra de progreso; con -v ves todo el diálogo HTTP.
-Es la forma de probar un servicio web desde la terminal, sin navegador."
-verificar_7() { check_eq "descargas/clave.txt es el archivo del servidor" "clave-del-aula-7731" "$(head -n1 descargas/clave.txt 2>/dev/null)"; }
-
-PASO_TXT[8]="Apagá tu servidor de prueba (que el puerto 8088 deje de escuchar)."
-PASO_AYUDA[8]="Es un proceso: terminalo como en la lección de procesos."
-PASO_AYUDA2[8]="Si sigue siendo un trabajo de esta terminal: kill %1 (o el número que diga jobs).
-Si no: pkill -f 'http.server 8088' busca en la línea de comando (-f) y le manda TERM."
-PASO_SOL[8]="pkill -f 'http.server 8088'; sleep 0.5"
-PASO_OK[8]="El proceso terminó y el puerto se cerró: ss -tln ya no lo muestra.
-Un curl a esa dirección ahora daría 'Connection refused': nadie escucha.
-Apagar un servicio es eso: que su proceso suelte el puerto."
-verificar_8() { if _escucha 8088; then fail "nadie escucha en el 8088" "el puerto cerrado" "sigue abierto"; else pass "nadie escucha en el 8088"; fi; }
-
-PASO_TXT[9]="Para el día que tengas root: escribí en red.sh (con sudo) los comandos TEMPORALES para
-ponerle la dirección 10.20.30.40/24 a la interfaz eth1 y levantarla. (Se revisa simulado.)"
-PASO_AYUDA[9]="Dos comandos de ip: uno de address y uno de link."
-PASO_AYUDA2[9]="ip addr add IP/PREFIJO dev INTERFAZ agrega la dirección; ip link set INTERFAZ up la
-levanta. Uno por línea:
-sudo ip addr add 10.20.30.40/24 dev eth1  /  sudo ip link set eth1 up"
-PASO_SOL[9]="printf 'sudo ip addr add 10.20.30.40/24 dev eth1\nsudo ip link set eth1 up\n' > red.sh"
-PASO_OK[9]="Con root, eso le pondría la dirección a eth1 hasta el próximo reinicio.
-Para que quede, va en /etc/netplan/*.yaml (addresses: [10.20.30.40/24]) y sudo netplan try.
-Sacarla: sudo ip addr del 10.20.30.40/24 dev eth1."
-verificar_9() {
-    [ -f red.sh ] || { fail "existe red.sh" "el script" "no existe"; return; }
-    local c r dir=0 lev=0 l
-    while IFS=$'\t' read -r c r; do
-        l=" ${r//$'\t'/ } "
-        [[ $l =~ \ (a|addr|address)\ add\ 10\.20\.30\.40/24\ .*dev\ eth1\  ]] && dir=1
-        [[ $l =~ \ (l|link)\ set\ (dev\ )?eth1\ .*up\  ]] && lev=1
-    done < <(simular red.sh ip)
-    [ $dir = 1 ] && pass "le pone 10.20.30.40/24 a eth1" || fail "le pone 10.20.30.40/24 a eth1" "ip addr add 10.20.30.40/24 dev eth1" "no está"
-    [ $lev = 1 ] && pass "levanta eth1" || fail "levanta eth1" "ip link set eth1 up" "no está"
-}
+PASO_TXT[4]="Pensalo: en una red /24, ¿cuántas direcciones quedan para máquinas? (sin contar la de la
+red ni la de broadcast)"
+PASO_RESP[4]='254'
+PASO_AYUDA[4]="Con /24 quedan 8 bits para las máquinas: del .0 al .255."
+PASO_AYUDA2[4]="2 a la 8 son 256 direcciones. La primera (.0) es la de la RED y la última (.255), la de
+broadcast (para todas a la vez): esas dos no se le dan a ninguna máquina."
+PASO_SOL[4]='echo 254'
+PASO_OK[4]="254: de 192.168.1.1 a 192.168.1.254. Suele ser el tamaño de una red de casa o de oficina.
+Con /16 serían 65534; con /30, solo 2 (un enlace entre dos routers).
+Cada bit menos en el prefijo duplica el lugar para máquinas."
 
 cierre() {
     cat <<'EOF'
-  1. ¿Cuáles son las cinco piezas para que un programa hable con otro? ¿En qué orden revisás?
-  2. ¿Qué dice el /24 de 192.168.1.50/24? ¿Cómo calculás la red con un /26?
-  3. ¿En qué orden se busca un nombre? ¿Por qué getent y dig pueden dar distinto?
-  4. ¿Qué diferencia hay entre escuchar en 127.0.0.1 y en 0.0.0.0?
-  5. ¿Qué diferencia hay entre ip addr add y netplan?
+  1. ¿Qué es la ruta por defecto? ¿Cómo la ves?
+  2. ¿Qué significa el /24 de una dirección?
+  3. Con 192.168.1.50/24, ¿cuál es la dirección de la red, y cuántas máquinas caben?
 EOF
 }
