@@ -111,11 +111,23 @@ Un tema está **automatizado** cuando su desafío llega a 3 o más sin pistas: l
 | **4 · Acto IV: el sistema** | semanas 11–14 | lecciones 70–86: el mapa del sistema (/proc, /dev, /boot, findmnt), procesos, systemd, paquetes, red, discos | ídem |
 | **5 · Acto V: con root** | semanas 14–17 | lecciones 87–98: LXD, cuentas, dueños, sudoers, Docker y ssh con claves (en el contenedor `lab`). Después: mount y fstab, LVM, firewall, sshd | sus desafíos en nivel ≥ 3 |
 | **6 · Simulacros LFCS** | semanas 17–19 | 2 simulacros por semana | aprobar 3 seguidos con ≥ 75 % |
-| **7 · Hacia ciberseguridad** | después | hardening, logs y forense, OverTheWire Bandit | — |
+| **7 · Hacia ciberseguridad y GRC** | en paralelo, desde ya | el Despacho: un encargo de auditoría por cada tema aprendido (respaldos, registros; después cuentas y accesos, un servidor web expuesto, seguimiento) · hardening, logs y forense | cada encargo aprobado en modo de campo, con todo encontrado y sin falsos positivos |
 
 Las etapas 0 a 5 tienen 98 lecciones y 45 desafíos. Casi todas son cápsulas de 20 a 25 minutos (4 a 7 pasos); unas pocas, de un solo tema, siguen siendo de unos 30. Las 0 a 4, sin root. Lo que en un servidor pide `sudo` (useradd, apt install, ip addr add, mount) lo escribís en un script y el motor lo revisa simulado; systemd lo practicás con tu instancia de usuario (`systemctl --user`), que tiene las mismas reglas que la del sistema. La etapa 5 es con root de verdad, adentro de un contenedor LXD (`lab`) que armás en la lección de LXD: cada lección y cada sala empiezan volviendo a su snapshot `limpio`, así que romper no cuesta nada.
 
 **Antes del Acto III**, en la VM: `sudo apt install acl` (la lección de ACL lo pide). En WSL, si querés usar `sg` en la lección de grupos: `sudo apt install util-linux-extra`.
+
+## El Despacho (una vez por semana)
+
+Cuando `auditor mapa` muestra un encargo abierto (sin 🔒), reservá una sesión de 45 a 75 minutos, **después** de la kata:
+
+1. En Claude: **`/auditor`** → el Socio te muestra el mapa y te da la carta de encargo. La primera vez, el servidor del cliente tarda 1 o 2 minutos en armarse.
+2. Leé la guía (el método) por partes: "seguí".
+3. **Dos terminales**: en una, `auditor conectar` (entrás al servidor del cliente, solo lectura); en la otra, la VM, para `auditor responder` y `auditor check`.
+4. Cada prueba te pide una evidencia. Si encontrás una falla, anotala **en el momento** en `~/papeles/hallazgos.md` (adentro del servidor, con nano).
+5. La última prueba es pasar los papeles en limpio; `auditor cerrar` arma tu informe en `~/auditoria/` de la VM. Después, pedile al Socio que revise la redacción.
+
+Aprobado el guiado, el mismo encargo se repite **de campo** (`/auditor encargo <id> --campo`): otras fallas, sin pruebas guiadas. Al entregar (`auditor informe`) ves qué había y qué se te pasó. Una partida de campo por semana mantiene el método fresco.
 
 ## Modos extra (cuando te sobra un rato)
 
@@ -137,3 +149,5 @@ No cambian tu repaso: son práctica libre. Buen momento: después de la bitácor
 | La sala quedó rara o vacía | `cd ~/rogue/sala` otra vez (cada sala nueva vacía la carpeta) |
 | Creés que un check se equivoca | decilo: Claude lo revisa y, si es un falso negativo, corrige el verificador |
 | Después de actualizar el lab en Windows | en la VM: `cd ~/lab-linux-bidimension && git pull` |
+| `auditor` dice "no pude crear el servidor" | falta espacio: `df -h /`. Si el disco tiene lugar sin asignar en el LVM: `sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv` |
+| `auditor: command not found` | corré otra vez `bash install.sh` en el repo de la VM (crea el lanzador) y abrí una terminal nueva |

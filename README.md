@@ -1,4 +1,4 @@
-# lab-linux-bidimension · Aula + Desafíos
+# lab-linux-bidimension · Aula + Desafíos + Despacho
 
 Un laboratorio de terminal para aprender Linux **y** que los comandos te salgan sin pensar, rumbo a la LFCS. Tiene dos dimensiones que trabajan juntas:
 
@@ -25,7 +25,7 @@ bash install.sh
 
 Después **abrí una terminal nueva** (para que cargue el registro de comandos) y probá `aula mapa`.
 
-El instalador crea `~/.local/bin/aula` y `~/.local/bin/rogue`, las carpetas `~/aula/sandbox` y `~/rogue/sala`, y una línea en tu `~/.bashrc`. Esa línea guarda los comandos que tipeás **solo mientras hay una lección o una kata activa**, en `~/.rogue/historial.log`, dentro de tu Linux: no se sube a ningún lado.
+El instalador crea `~/.local/bin/aula`, `~/.local/bin/rogue` y `~/.local/bin/auditor`, las carpetas `~/aula/sandbox`, `~/rogue/sala` y `~/auditoria`, y una línea en tu `~/.bashrc`. Esa línea guarda los comandos que tipeás **solo mientras hay una lección o una kata activa**, en `~/.rogue/historial.log`, dentro de tu Linux: no se sube a ningún lado.
 
 ## El Aula · estudio y práctica guiada
 
@@ -80,6 +80,28 @@ nuevo ○○○○○ → resuelto ●○○○○ → sin ayuda ●●○○○
 
 Cada kata tiene 5 salas: primero lo que vence hoy y hasta 3 átomos nuevos (desbloqueados) por día; el resto es **práctica** intercalada, que no sube tu nivel. Sin internet durante la sala: `man`, `--help` y `apropos`, como en el examen LFCS.
 
+## El Despacho · auditar con lo que sabés (la tercera dimensión)
+
+Cuando un tema ya salió del Aula y se fijó en los Desafíos, el Despacho lo pone a trabajar: **encargos de auditoría** a clientes ficticios, sobre servidores de verdad.
+
+```
+   AULA (aprender) ──▶ DESAFÍOS (automatizar) ──▶ DESPACHO (aplicar a un trabajo real)
+                                                  auditor encargo · Claude es el Socio: /auditor
+```
+
+- El motor **levanta el servidor del cliente** en un contenedor LXD (`aud-<encargo>`), con fallas plantadas al azar: nunca dos auditorías iguales.
+- Entrás con una cuenta de **solo lectura** (`auditor conectar`), leés la política del cliente (el criterio) y juntás evidencia con los comandos que ya aprendiste.
+- Escribís tus **hallazgos** en `~/papeles/hallazgos.md` (adentro del servidor), como en una auditoría de verdad: control del Anexo A de ISO/IEC 27001:2022, objeto, condición, criterio, evidencia, riesgo y recomendación. El motor los cruza con las fallas (cobertura y falsos positivos); el Socio revisa la redacción.
+- Cada encargo se hace primero **guiado** (una guía del método por partes y pruebas una por una) y después **de campo** (solo la carta: otras fallas cada vez, y en el informe ves lo que se te pasó). Los informes quedan en `~/auditoria/` de tu VM.
+- Un encargo se abre cuando aprobaste en el Aula las lecciones que usa (`auditor mapa` lo muestra).
+
+| Encargo | Cliente (ficticio) | Lo que se audita | Se abre con |
+| :-- | :-- | :-- | :-- |
+| `respaldos` | una clínica odontológica (datos de salud) | respaldos completos, íntegros y restaurables; cambios contra la línea base; datos fuera de lugar (8.13, 8.10, 8.32, 8.9, 8.33 · Ley 25.326) | find, tar, huellas, diff y cmp |
+| `registros` | un estudio contable | registros de acceso: huecos, fuerza bruta, ingresos indebidos, horario, cuentas compartidas, bajas y root (8.15, 8.16, 5.15–5.18, 5.25, 6.5, 8.2) | grep, sort, uniq, cut y awk |
+
+Necesita LXD en la VM (`snap list lxd`) y unos GB libres de disco. La primera vez, cada servidor tarda 1 o 2 minutos en armarse; después, segundos.
+
 ## Rutina diaria (más de 1 hora)
 
 | Bloque | Tiempo | Qué |
@@ -87,6 +109,7 @@ Cada kata tiene 5 salas: primero lo que vence hoy y hasta 3 átomos nuevos (desb
 | 1 · **Kata** | 20–30 min | `/kata`: los repasos que vencen hoy, sin ayuda |
 | 2 · **Aula** | 20–40 min | `/aula`: una o dos cápsulas nuevas (o terminar la de ayer) |
 | 3 · **Bitácora** | 5–10 min | `aula bitacora` en la VM: respondé sin mirar las preguntas de lo que hiciste hoy |
+| + · **Despacho** | 45–75 min, una vez por semana | `/auditor`: un encargo de auditoría (guiado la primera vez, de campo después) |
 
 La guía completa, con el arranque paso a paso y qué hacer si algo falla, está en [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md).
 
@@ -164,5 +187,6 @@ El **Acto V** es con root de verdad, adentro de un contenedor LXD llamado `lab` 
 - `bash pruebas/autojuego.sh [átomo] [semillas]`: juega cada átomo en los 6 niveles (la sala nueva falla, la referencia pasa, el error típico se detecta).
 - `bash pruebas/e2e.sh`: juega una kata completa.
 - `bash pruebas/modos.sh`: los modos cazar e inverso (cada reto se resuelve con su referencia y una respuesta mala falla).
+- `bash pruebas/auditor.sh [encargo] [semillas]` (en la VM, con LXD): cada encargo se levanta, las respuestas de las pruebas coinciden con lo que hay en el servidor, los papeles perfectos pasan y el mutante (una falla sin reportar y un falso positivo) no.
 
-Los contratos de las lecciones y de los átomos están en [CLAUDE.md](CLAUDE.md).
+Los contratos de las lecciones, de los átomos y de los encargos están en [CLAUDE.md](CLAUDE.md).

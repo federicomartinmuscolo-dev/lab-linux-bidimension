@@ -1,4 +1,4 @@
-# CLAUDE.md · lab-linux-bidimension · Aula + Desafíos
+# CLAUDE.md · lab-linux-bidimension · Aula + Desafíos + Despacho
 
 Laboratorio para **aprender y después automatizar** Linux. El objetivo es la LFCS y, después, sysadmin y ciberseguridad. El operador es principiante: entiende bien cuando lee, pero le cuesta recordar los comandos, y aprender un tema nuevo "a ciegas" no le sirve. Por eso el lab tiene **dos dimensiones**:
 
@@ -16,7 +16,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 
 ## Reglas inviolables
 
-1. **El operador resuelve.** Nunca crees, modifiques ni borres nada en `~/rogue/sala` ni en `~/aula/sandbox`, y nunca ejecutes `resolver`/`mutante` de los átomos fuera de `pruebas/`.
+1. **El operador resuelve.** Nunca crees, modifiques ni borres nada en `~/rogue/sala` ni en `~/aula/sandbox`, ni en los servidores `aud-*` del Despacho (ni en sus papeles), y nunca ejecutes `resolver`/`mutante` de los átomos fuera de `pruebas/`.
 2. **Los motores son la fuente de verdad.** `progreso/estado.json` solo lo escribe `bin/rogue` y `progreso/aula.json` solo lo escribe `bin/aula`. Nunca los edites a mano.
 3. **Cero spoilers en los Desafíos** con la sala abierta: no cites `desafios/atomos/*.sh`; las pistas salen de `rogue pista`. En el Aula sí se explica (ver la skill `/aula`).
 4. **Cada cambio** en un átomo se valida con `pruebas/autojuego.sh <átomo> 10`, y en una lección con `pruebas/aula.sh <lección>`, antes de darlo por bueno.
@@ -27,16 +27,19 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 | :-- | :-- |
 | `bin/aula` | motor del Aula: mapa, empezar, teoria, demo, paso, check, responder, pista, ver, reset, cerrar, salir, bitacora, pausa, historial, tutor |
 | `bin/rogue` | motor de los Desafíos: kata, sala, check, pista, rendirse, siguiente, estado, banderas, historial, dm, y los modos extra cazar e inverso |
+| `bin/auditor` | motor del Despacho: mapa, encargo [--campo], carta, guia, conectar, prueba, responder, check, pista, ver, papeles, cerrar, informe, reset, salir, historial, tutor |
+| `auditor/casos/<id>.sh` · `auditor/orden.txt` · `auditor/plantilla-hallazgos.md` | los encargos del Despacho, su orden y la plantilla de los papeles de trabajo |
 | `motor/lib.sh` | azar determinístico y helpers de verificación (`pass`, `fail`, `check_eq`, `check_contenido`, `check_conjunto`, `check_numero`, `check_existe`, `check_falta`); comandos de root simulados (`simular`, `leer_opciones`, `conjunto_lista`); procesos de práctica (`programa_practica`, `vivos_aqui`, `esperar_listos`, `limpiar_practica`) |
 | `desafios/inverso.sh` | los retos del modo inverso (`inv_<id>`: arma archivos y define `INV_REF`, el comando de referencia) |
 | `motor/hook.bash` | registra comandos en `~/.rogue/historial.log`, solo con una kata (`~/.rogue/activo`) o una lección (`~/.rogue/aula-activa`) en curso |
 | `aula/lecciones/<id>.sh` · `aula/orden.txt` | lecciones y su orden |
 | `desafios/atomos/<id>.sh` · `desafios/atomos/orden.txt` | átomos y su orden de aparición |
 | `banderas/catalogo.tsv` | banderas por comando para el mapa de cobertura (cuenta lo tipeado en las dos dimensiones) |
+| `progreso/auditor.json` | el progreso del Despacho (encargos guiados aprobados y partidas de campo); solo lo escribe `bin/auditor` |
 | `progreso/estado.json` · `progreso/aula.json` | progreso de los Desafíos y del Aula (se versionan). Cada sala guarda su hora de inicio y cada lección cerrada, en qué pasos hubo pista o solución: de ahí salen las preguntas de `aula bitacora` |
-| `lab/rogue.sh` · `lab/aula.sh` · `lab/destino.conf` | puente Windows → la VM por SSH (o WSL) |
-| `pruebas/aula.sh` · `pruebas/e2e-aula.sh` · `pruebas/autojuego.sh` · `pruebas/e2e.sh` · `pruebas/modos.sh` | control de calidad |
-| `.claude/skills/aula/` · `.claude/skills/kata/` · `cazar/` · `inverso/` | el Tutor y el Custodio (kata y los modos extra) |
+| `lab/rogue.sh` · `lab/aula.sh` · `lab/auditor.sh` · `lab/destino.conf` | puente Windows → la VM por SSH (o WSL) |
+| `pruebas/aula.sh` · `pruebas/e2e-aula.sh` · `pruebas/autojuego.sh` · `pruebas/e2e.sh` · `pruebas/modos.sh` · `pruebas/auditor.sh` | control de calidad |
+| `.claude/skills/aula/` · `.claude/skills/kata/` · `cazar/` · `inverso/` · `auditor/` | el Tutor, el Custodio (kata y los modos extra) y el Socio (el Despacho) |
 | `docs/hoja-de-ruta.md` | la guía de uso diario |
 
 ## Cómo se ejecuta
@@ -47,6 +50,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 - **Pruebas en la VM** (las de LXD y Docker solo corren ahí): copiá el repo sin `.git` (`tar --exclude=.git -czf /tmp/lab.tgz .`), mandalo por `scp`, extraelo en un directorio temporal de la VM y corré `bash pruebas/<prueba>.sh` desde ahí. Nunca pruebes en `~/lab-linux-bidimension` de la VM: ahí está el progreso del operador. Una sala de un átomo LXD tarda 20–40 s (restaura el contenedor): `autojuego.sh <átomo> 10` lleva media hora, corrélo en segundo plano.
 - **Actualizar la VM** (no tiene credenciales de GitHub): `git bundle create /tmp/lab.bundle <commit-de-la-VM>..main`, `scp`, y en la VM `git fetch /tmp/lab.bundle main && git merge --ff-only FETCH_HEAD && git update-ref refs/remotes/origin/main HEAD`. El commit de la VM sale de `git log -1` allá (si el bundle dice "lacks prerequisite", la VM está más atrás).
 - **SSH a la VM:** `ssh -i ~/.ssh/technova_auditor -o IdentitiesOnly=yes -o BatchMode=yes feeder@IP` (la IP está en `lab/destino.conf`).
+- **Pruebas del Despacho** (solo en la VM, con LXD y disco libre): en una copia del repo, como las de LXD, `bash pruebas/auditor.sh [encargo] [semillas]`. Usa los servidores `aud-qa-*` y un progreso temporal; cada partida tarda unos 20 s. Sin LXD, `armar` y `PRUEBA_CALC` se pueden probar en una carpeta (reemplazando `/srv` y `/var/log` por la carpeta).
 
 ## Contrato de una lección (`aula/lecciones/<id>.sh`)
 
@@ -129,6 +133,40 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
 
 **Con root (Acto V): el contenedor `lab`.** `LECCION_LXD=1` / `ATOMO_LXD=1`: los pasos se hacen adentro del contenedor LXD `$LAB` (`lab`; en las pruebas, `lab-qa` y `lab-qa-aula`, nunca `lab`). `preparar` y `generar` empiezan con `lab_restaurar` (vuelve al snapshot `limpio` y espera a cloud-init) y arman el escenario con `en_lab "…"`; los verificadores leen el estado con `en_lab` (`getent`, `stat`, `sudo -l -U`). Las soluciones de referencia son lo que se tipea ADENTRO: `aula reset` y las pruebas las corren con `lxc exec`. En una lección LXD no hay pasos `uso` (el historial de adentro no se registra). En las soluciones y demos se escribe `$LAB` sin comillas: `aula ver` lo muestra como `lab`. Docker va en otro contenedor, `$DOCKER` (`docker`, con `security.nesting=true`), con `en_docker` y `ATOMO_DOCKER=1`. Una lección o un átomo que trabaja desde la VM pero necesita `lab` (ssh) declara `LECCION_NECESITA_LAB=1` / `ATOMO_NECESITA_LAB=1`. El almacenamiento de LXD es btrfs (`lab`, 6 GB): con `dir`, cada snapshot copia el sistema entero y llena el disco de la VM. Ubuntu 26.04: sudo es `sudo-rs` (el clásico, `sudo.ws`) y `chown` es de uutils (`gnuchown`, el de GNU); probá cada comportamiento en el contenedor antes de enseñarlo. `lxc launch` (y `lxc init`) leen una configuración YAML de la entrada estándar cuando no es una terminal: `aula reset` y las pruebas corren las soluciones con `</dev/null`, y cualquier script que lance contenedores dentro de un `while read` tiene que hacer lo mismo (la lección lxd falló así cuando dejó de ser la última del orden).
 
+## El Despacho: la tercera dimensión (`bin/auditor`, `/auditor`)
+
+Pedido del operador (2026-12-08): "un aula de nivel 2 o 3, modo auditor, con todo lo aprendido puesto en marcha". Es abogado y va por un puesto GRC (ISO 27001): aprende Linux para ver lo que audita. El Despacho son **encargos de auditoría** a clientes ficticios:
+- El motor levanta el servidor del cliente en un contenedor LXD `aud-<id>`, a partir de su snapshot `limpio`, con la cuenta `auditor` de solo lectura y fallas plantadas al azar.
+- El operador entra con `auditor conectar`, junta evidencia con los comandos que ya aprendió y escribe sus hallazgos en `~/papeles/hallazgos.md`, adentro del servidor.
+- El motor cruza cada hallazgo con las fallas: un hallazgo apunta a una falla si su `Objeto` nombra la clave de la falla y su `Control` está entre los aceptados. Lo que no apunta a ninguna es un falso positivo.
+- El informe queda en `~/auditoria/<id>/<fecha>-<modo>/` de la VM.
+- Hay dos modos. El **guiado** trae una guía por partes y pruebas una por una; es la primera vez y es obligatorio. El **de campo** trae solo la carta: otras fallas cada vez, y se califica al entregar.
+- Claude es **el Socio**: guía el método y exige la redacción. En el modo de campo no revela las fallas.
+
+**Contrato de un encargo (`auditor/casos/<id>.sh`).**
+
+Metadatos:
+- `CASO_ID`, `CASO_TITULO`, `CASO_CLIENTE` (ficticio), `CASO_CONTROLES`, `CASO_MINUTOS`.
+- `CASO_REQUIERE`: las lecciones del Aula que lo abren (el candado).
+- `CASO_PROMPT`: el prompt de la cuenta auditor.
+
+| Función o array | Regla |
+| :-- | :-- |
+| `plan` | Como en los átomos: el único lugar con azar (`rnd`, `elegir`, `barajar`, `tomar`), con `FECHA_AUD` (la fecha del encargo) para las fechas. Elige de 3 a 5 fallas de un repertorio de 7 u 8 (`FALLAS`) y define las respuestas (`PRUEBA_RESP`), los textos que dependen del escenario y `PRUEBA_CALC`. |
+| `fallas` | Una línea por falla plantada: `clave<TAB>controles aceptados<TAB>riesgo<TAB>prueba<TAB>descripción`. La clave puede tener alternativas con `\|` y se busca adentro del Objeto, sin distinguir mayúsculas: tiene que ser inconfundible (una fecha, una IP con el último octeto de 3 cifras, un usuario que no esté contenido en otro). |
+| `armar` | Crea el escenario en una carpeta vacía que hace de raíz del servidor (`srv/…`, `var/log/…`). Sin azar: lo "variado" sale de `plan` o de un hash fijo, como `_h` en registros. El motor lo copia con tar (`--no-overwrite-dir`, dueño root). |
+| `ajustes` | Imprime los comandos que corren como root adentro del servidor después de copiar: permisos, grupos (el auditor en `adm` para leer los logs), servicios que hay que apagar (rsyslog y logrotate, para que no toquen los registros). |
+| `encargo` · `bienvenida` · `cierre` | La carta (cliente, contexto, alcance, objetivos, criterios, acceso, entregable), el cartel al entrar y 3 o 4 preguntas de "por qué". |
+| `GUIA_TIT[k]` + `guia_k` | El método por partes (3 o 4), ≤ 100 columnas: qué exige el control, qué evidencia lo prueba, con qué comandos YA aprendidos, cómo se redacta y el marco legal. La última, con "Dónde leerlo". |
+| `PRUEBA_TXT/AYUDA/AYUDA2/SOL/OK[n]` | Las pruebas del modo guiado. `PRUEBA_TIPO[n]=papeles` es la última: pasar los hallazgos en limpio; se aprueba con todas las fallas, cada una con su control, y ningún falso positivo. Las demás son preguntas: la respuesta es "ninguno" si esa falla no salió en la partida. `PRUEBA_TXT` se declara arriba (de ahí sale la cantidad de pruebas); `plan` puede reescribir el texto. |
+| `PRUEBA_CALC[n]` | Solo para las pruebas: la respuesta calculada **en el servidor, por otro camino**. Una salida vacía vale "ninguno". Si no coincide con `PRUEBA_RESP`, el escenario está mal armado. |
+
+**Reglas del Despacho:**
+- Nunca toques los servidores `aud-*` ni los papeles del operador.
+- Las pruebas usan `aud-qa-*`, con `AUDITOR_CT=aud-qa`.
+- Un encargo usa solo comandos ya enseñados antes de su candado; `pruebas/auditor.sh` lo controla sobre `PRUEBA_SOL`.
+- Los clientes son ficticios y lo dicen. Las citas legales son las que están verificadas en los encargos (Ley 25.326, arts. 2, 4 inc. 7, 9 y 10; Ley 26.529, art. 18; Res. AAIP 47/2018) y los controles del Anexo A de ISO/IEC 27001:2022.
+
 ## Próximos pasos
 
 1. ✅ Acto 0 (la documentación: buscar-ayuda y mas-ayuda) y Acto I–II completos en las dos dimensiones.
@@ -141,6 +179,8 @@ La dificultad crece con `NIVEL`: el nivel 0 es la versión base, y las trampas (
    - ✅ **Etapa 1:** versión 3 y control de adelantos en `pruebas/aula.sh`; Acto 0 nuevo con `primeros-pasos` (pwd, cd, ls, rutas, `>`) y `ver-archivos` (cat, less, head, tail, wc, `|`, `>>`), cada una con su átomo; fhs partida en `fhs` (las carpetas de todos los días, Acto 0) y `fhs-sistema` (/proc, /dev, /boot, /var/lib, findmnt; al principio del Acto IV), con sus dos átomos; buscar-ayuda y mas-ayuda sin `sed`, `col`, `tar`, `zcat` ni `cut`; el usuario y la IP de la VM fuera de las lecciones. En total: 43 lecciones (458 pasos) y 43 átomos.
    - ✅ **Etapas 2 y 3** (la noche del 2026-11-29, con el operador durmiendo): las 45 lecciones en v3. Partidas en dos, cada una con su átomo nuevo: grep-regex → `grep` (opciones y anclar a la estructura) + `grep-regex` (el lenguaje), y awk-campos → `awk-campos` (campos, condiciones, sumas) + `awk-cuentas` (arrays, promedio, máximo). Las demás se recortaron a 9 pasos (se sacaron los que repetían una demo o una lección anterior) y a ≤ 130 líneas de teoría (la última parte, "errores típicos, machete y dónde leerlo", quedó en unas 15–25 líneas). Los adelantos que quedaban se reemplazaron o se declararon en `LECCION_ADELANTA` con su explicación. En total: 45 lecciones (393 pasos) y 45 átomos.
    - ✅ **Etapa 4: las cápsulas** (2026-11-29, a pedido del operador: "partirla en partes para afianzarla mejor"). La versión 4 (un tema, ~20 minutos, hasta cinco cosas nuevas en `LECCION_APRENDES`) y las series: 40 lecciones partidas en 2 o 3 cápsulas (fhs en fhs-etc, fhs-usr y fhs-var; fhs-sistema en fhs-datos, fhs-virtual y fhs-montajes; y así con todas las que mezclaban temas). El desafío de cada tema lo desbloquea la última cápsula de su serie. En total: 98 lecciones (470 pasos) y los mismos 45 átomos.
+
+6. **El Despacho** (2026-12-08, pedido del operador: "modo auditor", trabajo real con lo aprendido). ✅ Motor `bin/auditor`, el Socio (`/auditor`), `pruebas/auditor.sh` y dos encargos: `respaldos` (clínica: 8.13, 8.10, 8.32, 8.9, 8.33; se abre con find, tar, huellas, diff y cmp) y `registros` (estudio contable: 8.15, 8.16, 5.15–5.18, 5.25, 6.5, 8.2; se abre con grep, sort, uniq, cut y awk). Faltan, a medida que el operador llegue a esas lecciones: `cuentas` (Acto III: altas y bajas, UID 0, permisos 777, setuid, ACL; 5.15–5.18, 8.2, 8.3), `servidor-web` (Actos IV y V: puertos y servicios de más, paquetes sin actualizar, sshd con root y contraseña, timers de respaldo apagados; 8.8, 8.9, 8.20, 8.5) y `seguimiento` (con root: remediar lo hallado y volver a probar).
 
 ## Convenciones
 

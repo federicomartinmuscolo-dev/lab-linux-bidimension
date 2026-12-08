@@ -318,6 +318,25 @@ lab_falta() {
     lxc info "$LAB" >/dev/null 2>&1 || { echo "el contenedor $LAB"; return; }
     local i; i=$(lxc info "$LAB" 2>/dev/null); grep -qw limpio <<< "$i" || echo "el snapshot limpio de $LAB"
 }
+# ── contenedores con nombre (el Despacho: un servidor por cliente) ──────────
+# en_ct CT COMANDO → lo corre adentro de ese contenedor, como root
+en_ct() { local ct=$1; shift; lxc exec "$ct" -- bash -c "$*"; }
+# en_ct_como CT USUARIO COMANDO → como ese usuario, con su entorno de login
+en_ct_como() { local ct=$1 u=$2; shift 2; lxc exec "$ct" -- su - "$u" -c "$*"; }
+# ct_esperar CT → espera a que el contenedor responda y a que cloud-init termine
+ct_esperar() {
+    local ct=$1 k
+    for (( k = 0; k < 100; k++ )); do en_ct "$ct" 'test -e /etc/passwd' >/dev/null 2>&1 </dev/null && break; sleep 0.2; done
+    en_ct "$ct" 'cloud-init status --wait' >/dev/null 2>&1 </dev/null
+    return 0
+}
+# ct_restaurar CT → vuelve al snapshot "limpio" y espera a que arranque
+ct_restaurar() {
+    lxc restore "$1" limpio >/dev/null 2>&1 || return 1
+    lxc start "$1" >/dev/null 2>&1
+    ct_esperar "$1"
+}
+
 # el contenedor de Docker (se arma en la lección docker): LXD con anidamiento y docker.io adentro
 DOCKER=${LAB_DOCKER:-docker}; export DOCKER
 en_docker() { lxc exec "$DOCKER" -- bash -c "$*"; }

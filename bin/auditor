@@ -1,0 +1,804 @@
+#!/usr/bin/env bash
+# auditor — motor del Despacho, la tercera dimensión de lab-linux-bidimension: APLICAR lo aprendido.
+# Cada encargo (auditor/casos/<id>.sh) es una auditoría a un cliente ficticio: el motor levanta su
+# servidor en un contenedor LXD (aud-<id>) con fallas plantadas al azar, el operador entra con una
+# cuenta de solo lectura (auditor conectar), junta evidencia con los comandos que ya sabe y redacta
+# sus hallazgos en ~/papeles/hallazgos.md, adentro del servidor. El motor los cruza con las fallas.
+# Dos modos: guiado (la primera vez: guía por partes y pruebas una por una) y de campo (solo la carta).
+# El progreso va en progreso/auditor.json; solo lo escribe este motor.
+set -uo pipefail
+
+AUD_ROOT=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
+ROGUE_DATA=${ROGUE_DATA:-$AUD_ROOT/progreso}
+ROGUE_HOME=${ROGUE_HOME:-$HOME/.rogue}
+export TZ=${ROGUE_TZ:-America/Argentina/Buenos_Aires}
+
+PROG=$ROGUE_DATA/auditor.json
+AULA_PROG=$ROGUE_DATA/aula.json
+CASOS=$AUD_ROOT/auditor/casos
+ARCHIVO_DIR=${AUDITOR_DIR:-$HOME/auditoria}      # donde quedan tus informes y papeles, en la VM
+CT_PREFIJO=${AUDITOR_CT:-aud}                    # las pruebas usan aud-qa (nunca tus servidores)
+IMAGEN=${AUDITOR_IMAGEN:-ubuntu:26.04}
+CUENTA=auditor
+PAPELES=/home/$CUENTA/papeles/hallazgos.md       # adentro del servidor del cliente
+HIST_CT=/home/$CUENTA/.historial-auditoria
+
+# shellcheck source=../motor/lib.sh
+source "$AUD_ROOT/motor/lib.sh"
+
+if [ -t 1 ]; then
+    B=$'\e[1m'; D=$'\e[2m'; V=$'\e[32m'; A=$'\e[33m'; RJ=$'\e[31m'; C=$'\e[36m'; N=$'\e[0m'
+else
+    B=""; D=""; V=""; A=""; RJ=""; C=""; N=""
+fi
+
+die() { echo "auditor: $*" >&2; exit 1; }
+
+# ── estado ──────────────────────────────────────────────────────────────────
+estado_init() {
+    command -v jq >/dev/null || die "falta jq (sudo apt install jq)"
+    mkdir -p "$ROGUE_DATA" "$ROGUE_HOME"
+    [ -s "$PROG" ] || echo '{"version":1,"casos":{},"actual":null}' > "$PROG"
+}
+jqr() { jq -r "$@" "$PROG"; }
+jqw() {
+    local tmp; tmp=$(mktemp "$PROG.XXXXXX")
+    if jq "$@" "$PROG" > "$tmp"; then mv "$tmp" "$PROG"; else rm -f "$tmp"; die "no pude escribir $PROG"; fi
+}
+hoy() { date +%F; }
+ahora() { date +%s; }
+act() { jqr ".actual.$1"; }
+
+casos_orden() { grep -v -E '^\s*(#|$)' "$AUD_ROOT/auditor/orden.txt"; }
+caso_archivo() {
+    local f=$CASOS/$1.sh
+    [ -f "$f" ] || die "no existe el encargo '$1' (ver: auditor mapa)"
+    printf '%s' "$f"
+}
+caso_meta() { ( source "$(caso_archivo "$1")"; eval "printf '%s' \"\${$2:-}\"" ); }
+ct_de() { printf '%s-%s' "$CT_PREFIJO" "$1"; }
+
+# lecciones del Aula que faltan aprobar para abrir el encargo (el candado)
+caso_faltan() {
+    [ "${AUDITOR_LIBRE:-0}" = 1 ] && return 0
+    local l out=""
+    for l in $(caso_meta "$1" CASO_REQUIERE); do
+        [ -s "$AULA_PROG" ] && [ "$(jq -r --arg l "$l" '.lecciones[$l].estado // ""' "$AULA_PROG")" = aprobada ] && continue
+        out+="$l "
+    done
+    printf '%s' "${out% }"
+}
+
+requiere_encargo() {
+    estado_init
+    [ "$(jqr '.actual != null')" = true ] || die "no hay un encargo en curso. Mirá el mapa (auditor mapa) o tomá uno: auditor encargo"
+}
+es_guiado() { [ "$(act modo)" = guiado ]; }
+
+# en_caso 'CÓDIGO' → corre código del caso en curso, con su plan ya armado (la misma semilla y la
+# misma fecha que cuando se tomó el encargo: el escenario y las respuestas salen idénticos)
+en_caso() {
+    local codigo=$1 id sem fec
+    id=$(act caso); sem=$(act semilla); fec=$(act fecha)
+    (
+        source "$(caso_archivo "$id")"
+        CT=$(ct_de "$id"); FECHA_AUD=$fec
+        RANDOM=$sem
+        plan
+        eval "$codigo"
+    )
+}
+
+# ── el servidor del cliente ─────────────────────────────────────────────────
+# lo que se agrega al .bashrc de la cuenta auditor: registra los comandos (para el Socio y el
+# historial) y pone el prompt y la bienvenida del cliente
+_bashrc_auditor() {
+    cat <<'EOF'
+# >>> despacho >>>
+__aud_log() {
+    local rc=$? h num cmd
+    h=$(HISTTIMEFORMAT='' builtin history 1)
+    if [[ "$h" =~ ^[[:space:]]*([0-9]+)[*]?[[:space:]]+(.*)$ ]]; then
+        num=${BASH_REMATCH[1]}; cmd=${BASH_REMATCH[2]}
+        if [ -n "${__aud_ultimo:-}" ] && [ "$num" != "$__aud_ultimo" ] && [ -n "$cmd" ]; then
+            cmd=${cmd//$'\t'/ }
+            printf '%s\t%s\t%s\t%s\n' "$EPOCHSECONDS" "$rc" "$PWD" "$cmd" >> ~/.historial-auditoria
+        fi
+        __aud_ultimo=$num
+    fi
+    return $rc
+}
+PROMPT_COMMAND="__aud_log${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+[ -s /etc/despacho/prompt ] && PS1=$(< /etc/despacho/prompt)
+[ -s /etc/despacho/bienvenida ] && cat /etc/despacho/bienvenida
+# <<< despacho <<<
+EOF
+}
+
+# ct_base CT → crea el contenedor y su snapshot limpio (con la cuenta auditor), si no existen
+ct_base() {
+    local ct=$1
+    command -v lxc >/dev/null 2>&1 || die "falta LXD (lxc): el Despacho levanta los servidores de los clientes con LXD (README, sección del Despacho)"
+    if lxc info "$ct" >/dev/null 2>&1; then
+        [[ $(lxc info "$ct" 2>/dev/null) =~ [[:space:]]limpio[[:space:]] ]] && return 0
+    else
+        echo "${D}Armando el servidor del cliente por primera vez (1 o 2 minutos; las próximas veces, segundos)…${N}"
+        lxc launch "$IMAGEN" "$ct" </dev/null >/dev/null 2>&1 \
+            || die "no pude crear el servidor $ct. ¿Hay espacio en disco (df -h /)? ¿Red para bajar la imagen $IMAGEN?"
+    fi
+    lxc start "$ct" >/dev/null 2>&1
+    ct_esperar "$ct"
+    {
+        echo "id $CUENTA >/dev/null 2>&1 || useradd -m -s /bin/bash $CUENTA"
+        echo "install -d -o $CUENTA -g $CUENTA /home/$CUENTA/papeles"
+        echo "install -d /etc/despacho"
+        echo "cat >> /home/$CUENTA/.bashrc <<'FIN_BASHRC'"
+        _bashrc_auditor
+        echo "FIN_BASHRC"
+    } | lxc exec "$ct" -- bash >/dev/null 2>&1 || die "no pude preparar la cuenta $CUENTA en $ct"
+    lxc snapshot "$ct" limpio >/dev/null 2>&1 || die "no pude sacar el snapshot limpio de $ct (¿espacio en disco?)"
+}
+
+# levantar → el servidor del encargo en curso: snapshot limpio + el escenario del caso + los papeles
+levantar() {
+    local id ct tmp; id=$(act caso); ct=$(ct_de "$id")
+    ct_base "$ct"
+    ct_restaurar "$ct" || die "no pude restaurar el servidor $ct"
+    tmp=$(mktemp -d /tmp/despacho.XXXXXX); chmod 755 "$tmp"
+    en_caso "cd '$tmp' && armar" || { rm -rf "$tmp"; die "falló el armado del escenario de $id"; }
+    # se copia cada carpeta de primer nivel; --no-overwrite-dir no toca las carpetas que ya existen
+    # (si no, /, /var o /srv quedarían con los permisos de la carpeta temporal)
+    local top; top=$(cd "$tmp" && ls -A)
+    if [ -n "$top" ]; then
+        # shellcheck disable=SC2086
+        tar -C "$tmp" --owner=0 --group=0 --numeric-owner -cf - $top \
+            | lxc exec "$ct" -- tar -C / --no-overwrite-dir -xpf - || { rm -rf "$tmp"; die "no pude copiar el escenario a $ct"; }
+    fi
+    rm -rf "$tmp"
+    en_caso 'ajustes' | lxc exec "$ct" -- bash >/dev/null 2>&1
+    en_caso 'printf "%s" "$CASO_PROMPT"' | lxc exec "$ct" -- tee /etc/despacho/prompt >/dev/null
+    en_caso 'bienvenida' | lxc exec "$ct" -- tee /etc/despacho/bienvenida >/dev/null
+    plantilla_papeles | lxc exec "$ct" -- su - "$CUENTA" -c "cat > $PAPELES"
+    lxc exec "$ct" -- bash -c ": > $HIST_CT; chown $CUENTA:$CUENTA $HIST_CT" </dev/null
+}
+
+plantilla_papeles() {
+    local cli tit; cli=$(en_caso 'printf "%s" "$CASO_CLIENTE"'); tit=$(caso_meta "$(act caso)" CASO_TITULO)
+    sed -e "s|@CLIENTE@|$cli|" -e "s|@ENCARGO@|$tit|" -e "s|@FECHA@|$(act fecha)|" "$AUD_ROOT/auditor/plantilla-hallazgos.md"
+}
+
+ct_encendido() {
+    local ct; ct=$(ct_de "$(act caso)")
+    lxc info "$ct" >/dev/null 2>&1 || die "el servidor $ct no existe: tomá el encargo de nuevo (auditor salir y auditor encargo)"
+    if [[ $(lxc info "$ct" 2>/dev/null) != *"Status: RUNNING"* ]]; then
+        lxc start "$ct" >/dev/null 2>&1; ct_esperar "$ct"
+    fi
+}
+leer_papeles() { lxc exec "$(ct_de "$(act caso)")" -- cat "$PAPELES" 2>/dev/null </dev/null; }
+leer_historial_ct() { lxc exec "$(ct_de "$(act caso)")" -- cat "$HIST_CT" 2>/dev/null </dev/null; }
+
+# ── los papeles de trabajo: lectura y evaluación ────────────────────────────
+# parsear_hallazgos < hallazgos.md → una línea por hallazgo:
+#   N<TAB>control<TAB>objeto<TAB>riesgo<TAB>faltan  (faltan: los campos vacíos, separados por comas)
+# Un hallazgo empieza en "## H<n>". Los campos son "Campo: valor" y pueden seguir en las líneas de
+# abajo. Los bloques sin ningún dato (la plantilla vacía) no cuentan.
+parsear_hallazgos() {
+    awk '
+        function campo(l) {
+            l = tolower(l)
+            if (l ~ /^control[[:space:]]*:/) return "control"
+            if (l ~ /^objeto[[:space:]]*:/) return "objeto"
+            if (l ~ /^condici(o|ó)n[[:space:]]*:/) return "condicion"
+            if (l ~ /^criterio[[:space:]]*:/) return "criterio"
+            if (l ~ /^evidencia[[:space:]]*:/) return "evidencia"
+            if (l ~ /^riesgo[[:space:]]*:/) return "riesgo"
+            if (l ~ /^recomendaci(o|ó)n[[:space:]]*:/) return "recomendacion"
+            return ""
+        }
+        function limpio(s) { gsub(/\t/, " ", s); gsub(/^[[:space:]]+|[[:space:]]+$/, "", s); return s }
+        function volcar(   i, f, falta, hay) {
+            if (!en) return
+            split("control objeto condicion criterio evidencia riesgo recomendacion", L, " ")
+            falta = ""; hay = 0
+            for (i = 1; i <= 7; i++) { f = L[i]; v[f] = limpio(v[f]); if (v[f] == "") falta = falta (falta ? "," : "") f; else hay = 1 }
+            if (hay) printf "%s\t%s\t%s\t%s\t%s\n", num, v["control"], v["objeto"], tolower(v["riesgo"]), falta
+            en = 0
+        }
+        /^##[[:space:]]*/ {
+            volcar()
+            if (match($0, /^##[[:space:]]*[Hh][[:space:]]*[0-9]+/)) {
+                en = 1; num = substr($0, RSTART, RLENGTH); gsub(/[^0-9]/, "", num); delete v; ult = ""
+            }
+            next
+        }
+        !en { next }
+        /^<!--/ || /^[[:space:]]*>/ { next }
+        {
+            c = campo($0)
+            if (c != "") { sub(/^[^:]*:/, ""); v[c] = $0; ult = c }
+            else if (ult != "" && $0 !~ /^[[:space:]]*$/) v[ult] = v[ult] " " $0
+        }
+        END { volcar() }'
+}
+
+# control_norm "texto" → el número de control del Anexo A (8.13), o vacío si no hay uno válido
+control_norm() {
+    local t=$1 c
+    c=$(grep -oE '[5-8]\.[0-9]{1,2}' <<< "$t" | head -n1)
+    [[ $c =~ ^5\.([1-9]|[12][0-9]|3[0-7])$ || $c =~ ^6\.[1-8]$ || $c =~ ^7\.([1-9]|1[0-4])$ || $c =~ ^8\.([1-9]|[12][0-9]|3[0-4])$ ]] && printf '%s' "$c"
+}
+riesgo_norm() {
+    case $1 in alto*|alta*) echo alto ;; medio*|media*) echo medio ;; bajo*|baja*) echo bajo ;; *) echo "" ;; esac
+}
+
+# evaluar_papeles MODO → cruza los hallazgos con las fallas del caso e imprime el resultado
+#   formato: solo revisa que cada hallazgo esté completo (el check del modo de campo: no revela nada)
+#   guiado:  formato + cobertura, con la prueba donde se ve cada falla que falta
+#   final:   todo, y al final las fallas que no reportaste (el informe del modo de campo)
+# Deja la cuenta en la última línea: [RESUMEN] pass=… fail=… bien=… plantadas=… fp=… ctrl=… riesgo=…
+evaluar_papeles() {
+    local modo=$1 papeles hall fallas
+    papeles=$(leer_papeles)
+    hall=$(parsear_hallazgos <<< "$papeles")
+    fallas=$(en_caso 'fallas')
+    _PASS=0; _FAIL=0
+    local -a H_N=() H_CTRL=() H_OBJ=() H_RIES=() F_CLAVE=() F_CTRLS=() F_RIES=() F_PRUEBA=() F_DESC=() F_BIEN=() F_VISTA=()
+    local n ctrl obj ries falta c i j
+    while IFS=$'\t' read -r n ctrl obj ries falta; do
+        [ -n "$n$ctrl$obj" ] || continue
+        H_N+=("$n"); H_CTRL+=("$(control_norm "$ctrl")"); H_OBJ+=("$obj"); H_RIES+=("$(riesgo_norm "$ries")")
+        inciso "H$n"
+        if [ -n "$falta" ]; then fail "H$n: completo" "los 7 campos con algo" "vacíos: ${falta//,/, }"
+        else pass "H$n: completo (los 7 campos)"; fi
+        if [ -z "$(control_norm "$ctrl")" ]; then fail "H$n: control del Anexo A" "un número de 5.1 a 8.34 (por ejemplo 8.13)" "${ctrl:-<vacío>}"; fi
+        if [ -z "$(riesgo_norm "$ries")" ]; then fail "H$n: riesgo" "alto, medio o bajo" "${ries:-<vacío>}"; fi
+    done <<< "$hall"
+    if [ ${#H_N[@]} -eq 0 ]; then
+        inciso "los papeles"
+        fail "hay hallazgos en ~/papeles/hallazgos.md" "al menos un bloque ## H1 con sus campos" "ninguno"
+    fi
+    local fc fct fr fp fd
+    while IFS=$'\t' read -r fc fct fr fp fd; do
+        [ -n "$fc" ] || continue
+        F_CLAVE+=("$fc"); F_CTRLS+=("$fct"); F_RIES+=("$fr"); F_PRUEBA+=("$fp"); F_DESC+=("$fd"); F_BIEN+=(0); F_VISTA+=("")
+    done <<< "$fallas"
+    [ "$modo" = formato ] && { echo "[RESUMEN] pass=$_PASS fail=$_FAIL bien=0 plantadas=0 fp=0 ctrl=0 riesgo=0"; return; }
+
+    # cruce: un hallazgo apunta a una falla si su Objeto nombra la clave de la falla
+    local -a H_MATCH=()
+    local fp_n=0 ctrl_mal=0 ries_mal=0 lo nombra a
+    local -a alt=()
+    for (( i = 0; i < ${#H_N[@]}; i++ )); do
+        H_MATCH[i]=0; lo=${H_OBJ[i],,}
+        for (( j = 0; j < ${#F_CLAVE[@]}; j++ )); do
+            # la clave puede tener alternativas separadas con |: alcanza con que nombre una
+            nombra=0
+            IFS='|' read -r -a alt <<< "${F_CLAVE[j],,}"
+            for a in "${alt[@]}"; do [ -n "$a" ] && [[ "$lo" == *"$a"* ]] && nombra=1; done
+            [ "$nombra" = 1 ] || continue
+            H_MATCH[i]=1
+            F_VISTA[j]="H${H_N[i]}"
+            if [[ " ${F_CTRLS[j]} " == *" ${H_CTRL[i]} "* ]] && [ -n "${H_CTRL[i]}" ]; then
+                F_BIEN[j]=1
+            else
+                ctrl_mal=$(( ctrl_mal + 1 ))
+                fail "H${H_N[i]}: el control apunta a lo que encontraste" "uno de: ${F_CTRLS[j]}" "${H_CTRL[i]:-<ninguno válido>}"
+            fi
+            if [ -n "${H_RIES[i]}" ] && [ "${H_RIES[i]}" != "${F_RIES[j]}" ]; then
+                ries_mal=$(( ries_mal + 1 ))
+                echo "       · H${H_N[i]}: calificaste el riesgo como ${H_RIES[i]}; el Despacho lo ve ${F_RIES[j]} (no resta: discutilo con el Socio)"
+            fi
+        done
+        if [ "${H_MATCH[i]}" = 0 ]; then
+            fp_n=$(( fp_n + 1 ))
+            fail "H${H_N[i]}: corresponde a una falla real" "un Objeto que nombre lo que está mal (el archivo, la fecha, la IP, el usuario)" "no coincide con ninguna falla: ¿falso positivo? revisá la evidencia y el criterio"
+        fi
+    done
+
+    local bien=0 tot=${#F_CLAVE[@]}
+    for (( j = 0; j < tot; j++ )); do (( F_BIEN[j] )) && bien=$(( bien + 1 )); done
+    inciso "cobertura"
+    if (( bien == tot )); then pass "reportaste las $tot fallas, cada una con su control"
+    else
+        case $modo in
+            guiado)
+                fail "cobertura" "$tot fallas reportadas, con su control" "$bien"
+                for (( j = 0; j < tot; j++ )); do
+                    (( F_BIEN[j] )) && continue
+                    [ -n "${F_VISTA[j]}" ] && continue
+                    echo "       · falta el hallazgo de lo que encontraste en la prueba ${F_PRUEBA[j]}"
+                done ;;
+            *)  fail "cobertura" "$tot fallas reportadas, con su control" "$bien" ;;
+        esac
+    fi
+    if [ "$modo" = final ] && (( bien < tot )); then
+        echo
+        echo "Lo que había y no quedó bien reportado:"
+        for (( j = 0; j < tot; j++ )); do
+            (( F_BIEN[j] )) && continue
+            printf '  · %s  (%s · controles: %s · riesgo %s)%s\n' "${F_DESC[j]}" "${F_CLAVE[j]}" "${F_CTRLS[j]}" "${F_RIES[j]}" \
+                "$([ -n "${F_VISTA[j]}" ] && echo "  ← lo viste en ${F_VISTA[j]}, con otro control")"
+        done
+    fi
+    echo "[RESUMEN] pass=$_PASS fail=$_FAIL bien=$bien plantadas=$tot fp=$fp_n ctrl=$ctrl_mal riesgo=$ries_mal"
+}
+
+imprimir_resultado() {
+    echo "$1" | grep -v '^\[RESUMEN\]' | sed -e "s/^\[PASS\]/${V}[PASS]${N}/" -e "s/^\[FAIL\]/${RJ}[FAIL]${N}/"
+}
+resumen_de() { sed -n "s/^\[RESUMEN\] .*$1=\([0-9]*\).*/\1/p" <<< "$2" | tail -n1; }
+
+# ── mapa y encargo ──────────────────────────────────────────────────────────
+cmd_mapa() {
+    estado_init
+    local id n=0 tit min cli faltan g cur campo
+    cur=$(jqr '.actual.caso // ""')
+    echo "${B}El Despacho · encargos de auditoría${N} ${D}(aplicar lo aprendido: un servidor real, fallas reales, tu informe)${N}"
+    while read -r id; do
+        n=$(( n + 1 ))
+        if [ ! -f "$CASOS/$id.sh" ]; then printf '  %s%d. · %s  (en preparación)%s\n' "$D" "$n" "$id" "$N"; continue; fi
+        tit=$(caso_meta "$id" CASO_TITULO); min=$(caso_meta "$id" CASO_MINUTOS); cli=$(caso_meta "$id" CASO_CLIENTE)
+        faltan=$(caso_faltan "$id")
+        g=$(jqr --arg id "$id" '.casos[$id].guiado.estado // ""')
+        campo=$(jqr --arg id "$id" '.casos[$id].campo // empty | "campo: \(.partidas) partidas, mejor \(.mejor.bien)/\(.mejor.plantadas) con \(.mejor.fp) falsos positivos"')
+        if [ "$id" = "$cur" ]; then
+            printf '  %d. %s▶ %s%s  %s%s%s  %sen curso (%s)%s\n' "$n" "$A" "$B" "$tit" "$C" "$id" "$N" "$A" "$(act modo)" "$N"
+        elif [ -n "$faltan" ]; then
+            printf '  %d. %s🔒 %s  %s · se abre al aprobar en el Aula: %s%s\n' "$n" "$D" "$tit" "$id" "$faltan" "$N"
+        elif [ "$g" = aprobado ]; then
+            printf '  %d. %s✔%s %s  %s%s%s  %sguiado aprobado · %s%s\n' "$n" "$V" "$N" "$tit" "$C" "$id" "$N" "$D" "${campo:-de campo: todavía no}" "$N"
+        else
+            printf '  %d. ○ %s  %s%s%s  %s~%s min · %s%s\n' "$n" "$tit" "$C" "$id" "$N" "$D" "$min" "$cli" "$N"
+        fi
+    done < <(casos_orden)
+    echo
+    if [ -n "$cur" ]; then echo "Seguí con: ${C}auditor $(es_guiado && echo prueba || echo carta)${N}"
+    else echo "Tomá un encargo: ${C}auditor encargo <id>${N} ${D}(la primera vez es guiado; después: auditor encargo <id> --campo)${N}"
+    fi
+}
+
+cmd_encargo() {
+    estado_init
+    local id="" modo=guiado a
+    for a in "$@"; do
+        case $a in
+            --campo|campo) modo=campo ;;
+            --guiado|guiado) modo=guiado ;;
+            *) id=$a ;;
+        esac
+    done
+    if [[ $id =~ ^[0-9]+$ ]]; then id=$(casos_orden | sed -n "${id}p"); [ -n "$id" ] || die "no hay encargo con ese número (auditor mapa)"; fi
+    if [ -z "$id" ]; then
+        local x
+        while read -r x; do
+            [ -f "$CASOS/$x.sh" ] && [ -z "$(caso_faltan "$x")" ] && [ "$(jqr --arg id "$x" '.casos[$id].guiado.estado // ""')" != aprobado ] && { id=$x; break; }
+        done < <(casos_orden)
+        [ -n "$id" ] || die "no hay encargos nuevos disponibles. Para uno de campo: auditor encargo <id> --campo (ver: auditor mapa)"
+    fi
+    caso_archivo "$id" >/dev/null
+    local faltan; faltan=$(caso_faltan "$id")
+    [ -z "$faltan" ] || die "este encargo se abre cuando apruebes en el Aula: $faltan"
+    if [ "$modo" = campo ] && [ "${AUDITOR_LIBRE:-0}" != 1 ] && [ "$(jqr --arg id "$id" '.casos[$id].guiado.estado // ""')" != aprobado ]; then
+        die "el modo de campo se abre al aprobar el encargo guiado: auditor encargo $id"
+    fi
+    local cur; cur=$(jqr '.actual.caso // ""')
+    [ -z "$cur" ] || die "ya tenés un encargo en curso ($cur, $(act modo)). Terminalo (auditor $( [ "$(act modo)" = guiado ] && echo cerrar || echo informe)) o dejalo: auditor salir"
+    local sem=${AUDITOR_SEMILLA:-$(( (RANDOM << 15 | RANDOM) % 1000000 ))}
+    local total; total=$( (source "$(caso_archivo "$id")"; if declare -p PRUEBA_TXT >/dev/null 2>&1; then local k=("${!PRUEBA_TXT[@]}"); echo "${k[-1]}"; else echo 0; fi) )
+    [ "$modo" = campo ] && total=0
+    jqw --arg id "$id" --arg m "$modo" --argjson s "$sem" --arg f "$(hoy)" --argjson t "$(ahora)" --argjson n "$total" \
+        '.actual = {caso:$id, modo:$m, semilla:$s, fecha:$f, inicio:$t, inicio_prueba:$t, prueba:1, total:$n, checks:0, pistas:[], vistos:[], guia:0}'
+    echo "${D}Levantando el servidor del cliente…${N}"
+    if ! ( levantar ); then
+        jqw '.actual = null'
+        die "no pude levantar el servidor: el encargo no empezó"
+    fi
+    echo
+    cmd_carta
+    echo
+    if [ "$modo" = guiado ]; then
+        echo "${B}Antes de entrar, leé la guía del encargo:${N} ${C}auditor guia${N} ${D}(por partes; al terminarla aparece la prueba 1)${N}"
+    else
+        echo "${B}Modo de campo:${N} no hay pruebas guiadas. Tenés la carta, los criterios y tu método."
+        echo "${D}Entrá con ${N}${C}auditor conectar${N}${D}, documentá en ~/papeles/hallazgos.md, revisá el formato con auditor check y entregá con auditor informe.${N}"
+        echo "${D}La guía del encargo sigue a mano (auditor guia), y en el informe se ve todo lo que había.${N}"
+    fi
+}
+
+cmd_carta() {
+    requiere_encargo
+    local id; id=$(act caso)
+    echo "${B}${C}══ Encargo: $(caso_meta "$id" CASO_TITULO)${N}  ${D}($(act modo) · fecha de la auditoría: $(act fecha))${N}"
+    echo
+    en_caso 'encargo'
+    echo
+    echo "${D}Controles del Anexo A en juego: $(caso_meta "$id" CASO_CONTROLES)${N}"
+}
+
+# ── la guía por partes (como la teoría del Aula) ────────────────────────────
+guia_partes() { ( source "$(caso_archivo "$(act caso)")"; if declare -p GUIA_TIT >/dev/null 2>&1; then echo "${#GUIA_TIT[@]}"; else echo 0; fi ); }
+indice_guia() {
+    local leida; leida=$(jqr '.actual.guia // 0')
+    echo "${B}La guía tiene $(guia_partes) partes${N} ${D}(en orden: es el método del encargo)${N}"
+    ( source "$(caso_archivo "$(act caso)")"
+      for k in "${!GUIA_TIT[@]}"; do
+          if (( k <= leida )); then printf '  %s✔ %d. %s%s\n' "$D" "$k" "${GUIA_TIT[k]}" "$N"
+          else printf '  ○ %d. %s\n' "$k" "${GUIA_TIT[k]}"; fi
+      done )
+}
+cmd_guia() {
+    requiere_encargo
+    local arg=${1:-} n k; n=$(guia_partes)
+    [ "$n" -gt 0 ] || die "este encargo no tiene guía"
+    case $arg in
+        ""|siguiente)
+            k=$(( $(jqr '.actual.guia // 0') + 1 ))
+            if (( k > n )); then indice_guia; echo; echo "${D}Ya la leíste entera. Para releer una parte: auditor guia <n> · todo: auditor guia todo${N}"; return; fi ;;
+        todo|toda)
+            for (( k = 1; k <= n; k++ )); do mostrar_guia "$k" "$n"; echo; done
+            jqw --argjson k "$n" '.actual.guia = $k'; pie_guia "$n" "$n"; return ;;
+        indice|índice|partes) indice_guia; return ;;
+        *)  [[ $arg =~ ^[0-9]+$ ]] && (( arg >= 1 && arg <= n )) || die "la guía tiene las partes 1 a $n (o: auditor guia todo · auditor guia indice)"
+            k=$arg ;;
+    esac
+    mostrar_guia "$k" "$n"
+    jqw --argjson k "$k" '.actual.guia = ([(.actual.guia // 0), $k] | max)'
+    pie_guia "$k" "$n"
+}
+mostrar_guia() {   # K N
+    local tit; tit=$( (source "$(caso_archivo "$(act caso)")"; printf '%s' "${GUIA_TIT[$1]}") )
+    echo "${B}${C}══ Guía $1/$2 · $tit${N}"
+    echo
+    en_caso "guia_$1"
+}
+pie_guia() {   # K N
+    local k=$1 n=$2
+    echo
+    if (( k < n )); then
+        local tit; tit=$( (source "$(caso_archivo "$(act caso)")"; printf '%s' "${GUIA_TIT[k+1]}") )
+        echo "${D}Sigue: ${N}${C}auditor guia${N}${D} → parte $(( k + 1 ))/$n: $tit${N}"
+    elif es_guiado && [ "$(act prueba)" = 1 ] && [ "$(act checks)" = 0 ]; then
+        echo "${V}${B}Terminaste la guía.${N} Ahora, al trabajo de campo."
+        echo "${B}Abrí una terminal y entrá al servidor:${N} ${C}auditor conectar${N}  ${D}(tus papeles: ~/papeles/hallazgos.md, adentro)${N}"
+        echo
+        mostrar_prueba
+    else
+        echo "${D}Era la última parte.${N}"
+    fi
+}
+
+# ── las pruebas del modo guiado ─────────────────────────────────────────────
+requiere_guiado() { es_guiado || die "en el modo de campo no hay pruebas guiadas: tenés la carta (auditor carta) y la guía (auditor guia). Revisá el formato con auditor check y entregá con auditor informe"; }
+barra() { local i s=""; for (( i = 1; i <= $2; i++ )); do (( i <= $1 )) && s+="■" || s+="□"; done; printf '%s' "$s"; }
+mostrar_prueba() {
+    local p t; p=$(act prueba); t=$(act total)
+    if (( p > t )); then echo "${V}${B}Hiciste todas las pruebas.${N} Cerrá el encargo y armá el informe: ${C}auditor cerrar${N}"; return; fi
+    echo "${B}Prueba $p de $t${N}  ${D}$(barra $(( p - 1 )) "$t")${N}"
+    en_caso "printf '%s\n' \"\${PRUEBA_TXT[$p]}\""
+    echo
+    local tipo; tipo=$(en_caso "printf '%s' \"\${PRUEBA_TIPO[$p]:-respuesta}\"")
+    if [ "$tipo" = respuesta ]; then echo "${D}Respondé con: auditor responder <tu respuesta> · explicación: auditor pista${N}"
+    else echo "${D}Cuando lo tengas: auditor check · explicación: auditor pista${N}"; fi
+}
+cmd_prueba() { requiere_encargo; requiere_guiado; mostrar_prueba; }
+
+_norm() {
+    printf '%s' "$1" | tr '[:upper:]' '[:lower:]' \
+        | sed -e 's/^[[:space:]"'"'"']*//' -e 's/[[:space:]"'"'"']*$//' -e 's/[[:space:]][[:space:]]*/ /g' -e 's#^\./##' -e 's#/$##'
+}
+prueba_aprobada() {
+    local p; p=$(act prueba)
+    echo
+    echo "${V}${B}✔ Prueba $p superada.${N}"
+    en_caso "[ -n \"\${PRUEBA_OK[$p]:-}\" ] && printf '%s\n' \"\${PRUEBA_OK[$p]}\""
+    jqw --argjson t "$(ahora)" '.actual.prueba += 1 | .actual.inicio_prueba = $t | .actual.checks = 0'
+    echo
+    mostrar_prueba
+}
+
+cmd_responder() {
+    requiere_encargo; requiere_guiado
+    local p tipo r esp ok=0; p=$(act prueba)
+    (( p > $(act total) )) && { mostrar_prueba; return; }
+    tipo=$(en_caso "printf '%s' \"\${PRUEBA_TIPO[$p]:-respuesta}\"")
+    [ "$tipo" = respuesta ] || die "esta prueba se verifica sobre tus papeles: auditor check"
+    (( $# )) || die "uso: auditor responder <tu respuesta>"
+    r=$(_norm "$*")
+    local -a alt
+    IFS='|' read -r -a alt <<< "$(en_caso "printf '%s' \"\${PRUEBA_RESP[$p]}\"")"
+    for esp in "${alt[@]}"; do [ "$r" = "$(_norm "$esp")" ] && ok=1; done
+    jqw '.actual.checks += 1'
+    if [ "$ok" != 1 ]; then
+        echo "${A}No es esa.${N} ${D}Volvé a la evidencia: corré el comando en el servidor y mirá la salida entera. Si no sale: auditor pista · auditor ver${N}"
+        return 1
+    fi
+    echo "${V}[PASS]${N} respuesta correcta"
+    prueba_aprobada
+}
+
+cmd_check() {
+    requiere_encargo
+    ct_encendido
+    local out
+    if ! es_guiado; then
+        out=$(evaluar_papeles formato 2>&1)
+        imprimir_resultado "$out"
+        echo
+        if [ "$(resumen_de fail "$out")" = 0 ]; then echo "${V}Formato en orden.${N} ${D}Si ya está todo, entregá: auditor informe (ahí se ve qué había y qué encontraste)${N}"
+        else echo "${A}Completá lo que falta antes de entregar.${N} ${D}El check del modo de campo solo mira el formato: no te dice si encontraste todo.${N}"; fi
+        return
+    fi
+    local p tipo; p=$(act prueba)
+    (( p > $(act total) )) && { mostrar_prueba; return; }
+    tipo=$(en_caso "printf '%s' \"\${PRUEBA_TIPO[$p]:-respuesta}\"")
+    [ "$tipo" = respuesta ] && die "esta prueba es una pregunta: auditor responder <tu respuesta>"
+    out=$(evaluar_papeles guiado 2>&1)
+    imprimir_resultado "$out"
+    jqw '.actual.checks += 1'
+    if [ "$(resumen_de fail "$out")" != 0 ] || [ "$(resumen_de fp "$out")" != 0 ]; then
+        echo
+        echo "${A}Todavía no.${N} ${D}Corregí los papeles (nano ~/papeles/hallazgos.md, adentro del servidor) y volvé a correr auditor check.${N}"
+        return 1
+    fi
+    prueba_aprobada
+}
+
+cmd_pista() {
+    requiere_encargo; requiere_guiado
+    local p nivel=${1:-} ya hay2; p=$(act prueba)
+    (( p > $(act total) )) && { mostrar_prueba; return; }
+    ya=$(jqr --argjson p "$p" '.actual.pistas | index($p) != null')
+    hay2=$(en_caso "[ -n \"\${PRUEBA_AYUDA2[$p]:-}\" ] && echo si")
+    [ -z "$nivel" ] && { if [ "$ya" = true ] && [ "$hay2" = si ]; then nivel=2; else nivel=1; fi; }
+    [ "$nivel" = 2 ] && [ "$hay2" != si ] && nivel=1
+    jqw --argjson p "$p" '.actual.pistas |= (. + [$p] | unique)'
+    if [ "$nivel" = 1 ]; then
+        echo "${B}Cómo encarar la prueba $p${N}"
+        en_caso "printf '%s\n' \"\${PRUEBA_AYUDA[$p]}\""
+        echo; echo "${D}Las pistas no restan: son para aprender el método. ${N}$( [ "$hay2" = si ] && echo "${C}auditor pista${N}${D} otra vez: el comando, con un hueco.${N}")"
+    else
+        echo "${B}La herramienta · prueba $p${N}"
+        en_caso "printf '%s\n' \"\${PRUEBA_AYUDA2[$p]}\""
+        echo; echo "${D}Si igual no sale: auditor ver (y la tipeás vos, en el servidor)${N}"
+    fi
+}
+
+cmd_ver() {
+    requiere_encargo; requiere_guiado
+    local p; p=$(act prueba)
+    (( p > $(act total) )) && { mostrar_prueba; return; }
+    jqw --argjson p "$p" '.actual.vistos |= (. + [$p] | unique)'
+    echo "${B}Una forma de obtener la evidencia de la prueba $p${N} ${D}(en el servidor, como auditor)${N}"
+    en_caso "printf '%s\n' \"\${PRUEBA_SOL[$p]}\"" | sed 's/^/  $ /'
+    echo
+    echo "${A}Tipeala vos en el servidor${N} y sacá la conclusión de la salida: la evidencia la juntás vos."
+}
+
+# ── conectar, papeles, historial ────────────────────────────────────────────
+cmd_conectar() {
+    requiere_encargo
+    ct_encendido
+    [ -t 0 ] || die "auditor conectar abre una terminal adentro del servidor: corrélo en tu terminal de la VM"
+    exec lxc exec "$(ct_de "$(act caso)")" -- su - "$CUENTA"
+}
+
+cmd_papeles() {
+    requiere_encargo; ct_encendido
+    echo "${D}~/papeles/hallazgos.md, en el servidor $(ct_de "$(act caso)"):${N}"
+    leer_papeles
+}
+
+cmd_historial() {
+    requiere_encargo; ct_encendido
+    local desde=${1:-$(act inicio)} t rc cwd cmd h
+    h=$(leer_historial_ct)
+    [ -n "$h" ] || { echo "Todavía no hay comandos registrados en el servidor (entrá con: auditor conectar)"; return; }
+    while IFS=$'\t' read -r t rc cwd cmd; do
+        [[ "$t" =~ ^[0-9]+$ ]] && (( t >= desde )) || continue
+        printf '%(%H:%M:%S)T  rc=%-3s %s$ %s\n' "$t" "$rc" "${cwd/#\/home\/$CUENTA/\~}" "$cmd"
+    done <<< "$h"
+}
+
+# ── informe, cierre y salida ────────────────────────────────────────────────
+# archivar ETIQUETA EVALUACIÓN → guarda papeles, informe e historial en ~/auditoria/<caso>/<fecha-hora-modo>/
+archivar() {
+    local etiqueta=$1 eval_txt=$2 id dir papeles cli
+    id=$(act caso)
+    dir=$ARCHIVO_DIR/$id/$(date +%F_%H%M%S)-$etiqueta
+    mkdir -p "$dir"
+    papeles=$(leer_papeles); printf '%s\n' "$papeles" > "$dir/hallazgos.md"
+    leer_historial_ct > "$dir/historial.tsv"
+    cli=$(en_caso 'printf "%s" "$CASO_CLIENTE"')
+    local hall; hall=$(parsear_hallazgos <<< "$papeles")
+    {
+        echo "# Informe de auditoría · $(caso_meta "$id" CASO_TITULO)"
+        echo
+        echo "- **Cliente:** $cli"
+        echo "- **Fecha de la auditoría:** $(act fecha) · **Modo:** $(act modo)"
+        echo "- **Controles del Anexo A (ISO/IEC 27001:2022) en juego:** $(caso_meta "$id" CASO_CONTROLES)"
+        echo
+        echo "## Alcance y criterios"
+        echo
+        en_caso 'encargo' | sed 's/^/    /'
+        echo
+        echo "## Resumen"
+        echo
+        printf -- '- Hallazgos: %s (alto: %s · medio: %s · bajo: %s)\n' \
+            "$(grep -c . <<< "$hall")" \
+            "$(cut -f4 <<< "$hall" | grep -c '^alt')" "$(cut -f4 <<< "$hall" | grep -c '^medi')" "$(cut -f4 <<< "$hall" | grep -c '^baj')"
+        echo
+        echo "## Hallazgos"
+        echo
+        printf '%s\n' "$papeles" | awk 'f; /^##[[:space:]]*[Hh][[:space:]]*[0-9]+/ && !f {f=1; print}'
+        echo
+        echo "## Evaluación del Despacho"
+        echo
+        echo '```'
+        grep -v '^\[RESUMEN\]' <<< "$eval_txt"
+        echo '```'
+    } > "$dir/informe.md"
+    printf '%s' "$dir"
+}
+
+apagar() { lxc stop "$(ct_de "$(act caso)")" >/dev/null 2>&1 || true; }
+
+cmd_cerrar() {
+    requiere_encargo
+    es_guiado || die "en el modo de campo se entrega con: auditor informe"
+    local p t id; p=$(act prueba); t=$(act total); id=$(act caso)
+    (( p > t )) || die "te faltan pruebas: vas por la $p de $t (auditor prueba). Para dejarlo sin cerrar: auditor salir"
+    ct_encendido
+    local ev dir; ev=$(evaluar_papeles final 2>&1)
+    dir=$(archivar guiado "$ev")
+    jqw --arg id "$id" --arg h "$(hoy)" --argjson t "$(ahora)" '
+        .actual as $a
+        | .casos[$id] = ((.casos[$id] // {})
+            | .guiado = {estado:"aprobado", fecha:$h, minutos:((($t - $a.inicio) / 60) | floor),
+                         pistas:($a.pistas | length), vistos:($a.vistos | length)})
+        | .actual = null'
+    echo "${V}${B}🎓 Encargo guiado aprobado: $(caso_meta "$id" CASO_TITULO)${N}"
+    echo "${D}Tu informe y tus papeles quedaron en: ${dir/#$HOME/\~}/informe.md${N}"
+    echo
+    echo "${B}Para cerrar de verdad, respondé con tus palabras (en voz alta, en la bitácora o con el Socio):${N}"
+    ( source "$(caso_archivo "$id")"; cierre )
+    echo
+    echo "${C}Se abrió el modo de campo:${N} auditor encargo $id --campo  ${D}(otras fallas cada vez, sin pruebas guiadas)${N}"
+    # el apagado va al final: el informe ya se leyó del servidor
+    lxc stop "$(ct_de "$id")" >/dev/null 2>&1 || true
+}
+
+cmd_informe() {
+    requiere_encargo
+    local id; id=$(act caso)
+    if es_guiado && (( $(act prueba) <= $(act total) )); then
+        die "en el modo guiado, el informe sale al cerrar (auditor cerrar), después de la última prueba"
+    fi
+    es_guiado && { cmd_cerrar; return; }
+    ct_encendido
+    local ev dir bien tot fp
+    ev=$(evaluar_papeles final 2>&1)
+    bien=$(resumen_de bien "$ev"); tot=$(resumen_de plantadas "$ev"); fp=$(resumen_de fp "$ev")
+    dir=$(archivar campo "$ev")
+    echo "${B}${C}══ Informe entregado: $(caso_meta "$id" CASO_TITULO)${N}"
+    echo
+    imprimir_resultado "$ev"
+    echo
+    local ok=false; (( bien == tot && fp == 0 )) && ok=true
+    jqw --arg id "$id" --arg h "$(hoy)" --argjson b "$bien" --argjson n "$tot" --argjson f "$fp" --argjson ok "$ok" '
+        .casos[$id] = ((.casos[$id] // {})
+            | .campo = ((.campo // {partidas:0, aprobadas:0})
+                | .partidas += 1 | .aprobadas += (if $ok then 1 else 0 end)
+                | .ultima = {fecha:$h, bien:$b, plantadas:$n, fp:$f}
+                | .mejor = (if (.mejor == null) or ($b - $f > .mejor.bien - .mejor.fp) then {fecha:$h, bien:$b, plantadas:$n, fp:$f} else .mejor end)))
+        | .actual = null'
+    if [ "$ok" = true ]; then echo "${V}${B}Auditoría completa:${N} las $tot fallas, cada una con su control, y ningún falso positivo."
+    else echo "${A}Encontraste $bien de $tot, con $fp falsos positivos.${N} ${D}Arriba está lo que se te pasó: en la próxima partida hay otras fallas.${N}"; fi
+    echo "${D}El informe quedó en: ${dir/#$HOME/\~}/informe.md · otra partida: auditor encargo $id --campo${N}"
+    lxc stop "$(ct_de "$id")" >/dev/null 2>&1 || true
+}
+
+cmd_salir() {
+    estado_init
+    if [ "$(jqr '.actual != null')" != true ]; then echo "No hay ningún encargo en curso (auditor mapa)."; return 0; fi
+    local id dir; id=$(act caso)
+    if lxc info "$(ct_de "$id")" >/dev/null 2>&1; then
+        ct_encendido
+        dir=$(archivar abandonado "(encargo abandonado: sin evaluación)")
+        echo "${D}Tus papeles quedaron en: ${dir/#$HOME/\~}${N}"
+        apagar
+    fi
+    jqw '.actual = null'
+    echo "Dejaste el encargo «$(caso_meta "$id" CASO_TITULO)» sin cerrarlo. ${D}Para tomarlo de nuevo (otro escenario): auditor encargo $id${N}"
+}
+
+# reset → vuelve a levantar el servidor (el mismo escenario) conservando tus papeles
+cmd_reset() {
+    requiere_encargo; ct_encendido
+    local pap; pap=$(leer_papeles)
+    ( levantar ) || die "no pude volver a levantar el servidor"
+    printf '%s\n' "$pap" | lxc exec "$(ct_de "$(act caso)")" -- su - "$CUENTA" -c "cat > $PAPELES"
+    echo "${V}Servidor restaurado${N} ${D}(el mismo escenario; tus papeles se conservaron)${N}"
+}
+
+# tutor → material para Claude (el Socio): dónde está el operador, qué tipeó y cómo van sus papeles
+cmd_tutor() {
+    requiere_encargo; ct_encendido
+    local id p; id=$(act caso); p=$(act prueba)
+    echo "## Encargo: $id · modo $(act modo) · fecha $(act fecha) · guía leída: $(jqr '.actual.guia // 0')/$(guia_partes)"
+    if es_guiado; then
+        echo "prueba $p/$(act total) · checks en esta prueba: $(act checks) · pistas en: $(jqr '.actual.pistas | map(tostring) | join(", ")') · soluciones vistas en: $(jqr '.actual.vistos | map(tostring) | join(", ")')"
+        if (( p <= $(act total) )); then
+            en_caso "echo; echo '## Prueba'; printf '%s\n' \"\${PRUEBA_TXT[$p]}\"
+                     echo; echo '## Cómo encararla'; printf '%s\n' \"\${PRUEBA_AYUDA[$p]}\"
+                     echo; echo '## Evidencia de referencia (no la des de entrada: guiá)'; printf '%s\n' \"\${PRUEBA_SOL[$p]}\"
+                     echo; echo '## Respuestas aceptadas'; printf '%s\n' \"\${PRUEBA_RESP[$p]:-<se verifica en los papeles>}\""
+        fi
+        echo; echo "## Fallas de esta partida (modo guiado: podés usarlas para orientar, sin regalarlas)"
+        en_caso 'fallas' | cut -f1-5
+    else
+        echo "Modo de campo: NO reveles las fallas ni cuántas hay. Revisá método y redacción."
+    fi
+    echo; echo "## Comandos en el servidor (desde que tomó el encargo)"
+    cmd_historial
+    echo; echo "## Sus papeles"
+    leer_papeles
+    echo; echo "## Estado de los papeles"
+    if es_guiado; then imprimir_resultado "$(evaluar_papeles guiado 2>&1)"; else imprimir_resultado "$(evaluar_papeles formato 2>&1)"; fi
+}
+
+cmd_ayuda() {
+    cat <<EOF
+${B}auditor${N} — el Despacho: encargos de auditoría sobre servidores de clientes ficticios
+
+  auditor mapa                 los encargos, cuáles están abiertos y cómo te fue
+  auditor encargo [id|n]       toma un encargo en modo guiado (levanta el servidor y muestra la carta)
+  auditor encargo <id> --campo el mismo encargo, de campo: otras fallas, sin pruebas guiadas
+  auditor carta                vuelve a mostrar la carta de encargo
+  auditor guia [n]             la guía del encargo (el método): sin número, la próxima parte
+  auditor conectar             entra al servidor del cliente como auditor (solo lectura)
+  auditor prueba               la prueba de auditoría actual (modo guiado)
+  auditor responder <r>        responde una prueba
+  auditor check                revisa tus papeles (~/papeles/hallazgos.md, en el servidor)
+  auditor pista [1|2]          cómo encarar la prueba; la segunda vez, la herramienta
+  auditor ver                  una forma de obtener la evidencia (tipeala vos)
+  auditor papeles              muestra tus papeles de trabajo
+  auditor cerrar               cierra el encargo guiado y arma tu informe
+  auditor informe              entrega el informe del modo de campo (y ves qué había)
+  auditor reset                restaura el servidor (el mismo escenario) sin perder tus papeles
+  auditor salir                deja el encargo sin cerrarlo (tus papeles se guardan)
+  auditor historial            lo que tipeaste en el servidor
+
+Tus informes quedan en ${ARCHIVO_DIR/#$HOME/\~}/<encargo>/ · progreso: $PROG
+EOF
+}
+
+main() {
+    local cmd=${1:-}; shift || true
+    if [ -z "$cmd" ]; then
+        estado_init
+        if [ "$(jqr '.actual != null')" = true ]; then if es_guiado; then cmd=prueba; else cmd=carta; fi; else cmd=mapa; fi
+    fi
+    case $cmd in
+        mapa|encargos) cmd_mapa ;;
+        encargo|empezar) cmd_encargo "$@" ;;
+        carta) cmd_carta ;;
+        guia|guía) cmd_guia "$@" ;;
+        conectar|entrar) cmd_conectar ;;
+        prueba|paso) cmd_prueba ;;
+        responder|r) cmd_responder "$@" ;;
+        check|verificar) cmd_check ;;
+        pista|explicar) cmd_pista "$@" ;;
+        ver|solucion|solución) cmd_ver ;;
+        papeles) cmd_papeles ;;
+        cerrar) cmd_cerrar ;;
+        informe|entregar) cmd_informe ;;
+        reset) cmd_reset ;;
+        salir|abandonar|dejar) cmd_salir ;;
+        historial) cmd_historial "$@" ;;
+        tutor|socio) cmd_tutor ;;
+        ayuda|help|-h|--help) cmd_ayuda ;;
+        *) die "comando desconocido: $cmd (probá: auditor ayuda)" ;;
+    esac
+}
+
+[[ "${BASH_SOURCE[0]}" == "$0" ]] && main "$@"
