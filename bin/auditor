@@ -250,7 +250,7 @@ evaluar_papeles() {
         inciso "H$n"
         if [ -n "$falta" ]; then fail "H$n: completo" "los 7 campos con algo" "vacíos: ${falta//,/, }"
         else pass "H$n: completo (los 7 campos)"; fi
-        if [ -z "$(control_norm "$ctrl")" ]; then fail "H$n: control del Anexo A" "un número de 5.1 a 8.34 (por ejemplo 8.13)" "${ctrl:-<vacío>}"; fi
+        if [ -z "$(control_norm "$ctrl")" ]; then fail "H$n: control del Anexo A" "un número de 5.1 a 8.34 (por ejemplo 8.13; buscalo con: auditor control <palabra>)" "${ctrl:-<vacío>}"; fi
         if [ -z "$(riesgo_norm "$ries")" ]; then fail "H$n: riesgo" "alto, medio o bajo" "${ries:-<vacío>}"; fi
     done <<< "$hall"
     if [ ${#H_N[@]} -eq 0 ]; then
@@ -334,6 +334,13 @@ cmd_mapa() {
     local id n=0 tit min cli faltan g cur campo
     cur=$(jqr '.actual.caso // ""')
     echo "${B}El Despacho · encargos de auditoría${N} ${D}(aplicar lo aprendido: un servidor real, fallas reales, tu informe)${N}"
+    local nl nn; nl=$(jqr '.norma.leida // 0'); nn=$(norma_partes)
+    if (( nl < nn )); then
+        echo "${A}Antes del primer encargo:${N} ISO 27001 en $nn cápsulas → ${C}auditor norma${N} ${D}(leíste $nl/$nn)${N}"
+    else
+        echo "${D}La norma: auditor norma · controles: auditor control <n|palabra> · práctica: auditor practica ($(jqr '.practica.aciertos // 0') bien de $(jqr '.practica.hechas // 0'))${N}"
+    fi
+    echo
     while read -r id; do
         n=$(( n + 1 ))
         if [ ! -f "$CASOS/$id.sh" ]; then printf '  %s%d. · %s  (en preparación)%s\n' "$D" "$n" "$id" "$N"; continue; fi
@@ -413,6 +420,7 @@ cmd_carta() {
     en_caso 'encargo'
     echo
     echo "${D}Controles del Anexo A en juego: $(caso_meta "$id" CASO_CONTROLES)${N}"
+    echo "${D}Qué pide cada uno: auditor control <número> · si la norma es nueva para vos: auditor norma${N}"
 }
 
 # ── la guía por partes (como la teoría del Aula) ────────────────────────────
@@ -725,6 +733,7 @@ cmd_tutor() {
     requiere_encargo; ct_encendido
     local id p; id=$(act caso); p=$(act prueba)
     echo "## Encargo: $id · modo $(act modo) · fecha $(act fecha) · guía leída: $(jqr '.actual.guia // 0')/$(guia_partes)"
+    echo "norma leída: $(jqr '.norma.leida // 0')/$(norma_partes) · práctica de controles: $(jqr '.practica.aciertos // 0') bien de $(jqr '.practica.hechas // 0')"
     if es_guiado; then
         echo "prueba $p/$(act total) · checks en esta prueba: $(act checks) · pistas en: $(jqr '.actual.pistas | map(tostring) | join(", ")') · soluciones vistas en: $(jqr '.actual.vistos | map(tostring) | join(", ")')"
         if (( p <= $(act total) )); then
@@ -744,6 +753,187 @@ cmd_tutor() {
     leer_papeles
     echo; echo "## Estado de los papeles"
     if es_guiado; then imprimir_resultado "$(evaluar_papeles guiado 2>&1)"; else imprimir_resultado "$(evaluar_papeles formato 2>&1)"; fi
+}
+
+
+# ── la norma: cápsulas, fichas de controles y práctica ──────────────────────
+# auditor/norma/: capsulas.sh (NORMA_TIT + norma_k), anexo-a.tsv (los 93), fichas.txt (los de los
+# encargos) y practica.tsv (situación → controles aceptados, el primero es el principal)
+NORMA=$AUD_ROOT/auditor/norma
+norma_partes() { ( source "$NORMA/capsulas.sh"; echo "${#NORMA_TIT[@]}" ); }
+norma_tit() { ( source "$NORMA/capsulas.sh"; printf '%s' "${NORMA_TIT[$1]}" ); }
+indice_norma() {
+    local leida n k; leida=$(jqr '.norma.leida // 0'); n=$(norma_partes)
+    echo "${B}La norma en $n cápsulas${N} ${D}(lo mínimo de ISO 27001 para escribir un hallazgo; unos 5 minutos cada una)${N}"
+    for (( k = 1; k <= n; k++ )); do
+        if (( k <= leida )); then printf '  %s✔ %d. %s%s\n' "$D" "$k" "$(norma_tit "$k")" "$N"
+        else printf '  ○ %d. %s\n' "$k" "$(norma_tit "$k")"; fi
+    done
+}
+mostrar_norma() {   # K N
+    echo "${B}${C}══ La norma $1/$2 · $(norma_tit "$1")${N}"
+    echo
+    ( source "$NORMA/capsulas.sh"; "norma_$1" )
+}
+cmd_norma() {
+    estado_init
+    local arg=${1:-} n k; n=$(norma_partes)
+    case $arg in
+        ""|siguiente)
+            k=$(( $(jqr '.norma.leida // 0') + 1 ))
+            if (( k > n )); then
+                indice_norma; echo
+                echo "${D}Ya las leíste. Releer una: auditor norma <n> · todas: auditor norma todo · practicar: auditor practica${N}"
+                return
+            fi ;;
+        todo|toda|todas)
+            for (( k = 1; k <= n; k++ )); do mostrar_norma "$k" "$n"; echo; done
+            jqw --argjson k "$n" '.norma.leida = $k'
+            echo "${D}Para fijarla: ${N}${C}auditor practica${N}"; return ;;
+        indice|índice) indice_norma; return ;;
+        *)  [[ $arg =~ ^[0-9]+$ ]] && (( arg >= 1 && arg <= n )) || die "la norma tiene las cápsulas 1 a $n (o: auditor norma todo · auditor norma indice)"
+            k=$arg ;;
+    esac
+    mostrar_norma "$k" "$n"
+    jqw --argjson k "$k" '.norma.leida = ([(.norma.leida // 0), $k] | max)'
+    echo
+    if (( k < n )); then echo "${D}Sigue: ${N}${C}auditor norma${N}${D} → $(( k + 1 ))/$n: $(norma_tit $(( k + 1 )))${N}"
+    else echo "${V}${B}Terminaste la norma.${N} Fijala con ${C}auditor practica${N} ${D}(situaciones al azar: ¿qué control es?)${N}"; fi
+}
+
+anexo() { grep -v '^#' "$NORMA/anexo-a.tsv"; }
+anexo_linea() { anexo | awk -F'\t' -v c="$1" '$1 "" == c ""'; }   # como texto: si no, 8.2 == 8.20
+anexo_nombre() { anexo_linea "$1" | cut -f3; }
+tiene_ficha() { grep -qx "@@ $1" "$NORMA/fichas.txt"; }
+ficha() {   # el bloque de la ficha, sin las líneas vacías del final
+    awk -v c="@@ $1" '$0 == c { f = 1; next } /^@@ / { f = 0 } f { l[++n] = $0; if ($0 ~ /[^ ]/) u = n }
+                      END { for (i = 1; i <= u; i++) print l[i] }' "$NORMA/fichas.txt"
+}
+sin_tildes() { sed -e 's/[áÁ]/a/g; s/[éÉ]/e/g; s/[íÍ]/i/g; s/[óÓ]/o/g; s/[úÚüÜ]/u/g; s/[ñÑ]/n/g' | tr 'A-Z' 'a-z'; }
+titulo_tema() {
+    case $1 in
+        organizacional) echo "5 · Organizacionales (37): reglas, procesos, proveedores, incidentes, leyes" ;;
+        personas)       echo "6 · Personas (8): contratación, capacitación, bajas, confidencialidad" ;;
+        físico)         echo "7 · Físicos (14): edificios, equipos, medios, pantallas" ;;
+        *)              echo "8 · Tecnológicos (34): accesos técnicos, logs, respaldos, redes, cambios" ;;
+    esac
+}
+# buscar_controles PALABRAS → "1 <n>" si todas están en el nombre o las claves; "2 <n>" si solo en la ficha
+buscar_controles() {
+    local q; q=$(printf '%s' "$*" | sin_tildes)
+    awk -F'\t' 'FNR == NR { if ($0 !~ /^#/ && NF >= 3) { a[$1] = $3 " " $4; o[++n] = $1 }; next }
+                /^@@ / { c = $2; next }
+                c != "" { b[c] = b[c] " " $0 }
+                END { for (i = 1; i <= n; i++) print o[i] "\t" a[o[i]] "\t" b[o[i]] }' "$NORMA/anexo-a.tsv" "$NORMA/fichas.txt" \
+      | sin_tildes \
+      | awk -F'\t' -v q="$q" 'BEGIN { m = split(q, w, " ") }
+            { s = 1; t = 1
+              for (i = 1; i <= m; i++) { if (index($2, w[i]) == 0) s = 0; if (index($2 " " $3, w[i]) == 0) t = 0 }
+              if (s) print "1 " $1; else if (t) print "2 " $1 }'
+}
+linea_control() {   # N → "  8.13 ★ Respaldo de la información"
+    if tiene_ficha "$1"; then printf '  %s%-5s%s ★ %s\n' "$C" "$1" "$N" "$(anexo_nombre "$1")"
+    else printf '  %-5s   %s\n' "$1" "$(anexo_nombre "$1")"; fi
+}
+cmd_control() {
+    local q="${*:-}" c tema nom cl ult=""
+    if [ -z "$q" ]; then
+        echo "${B}Anexo A de ISO/IEC 27001:2022 · 93 controles${N} ${D}(★ = tiene ficha · nombres resumidos con palabras propias)${N}"
+        while IFS=$'\t' read -r c tema nom cl; do
+            if [ "$tema" != "$ult" ]; then echo; echo "${B}$(titulo_tema "$tema")${N}"; ult=$tema; fi
+            if tiene_ficha "$c"; then printf '  %s%-5s%s ★ %s\n' "$C" "$c" "$N" "$nom"; else printf '  %-5s   %s\n' "$c" "$nom"; fi
+        done < <(anexo)
+        echo; echo "${D}La ficha: auditor control 8.13 · buscar por palabra: auditor control respaldo${N}"
+        return
+    fi
+    if [[ $q =~ ^[Aa]?\.?[[:space:]]*([0-9]+\.[0-9]+)$ ]]; then
+        c=${BASH_REMATCH[1]}
+        local linea; linea=$(anexo_linea "$c")
+        [ -n "$linea" ] || die "no existe el control $c: el Anexo A va de 5.1 a 5.37, 6.1 a 6.8, 7.1 a 7.14 y 8.1 a 8.34"
+        IFS=$'\t' read -r c tema nom cl <<< "$linea"
+        echo "${B}${C}$c · $nom${N}  ${D}(tema ${c%%.*}: $tema)${N}"
+        echo
+        if tiene_ficha "$c"; then ficha "$c"
+        else echo "${D}Sin ficha: no aparece en los encargos del Despacho."
+             echo "Lo que pide, en detalle, está en la guía ISO/IEC 27002:2022, control $c.${N}"; fi
+        echo
+        echo "${D}Cita: ISO/IEC 27001:2022, Anexo A, control $c ($nom)${N}"
+        return
+    fi
+    local res; res=$(buscar_controles "$q")
+    if [ -z "$res" ]; then
+        echo "Ningún control nombra \"$q\". Probá con otra palabra (respaldo, cuenta, log, cambio, root, contraseña…) o mirá la lista: auditor control"
+        return
+    fi
+    if grep -q '^1 ' <<< "$res"; then
+        echo "${B}Controles que tratan \"$q\":${N}"
+        while read -r _ c; do linea_control "$c"; done < <(grep '^1 ' <<< "$res")
+    fi
+    if grep -q '^2 ' <<< "$res"; then
+        echo "${D}Lo mencionan en su ficha:${N}"
+        while read -r _ c; do linea_control "$c"; done < <(grep '^2 ' <<< "$res")
+    fi
+    echo; echo "${D}La ficha de uno: auditor control <número>${N}"
+}
+
+practica_items() { grep -v '^#' "$NORMA/practica.tsv"; }
+practica_linea() { practica_items | awk -F'\t' -v i="$1" '$1 "" == i ""'; }
+elegir_situacion() {   # entre las que peor te salen (aciertos − errores), una al azar que no sea la última
+    local ult id p min=999999
+    ult=$(jqr '.practica.ultima // ""')
+    local -a ids=() cand=()
+    local -A P=()
+    mapfile -t ids < <(practica_items | cut -f1)
+    while IFS=$'\t' read -r id p; do [ -n "$id" ] && P[$id]=$p; done \
+        < <(jqr '.practica.items // {} | to_entries[] | "\(.key)\t\((.value.bien // 0) - (.value.mal // 0))"')
+    for id in "${ids[@]}"; do p=${P[$id]:-0}; (( p < min )) && min=$p; done
+    for id in "${ids[@]}"; do p=${P[$id]:-0}; (( p == min )) && [ "$id" != "$ult" ] && cand+=("$id"); done
+    [ ${#cand[@]} -gt 0 ] || cand=("${ids[@]}")
+    printf '%s' "${cand[RANDOM % ${#cand[@]}]}"
+}
+mostrar_situacion() {
+    local id sit ok por
+    IFS=$'\t' read -r id sit ok por <<< "$(practica_linea "$1")"
+    echo "${B}Práctica · ¿qué control del Anexo A?${N}  ${D}(llevás $(jqr '.practica.aciertos // 0') bien de $(jqr '.practica.hechas // 0'))${N}"
+    echo
+    echo "  $sit"
+    echo
+    echo "Respondé con el número: ${C}auditor practica 8.xx${N}"
+    echo "${D}Podés buscar antes (como con man): auditor control <palabra> · cambiar de situación: auditor practica otra${N}"
+}
+cmd_practica() {
+    estado_init
+    local r="${*:-}" pend id sit ok por c bien=0 prin
+    pend=$(jqr '.practica.pendiente // ""')
+    case $r in
+        "")        if [ -n "$pend" ]; then mostrar_situacion "$pend"; return; fi ;&
+        otra|saltar|siguiente)
+                   id=$(elegir_situacion)
+                   jqw --arg id "$id" '.practica.pendiente = $id | .practica.ultima = $id'
+                   mostrar_situacion "$id"; return ;;
+    esac
+    [ -n "$pend" ] || die "no hay ninguna situación pendiente: pedí una con auditor practica"
+    c=$(control_norm "$r")
+    [ -n "$c" ] || die "respondé con un número de control del Anexo A (por ejemplo: auditor practica 8.13)"
+    IFS=$'\t' read -r id sit ok por <<< "$(practica_linea "$pend")"
+    prin=${ok%% *}
+    [[ " $ok " == *" $c "* ]] && bien=1
+    if (( bien )); then
+        if [ "$c" = "$prin" ]; then echo "${V}${B}✔ Bien: $c, $(anexo_nombre "$c").${N}"
+        else echo "${V}${B}✔ Vale: $c, $(anexo_nombre "$c").${N} ${D}El principal es $prin ($(anexo_nombre "$prin")).${N}"; fi
+    else
+        echo "${RJ}${B}✘ No: $c es $(anexo_nombre "$c").${N}"
+        echo "Acá va ${B}$prin${N}, $(anexo_nombre "$prin")$( [ "$ok" != "$prin" ] && printf ' (también vale: %s)' "${ok#* }")."
+    fi
+    echo "${D}Por qué:${N} $por"
+    jqw --arg id "$id" --argjson b "$bien" \
+        '.practica.items[$id].bien = ((.practica.items[$id].bien // 0) + $b)
+         | .practica.items[$id].mal = ((.practica.items[$id].mal // 0) + (1 - $b))
+         | .practica.hechas = ((.practica.hechas // 0) + 1)
+         | .practica.aciertos = ((.practica.aciertos // 0) + $b)
+         | .practica.pendiente = null'
+    echo
+    echo "${D}La ficha: auditor control $prin · otra situación: ${N}${C}auditor practica${N}  ${D}(llevás $(jqr '.practica.aciertos') bien de $(jqr '.practica.hechas'))${N}"
 }
 
 cmd_ayuda() {
@@ -767,6 +957,10 @@ ${B}auditor${N} — el Despacho: encargos de auditoría sobre servidores de clie
   auditor reset                restaura el servidor (el mismo escenario) sin perder tus papeles
   auditor salir                deja el encargo sin cerrarlo (tus papeles se guardan)
   auditor historial            lo que tipeaste en el servidor
+
+  auditor norma [n]            ISO 27001 en 4 cápsulas: lo mínimo para escribir un hallazgo
+  auditor control [n|palabra]  el Anexo A: la lista, la ficha de un control o buscar por tema
+  auditor practica [n]         una situación al azar: ¿qué control es? (respondé con el número)
 
 Tus informes quedan en ${ARCHIVO_DIR/#$HOME/\~}/<encargo>/ · progreso: $PROG
 EOF
@@ -795,6 +989,9 @@ main() {
         reset) cmd_reset ;;
         salir|abandonar|dejar) cmd_salir ;;
         historial) cmd_historial "$@" ;;
+        norma) cmd_norma "$@" ;;
+        control|controles) cmd_control "$@" ;;
+        practica|práctica|practicar) cmd_practica "$@" ;;
         tutor|socio) cmd_tutor ;;
         ayuda|help|-h|--help) cmd_ayuda ;;
         *) die "comando desconocido: $cmd (probá: auditor ayuda)" ;;

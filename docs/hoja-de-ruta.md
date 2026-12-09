@@ -121,6 +121,7 @@ Las etapas 0 a 5 tienen 98 lecciones y 45 desafíos. Casi todas son cápsulas de
 
 Cuando `auditor mapa` muestra un encargo abierto (sin 🔒), reservá una sesión de 45 a 75 minutos, **después** de la kata:
 
+0. **La primera vez, la norma** (unos 20 minutos, una sola vez): `/auditor norma`, las 4 cápsulas de ISO 27001. Después, 3 a 5 situaciones de `/auditor practica` al empezar cada sesión del Despacho, y `auditor control <palabra>` cada vez que dudes qué número citar.
 1. En Claude: **`/auditor`** → el Socio te muestra el mapa y te da la carta de encargo. La primera vez, el servidor del cliente tarda 1 o 2 minutos en armarse.
 2. Leé la guía (el método) por partes: "seguí".
 3. **Dos terminales**: en una, `auditor conectar` (entrás al servidor del cliente, solo lectura); en la otra, la VM, para `auditor responder` y `auditor check`.

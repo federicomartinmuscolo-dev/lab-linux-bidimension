@@ -1,0 +1,95 @@
+# Anexo A de ISO/IEC 27001:2022 · número, tema, nombre (resumido con palabras propias) y palabras para buscar
+# El texto oficial de cada control está en la norma; la guía de implementación, en ISO/IEC 27002:2022.
+5.1	organizacional	Políticas de seguridad de la información	política dirección aprobada
+5.2	organizacional	Roles y responsabilidades de seguridad	responsable rol quién
+5.3	organizacional	Separación de funciones	separación funciones conflicto mismo
+5.4	organizacional	Responsabilidades de la dirección	dirección gerencia exige
+5.5	organizacional	Contacto con las autoridades	autoridad aaip policía denuncia
+5.6	organizacional	Contacto con grupos de interés especial	foros comunidad cert
+5.7	organizacional	Inteligencia de amenazas	amenaza inteligencia
+5.8	organizacional	Seguridad en la gestión de proyectos	proyecto
+5.9	organizacional	Inventario de la información y otros activos	inventario activo servidor dueño
+5.10	organizacional	Uso aceptable de la información y los activos	uso aceptable reglas
+5.11	organizacional	Devolución de activos	devolución notebook baja
+5.12	organizacional	Clasificación de la información	clasificación confidencial sensible
+5.13	organizacional	Etiquetado de la información	etiqueta rótulo
+5.14	organizacional	Transferencia de información	transferencia envío ftp mail copia
+5.15	organizacional	Control de acceso	acceso reglas horario quién
+5.16	organizacional	Gestión de identidades	identidad cuenta compartida genérica alta
+5.17	organizacional	Información de autenticación	contraseña clave secreto
+5.18	organizacional	Derechos de acceso	permisos revisión baja altas
+5.19	organizacional	Seguridad en la relación con proveedores	proveedor tercero
+5.20	organizacional	Seguridad en los acuerdos con proveedores	contrato proveedor cláusula
+5.21	organizacional	Seguridad en la cadena de suministro TIC	cadena suministro software
+5.22	organizacional	Seguimiento y cambios de los servicios de proveedores	proveedor revisión servicio
+5.23	organizacional	Seguridad en el uso de servicios en la nube	nube cloud
+5.24	organizacional	Planificación de la gestión de incidentes	incidente plan
+5.25	organizacional	Evaluación y decisión sobre eventos de seguridad	evento alerta evaluar incidente
+5.26	organizacional	Respuesta a incidentes de seguridad	incidente respuesta comprometida
+5.27	organizacional	Aprendizaje de los incidentes	lecciones incidente repetir
+5.28	organizacional	Recolección de evidencia	evidencia forense cadena custodia
+5.29	organizacional	Seguridad durante una interrupción	interrupción crisis
+5.30	organizacional	Preparación de las TIC para la continuidad	continuidad recuperación
+5.31	organizacional	Requisitos legales, regulatorios y contractuales	ley legal regulatorio contrato
+5.32	organizacional	Derechos de propiedad intelectual	licencia propiedad intelectual
+5.33	organizacional	Protección de los registros	registros documentos conservación
+5.34	organizacional	Privacidad y protección de datos personales	datos personales privacidad pacientes 25.326
+5.35	organizacional	Revisión independiente de la seguridad	auditoría independiente revisión
+5.36	organizacional	Cumplimiento de políticas y normas de seguridad	cumplimiento política
+5.37	organizacional	Procedimientos operativos documentados	procedimiento escrito documentado
+6.1	personas	Verificación de antecedentes	antecedentes contratación
+6.2	personas	Términos y condiciones del empleo	contrato laboral
+6.3	personas	Concientización, educación y capacitación	capacitación phishing concientización
+6.4	personas	Proceso disciplinario	sanción disciplinario
+6.5	personas	Responsabilidades al terminar o cambiar el empleo	baja egreso desvinculación
+6.6	personas	Acuerdos de confidencialidad	confidencialidad nda
+6.7	personas	Trabajo remoto	remoto teletrabajo casa
+6.8	personas	Reporte de eventos de seguridad	reporte aviso empleado
+7.1	físico	Perímetros de seguridad física	perímetro edificio
+7.2	físico	Ingreso físico	ingreso puerta tarjeta
+7.3	físico	Seguridad de oficinas, salas e instalaciones	oficina sala
+7.4	físico	Monitoreo de la seguridad física	cámaras vigilancia
+7.5	físico	Protección contra amenazas físicas y ambientales	incendio inundación
+7.6	físico	Trabajo en áreas seguras	área segura
+7.7	físico	Escritorio y pantalla limpios	pantalla escritorio bloqueo
+7.8	físico	Ubicación y protección de los equipos	equipo ubicación
+7.9	físico	Seguridad de los activos fuera de las instalaciones	fuera notebook viaje
+7.10	físico	Medios de almacenamiento	disco pendrive medio
+7.11	físico	Servicios de soporte	energía ups aire
+7.12	físico	Seguridad del cableado	cableado
+7.13	físico	Mantenimiento de los equipos	mantenimiento
+7.14	físico	Eliminación o reutilización segura de equipos	descarte borrado disco equipo
+8.1	tecnológico	Dispositivos de los usuarios	notebook celular dispositivo
+8.2	tecnológico	Derechos de acceso privilegiado	root sudo privilegio administrador
+8.3	tecnológico	Restricción del acceso a la información	permisos lectura archivo restricción
+8.4	tecnológico	Acceso al código fuente	código fuente repositorio
+8.5	tecnológico	Autenticación segura	autenticación ssh login mfa root
+8.6	tecnológico	Gestión de la capacidad	capacidad disco lleno
+8.7	tecnológico	Protección contra el malware	malware antivirus
+8.8	tecnológico	Gestión de las vulnerabilidades técnicas	vulnerabilidad parche actualización
+8.9	tecnológico	Gestión de la configuración	configuración línea base
+8.10	tecnológico	Eliminación de la información	borrado retención vencido eliminación
+8.11	tecnológico	Enmascaramiento de datos	enmascarar anonimizar
+8.12	tecnológico	Prevención de fuga de datos	fuga exfiltración dlp
+8.13	tecnológico	Respaldo de la información	respaldo backup copia restauración
+8.14	tecnológico	Redundancia de las instalaciones de procesamiento	redundancia
+8.15	tecnológico	Registro de eventos (logs)	log registro bitácora auth.log hueco
+8.16	tecnológico	Actividades de monitoreo	monitoreo alerta fuerza bruta anomalía
+8.17	tecnológico	Sincronización de relojes	reloj hora ntp
+8.18	tecnológico	Uso de utilitarios privilegiados	utilitario herramienta
+8.19	tecnológico	Instalación de software en sistemas productivos	instalación software paquete
+8.20	tecnológico	Seguridad de las redes	red firewall puerto
+8.21	tecnológico	Seguridad de los servicios de red	servicio red
+8.22	tecnológico	Segregación de redes	segmentación vlan
+8.23	tecnológico	Filtrado web	web filtrado
+8.24	tecnológico	Uso de criptografía	cifrado hash huella sha256 criptografía
+8.25	tecnológico	Ciclo de vida de desarrollo seguro	desarrollo
+8.26	tecnológico	Requisitos de seguridad de las aplicaciones	aplicación requisito
+8.27	tecnológico	Arquitectura y principios de ingeniería seguros	arquitectura
+8.28	tecnológico	Codificación segura	código programación
+8.29	tecnológico	Pruebas de seguridad en desarrollo y aceptación	pruebas aceptación
+8.30	tecnológico	Desarrollo tercerizado	tercerizado
+8.31	tecnológico	Separación de los entornos de desarrollo, prueba y producción	entornos producción desarrollo
+8.32	tecnológico	Gestión de cambios	cambio registro aprobación
+8.33	tecnológico	Información de prueba	prueba datos reales migración copia
+8.34	tecnológico	Protección de los sistemas durante las pruebas de auditoría	auditoría pruebas solo lectura

@@ -1,0 +1,33 @@
+# Práctica "situación → control": id, situación, controles aceptados (el primero es el principal), por qué.
+p01	En /srv/respaldos falta el respaldo de un día hábil.	8.13	Es el control de respaldo: la política dice cada cuánto se respalda y ese día no se hizo.
+p02	Un respaldo .tar.gz no coincide con la huella SHA-256 guardada en SHA256SUMS.	8.13 8.24	El respaldo no sirve (8.13). La huella es criptografía (8.24), pero lo que falla es el respaldo.
+p03	Sigue guardado un respaldo más viejo que los días de retención de la política.	8.10 8.13	Guardar de más es no borrar a tiempo (8.10). Con datos personales, también la Ley 25.326, art. 4 inc. 7.
+p04	La última prueba de restauración es de hace cuatro meses; la política pide una por mes.	8.13	8.13 exige probar que los respaldos se pueden restaurar, no solo hacerlos.
+p05	Un archivo de configuración difiere de la línea base aprobada y no figura en el registro de cambios.	8.32 8.9	Un cambio sin aprobar ni registrar (8.32) que además aparta la configuración de su línea base (8.9).
+p06	En /srv/compartido/migracion hay una exportación con todos los pacientes reales.	8.33 5.34 8.3	Datos reales usados para pruebas (8.33), datos personales fuera de su lugar (5.34) y a la vista (8.3).
+p07	El 14 no hay ni una línea en auth.log, ni en sus rotaciones.	8.15	El registro tiene que existir para todo el período: un hueco es una falla de 8.15.
+p08	Una IP falló 600 veces el login por SSH en una noche y nadie lo registró ni lo investigó.	8.16 5.25	Nadie MIRÓ (8.16) ni evaluó el evento (5.25). El log existía: no es 8.15.
+p09	Después de 300 intentos fallidos, la misma IP entró con éxito como un usuario real.	5.26 5.25 8.16 8.5	Ya no es un evento: es un incidente (5.26) sin respuesta. También falló la autenticación (8.5).
+p10	Un empleado que RR. HH. dio de baja hace un mes siguió entrando al servidor.	5.18 6.5	Los derechos de acceso no se quitaron a tiempo (5.18) al terminar el empleo (6.5).
+p11	La cuenta "contable" entró el mismo día desde tres IP distintas, de tres oficinas.	5.16 5.17 8.5	Una cuenta usada por varias personas: se pierde la identidad (5.16) y la clave es compartida (5.17).
+p12	Hay ingresos por SSH directo como root, sin pasar por una cuenta personal.	8.2 8.5	Acceso privilegiado sin nombre (8.2): no se sabe QUIÉN fue root. Y la autenticación lo permite (8.5).
+p13	Una usuaria entra de madrugada; la política de accesos fija el horario de 8 a 20.	8.16 5.15	La regla de acceso no se aplica (5.15) y nadie detectó la anomalía (8.16).
+p14	Los servidores tienen la hora corrida varios minutos entre sí y los logs no se pueden cruzar.	8.17	Sincronización de relojes: sin hora confiable, los logs no sirven como prueba.
+p15	El servidor tiene paquetes con vulnerabilidades publicadas y sin actualizar hace ocho meses.	8.8	Gestión de vulnerabilidades técnicas: conocerlas, evaluarlas y corregirlas a tiempo.
+p16	La contraseña de la base de datos está escrita en un script que cualquier usuario puede leer.	5.17 8.3	Un secreto mal guardado (5.17), en un archivo sin restricción de acceso (8.3).
+p17	Un técnico instaló un programa en el servidor de producción sin pedir autorización.	8.19 8.32	Instalación de software en sistemas productivos (8.19): sin el circuito de cambios (8.32).
+p18	La empresa no tiene ninguna política de seguridad aprobada por la dirección.	5.1	Sin política no hay criterio: es la base de todo el sistema.
+p19	Nadie sabe cuántos servidores hay ni quién es el responsable de cada uno.	5.9	Inventario de activos: no se puede proteger lo que no se sabe que existe.
+p20	Los usuarios pueden borrar los logs con la misma cuenta que los genera.	8.15	Los registros tienen que estar protegidos contra alteración: si no, no prueban nada.
+p21	Las historias clínicas se envían al laboratorio por FTP, sin cifrar.	5.14 8.24	Transferencia de información (5.14) sin criptografía (8.24). Con datos de salud, Ley 25.326, art. 9.
+p22	Un disco viejo con datos de clientes se tiró a la basura sin borrarlo.	7.14 7.10	Eliminación segura de equipos (7.14) y de medios de almacenamiento (7.10).
+p23	El proveedor de soporte entra a los servidores y no firmó ninguna cláusula de confidencialidad.	5.20 6.6	La seguridad tiene que estar en el acuerdo con el proveedor (5.20); confidencialidad (6.6).
+p24	El firewall deja abierto a internet el puerto de la base de datos.	8.20 8.22	Seguridad de las redes (8.20); la base no debería estar en un segmento expuesto (8.22).
+p25	Hace dos años que nadie revisa qué permisos tiene cada cuenta.	5.18	Los derechos de acceso se revisan periódicamente: es parte de 5.18.
+p26	Ningún empleado recibió capacitación sobre phishing.	6.3	Concientización, educación y capacitación: es un control de personas (tema 6).
+p27	Hubo un incidente el año pasado y nadie analizó por qué pasó.	5.27	Aprender de los incidentes: sin análisis, se repite.
+p28	Desarrollo y producción comparten el mismo servidor y la misma base de datos.	8.31	Separación de entornos: lo que se prueba no puede romper ni exponer lo productivo.
+p29	En recepción las pantallas quedan desbloqueadas con fichas de pacientes a la vista.	7.7	Escritorio y pantalla limpios: es un control físico (tema 7).
+p30	La clínica no tiene identificado qué le exige la Ley 25.326 por tratar datos de salud.	5.31 5.34	Requisitos legales (5.31) y protección de datos personales (5.34).
+p31	Los respaldos se hacen "como sabe Juan": no hay ningún procedimiento escrito.	5.37	Procedimientos operativos documentados: si Juan se va, el respaldo se va con él.
+p32	Después de un ataque, los logs se pisaron en la rotación y no quedó copia para la denuncia.	5.28 8.15	Recolección y conservación de evidencia (5.28); los registros no se protegieron (8.15).

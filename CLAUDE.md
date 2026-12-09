@@ -27,8 +27,9 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 | :-- | :-- |
 | `bin/aula` | motor del Aula: mapa, empezar, teoria, demo, paso, check, responder, pista, ver, reset, cerrar, salir, bitacora, pausa, historial, tutor |
 | `bin/rogue` | motor de los Desafíos: kata, sala, check, pista, rendirse, siguiente, estado, banderas, historial, dm, y los modos extra cazar e inverso |
-| `bin/auditor` | motor del Despacho: mapa, encargo [--campo], carta, guia, conectar, prueba, responder, check, pista, ver, papeles, cerrar, informe, reset, salir, historial, tutor |
+| `bin/auditor` | motor del Despacho: mapa, norma, control, practica, encargo [--campo], carta, guia, conectar, prueba, responder, check, pista, ver, papeles, cerrar, informe, reset, salir, historial, tutor |
 | `auditor/casos/<id>.sh` · `auditor/orden.txt` · `auditor/plantilla-hallazgos.md` | los encargos del Despacho, su orden y la plantilla de los papeles de trabajo |
+| `auditor/norma/` | la norma: `capsulas.sh` (ISO 27001 en 4 cápsulas), `anexo-a.tsv` (los 93 controles, con nombres propios), `fichas.txt` (los controles de los encargos) y `practica.tsv` (situación → control) |
 | `motor/lib.sh` | azar determinístico y helpers de verificación (`pass`, `fail`, `check_eq`, `check_contenido`, `check_conjunto`, `check_numero`, `check_existe`, `check_falta`); comandos de root simulados (`simular`, `leer_opciones`, `conjunto_lista`); procesos de práctica (`programa_practica`, `vivos_aqui`, `esperar_listos`, `limpiar_practica`) |
 | `desafios/inverso.sh` | los retos del modo inverso (`inv_<id>`: arma archivos y define `INV_REF`, el comando de referencia) |
 | `motor/hook.bash` | registra comandos en `~/.rogue/historial.log`, solo con una kata (`~/.rogue/activo`) o una lección (`~/.rogue/aula-activa`) en curso |
@@ -38,7 +39,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 | `progreso/auditor.json` | el progreso del Despacho (encargos guiados aprobados y partidas de campo); solo lo escribe `bin/auditor` |
 | `progreso/estado.json` · `progreso/aula.json` | progreso de los Desafíos y del Aula (se versionan). Cada sala guarda su hora de inicio y cada lección cerrada, en qué pasos hubo pista o solución: de ahí salen las preguntas de `aula bitacora` |
 | `lab/rogue.sh` · `lab/aula.sh` · `lab/auditor.sh` · `lab/destino.conf` | puente Windows → la VM por SSH (o WSL) |
-| `pruebas/aula.sh` · `pruebas/e2e-aula.sh` · `pruebas/autojuego.sh` · `pruebas/e2e.sh` · `pruebas/modos.sh` · `pruebas/auditor.sh` | control de calidad |
+| `pruebas/aula.sh` · `pruebas/e2e-aula.sh` · `pruebas/autojuego.sh` · `pruebas/e2e.sh` · `pruebas/modos.sh` · `pruebas/auditor.sh` · `pruebas/norma.sh` | control de calidad |
 | `.claude/skills/aula/` · `.claude/skills/kata/` · `cazar/` · `inverso/` · `auditor/` | el Tutor, el Custodio (kata y los modos extra) y el Socio (el Despacho) |
 | `docs/hoja-de-ruta.md` | la guía de uso diario |
 
@@ -166,6 +167,8 @@ Metadatos:
 - Las pruebas usan `aud-qa-*`, con `AUDITOR_CT=aud-qa`.
 - Un encargo usa solo comandos ya enseñados antes de su candado; `pruebas/auditor.sh` lo controla sobre `PRUEBA_SOL`.
 - Los clientes son ficticios y lo dicen. Las citas legales son las que están verificadas en los encargos (Ley 25.326, arts. 2, 4 inc. 7, 9 y 10; Ley 26.529, art. 18; Res. AAIP 47/2018) y los controles del Anexo A de ISO/IEC 27001:2022.
+- La norma (`auditor/norma/`) está escrita con palabras propias: nunca copies texto de ISO/IEC 27001 o 27002. Todo control que un encargo acepte en `fallas` necesita su ficha en `fichas.txt`; `bash pruebas/norma.sh` lo controla (con 30 semillas por encargo), junto con la numeración de los 93, la práctica y el ancho de 100 columnas. Corre en WSL o en la VM, sin LXD.
+- El operador no sabía nada de ISO 27001 (2026-12-08): por eso existen `auditor norma` (antes del primer encargo), `auditor control` (consulta) y `auditor practica` (repaso). Cuando un encargo sume controles nuevos, sumá sus fichas y dos o tres situaciones a la práctica.
 
 ## Próximos pasos
 

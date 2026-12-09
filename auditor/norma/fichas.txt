@@ -1,0 +1,209 @@
+# Fichas de los controles que aparecen en los encargos del Despacho.
+# Formato: un bloque por control, que empieza con "@@ <número>". Escritas con palabras propias:
+# el texto oficial está en ISO/IEC 27001:2022 (Anexo A) y su guía, ISO/IEC 27002:2022.
+
+@@ 5.1
+Qué pide     La dirección aprueba por escrito las políticas de seguridad, las comunica a quien
+             corresponde y las revisa cada tanto (y cuando algo cambia).
+Evidencia    El documento, con fecha y aprobación; la última revisión; que la gente lo conozca.
+Típico       La política no existe, no está aprobada o tiene años sin revisar.
+Ojo          La política del cliente es tu CRITERIO principal: si no hay política, el criterio es la
+             norma, y la falta de política es en sí un hallazgo de 5.1.
+Vecinos      5.36 (que se cumpla) · 5.37 (procedimientos escritos)
+
+@@ 5.15
+Qué pide     Reglas de quién accede a qué, cuándo y desde dónde, según la necesidad del trabajo
+             ("necesita saber"), y que esas reglas se apliquen.
+Evidencia    La política de accesos (horarios, orígenes permitidos) contra los registros de acceso.
+Típico       Ingresos fuera del horario permitido o desde orígenes no previstos.
+Vecinos      5.16 (identidades) · 5.18 (derechos) · 8.3 (permisos) · 8.16 (detectarlo)
+En el lab    registros
+
+@@ 5.16
+Qué pide     Cada identidad (cuenta) se da de alta, se mantiene y se da de baja con un circuito, y
+             cada una corresponde a UNA persona: así cada acción se le puede atribuir a alguien.
+Evidencia    El listado de cuentas contra el listado de personas; el uso de cada cuenta en los logs.
+Típico       Cuentas compartidas o genéricas ("admin", "contable") usadas por varios a la vez.
+Ojo          La cuenta compartida rompe la trazabilidad: en un juicio no podés probar quién fue.
+Vecinos      5.17 (la contraseña) · 5.18 (lo que la cuenta puede hacer) · 8.5 (cómo se entra)
+En el lab    registros
+
+@@ 5.17
+Qué pide     Las contraseñas y otros secretos se entregan, guardan y cambian de forma segura; cada
+             usuario cuida la suya y no la comparte.
+Evidencia    Archivos o scripts con claves a la vista; política de contraseñas; cuentas compartidas.
+Típico       Contraseña en un script legible por todos; la misma clave conocida por varias personas.
+Vecinos      5.16 (identidades) · 8.5 (autenticación) · 8.24 (cifrado)
+En el lab    registros
+
+@@ 5.18
+Qué pide     Los derechos de acceso se otorgan con autorización, se revisan periódicamente y se
+             quitan a tiempo cuando la persona se va o cambia de puesto.
+Evidencia    Las bajas de RR. HH. contra las cuentas activas y contra los ingresos en los logs.
+Típico       Un empleado dado de baja que sigue con la cuenta activa (o peor: que sigue entrando).
+Vecinos      6.5 (lo que pasa al terminar el empleo) · 5.16 (identidades) · 8.2 (privilegios)
+En el lab    registros
+
+@@ 5.25
+Qué pide     Los eventos de seguridad (alertas, intentos raros) se evalúan y se decide si son un
+             incidente. Alguien tiene que mirarlos y decidir.
+Evidencia    Eventos en los logs sin ticket, sin análisis, sin decisión registrada.
+Típico       Cientos de intentos fallidos que nadie evaluó.
+Vecinos      8.16 (detectarlos) · 5.26 (responder si es incidente) · 5.24 (el plan)
+En el lab    registros
+
+@@ 5.26
+Qué pide     Ante un incidente se responde según procedimientos: contener, erradicar, recuperar,
+             comunicar (y conservar la evidencia, 5.28).
+Evidencia    Un incidente ocurrido (por ejemplo, un acceso exitoso tras un ataque) sin respuesta.
+Típico       Una cuenta comprometida que sigue activa y nadie hizo nada.
+Ojo          Con datos personales, un incidente puede tener consecuencias legales (Ley 25.326,
+             art. 9; y la notificación que exija la normativa vigente).
+Vecinos      5.25 (evaluar) · 5.27 (aprender) · 5.28 (evidencia)
+En el lab    registros
+
+@@ 5.28
+Qué pide     Procedimientos para identificar, recolectar y conservar evidencia de los incidentes, de
+             modo que sirva (también ante un juez): cadena de custodia, integridad.
+Evidencia    Logs borrados o pisados después de un incidente; copias sin huella ni registro.
+Vecinos      5.26 (respuesta) · 8.15 (los registros) · 8.24 (huellas)
+
+@@ 5.31
+Qué pide     Identificar las leyes, regulaciones y contratos que aplican a la seguridad de la
+             información, y cumplirlos.
+Evidencia    Un listado de requisitos legales; contratos; inscripciones ante la autoridad.
+Típico       El cliente no sabe que trata datos sensibles (salud) ni qué le exige la Ley 25.326.
+Vecinos      5.34 (datos personales) · 5.33 (registros)
+
+@@ 5.33
+Qué pide     Los registros (documentos que prueban algo) se protegen contra pérdida, alteración y
+             acceso indebido, y se conservan el tiempo que corresponde.
+Típico       Historias clínicas sin conservar el plazo legal (Ley 26.529, art. 18: 10 años).
+Vecinos      8.13 (respaldo) · 8.10 (borrar lo vencido) · 5.31 (plazos legales)
+
+@@ 5.34
+Qué pide     Cumplir la ley y los contratos sobre datos personales: identificarlos, protegerlos
+             y usarlos solo para lo que corresponde.
+Evidencia    Dónde hay datos personales y si están donde deben, con el acceso que deben.
+Típico       Una exportación de pacientes en una carpeta compartida o en un entorno de prueba.
+Ojo          Acá el abogado juega de local: Ley 25.326 (art. 2 datos sensibles, art. 4 calidad y
+             finalidad, art. 9 seguridad, art. 10 confidencialidad) y Res. AAIP 47/2018.
+Vecinos      8.33 (datos de prueba) · 8.3 (restricción de acceso) · 5.31 (requisitos legales)
+En el lab    respaldos
+
+@@ 5.36
+Qué pide     Revisar regularmente que se cumplan la política, las normas y los procedimientos.
+Típico       La política dice "una prueba de restauración por mes" y nadie controla que se haga.
+Vecinos      5.1 (la política) · 5.35 (revisión independiente)
+
+@@ 6.5
+Qué pide     Lo que sigue vigente cuando alguien se va o cambia de puesto (confidencialidad,
+             devolver accesos) se define, se comunica y se cumple.
+Evidencia    Bajas de RR. HH. contra cuentas y accesos vigentes.
+Típico       El ex empleado sigue entrando.
+Vecinos      5.18 (quitar los derechos) · 5.11 (devolver activos) · 6.6 (confidencialidad)
+En el lab    registros
+
+@@ 8.2
+Qué pide     Los accesos privilegiados (root, sudo, administradores) se restringen, se asignan a
+             personas con nombre y se usan solo cuando hace falta.
+Evidencia    Ingresos directos como root en los logs; quién está en sudo.
+Típico       Se entra por SSH directamente como root: no se sabe QUIÉN fue root.
+Vecinos      8.5 (autenticación) · 5.16 (identidad) · 8.18 (utilitarios privilegiados)
+En el lab    registros
+
+@@ 8.3
+Qué pide     El acceso a la información se restringe según la política: cada uno ve lo que necesita.
+Evidencia    Permisos de archivos y carpetas (ls -l) contra quién debería poder leerlos.
+Típico       Datos de pacientes en una carpeta que puede leer cualquiera.
+Vecinos      5.15 (las reglas) · 5.34 (datos personales)
+En el lab    respaldos
+
+@@ 8.5
+Qué pide     La autenticación es segura según el riesgo: contraseñas robustas, segundo factor donde
+             corresponde, bloqueo ante intentos, sin ingreso directo de cuentas privilegiadas.
+Evidencia    La configuración de SSH; ingresos exitosos tras muchos fallos; root directo.
+Típico       Una IP falla cientos de veces y después entra: nada la frenó.
+Vecinos      5.17 (contraseñas) · 8.2 (privilegios) · 8.16 (detectar)
+En el lab    registros
+
+@@ 8.8
+Qué pide     Conocer las vulnerabilidades técnicas de los sistemas, evaluarlas y corregirlas
+             a tiempo.
+Evidencia    Versiones de paquetes contra avisos de seguridad; fecha de la última actualización.
+Típico       Paquetes con fallas conocidas sin actualizar hace meses.
+Vecinos      8.19 (instalar software) · 8.9 (configuración)
+
+@@ 8.9
+Qué pide     Las configuraciones (seguridad incluida) se definen en una LÍNEA BASE aprobada, se
+             documentan y se controla que no se aparten de ella.
+Evidencia    diff entre la configuración actual y la línea base aprobada.
+Típico       Una configuración distinta de la aprobada, sin explicación.
+Ojo          Casi siempre viaja con 8.32: si cambió, ¿quién lo aprobó?
+Vecinos      8.32 (cambios) · 8.8 (vulnerabilidades)
+En el lab    respaldos
+
+@@ 8.10
+Qué pide     La información se borra cuando ya no hace falta (o cuando vence su plazo), según la
+             política y la ley.
+Evidencia    Archivos más viejos que la retención fijada.
+Típico       Respaldos que no rotan: datos personales guardados más tiempo del permitido.
+Ojo          Conservar de más también incumple: Ley 25.326, art. 4 inc. 7 (destruir los datos
+             cuando dejan de ser necesarios).
+Vecinos      8.13 (respaldo) · 5.33 (registros) · 7.14 (descartar equipos)
+En el lab    respaldos
+
+@@ 8.13
+Qué pide     Se hacen copias de respaldo según una política (qué, cada cuánto, cuánto se guardan),
+             se protegen y se PRUEBA que se pueden restaurar.
+Evidencia    Los archivos de respaldo (que estén todos los días), su contenido (que no estén
+             vacíos), sus huellas (que estén sanos) y el registro de pruebas de restauración.
+Típico       Falta un día; un respaldo vacío o corrupto; nadie probó restaurar.
+Ojo          Un respaldo que no se probó restaurar es una esperanza, no un respaldo.
+Vecinos      8.10 (borrar lo vencido) · 8.24 (huellas) · 5.30 (continuidad)
+En el lab    respaldos
+
+@@ 8.15
+Qué pide     Se generan, guardan y protegen registros (logs) de la actividad, las excepciones y los
+             eventos de seguridad, y se analizan.
+Evidencia    Que los logs existan para todo el período, sin huecos, y que no se puedan alterar.
+Típico       Un día sin ningún registro; logs que se pisan o se borran.
+Vecinos      8.16 (mirarlos) · 8.17 (que la hora sea confiable) · 5.28 (evidencia)
+En el lab    registros
+
+@@ 8.16
+Qué pide     Las redes, sistemas y aplicaciones se monitorean buscando comportamientos anómalos, y
+             se actúa ante lo que aparece.
+Evidencia    Anomalías visibles en los logs que nadie detectó ni registró.
+Típico       Fuerza bruta, ingresos de madrugada, una cuenta desde muchas IP: y nadie se enteró.
+Ojo          8.15 es que el registro EXISTA; 8.16 es que alguien lo MIRE.
+Vecinos      8.15 (registros) · 5.25 (evaluar eventos) · 5.26 (responder)
+En el lab    registros
+
+@@ 8.17
+Qué pide     Los relojes de los sistemas están sincronizados con una fuente confiable.
+Típico       Servidores con horas distintas: los logs no se pueden cruzar ni sirven como prueba.
+Vecinos      8.15 (registros) · 5.28 (evidencia)
+
+@@ 8.24
+Qué pide     Reglas para usar criptografía (cifrado, huellas, firmas) y gestionar sus claves.
+Evidencia    Huellas SHA-256 que no coinciden; datos sensibles sin cifrar.
+Típico       Un respaldo que no coincide con su huella; datos que viajan sin cifrar.
+Vecinos      8.13 (respaldo) · 5.14 (transferencias) · 5.17 (secretos)
+En el lab    respaldos
+
+@@ 8.32
+Qué pide     Los cambios en los sistemas siguen un procedimiento: se piden, se evalúan, se aprueban,
+             se registran y se pueden revertir.
+Evidencia    El registro de cambios contra lo que efectivamente cambió (diff).
+Típico       Un archivo modificado que no figura en el registro de cambios.
+Vecinos      8.9 (configuración) · 8.19 (instalar software) · 8.31 (separar entornos)
+En el lab    respaldos
+
+@@ 8.33
+Qué pide     La información que se usa para pruebas se elige y se protege; datos personales reales
+             no se usan en pruebas salvo que se protejan (o mejor: se enmascaran).
+Evidencia    Copias de datos reales en carpetas de prueba, migración o desarrollo.
+Típico       "Una exportación para probar la migración" con todos los pacientes.
+Vecinos      5.34 (datos personales) · 8.11 (enmascarar) · 8.31 (separar entornos)
+En el lab    respaldos

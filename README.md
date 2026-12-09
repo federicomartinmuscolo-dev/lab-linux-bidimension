@@ -94,6 +94,7 @@ Cuando un tema ya salió del Aula y se fijó en los Desafíos, el Despacho lo po
 - Escribís tus **hallazgos** en `~/papeles/hallazgos.md` (adentro del servidor), como en una auditoría de verdad: control del Anexo A de ISO/IEC 27001:2022, objeto, condición, criterio, evidencia, riesgo y recomendación. El motor los cruza con las fallas (cobertura y falsos positivos); el Socio revisa la redacción.
 - Cada encargo se hace primero **guiado** (una guía del método por partes y pruebas una por una) y después **de campo** (solo la carta: otras fallas cada vez, y en el informe ves lo que se te pasó). Los informes quedan en `~/auditoria/` de tu VM.
 - Un encargo se abre cuando aprobaste en el Aula las lecciones que usa (`auditor mapa` lo muestra).
+- **La norma, sin saber nada de ISO 27001.** Antes del primer encargo, `auditor norma` explica en 4 cápsulas qué es la norma, cómo se lee y se cita el Anexo A, cómo se elige el control de un hallazgo y cómo se escribe y se califica. Después, `auditor control` es la consulta: los 93 controles por tema, la ficha de cada uno de los que aparecen en los encargos (qué pide, qué evidencia lo prueba, hallazgos típicos) y una búsqueda por palabra (`auditor control cuenta`). Para fijarlo está `auditor practica`: una situación al azar, respondés con el número del control y las que fallás vuelven antes.
 
 | Encargo | Cliente (ficticio) | Lo que se audita | Se abre con |
 | :-- | :-- | :-- | :-- |
