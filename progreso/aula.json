@@ -12,14 +12,16 @@
       "minutos": 19
     },
     "crear-copiar": {
-      "veces": 1,
+      "veces": 2,
       "estado": "aprobada",
-      "fecha": "2026-11-25",
-      "desbloquea": "crear-copiar",
-      "pasos": 11,
+      "fecha": "2026-12-03",
+      "desbloquea": "",
+      "pasos": 4,
       "pistas": 0,
       "vistos": 0,
-      "minutos": 10
+      "minutos": 8,
+      "con_pista": [],
+      "con_solucion": []
     },
     "enlaces": {
       "veces": 1,
@@ -82,20 +84,16 @@
       "minutos": 71
     },
     "buscar-ayuda": {
-      "veces": 1,
+      "veces": 2,
       "estado": "aprobada",
-      "fecha": "2026-11-27",
-      "desbloquea": "buscar-ayuda",
-      "pasos": 12,
-      "pistas": 3,
+      "fecha": "2026-11-29",
+      "desbloquea": "",
+      "pasos": 4,
+      "pistas": 0,
       "vistos": 0,
-      "con_pista": [
-        7,
-        8,
-        12
-      ],
+      "con_pista": [],
       "con_solucion": [],
-      "minutos": 38
+      "minutos": 27
     },
     "mas-ayuda": {
       "veces": 1,
@@ -110,6 +108,267 @@
       ],
       "con_solucion": [],
       "minutos": 41
+    },
+    "fhs": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-28",
+      "desbloquea": "fhs",
+      "pasos": 11,
+      "pistas": 3,
+      "vistos": 0,
+      "con_pista": [
+        6,
+        8,
+        10
+      ],
+      "con_solucion": [],
+      "minutos": 60
+    },
+    "primeros-pasos": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-29",
+      "desbloquea": "primeros-pasos",
+      "pasos": 8,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 27
+    },
+    "ver-archivos": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-29",
+      "desbloquea": "ver-archivos",
+      "pasos": 8,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 52
+    },
+    "secciones": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-11-30",
+      "desbloquea": "buscar-ayuda",
+      "pasos": 5,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 13
+    },
+    "info-doc": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-01",
+      "desbloquea": "mas-ayuda",
+      "pasos": 6,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 19
+    },
+    "fhs-etc": {
+      "veces": 2,
+      "estado": "aprobada",
+      "fecha": "2026-12-01",
+      "desbloquea": "",
+      "pasos": 6,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 4
+    },
+    "fhs-usr": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-01",
+      "desbloquea": "",
+      "pasos": 6,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 47
+    },
+    "fhs-var": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-02",
+      "desbloquea": "fhs",
+      "pasos": 6,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 47
+    },
+    "comodines-reglas": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-02",
+      "desbloquea": "comodines",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 16
+    },
+    "mover-borrar": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-03",
+      "desbloquea": "crear-copiar",
+      "pasos": 7,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 112
+    },
+    "enlaces-simbolicos": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-04",
+      "desbloquea": "enlaces",
+      "pasos": 6,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 11
+    },
+    "find-acciones": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-04",
+      "desbloquea": "find-tamano",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 12
+    },
+    "entrada": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-04",
+      "desbloquea": "tee-entrada",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 7
+    },
+    "tar-extraer": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-04",
+      "desbloquea": "tar-empaquetar",
+      "pasos": 5,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 14
+    },
+    "integridad-leer": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-07",
+      "desbloquea": "integridad-sha256",
+      "pasos": 4,
+      "pistas": 1,
+      "vistos": 0,
+      "con_pista": [
+        1
+      ],
+      "con_solucion": [],
+      "minutos": 16
+    },
+    "diff": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-07",
+      "desbloquea": "",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 9
+    },
+    "patch": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-07",
+      "desbloquea": "",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 7
+    },
+    "cmp": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-07",
+      "desbloquea": "diff-parche",
+      "pasos": 5,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 14
+    },
+    "pipes": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-08",
+      "desbloquea": "flujos-redireccion",
+      "pasos": 5,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 7
+    },
+    "grep": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-08",
+      "desbloquea": "grep",
+      "pasos": 8,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 57
+    },
+    "grep-regex": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-08",
+      "desbloquea": "grep-regex",
+      "pasos": 7,
+      "pistas": 2,
+      "vistos": 0,
+      "con_pista": [
+        5,
+        7
+      ],
+      "con_solucion": [],
+      "minutos": 21
     }
   },
   "actual": null

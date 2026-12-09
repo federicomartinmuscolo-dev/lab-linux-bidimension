@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "casos": {},
+  "actual": {
+    "caso": "respaldos",
+    "modo": "guiado",
+    "semilla": 770297,
+    "fecha": "2026-12-08",
+    "inicio": 1796771340,
+    "inicio_prueba": 1796773563,
+    "prueba": 10,
+    "total": 10,
+    "checks": 0,
+    "pistas": [
+      2,
+      8
+    ],
+    "vistos": [
+      8
+    ],
+    "guia": 4
+  },
+  "norma": {
+    "leida": 4
+  },
+  "practica": {
+    "pendiente": null,
+    "ultima": "p12",
+    "items": {
+      "p06": {
+        "bien": 1,
+        "mal": 1
+      },
+      "p25": {
+        "bien": 1,
+        "mal": 0
+      },
+      "p04": {
+        "bien": 1,
+        "mal": 0
+      },
+      "p26": {
+        "bien": 0,
+        "mal": 1
+      },
+      "p12": {
+        "bien": 1,
+        "mal": 0
+      }
+    },
+    "hechas": 6,
+    "aciertos": 4
+  }
+}

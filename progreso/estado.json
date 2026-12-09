@@ -2,8 +2,8 @@
   "version": 1,
   "atomos": {
     "comodines": {
-      "nivel": 3,
-      "repeticiones": 6,
+      "nivel": 4,
+      "repeticiones": 10,
       "registros": [
         {
           "fecha": "2026-11-24",
@@ -70,14 +70,62 @@
           "nivel_antes": 2,
           "nivel_despues": 3,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: uno rango neg · .gif · trimestre 1",
+          "inicio": 1796253518,
+          "segundos": 144,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: uno rango neg · .png · trimestre 2",
+          "inicio": 1796255314,
+          "segundos": 97,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: uno rango neg · .jpg · trimestre 4",
+          "inicio": 1796255752,
+          "segundos": 82,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: uno rango neg · .jpg · trimestre 1",
+          "inicio": 1796332204,
+          "segundos": 73,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-03",
-      "ultimo": "2026-11-26"
+      "proximo": "2026-12-24",
+      "ultimo": "2026-12-03"
     },
     "crear-copiar": {
-      "nivel": 2,
-      "repeticiones": 7,
+      "nivel": 4,
+      "repeticiones": 17,
       "registros": [
         {
           "fecha": "2026-11-24",
@@ -155,14 +203,134 @@
           "nivel_antes": 2,
           "nivel_despues": 2,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: estructura copia_rec preservar · nueva/ ya existe",
+          "inicio": 1795830335,
+          "segundos": 97,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: estructura preservar borrar · nueva/ ya existe",
+          "inicio": 1795832208,
+          "segundos": 63,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: estructura copia_rec borrar · nueva/ ya existe",
+          "inicio": 1795832903,
+          "segundos": 47,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: estructura copia_rec borrar · nueva/ ya existe",
+          "inicio": 1795902433,
+          "segundos": 55,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796340026,
+          "segundos": 59,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796341018,
+          "segundos": 37,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796347954,
+          "segundos": 54,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796418016,
+          "segundos": 66,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796438823,
+          "segundos": 42,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796685207,
+          "segundos": 51,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-11-28",
-      "ultimo": "2026-11-26"
+      "proximo": "2026-12-28",
+      "ultimo": "2026-12-07"
     },
     "enlaces": {
-      "nivel": 2,
-      "repeticiones": 5,
+      "nivel": 4,
+      "repeticiones": 12,
       "registros": [
         {
           "fecha": "2026-11-24",
@@ -218,14 +386,98 @@
           "nivel_antes": 2,
           "nivel_despues": 2,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: inodo duros rotos · 2 duros escondidos · 3 rotos",
+          "inicio": 1795902493,
+          "segundos": 107,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796340089,
+          "segundos": 115,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796341059,
+          "segundos": 186,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796348012,
+          "segundos": 104,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796418087,
+          "segundos": 86,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796438870,
+          "segundos": 88,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796685262,
+          "segundos": 102,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-11-28",
-      "ultimo": "2026-11-26"
+      "proximo": "2026-12-28",
+      "ultimo": "2026-12-07"
     },
     "find-tamano": {
-      "nivel": 2,
-      "repeticiones": 3,
+      "nivel": 3,
+      "repeticiones": 28,
       "registros": [
         {
           "fecha": "2026-11-25",
@@ -259,14 +511,314 @@
           "nivel_antes": 1,
           "nivel_despues": 2,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "mas 46976 bytes · 16 archivos · bordes",
+          "inicio": 1795909075,
+          "segundos": 52,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "menos 13 KiB · 19 archivos · bordes",
+          "inicio": 1795909993,
+          "segundos": 150,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "mas 22 KiB · 15 archivos · bordes",
+          "inicio": 1795915063,
+          "segundos": 32,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "mas 22 KiB · 15 archivos · bordes",
+          "inicio": 1795917777,
+          "segundos": 28,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "menos 28 KiB · 18 archivos · bordes",
+          "inicio": 1795927059,
+          "segundos": 165,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "rendido",
+          "nivel_antes": 2,
+          "nivel_despues": 0,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "mas 45031 bytes · 12 archivos",
+          "inicio": 1795985390,
+          "segundos": 60,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "mas 10141 bytes · 12 archivos",
+          "inicio": 1796000179,
+          "segundos": 46,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "mas 59464 bytes · 13 archivos",
+          "inicio": 1796004019,
+          "segundos": 34,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "mas 21750 bytes · 15 archivos",
+          "inicio": 1796075392,
+          "segundos": 22,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "menos 25301 bytes · 16 archivos",
+          "inicio": 1796075987,
+          "segundos": 50,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "mas 57386 bytes · 17 archivos",
+          "inicio": 1796081040,
+          "segundos": 32,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "menos 30291 bytes · 14 archivos",
+          "inicio": 1796160225,
+          "segundos": 228,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "mas 5298 bytes · 17 archivos · bordes",
+          "inicio": 1796169188,
+          "segundos": 33,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "menos 39 KiB · 16 archivos · bordes",
+          "inicio": 1796176326,
+          "segundos": 88,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "mas 17942 bytes · 17 archivos · bordes",
+          "inicio": 1796246112,
+          "segundos": 31,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "menos 7236 bytes · 18 archivos · bordes",
+          "inicio": 1796253111,
+          "segundos": 68,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "menos 26 KiB · 18 archivos · bordes",
+          "inicio": 1796254838,
+          "segundos": 124,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "menos 17 KiB · 15 archivos · bordes",
+          "inicio": 1796255422,
+          "segundos": 53,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "menos 29358 bytes · 18 archivos · bordes",
+          "inicio": 1796332424,
+          "segundos": 40,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "mas 20 KiB · 17 archivos · bordes",
+          "inicio": 1796339793,
+          "segundos": 50,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "menos 41095 bytes · 15 archivos · bordes",
+          "inicio": 1796340877,
+          "segundos": 34,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "menos 44421 bytes · 20 archivos · bordes",
+          "inicio": 1796347793,
+          "segundos": 31,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "mas 6950 bytes · 19 archivos · bordes",
+          "inicio": 1796417766,
+          "segundos": 32,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "menos 44765 bytes · solo .csv · 15 archivos · bordes · enlace",
+          "inicio": 1796439049,
+          "segundos": 100,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "menos 20466 bytes · solo .img · 16 archivos · bordes · enlace",
+          "inicio": 1796762023,
+          "segundos": 46,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-11-29",
-      "ultimo": "2026-11-26"
+      "proximo": "2026-12-11",
+      "ultimo": "2026-12-08"
     },
     "flujos-redireccion": {
-      "nivel": 2,
-      "repeticiones": 4,
+      "nivel": 4,
+      "repeticiones": 11,
       "registros": [
         {
           "fecha": "2026-11-26",
@@ -312,14 +864,98 @@
           "nivel_antes": 1,
           "nivel_despues": 2,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: out err ambos · 9 líneas (5 errores)",
+          "inicio": 1795909130,
+          "segundos": 85,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: out ambos heredoc · 13 líneas (6 errores)",
+          "inicio": 1795910147,
+          "segundos": 75,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: err filtro heredoc · 8 líneas (3 errores)",
+          "inicio": 1795915098,
+          "segundos": 139,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: out filtro heredoc · 10 líneas (3 errores)",
+          "inicio": 1795917809,
+          "segundos": 85,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: out ambos heredoc · 11 líneas (5 errores)",
+          "inicio": 1795986142,
+          "segundos": 104,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: err ambos heredoc · 10 líneas (4 errores)",
+          "inicio": 1796075417,
+          "segundos": 75,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: ambos filtro heredoc · 11 líneas (5 errores)",
+          "inicio": 1796685368,
+          "segundos": 146,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-11-30",
-      "ultimo": "2026-11-27"
+      "proximo": "2026-12-28",
+      "ultimo": "2026-12-07"
     },
     "tee-entrada": {
-      "nivel": 2,
-      "repeticiones": 4,
+      "nivel": 4,
+      "repeticiones": 6,
       "registros": [
         {
           "fecha": "2026-11-26",
@@ -365,14 +1001,38 @@
           "nivel_antes": 1,
           "nivel_despues": 2,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: tee_a entrada herestring · 9 lecturas",
+          "inicio": 1796075780,
+          "segundos": 106,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: tee_a tubo herestring · 6 lecturas",
+          "inicio": 1796685743,
+          "segundos": 99,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-11-30",
-      "ultimo": "2026-11-27"
+      "proximo": "2026-12-28",
+      "ultimo": "2026-12-07"
     },
     "tar-empaquetar": {
-      "nivel": 1,
-      "repeticiones": 5,
+      "nivel": 4,
+      "repeticiones": 11,
       "registros": [
         {
           "fecha": "2026-11-26",
@@ -430,14 +1090,86 @@
           "nivel_antes": 1,
           "nivel_despues": 1,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795830245,
+          "segundos": 81,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795832126,
+          "segundos": 78,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795832834,
+          "segundos": 62,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795902769,
+          "segundos": 69,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: crear_xz listar · señuelos .conf",
+          "inicio": 1796160595,
+          "segundos": 239,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: crear_xz listar extraer_uno · señuelos .conf · subcarpetas",
+          "inicio": 1796761175,
+          "segundos": 162,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-11-28",
-      "ultimo": "2026-11-27"
+      "proximo": "2026-12-29",
+      "ultimo": "2026-12-08"
     },
     "integridad-sha256": {
-      "nivel": 1,
-      "repeticiones": 1,
+      "nivel": 4,
+      "repeticiones": 13,
       "registros": [
         {
           "fecha": "2026-11-27",
@@ -450,26 +1182,1510 @@
           "nivel_antes": 0,
           "nivel_despues": 1,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795827000,
+          "segundos": 378,
+          "pista": 2,
+          "checks": 7,
+          "resultado": "pista2",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795830069,
+          "segundos": 171,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795832008,
+          "segundos": 112,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795832765,
+          "segundos": 65,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795902605,
+          "segundos": 74,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: generar verificar md5 · 2 corruptos",
+          "inicio": 1795986249,
+          "segundos": 146,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: generar verificar md5 · 2 corruptos",
+          "inicio": 1796076836,
+          "segundos": 156,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: generar verificar md5 · 2 corruptos",
+          "inicio": 1796081810,
+          "segundos": 100,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: generar verificar md5 · 2 corruptos",
+          "inicio": 1796160458,
+          "segundos": 133,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+          "inicio": 1796699329,
+          "segundos": 197,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+          "inicio": 1796762073,
+          "segundos": 118,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+          "inicio": 1796851987,
+          "segundos": 138,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-11-28",
-      "ultimo": "2026-11-27"
+      "proximo": "2026-12-30",
+      "ultimo": "2026-12-09"
+    },
+    "buscar-ayuda": {
+      "nivel": 4,
+      "repeticiones": 27,
+      "registros": [
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: opcion · comando: nproc · opción: touch -d",
+          "inicio": 1795826229,
+          "segundos": 130,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: comando opcion · comando: factor · opción: du -s",
+          "inicio": 1795826801,
+          "segundos": 162,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: comando opcion · comando: expand · opción: head -c",
+          "inicio": 1795829892,
+          "segundos": 169,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: comando opcion · comando: factor · opción: ls -S",
+          "inicio": 1795831806,
+          "segundos": 198,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: comando opcion · comando: fold · opción: cp -u",
+          "inicio": 1795832314,
+          "segundos": 446,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion · comando: factor · opción: uniq -i",
+          "inicio": 1795902335,
+          "segundos": 95,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion seccion · comando: shuf · opción: date -u · sección: fstab(5)",
+          "inicio": 1795908853,
+          "segundos": 216,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion seccion · comando: rev · opción: touch -d · sección: glob(7)",
+          "inicio": 1795909815,
+          "segundos": 174,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion seccion · comando: shuf · opción: ls -t · sección: signal(7)",
+          "inicio": 1795914703,
+          "segundos": 356,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion seccion · comando: expand · opción: touch -d · sección: regex(7)",
+          "inicio": 1795917655,
+          "segundos": 118,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: comando opcion seccion · comando: comm · opción: split -l · sección: passwd(5)",
+          "inicio": 1795985453,
+          "segundos": 329,
+          "pista": 0,
+          "checks": 4,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: comando opcion seccion · comando: column · opción: touch -d · sección: shadow(5)",
+          "inicio": 1796004202,
+          "segundos": 222,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: comando opcion seccion · comando: split · opción: head -c · sección: signal(7)",
+          "inicio": 1796076040,
+          "segundos": 652,
+          "pista": 1,
+          "checks": 3,
+          "resultado": "pista1",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: comando opcion seccion · comando: split · opción: cp -u · sección: useradd(8)",
+          "inicio": 1796081077,
+          "segundos": 459,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: comando opcion seccion · comando: tac · opción: ls -S · sección: glob(7)",
+          "inicio": 1796159721,
+          "segundos": 214,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: comando opcion opcion2 · comando: tac · opción: date -u · opción2: uniq -i",
+          "inicio": 1796169448,
+          "segundos": 161,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: opcion seccion opcion2 · comando: split · opción: mkdir -m · opción2: date -u · sección: group(5)",
+          "inicio": 1796176583,
+          "segundos": 221,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: comando opcion seccion · comando: nproc · opción: ls -S · sección: crontab(5)",
+          "inicio": 1796246321,
+          "segundos": 152,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: comando opcion seccion · comando: shuf · opción: touch -d · sección: glob(7)",
+          "inicio": 1796253376,
+          "segundos": 138,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: opcion seccion opcion2 · comando: rev · opción: du -s · opción2: seq -w · sección: regex(7)",
+          "inicio": 1796255119,
+          "segundos": 190,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: comando seccion opcion2 · comando: nl · opción: cp -u · opción2: wc -L · sección: regex(7)",
+          "inicio": 1796255635,
+          "segundos": 113,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: comando opcion seccion · comando: expand · opción: du -s · sección: fstab(5)",
+          "inicio": 1796339846,
+          "segundos": 174,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: comando opcion seccion · comando: tac · opción: date -u · sección: shadow(5)",
+          "inicio": 1796340915,
+          "segundos": 99,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: comando opcion opcion2 · comando: expand · opción: du -s · opción2: mkdir -m",
+          "inicio": 1796347827,
+          "segundos": 121,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: opcion seccion opcion2 · comando: shuf · opción: cp -u · opción2: ls -S · sección: mount(8)",
+          "inicio": 1796417801,
+          "segundos": 210,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: opcion seccion opcion2 · comando: factor · opción: mkdir -m · opción2: wc -L · sección: fstab(5)",
+          "inicio": 1796438696,
+          "segundos": 123,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: opcion seccion opcion2 · comando: column · opción: ls -S · opción2: mkdir -m · sección: glob(7)",
+          "inicio": 1796699254,
+          "segundos": 71,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-29",
+      "ultimo": "2026-12-08"
+    },
+    "mas-ayuda": {
+      "nivel": 1,
+      "repeticiones": 19,
+      "registros": [
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: builtin · builtin: read -n",
+          "inicio": 1795826366,
+          "segundos": 429,
+          "pista": 3,
+          "checks": 9,
+          "resultado": "pista3",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: tipo · tipo: pwd",
+          "inicio": 1795826969,
+          "segundos": 28,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: builtin · builtin: hash -r",
+          "inicio": 1795829721,
+          "segundos": 162,
+          "pista": 1,
+          "checks": 2,
+          "resultado": "pista1",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: tipo · tipo: while",
+          "inicio": 1795831780,
+          "segundos": 22,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: tipo · tipo: tar",
+          "inicio": 1795832289,
+          "segundos": 21,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: builtin · builtin: jobs -l",
+          "inicio": 1795902683,
+          "segundos": 81,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: tipo builtin · tipo: sha256sum · builtin: read -n",
+          "inicio": 1795908732,
+          "segundos": 117,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: tipo builtin · tipo: time · builtin: history -c",
+          "inicio": 1795909732,
+          "segundos": 79,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: tipo builtin · tipo: case · builtin: read -n",
+          "inicio": 1795914658,
+          "segundos": 41,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: tipo builtin · tipo: echo · builtin: jobs -l",
+          "inicio": 1795917591,
+          "segundos": 61,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: tipo builtin · tipo: echo · builtin: type -a",
+          "inicio": 1795927265,
+          "segundos": 88,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: builtin info paquete · builtin: read -p · info: fold -w · paquete de: man",
+          "inicio": 1795927957,
+          "segundos": 397,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "rendido",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: builtin info paquete · builtin: type -t · info: nl -i · paquete de: gzip",
+          "inicio": 1796075497,
+          "segundos": 194,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: tipo builtin news · tipo: export · builtin: hash -r · news: tar/option",
+          "inicio": 1796685519,
+          "segundos": 220,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: builtin info paquete · builtin: hash -r · info: nl -v · paquete de: grep",
+          "inicio": 1796699530,
+          "segundos": 285,
+          "pista": 0,
+          "checks": 0,
+          "resultado": "rendido",
+          "nivel_antes": 3,
+          "nivel_despues": 0,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: builtin · builtin: history -c",
+          "inicio": 1796761790,
+          "segundos": 49,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: builtin · builtin: type -t",
+          "inicio": 1796778517,
+          "segundos": 18,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: tipo · tipo: read",
+          "inicio": 1796778905,
+          "segundos": 18,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: tipo · tipo: while",
+          "inicio": 1796852129,
+          "segundos": 11,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-10",
+      "ultimo": "2026-12-09"
+    },
+    "fhs": {
+      "nivel": 4,
+      "repeticiones": 23,
+      "registros": [
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: donde · casos: /var/log; /usr/local/bin; /tmp; buscar /etc/hostname · tipo de /sys",
+          "inicio": 1795908663,
+          "segundos": 64,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: donde encontrar · casos: /root; /mnt; /var/tmp; /srv /var/www; buscar /proc/cpuinfo · tipo de /sys",
+          "inicio": 1795909305,
+          "segundos": 422,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: donde encontrar · casos: /usr/share/man; /root; /var/lib; /srv /var/www; buscar /var/log/dpkg.log · tipo de /sys",
+          "inicio": 1795914293,
+          "segundos": 360,
+          "pista": 0,
+          "checks": 7,
+          "resultado": "lento",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: donde encontrar · casos: /var/log; /tmp; /usr/share/man; /mnt; buscar /etc/shells · tipo de /sys",
+          "inicio": 1795917371,
+          "segundos": 214,
+          "pista": 2,
+          "checks": 3,
+          "resultado": "pista2",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: donde encontrar · casos: /var/cache; /var/lib; /usr/share/man; /mnt; buscar /proc/cpuinfo · tipo de /proc",
+          "inicio": 1795926845,
+          "segundos": 210,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: encontrar enlaces virtuales · casos: /root; /tmp; /var/tmp; /var/cache; buscar /var/log/dpkg.log · tipo de /home",
+          "inicio": 1795927356,
+          "segundos": 586,
+          "pista": 3,
+          "checks": 4,
+          "resultado": "rendido",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: donde encontrar · casos: /usr/bin /bin; /usr/sbin /sbin; /usr/share/doc; /root; /var/tmp; buscar /usr/bin/ls",
+          "inicio": 1795985789,
+          "segundos": 343,
+          "pista": 3,
+          "checks": 5,
+          "resultado": "rendido",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: donde encontrar · casos: /var/log; /root; /usr/bin /bin; /usr/local/bin; /etc; buscar /etc/shells",
+          "inicio": 1796004429,
+          "segundos": 509,
+          "pista": 2,
+          "checks": 8,
+          "resultado": "pista2",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: donde encontrar · casos: /etc; /var/tmp; /usr/share/doc; /home/ana; /tmp; buscar /usr/bin/ls",
+          "inicio": 1796070827,
+          "segundos": 4560,
+          "pista": 0,
+          "checks": 14,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: donde encontrar · casos: /var/log; /home/ana; /etc; /usr/sbin /sbin; /var/tmp; buscar /var/log/apt/history.log",
+          "inicio": 1796076696,
+          "segundos": 136,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: donde encontrar · casos: /usr/sbin /sbin; /usr/bin /bin; /etc; /usr/local/bin; /usr/share/doc; buscar /etc/shells",
+          "inicio": 1796081542,
+          "segundos": 263,
+          "pista": 0,
+          "checks": 6,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: donde encontrar · casos: /tmp; /etc; /usr/share/man; /usr/bin /bin; /usr/sbin /sbin; buscar /usr/bin/ls",
+          "inicio": 1796159940,
+          "segundos": 280,
+          "pista": 0,
+          "checks": 8,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: donde encontrar · casos: /usr/share/man; /usr/share/doc; /usr/sbin /sbin; /root; /usr/bin /bin; buscar /etc/os-release",
+          "inicio": 1796168876,
+          "segundos": 308,
+          "pista": 0,
+          "checks": 4,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: donde encontrar · casos: /tmp; /usr/share/doc; /etc; /usr/bin /bin; /root; buscar /etc/ssh/ssh_config",
+          "inicio": 1796176226,
+          "segundos": 95,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: donde encontrar · casos: /usr/share/doc; /tmp; /usr/local/bin; /var/tmp; /home/ana; buscar /etc/hostname",
+          "inicio": 1796245949,
+          "segundos": 156,
+          "pista": 0,
+          "checks": 4,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /tmp; /etc; /usr/sbin /sbin; /root; /usr/share/man; /home/ana; buscar /usr/bin/ls y /etc/hostname",
+          "inicio": 1796340209,
+          "segundos": 188,
+          "pista": 0,
+          "checks": 4,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /root; /usr/share/doc; /var/log; /etc; /home/ana; /usr/share/man; buscar /var/log/apt/history.log y /usr/bin/ls",
+          "inicio": 1796341249,
+          "segundos": 139,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /home/ana; /var/tmp; /usr/local/bin; /etc; /usr/bin /bin; /var/log; buscar /usr/bin/ls y /etc/shells",
+          "inicio": 1796348119,
+          "segundos": 107,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /var/log; /usr/local/bin; /usr/share/man; /usr/bin /bin; /usr/share/doc; /root; buscar /etc/os-release y /etc/hostname",
+          "inicio": 1796418178,
+          "segundos": 103,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /root; /home/ana; /etc; /tmp; /var/log; /usr/share/doc; buscar /etc/hostname y /etc/os-release",
+          "inicio": 1796438962,
+          "segundos": 83,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /var/tmp; /tmp; /home/ana; /etc; /root; /usr/bin /bin; buscar /etc/shells y /etc/ssh/ssh_config",
+          "inicio": 1796761895,
+          "segundos": 123,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /etc; /var/log; /usr/bin /bin; /home/ana; /usr/sbin /sbin; /tmp; buscar /etc/passwd y /etc/hostname",
+          "inicio": 1796779012,
+          "segundos": 90,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /tmp; /usr/share/man; /usr/share/doc; /root; /etc; /usr/sbin /sbin; buscar /etc/hostname y /var/log/apt/history.log",
+          "inicio": 1796851684,
+          "segundos": 124,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-30",
+      "ultimo": "2026-12-09"
+    },
+    "primeros-pasos": {
+      "nivel": 3,
+      "repeticiones": 14,
+      "registros": [
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ruta ocultos · tesoro en taller/varios/fondo-1/plano.txt · 4 ocultos en galpon · 11 líneas · 'copias 2024' en galpon",
+          "inicio": 1795999963,
+          "segundos": 165,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ruta ocultos tamano · tesoro en oficina/viejo/fondo-1/llave.txt · 1 ocultos en archivo · 13 líneas · 'para revisar' en oficina",
+          "inicio": 1796000228,
+          "segundos": 87,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ruta ocultos tamano · tesoro en oficina/fondo/fondo-2/clave.txt · 4 ocultos en archivo · 27 líneas · 'fotos de enero' en archivo",
+          "inicio": 1796004056,
+          "segundos": 93,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: ruta ocultos tamano · tesoro en galpon/estantes/fondo-2/clave.txt · 1 ocultos en archivo · 23 líneas · 'actas viejas' en galpon",
+          "inicio": 1796075695,
+          "segundos": 82,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: ruta espacios relativa · tesoro en archivo/2026/fondo-1/clave.txt · 3 ocultos en deposito · 13 líneas · 'Mis Documentos' en deposito",
+          "inicio": 1796076996,
+          "segundos": 198,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: ruta espacios relativa · tesoro en oficina/viejo/fondo-2/clave.txt · 2 ocultos en deposito · 3 líneas · 'para revisar' en oficina",
+          "inicio": 1796081913,
+          "segundos": 128,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: ruta espacios relativa · tesoro en archivo/nuevo/fondo-1/clave.txt · 4 ocultos en biblioteca · 29 líneas · 'Mis Documentos' en oficina",
+          "inicio": 1796169225,
+          "segundos": 150,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: ruta espacios relativa · tesoro en biblioteca/2026/fondo-1/llave.txt · 1 ocultos en biblioteca · 26 líneas · 'fotos de enero' en galpon",
+          "inicio": 1796176418,
+          "segundos": 104,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: ruta espacios relativa · tesoro en oficina/2026/fondo-1/mapa.txt · 1 ocultos en oficina · 9 líneas · 'Mis Documentos' en oficina",
+          "inicio": 1796246147,
+          "segundos": 120,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: ruta espacios relativa · tesoro en biblioteca/2025/fondo-2/clave.txt · 4 ocultos en taller · 10 líneas · 'actas viejas' en oficina",
+          "inicio": 1796253184,
+          "segundos": 140,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: ruta espacios relativa · tesoro en taller/2025/fondo-1/receta.txt · 3 ocultos en deposito · 40 líneas · 'fotos de enero' en taller",
+          "inicio": 1796254966,
+          "segundos": 90,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: ruta espacios relativa · tesoro en taller/fondo/fondo-2/plano.txt · 4 ocultos en galpon · 34 líneas · 'Mis Documentos' en deposito",
+          "inicio": 1796255485,
+          "segundos": 95,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: ruta espacios relativa · tesoro en biblioteca/fondo/fondo-2/mapa.txt · 2 ocultos en taller · 6 líneas · 'actas viejas' en taller",
+          "inicio": 1796332280,
+          "segundos": 91,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: ruta ocultos tamano · tesoro en biblioteca/2025/fondo-1/mapa.txt · 2 ocultos en archivo · 20 líneas · 'fotos de enero' en biblioteca",
+          "inicio": 1796332468,
+          "segundos": 81,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        }
+      ],
+      "proximo": "2026-12-10",
+      "ultimo": "2026-12-03"
+    },
+    "ver-archivos": {
+      "nivel": 3,
+      "repeticiones": 11,
+      "registros": [
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: lineas primeras · pedidos.log con 80 líneas · primeras 9 · últimas 8 · línea 46 · desde 63 · sin final: 12",
+          "inicio": 1796000133,
+          "segundos": 42,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ultimas linea · eventos.log con 391 líneas · primeras 5 · últimas 9 · línea 309 · desde 364 · sin final: 4",
+          "inicio": 1796000319,
+          "segundos": 40,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ultimas linea · eventos.log con 314 líneas · primeras 11 · últimas 3 · línea 257 · desde 299 · sin final: 10",
+          "inicio": 1796004154,
+          "segundos": 44,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: ultimas linea · acceso.log con 83 líneas · primeras 7 · últimas 7 · línea 65 · desde 53 · sin final: 8",
+          "inicio": 1796075891,
+          "segundos": 56,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: primeras linea desde · eventos.log con 215 líneas · primeras 3 · últimas 7 · línea 174 · desde 180 · sin final: 15",
+          "inicio": 1796169379,
+          "segundos": 66,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: primeras linea desde · servidor.log con 320 líneas · primeras 11 · últimas 5 · línea 154 · desde 300 · sin final: 14",
+          "inicio": 1796176525,
+          "segundos": 55,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: primeras linea desde · eventos.log con 157 líneas · primeras 5 · últimas 7 · línea 47 · desde 130 · sin final: 8",
+          "inicio": 1796246271,
+          "segundos": 46,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: primeras linea desde · eventos.log con 300 líneas · primeras 3 · últimas 5 · línea 254 · desde 264 · sin final: 5",
+          "inicio": 1796253329,
+          "segundos": 43,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: primeras linea desde · pedidos.log con 346 líneas · primeras 4 · últimas 9 · línea 58 · desde 306 · sin final: 12",
+          "inicio": 1796255060,
+          "segundos": 56,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: primeras linea desde · pedidos.log con 78 líneas · primeras 12 · últimas 4 · línea 50 · desde 60 · sin final: 14",
+          "inicio": 1796255584,
+          "segundos": 45,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: primeras linea desde · acceso.log con 242 líneas · primeras 4 · últimas 7 · línea 184 · desde 202 · sin final: 15",
+          "inicio": 1796332375,
+          "segundos": 46,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-10",
+      "ultimo": "2026-12-03"
+    },
+    "diff-parche": {
+      "nivel": 2,
+      "repeticiones": 4,
+      "registros": [
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: aplicar iguales · 2 versiones iguales",
+          "inicio": 1796761342,
+          "segundos": 127,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: crear aplicar · 2 versiones iguales",
+          "inicio": 1796761843,
+          "segundos": 48,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: crear aplicar · 3 versiones iguales",
+          "inicio": 1796778927,
+          "segundos": 29,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: crear aplicar · 2 versiones iguales",
+          "inicio": 1796851647,
+          "segundos": 33,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-12",
+      "ultimo": "2026-12-09"
+    },
+    "grep": {
+      "nivel": 2,
+      "repeticiones": 4,
+      "registros": [
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: palabra linea · 31 líneas de log, 8 con 404 · /admin en la línea 21 · 'ListenAddress 0.0.0.0' en 3 archivos",
+          "inicio": 1796777859,
+          "segundos": 58,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: contar invertir · 34 líneas de log, 6 con 404 · /admin en la línea 22 · 'PermitRootLogin yes' en 3 archivos",
+          "inicio": 1796778336,
+          "segundos": 70,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: contar invertir · 31 líneas de log, 3 con 404 · /admin en la línea 25 · 'PermitRootLogin yes' en 1 archivos",
+          "inicio": 1796778959,
+          "segundos": 48,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: contar invertir · 38 líneas de log, 6 con 404 · /admin en la línea 17 · 'PasswordAuthentication yes' en 1 archivos",
+          "inicio": 1796851812,
+          "segundos": 66,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-12",
+      "ultimo": "2026-12-09"
+    },
+    "grep-regex": {
+      "nivel": 1,
+      "repeticiones": 4,
+      "registros": [
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: ips limpio · 38 líneas de log · 5 con 404",
+          "inicio": 1796777920,
+          "segundos": 399,
+          "pista": 3,
+          "checks": 0,
+          "resultado": "rendido",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: ips limpio · 40 líneas de log · 7 con 404",
+          "inicio": 1796778410,
+          "segundos": 103,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: ips limpio · 33 líneas de log · 5 con 404",
+          "inicio": 1796778725,
+          "segundos": 175,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: ips limpio · 29 líneas de log · 3 con 404",
+          "inicio": 1796851881,
+          "segundos": 103,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-10",
+      "ultimo": "2026-12-09"
     }
   },
   "kata": {
-    "fecha": "2026-11-27",
-    "inicio": 1795813405,
+    "fecha": "2026-12-09",
+    "inicio": 1796851645,
     "cola": [
       {
-        "atomo": "flujos-redireccion",
+        "atomo": "diff-parche",
         "cuenta": true
       },
       {
-        "atomo": "tar-empaquetar",
+        "atomo": "fhs",
         "cuenta": true
       },
       {
-        "atomo": "tee-entrada",
+        "atomo": "grep",
+        "cuenta": true
+      },
+      {
+        "atomo": "grep-regex",
         "cuenta": true
       },
       {
@@ -477,90 +2693,103 @@
         "cuenta": true
       },
       {
-        "atomo": "tar-empaquetar",
-        "cuenta": false
+        "atomo": "mas-ayuda",
+        "cuenta": true
       }
     ],
-    "pos": 4,
+    "pos": 5,
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-11-27",
-        "variante": "tareas: out ambos · 9 líneas (5 errores)",
-        "inicio": 1795813405,
-        "segundos": 98,
+        "fecha": "2026-12-09",
+        "variante": "tareas: crear aplicar · 2 versiones iguales",
+        "inicio": 1796851647,
+        "segundos": 33,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio",
         "nivel_antes": 1,
         "nivel_despues": 2,
         "cuenta": true,
-        "atomo": "flujos-redireccion"
+        "atomo": "diff-parche"
       },
       {
-        "fecha": "2026-11-27",
-        "variante": "tareas: crear_rel listar",
-        "inicio": 1795813508,
-        "segundos": 147,
+        "fecha": "2026-12-09",
+        "variante": "tareas: donde encontrar encontrar2 · casos: /tmp; /usr/share/man; /usr/share/doc; /root; /etc; /usr/sbin /sbin; buscar /etc/hostname y /var/log/apt/history.log",
+        "inicio": 1796851684,
+        "segundos": 124,
         "pista": 0,
-        "checks": 3,
+        "checks": 1,
         "resultado": "limpio",
-        "nivel_antes": 0,
-        "nivel_despues": 1,
+        "nivel_antes": 3,
+        "nivel_despues": 4,
         "cuenta": true,
-        "atomo": "tar-empaquetar"
+        "atomo": "fhs"
       },
       {
-        "fecha": "2026-11-27",
-        "variante": "tareas: tee_a entrada · 8 lecturas",
-        "inicio": 1795813662,
-        "segundos": 89,
+        "fecha": "2026-12-09",
+        "variante": "tareas: contar invertir · 38 líneas de log, 6 con 404 · /admin en la línea 17 · 'PasswordAuthentication yes' en 1 archivos",
+        "inicio": 1796851812,
+        "segundos": 66,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio",
         "nivel_antes": 1,
         "nivel_despues": 2,
         "cuenta": true,
-        "atomo": "tee-entrada"
+        "atomo": "grep"
       },
       {
-        "fecha": "2026-11-27",
-        "variante": "tareas: generar · 1 corruptos",
-        "inicio": 1795813756,
-        "segundos": 56,
+        "fecha": "2026-12-09",
+        "variante": "tareas: ips limpio · 29 líneas de log · 3 con 404",
+        "inicio": 1796851881,
+        "segundos": 103,
         "pista": 0,
-        "checks": 1,
+        "checks": 2,
         "resultado": "limpio",
         "nivel_antes": 0,
         "nivel_despues": 1,
+        "cuenta": true,
+        "atomo": "grep-regex"
+      },
+      {
+        "fecha": "2026-12-09",
+        "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+        "inicio": 1796851987,
+        "segundos": 138,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio",
+        "nivel_antes": 3,
+        "nivel_despues": 4,
         "cuenta": true,
         "atomo": "integridad-sha256"
       },
       {
-        "fecha": "2026-11-27",
-        "variante": "tareas: crear_rel extraer_uno",
-        "inicio": 1795813816,
-        "segundos": 100,
+        "fecha": "2026-12-09",
+        "variante": "tareas: tipo · tipo: while",
+        "inicio": 1796852129,
+        "segundos": 11,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio",
-        "nivel_antes": 1,
+        "nivel_antes": 0,
         "nivel_despues": 1,
-        "cuenta": false,
-        "atomo": "tar-empaquetar"
+        "cuenta": true,
+        "atomo": "mas-ayuda"
       }
     ],
     "sala": {
-      "atomo": "tar-empaquetar",
-      "nivel": 1,
-      "semilla": 647037463,
-      "variante": "tareas: crear_rel extraer_uno",
-      "cuenta": false,
-      "inicio": 1795813816,
+      "atomo": "mas-ayuda",
+      "nivel": 0,
+      "semilla": 815844629,
+      "variante": "tareas: tipo · tipo: while",
+      "cuenta": true,
+      "inicio": 1796852129,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 100
+      "segundos": 11
     }
   },
   "katas": [
@@ -1030,6 +3259,2739 @@
           "atomo": "tar-empaquetar"
         }
       ]
+    },
+    {
+      "fecha": "2026-11-27",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: opcion · comando: nproc · opción: touch -d",
+          "inicio": 1795826229,
+          "segundos": 130,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: builtin · builtin: read -n",
+          "inicio": 1795826366,
+          "segundos": 429,
+          "pista": 3,
+          "checks": 9,
+          "resultado": "pista3",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: comando opcion · comando: factor · opción: du -s",
+          "inicio": 1795826801,
+          "segundos": 162,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: tipo · tipo: pwd",
+          "inicio": 1795826969,
+          "segundos": 28,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795827000,
+          "segundos": 378,
+          "pista": 2,
+          "checks": 7,
+          "resultado": "pista2",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "integridad-sha256"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-27",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: builtin · builtin: hash -r",
+          "inicio": 1795829721,
+          "segundos": 162,
+          "pista": 1,
+          "checks": 2,
+          "resultado": "pista1",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: comando opcion · comando: expand · opción: head -c",
+          "inicio": 1795829892,
+          "segundos": 169,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795830069,
+          "segundos": 171,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795830245,
+          "segundos": 81,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "tar-empaquetar"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: estructura copia_rec preservar · nueva/ ya existe",
+          "inicio": 1795830335,
+          "segundos": 97,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "crear-copiar"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-27",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: tipo · tipo: while",
+          "inicio": 1795831780,
+          "segundos": 22,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: comando opcion · comando: factor · opción: ls -S",
+          "inicio": 1795831806,
+          "segundos": 198,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795832008,
+          "segundos": 112,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795832126,
+          "segundos": 78,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "tar-empaquetar"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: estructura preservar borrar · nueva/ ya existe",
+          "inicio": 1795832208,
+          "segundos": 63,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "crear-copiar"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-27",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: tipo · tipo: tar",
+          "inicio": 1795832289,
+          "segundos": 21,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: comando opcion · comando: fold · opción: cp -u",
+          "inicio": 1795832314,
+          "segundos": 446,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795832765,
+          "segundos": 65,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795832834,
+          "segundos": 62,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "tar-empaquetar"
+        },
+        {
+          "fecha": "2026-11-27",
+          "variante": "tareas: estructura copia_rec borrar · nueva/ ya existe",
+          "inicio": 1795832903,
+          "segundos": 47,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "crear-copiar"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-28",
+      "salas": 6,
+      "resultados": [
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion · comando: factor · opción: uniq -i",
+          "inicio": 1795902335,
+          "segundos": 95,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: estructura copia_rec borrar · nueva/ ya existe",
+          "inicio": 1795902433,
+          "segundos": 55,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "crear-copiar"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: inodo duros rotos · 2 duros escondidos · 3 rotos",
+          "inicio": 1795902493,
+          "segundos": 107,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "enlaces"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: generar verificar · 1 corruptos",
+          "inicio": 1795902605,
+          "segundos": 74,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: builtin · builtin: jobs -l",
+          "inicio": 1795902683,
+          "segundos": 81,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: crear_rel extraer_uno",
+          "inicio": 1795902769,
+          "segundos": 69,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "tar-empaquetar"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-28",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: donde · casos: /var/log; /usr/local/bin; /tmp; buscar /etc/hostname · tipo de /sys",
+          "inicio": 1795908663,
+          "segundos": 64,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: tipo builtin · tipo: sha256sum · builtin: read -n",
+          "inicio": 1795908732,
+          "segundos": 117,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion seccion · comando: shuf · opción: date -u · sección: fstab(5)",
+          "inicio": 1795908853,
+          "segundos": 216,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "mas 46976 bytes · 16 archivos · bordes",
+          "inicio": 1795909075,
+          "segundos": 52,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: out err ambos · 9 líneas (5 errores)",
+          "inicio": 1795909130,
+          "segundos": 85,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "flujos-redireccion"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-28",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: donde encontrar · casos: /root; /mnt; /var/tmp; /srv /var/www; buscar /proc/cpuinfo · tipo de /sys",
+          "inicio": 1795909305,
+          "segundos": 422,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: tipo builtin · tipo: time · builtin: history -c",
+          "inicio": 1795909732,
+          "segundos": 79,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion seccion · comando: rev · opción: touch -d · sección: glob(7)",
+          "inicio": 1795909815,
+          "segundos": 174,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "menos 13 KiB · 19 archivos · bordes",
+          "inicio": 1795909993,
+          "segundos": 150,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: out ambos heredoc · 13 líneas (6 errores)",
+          "inicio": 1795910147,
+          "segundos": 75,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "flujos-redireccion"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-28",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: donde encontrar · casos: /usr/share/man; /root; /var/lib; /srv /var/www; buscar /var/log/dpkg.log · tipo de /sys",
+          "inicio": 1795914293,
+          "segundos": 360,
+          "pista": 0,
+          "checks": 7,
+          "resultado": "lento",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: tipo builtin · tipo: case · builtin: read -n",
+          "inicio": 1795914658,
+          "segundos": 41,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion seccion · comando: shuf · opción: ls -t · sección: signal(7)",
+          "inicio": 1795914703,
+          "segundos": 356,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "mas 22 KiB · 15 archivos · bordes",
+          "inicio": 1795915063,
+          "segundos": 32,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: err filtro heredoc · 8 líneas (3 errores)",
+          "inicio": 1795915098,
+          "segundos": 139,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "flujos-redireccion"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-28",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: donde encontrar · casos: /var/log; /tmp; /usr/share/man; /mnt; buscar /etc/shells · tipo de /sys",
+          "inicio": 1795917371,
+          "segundos": 214,
+          "pista": 2,
+          "checks": 3,
+          "resultado": "pista2",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: tipo builtin · tipo: echo · builtin: jobs -l",
+          "inicio": 1795917591,
+          "segundos": 61,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: comando opcion seccion · comando: expand · opción: touch -d · sección: regex(7)",
+          "inicio": 1795917655,
+          "segundos": 118,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "mas 22 KiB · 15 archivos · bordes",
+          "inicio": 1795917777,
+          "segundos": 28,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-28",
+          "variante": "tareas: out filtro heredoc · 10 líneas (3 errores)",
+          "inicio": 1795917809,
+          "segundos": 85,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "flujos-redireccion"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-29",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: donde encontrar · casos: /var/cache; /var/lib; /usr/share/man; /mnt; buscar /proc/cpuinfo · tipo de /proc",
+          "inicio": 1795926845,
+          "segundos": 210,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "menos 28 KiB · 18 archivos · bordes",
+          "inicio": 1795927059,
+          "segundos": 165,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "rendido",
+          "nivel_antes": 2,
+          "nivel_despues": 0,
+          "cuenta": true,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: tipo builtin · tipo: echo · builtin: type -a",
+          "inicio": 1795927265,
+          "segundos": 88,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: encontrar enlaces virtuales · casos: /root; /tmp; /var/tmp; /var/cache; buscar /var/log/dpkg.log · tipo de /home",
+          "inicio": 1795927356,
+          "segundos": 586,
+          "pista": 3,
+          "checks": 4,
+          "resultado": "rendido",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: builtin info paquete · builtin: read -p · info: fold -w · paquete de: man",
+          "inicio": 1795927957,
+          "segundos": 397,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "rendido",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-29",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-29",
+          "variante": "mas 45031 bytes · 12 archivos",
+          "inicio": 1795985390,
+          "segundos": 60,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: comando opcion seccion · comando: comm · opción: split -l · sección: passwd(5)",
+          "inicio": 1795985453,
+          "segundos": 329,
+          "pista": 0,
+          "checks": 4,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: donde encontrar · casos: /usr/bin /bin; /usr/sbin /sbin; /usr/share/doc; /root; /var/tmp; buscar /usr/bin/ls",
+          "inicio": 1795985789,
+          "segundos": 343,
+          "pista": 3,
+          "checks": 5,
+          "resultado": "rendido",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: out ambos heredoc · 11 líneas (5 errores)",
+          "inicio": 1795986142,
+          "segundos": 104,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "flujos-redireccion"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: generar verificar md5 · 2 corruptos",
+          "inicio": 1795986249,
+          "segundos": 146,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "integridad-sha256"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-29",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ruta ocultos · tesoro en taller/varios/fondo-1/plano.txt · 4 ocultos en galpon · 11 líneas · 'copias 2024' en galpon",
+          "inicio": 1795999963,
+          "segundos": 165,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: lineas primeras · pedidos.log con 80 líneas · primeras 9 · últimas 8 · línea 46 · desde 63 · sin final: 12",
+          "inicio": 1796000133,
+          "segundos": 42,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "mas 10141 bytes · 12 archivos",
+          "inicio": 1796000179,
+          "segundos": 46,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ruta ocultos tamano · tesoro en oficina/viejo/fondo-1/llave.txt · 1 ocultos en archivo · 13 líneas · 'para revisar' en oficina",
+          "inicio": 1796000228,
+          "segundos": 87,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ultimas linea · eventos.log con 391 líneas · primeras 5 · últimas 9 · línea 309 · desde 364 · sin final: 4",
+          "inicio": 1796000319,
+          "segundos": 40,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "ver-archivos"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-29",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-29",
+          "variante": "mas 59464 bytes · 13 archivos",
+          "inicio": 1796004019,
+          "segundos": 34,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ruta ocultos tamano · tesoro en oficina/fondo/fondo-2/clave.txt · 4 ocultos en archivo · 27 líneas · 'fotos de enero' en archivo",
+          "inicio": 1796004056,
+          "segundos": 93,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: ultimas linea · eventos.log con 314 líneas · primeras 11 · últimas 3 · línea 257 · desde 299 · sin final: 10",
+          "inicio": 1796004154,
+          "segundos": 44,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: comando opcion seccion · comando: column · opción: touch -d · sección: shadow(5)",
+          "inicio": 1796004202,
+          "segundos": 222,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-29",
+          "variante": "tareas: donde encontrar · casos: /var/log; /root; /usr/bin /bin; /usr/local/bin; /etc; buscar /etc/shells",
+          "inicio": 1796004429,
+          "segundos": 509,
+          "pista": 2,
+          "checks": 8,
+          "resultado": "pista2",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "fhs"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-30",
+      "salas": 7,
+      "resultados": [
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: donde encontrar · casos: /etc; /var/tmp; /usr/share/doc; /home/ana; /tmp; buscar /usr/bin/ls",
+          "inicio": 1796070827,
+          "segundos": 4560,
+          "pista": 0,
+          "checks": 14,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "mas 21750 bytes · 15 archivos",
+          "inicio": 1796075392,
+          "segundos": 22,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: err ambos heredoc · 10 líneas (4 errores)",
+          "inicio": 1796075417,
+          "segundos": 75,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "flujos-redireccion"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: builtin info paquete · builtin: type -t · info: nl -i · paquete de: gzip",
+          "inicio": 1796075497,
+          "segundos": 194,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: ruta ocultos tamano · tesoro en galpon/estantes/fondo-2/clave.txt · 1 ocultos en archivo · 23 líneas · 'actas viejas' en galpon",
+          "inicio": 1796075695,
+          "segundos": 82,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: tee_a entrada herestring · 9 lecturas",
+          "inicio": 1796075780,
+          "segundos": 106,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "tee-entrada"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: ultimas linea · acceso.log con 83 líneas · primeras 7 · últimas 7 · línea 65 · desde 53 · sin final: 8",
+          "inicio": 1796075891,
+          "segundos": 56,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "ver-archivos"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-30",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-30",
+          "variante": "menos 25301 bytes · 16 archivos",
+          "inicio": 1796075987,
+          "segundos": 50,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: comando opcion seccion · comando: split · opción: head -c · sección: signal(7)",
+          "inicio": 1796076040,
+          "segundos": 652,
+          "pista": 1,
+          "checks": 3,
+          "resultado": "pista1",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: donde encontrar · casos: /var/log; /home/ana; /etc; /usr/sbin /sbin; /var/tmp; buscar /var/log/apt/history.log",
+          "inicio": 1796076696,
+          "segundos": 136,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: generar verificar md5 · 2 corruptos",
+          "inicio": 1796076836,
+          "segundos": 156,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: ruta espacios relativa · tesoro en archivo/2026/fondo-1/clave.txt · 3 ocultos en deposito · 13 líneas · 'Mis Documentos' en deposito",
+          "inicio": 1796076996,
+          "segundos": 198,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-11-30",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-11-30",
+          "variante": "mas 57386 bytes · 17 archivos",
+          "inicio": 1796081040,
+          "segundos": 32,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: comando opcion seccion · comando: split · opción: cp -u · sección: useradd(8)",
+          "inicio": 1796081077,
+          "segundos": 459,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: donde encontrar · casos: /usr/sbin /sbin; /usr/bin /bin; /etc; /usr/local/bin; /usr/share/doc; buscar /etc/shells",
+          "inicio": 1796081542,
+          "segundos": 263,
+          "pista": 0,
+          "checks": 6,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: generar verificar md5 · 2 corruptos",
+          "inicio": 1796081810,
+          "segundos": 100,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-11-30",
+          "variante": "tareas: ruta espacios relativa · tesoro en oficina/viejo/fondo-2/clave.txt · 2 ocultos en deposito · 3 líneas · 'para revisar' en oficina",
+          "inicio": 1796081913,
+          "segundos": 128,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-01",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: comando opcion seccion · comando: tac · opción: ls -S · sección: glob(7)",
+          "inicio": 1796159721,
+          "segundos": 214,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: donde encontrar · casos: /tmp; /etc; /usr/share/man; /usr/bin /bin; /usr/sbin /sbin; buscar /usr/bin/ls",
+          "inicio": 1796159940,
+          "segundos": 280,
+          "pista": 0,
+          "checks": 8,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "menos 30291 bytes · 14 archivos",
+          "inicio": 1796160225,
+          "segundos": 228,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: generar verificar md5 · 2 corruptos",
+          "inicio": 1796160458,
+          "segundos": 133,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: crear_xz listar · señuelos .conf",
+          "inicio": 1796160595,
+          "segundos": 239,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "tar-empaquetar"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-01",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: donde encontrar · casos: /usr/share/man; /usr/share/doc; /usr/sbin /sbin; /root; /usr/bin /bin; buscar /etc/os-release",
+          "inicio": 1796168876,
+          "segundos": 308,
+          "pista": 0,
+          "checks": 4,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "mas 5298 bytes · 17 archivos · bordes",
+          "inicio": 1796169188,
+          "segundos": 33,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: ruta espacios relativa · tesoro en archivo/nuevo/fondo-1/clave.txt · 4 ocultos en biblioteca · 29 líneas · 'Mis Documentos' en oficina",
+          "inicio": 1796169225,
+          "segundos": 150,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: primeras linea desde · eventos.log con 215 líneas · primeras 3 · últimas 7 · línea 174 · desde 180 · sin final: 15",
+          "inicio": 1796169379,
+          "segundos": 66,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: comando opcion opcion2 · comando: tac · opción: date -u · opción2: uniq -i",
+          "inicio": 1796169448,
+          "segundos": 161,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-01",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: donde encontrar · casos: /tmp; /usr/share/doc; /etc; /usr/bin /bin; /root; buscar /etc/ssh/ssh_config",
+          "inicio": 1796176226,
+          "segundos": 95,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "menos 39 KiB · 16 archivos · bordes",
+          "inicio": 1796176326,
+          "segundos": 88,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: ruta espacios relativa · tesoro en biblioteca/2026/fondo-1/llave.txt · 1 ocultos en biblioteca · 26 líneas · 'fotos de enero' en galpon",
+          "inicio": 1796176418,
+          "segundos": 104,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: primeras linea desde · servidor.log con 320 líneas · primeras 11 · últimas 5 · línea 154 · desde 300 · sin final: 14",
+          "inicio": 1796176525,
+          "segundos": 55,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-12-01",
+          "variante": "tareas: opcion seccion opcion2 · comando: split · opción: mkdir -m · opción2: date -u · sección: group(5)",
+          "inicio": 1796176583,
+          "segundos": 221,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: donde encontrar · casos: /usr/share/doc; /tmp; /usr/local/bin; /var/tmp; /home/ana; buscar /etc/hostname",
+          "inicio": 1796245949,
+          "segundos": 156,
+          "pista": 0,
+          "checks": 4,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "mas 17942 bytes · 17 archivos · bordes",
+          "inicio": 1796246112,
+          "segundos": 31,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: ruta espacios relativa · tesoro en oficina/2026/fondo-1/mapa.txt · 1 ocultos en oficina · 9 líneas · 'Mis Documentos' en oficina",
+          "inicio": 1796246147,
+          "segundos": 120,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: primeras linea desde · eventos.log con 157 líneas · primeras 5 · últimas 7 · línea 47 · desde 130 · sin final: 8",
+          "inicio": 1796246271,
+          "segundos": 46,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: comando opcion seccion · comando: nproc · opción: ls -S · sección: crontab(5)",
+          "inicio": 1796246321,
+          "segundos": 152,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-02",
+          "variante": "menos 7236 bytes · 18 archivos · bordes",
+          "inicio": 1796253111,
+          "segundos": 68,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: ruta espacios relativa · tesoro en biblioteca/2025/fondo-2/clave.txt · 4 ocultos en taller · 10 líneas · 'actas viejas' en oficina",
+          "inicio": 1796253184,
+          "segundos": 140,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: primeras linea desde · eventos.log con 300 líneas · primeras 3 · últimas 5 · línea 254 · desde 264 · sin final: 5",
+          "inicio": 1796253329,
+          "segundos": 43,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: comando opcion seccion · comando: shuf · opción: touch -d · sección: glob(7)",
+          "inicio": 1796253376,
+          "segundos": 138,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: uno rango neg · .gif · trimestre 1",
+          "inicio": 1796253518,
+          "segundos": 144,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "comodines"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-02",
+          "variante": "menos 26 KiB · 18 archivos · bordes",
+          "inicio": 1796254838,
+          "segundos": 124,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: ruta espacios relativa · tesoro en taller/2025/fondo-1/receta.txt · 3 ocultos en deposito · 40 líneas · 'fotos de enero' en taller",
+          "inicio": 1796254966,
+          "segundos": 90,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: primeras linea desde · pedidos.log con 346 líneas · primeras 4 · últimas 9 · línea 58 · desde 306 · sin final: 12",
+          "inicio": 1796255060,
+          "segundos": 56,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: opcion seccion opcion2 · comando: rev · opción: du -s · opción2: seq -w · sección: regex(7)",
+          "inicio": 1796255119,
+          "segundos": 190,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: uno rango neg · .png · trimestre 2",
+          "inicio": 1796255314,
+          "segundos": 97,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "comodines"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-02",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-02",
+          "variante": "menos 17 KiB · 15 archivos · bordes",
+          "inicio": 1796255422,
+          "segundos": 53,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: ruta espacios relativa · tesoro en taller/fondo/fondo-2/plano.txt · 4 ocultos en galpon · 34 líneas · 'Mis Documentos' en deposito",
+          "inicio": 1796255485,
+          "segundos": 95,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: primeras linea desde · pedidos.log con 78 líneas · primeras 12 · últimas 4 · línea 50 · desde 60 · sin final: 14",
+          "inicio": 1796255584,
+          "segundos": 45,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: comando seccion opcion2 · comando: nl · opción: cp -u · opción2: wc -L · sección: regex(7)",
+          "inicio": 1796255635,
+          "segundos": 113,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-02",
+          "variante": "tareas: uno rango neg · .jpg · trimestre 4",
+          "inicio": 1796255752,
+          "segundos": 82,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "comodines"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-03",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: uno rango neg · .jpg · trimestre 1",
+          "inicio": 1796332204,
+          "segundos": 73,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "comodines"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: ruta espacios relativa · tesoro en biblioteca/fondo/fondo-2/mapa.txt · 2 ocultos en taller · 6 líneas · 'actas viejas' en taller",
+          "inicio": 1796332280,
+          "segundos": 91,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: primeras linea desde · acceso.log con 242 líneas · primeras 4 · últimas 7 · línea 184 · desde 202 · sin final: 15",
+          "inicio": 1796332375,
+          "segundos": 46,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "menos 29358 bytes · 18 archivos · bordes",
+          "inicio": 1796332424,
+          "segundos": 40,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: ruta ocultos tamano · tesoro en biblioteca/2025/fondo-1/mapa.txt · 2 ocultos en archivo · 20 líneas · 'fotos de enero' en biblioteca",
+          "inicio": 1796332468,
+          "segundos": 81,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "primeros-pasos"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-03",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-03",
+          "variante": "mas 20 KiB · 17 archivos · bordes",
+          "inicio": 1796339793,
+          "segundos": 50,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: comando opcion seccion · comando: expand · opción: du -s · sección: fstab(5)",
+          "inicio": 1796339846,
+          "segundos": 174,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796340026,
+          "segundos": 59,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "crear-copiar"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796340089,
+          "segundos": 115,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "enlaces"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /tmp; /etc; /usr/sbin /sbin; /root; /usr/share/man; /home/ana; buscar /usr/bin/ls y /etc/hostname",
+          "inicio": 1796340209,
+          "segundos": 188,
+          "pista": 0,
+          "checks": 4,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "fhs"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-03",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-03",
+          "variante": "menos 41095 bytes · 15 archivos · bordes",
+          "inicio": 1796340877,
+          "segundos": 34,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: comando opcion seccion · comando: tac · opción: date -u · sección: shadow(5)",
+          "inicio": 1796340915,
+          "segundos": 99,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796341018,
+          "segundos": 37,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "crear-copiar"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796341059,
+          "segundos": 186,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "enlaces"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /root; /usr/share/doc; /var/log; /etc; /home/ana; /usr/share/man; buscar /var/log/apt/history.log y /usr/bin/ls",
+          "inicio": 1796341249,
+          "segundos": 139,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "fhs"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-03",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-03",
+          "variante": "menos 44421 bytes · 20 archivos · bordes",
+          "inicio": 1796347793,
+          "segundos": 31,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: comando opcion opcion2 · comando: expand · opción: du -s · opción2: mkdir -m",
+          "inicio": 1796347827,
+          "segundos": 121,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796347954,
+          "segundos": 54,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "crear-copiar"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796348012,
+          "segundos": 104,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "enlaces"
+        },
+        {
+          "fecha": "2026-12-03",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /home/ana; /var/tmp; /usr/local/bin; /etc; /usr/bin /bin; /var/log; buscar /usr/bin/ls y /etc/shells",
+          "inicio": 1796348119,
+          "segundos": 107,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "fhs"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-04",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-04",
+          "variante": "mas 6950 bytes · 19 archivos · bordes",
+          "inicio": 1796417766,
+          "segundos": 32,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: opcion seccion opcion2 · comando: shuf · opción: cp -u · opción2: ls -S · sección: mount(8)",
+          "inicio": 1796417801,
+          "segundos": 210,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796418016,
+          "segundos": 66,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "crear-copiar"
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796418087,
+          "segundos": 86,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "enlaces"
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /var/log; /usr/local/bin; /usr/share/man; /usr/bin /bin; /usr/share/doc; /root; buscar /etc/os-release y /etc/hostname",
+          "inicio": 1796418178,
+          "segundos": 103,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "fhs"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-04",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: opcion seccion opcion2 · comando: factor · opción: mkdir -m · opción2: wc -L · sección: fstab(5)",
+          "inicio": 1796438696,
+          "segundos": 123,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796438823,
+          "segundos": 42,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "crear-copiar"
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796438870,
+          "segundos": 88,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "enlaces"
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /root; /home/ana; /etc; /tmp; /var/log; /usr/share/doc; buscar /etc/hostname y /etc/os-release",
+          "inicio": 1796438962,
+          "segundos": 83,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-12-04",
+          "variante": "menos 44765 bytes · solo .csv · 15 archivos · bordes · enlace",
+          "inicio": 1796439049,
+          "segundos": 100,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-07",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1796685207,
+          "segundos": 51,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "crear-copiar"
+        },
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
+          "inicio": 1796685262,
+          "segundos": 102,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "enlaces"
+        },
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: ambos filtro heredoc · 11 líneas (5 errores)",
+          "inicio": 1796685368,
+          "segundos": 146,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "flujos-redireccion"
+        },
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: tipo builtin news · tipo: export · builtin: hash -r · news: tar/option",
+          "inicio": 1796685519,
+          "segundos": 220,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-12-07",
+          "variante": "tareas: tee_a tubo herestring · 6 lecturas",
+          "inicio": 1796685743,
+          "segundos": 99,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "tee-entrada"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-08",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: opcion seccion opcion2 · comando: column · opción: ls -S · opción2: mkdir -m · sección: glob(7)",
+          "inicio": 1796699254,
+          "segundos": 71,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+          "inicio": 1796699329,
+          "segundos": 197,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: builtin info paquete · builtin: hash -r · info: nl -v · paquete de: grep",
+          "inicio": 1796699530,
+          "segundos": 285,
+          "pista": 0,
+          "checks": 0,
+          "resultado": "rendido",
+          "nivel_antes": 3,
+          "nivel_despues": 0,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: crear_xz listar extraer_uno · señuelos .conf · subcarpetas",
+          "inicio": 1796761175,
+          "segundos": 162,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "tar-empaquetar"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: aplicar iguales · 2 versiones iguales",
+          "inicio": 1796761342,
+          "segundos": 127,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "diff-parche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-08",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: builtin · builtin: history -c",
+          "inicio": 1796761790,
+          "segundos": 49,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: crear aplicar · 2 versiones iguales",
+          "inicio": 1796761843,
+          "segundos": 48,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "diff-parche"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /var/tmp; /tmp; /home/ana; /etc; /root; /usr/bin /bin; buscar /etc/shells y /etc/ssh/ssh_config",
+          "inicio": 1796761895,
+          "segundos": 123,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "menos 20466 bytes · solo .img · 16 archivos · bordes · enlace",
+          "inicio": 1796762023,
+          "segundos": 46,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "find-tamano"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+          "inicio": 1796762073,
+          "segundos": 118,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "integridad-sha256"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-08",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: palabra linea · 31 líneas de log, 8 con 404 · /admin en la línea 21 · 'ListenAddress 0.0.0.0' en 3 archivos",
+          "inicio": 1796777859,
+          "segundos": 58,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "grep"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: ips limpio · 38 líneas de log · 5 con 404",
+          "inicio": 1796777920,
+          "segundos": 399,
+          "pista": 3,
+          "checks": 0,
+          "resultado": "rendido",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": true,
+          "atomo": "grep-regex"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: contar invertir · 34 líneas de log, 6 con 404 · /admin en la línea 22 · 'PermitRootLogin yes' en 3 archivos",
+          "inicio": 1796778336,
+          "segundos": 70,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "grep"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: ips limpio · 40 líneas de log · 7 con 404",
+          "inicio": 1796778410,
+          "segundos": 103,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "grep-regex"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: builtin · builtin: type -t",
+          "inicio": 1796778517,
+          "segundos": 18,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-08",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: ips limpio · 33 líneas de log · 5 con 404",
+          "inicio": 1796778725,
+          "segundos": 175,
+          "pista": 0,
+          "checks": 3,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "grep-regex"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: tipo · tipo: read",
+          "inicio": 1796778905,
+          "segundos": 18,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: crear aplicar · 3 versiones iguales",
+          "inicio": 1796778927,
+          "segundos": 29,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "diff-parche"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: contar invertir · 31 líneas de log, 3 con 404 · /admin en la línea 25 · 'PermitRootLogin yes' en 1 archivos",
+          "inicio": 1796778959,
+          "segundos": 48,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 1,
+          "cuenta": false,
+          "atomo": "grep"
+        },
+        {
+          "fecha": "2026-12-08",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /etc; /var/log; /usr/bin /bin; /home/ana; /usr/sbin /sbin; /tmp; buscar /etc/passwd y /etc/hostname",
+          "inicio": 1796779012,
+          "segundos": 90,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "fhs"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-09",
+      "salas": 6,
+      "resultados": [
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: crear aplicar · 2 versiones iguales",
+          "inicio": 1796851647,
+          "segundos": 33,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "diff-parche"
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /tmp; /usr/share/man; /usr/share/doc; /root; /etc; /usr/sbin /sbin; buscar /etc/hostname y /var/log/apt/history.log",
+          "inicio": 1796851684,
+          "segundos": 124,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: contar invertir · 38 líneas de log, 6 con 404 · /admin en la línea 17 · 'PasswordAuthentication yes' en 1 archivos",
+          "inicio": 1796851812,
+          "segundos": 66,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "grep"
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: ips limpio · 29 líneas de log · 3 con 404",
+          "inicio": 1796851881,
+          "segundos": 103,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "grep-regex"
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+          "inicio": 1796851987,
+          "segundos": 138,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-12-09",
+          "variante": "tareas: tipo · tipo: while",
+          "inicio": 1796852129,
+          "segundos": 11,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        }
+      ]
+    }
+  ],
+  "caza": null,
+  "cazas": [
+    {
+      "fecha": "2026-12-04",
+      "cmd": "find",
+      "bandera": "-nogroup",
+      "cazada": true,
+      "segundos": 385,
+      "a_tiempo": false
+    },
+    {
+      "fecha": "2026-12-04",
+      "cmd": "zgrep",
+      "bandera": "-c",
+      "cazada": true,
+      "segundos": 258,
+      "a_tiempo": false
+    },
+    {
+      "fecha": "2026-12-04",
+      "cmd": "ls",
+      "bandera": "-t",
+      "cazada": true,
+      "segundos": 97,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "cmd": "bash",
+      "bandera": "-x",
+      "cazada": true,
+      "segundos": 86,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "cmd": "ls",
+      "bandera": "-S",
+      "cazada": true,
+      "segundos": 27,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "cmd": "find",
+      "bandera": "-user",
+      "cazada": true,
+      "segundos": 56,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "cmd": "cut",
+      "bandera": "-c",
+      "cazada": true,
+      "segundos": 98,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-04",
+      "cmd": "head",
+      "bandera": "-c",
+      "cazada": true,
+      "segundos": 50,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-07",
+      "cmd": "mkdir",
+      "bandera": "-v",
+      "cazada": true,
+      "segundos": 38,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-07",
+      "cmd": "xargs",
+      "bandera": "-n",
+      "cazada": true,
+      "segundos": 59,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-07",
+      "cmd": "tail",
+      "bandera": "-f",
+      "cazada": true,
+      "segundos": 39,
+      "a_tiempo": true
+    }
+  ],
+  "inverso": null,
+  "inversos": [
+    {
+      "fecha": "2026-12-04",
+      "id": "buscar",
+      "resuelto": false,
+      "segundos": 381
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "mas-grande",
+      "resuelto": false,
+      "segundos": 128
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "buscar",
+      "resuelto": false,
+      "segundos": 248
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "mas-grande",
+      "resuelto": true,
+      "segundos": 108
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "buscar",
+      "resuelto": true,
+      "segundos": 33
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "buscar",
+      "resuelto": false,
+      "segundos": 6
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "mas-grande",
+      "resuelto": false,
+      "segundos": 6
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "mas-grande",
+      "resuelto": true,
+      "segundos": 37
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "buscar",
+      "resuelto": true,
+      "segundos": 45
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "buscar",
+      "resuelto": true,
+      "segundos": 45
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "buscar",
+      "resuelto": true,
+      "segundos": 27
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "buscar",
+      "resuelto": false,
+      "segundos": 229
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "mas-grande",
+      "resuelto": true,
+      "segundos": 43
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "buscar",
+      "resuelto": true,
+      "segundos": 24
+    },
+    {
+      "fecha": "2026-12-04",
+      "id": "mas-grande",
+      "resuelto": true,
+      "segundos": 36
+    },
+    {
+      "fecha": "2026-12-07",
+      "id": "mas-grande",
+      "resuelto": true,
+      "segundos": 139
+    },
+    {
+      "fecha": "2026-12-07",
+      "id": "buscar",
+      "resuelto": true,
+      "segundos": 38
     }
   ]
 }
