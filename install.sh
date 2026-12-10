@@ -2,9 +2,10 @@
 # install.sh — prepara tu Linux (VM o WSL2) para estudiar y jugar. Se puede correr varias veces.
 #   bash install.sh
 # Hace cuatro cosas:
-#   1. crea los lanzadores ~/.local/bin/aula, rogue y auditor (apuntan a este repo)
-#   2. crea ~/aula/sandbox (el Aula), ~/rogue/sala (los Desafíos), ~/auditoria (tus informes del Despacho) y ~/.rogue
-#   3. agrega a ~/.bashrc una línea que registra tus comandos SOLO durante una lección o una kata
+#   1. crea los lanzadores ~/.local/bin/aula, rogue, auditor y gim (apuntan a este repo)
+#   2. crea ~/aula/sandbox (el Aula), ~/rogue/sala (los Desafíos), ~/auditoria (tus informes del Despacho),
+#      ~/gimnasio/sala (el Gimnasio) y ~/.rogue
+#   3. agrega a ~/.bashrc una línea que registra tus comandos SOLO durante una lección, una kata o una rutina
 #   4. si estaba instalado Linux-lab-v3, reemplaza su línea (para no cargar dos registros)
 set -euo pipefail
 
@@ -20,8 +21,8 @@ if (( ${#faltan[@]} )); then
 fi
 man -w find >/dev/null 2>&1 || echo "Aviso: no encuentro las páginas man (las pistas las usan). Probá: sudo apt install man-db manpages"
 
-mkdir -p "$HOME/.local/bin" "$HOME/.rogue" "$HOME/rogue/sala" "$HOME/aula/sandbox" "$HOME/auditoria"
-for motor in aula rogue auditor; do
+mkdir -p "$HOME/.local/bin" "$HOME/.rogue" "$HOME/rogue/sala" "$HOME/aula/sandbox" "$HOME/auditoria" "$HOME/gimnasio/sala"
+for motor in aula rogue auditor gim; do
     printf '#!/usr/bin/env bash\nexec bash "%s/bin/%s" "$@"\n' "$RAIZ" "$motor" > "$HOME/.local/bin/$motor"
     chmod +x "$HOME/.local/bin/$motor"
     echo "✔ lanzador: ~/.local/bin/$motor"
@@ -43,7 +44,7 @@ done
     echo "[ -f \"$RAIZ/motor/hook.bash\" ] && . \"$RAIZ/motor/hook.bash\""
     echo "# <<< lab-linux-bidimension <<<"
 } >> "$HOME/.bashrc"
-echo "✔ registro de comandos en ~/.bashrc (solo mientras hay una lección o una kata activa)"
+echo "✔ registro de comandos en ~/.bashrc (solo mientras hay una lección, una kata o una rutina activa)"
 
 case ":$PATH:" in
     *":$HOME/.local/bin:"*) ;;

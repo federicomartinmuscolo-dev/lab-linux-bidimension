@@ -130,6 +130,17 @@ Cuando `auditor mapa` muestra un encargo abierto (sin 🔒), reservá una sesió
 
 Aprobado el guiado, el mismo encargo se repite **de campo** (`/auditor encargo <id> --campo`): otras fallas, sin pruebas guiadas. Al entregar (`auditor informe`) ves qué había y qué se te pasó. Una partida de campo por semana mantiene el método fresco.
 
+## El Gimnasio (cuando algo no te sale)
+
+Si en una kata o en el Aula notás que un comando no te sale de memoria, no esperes a que el repaso lo traiga: pedíselo a Claude.
+
+1. En Claude: **`/gimnasio grep -Rl`** (o "quiero practicar comparar archivos con sha256sum"). Claude busca si ya hay un ejercicio de eso; si no, lo escribe, lo prueba y lo sube a tu VM.
+2. En la VM: **`gim empezar <ejercicio>…`** (Claude te dice cuál). Son 3 rondas: la misma práctica con otro escenario y un nivel más difícil cada vez. Trabajás en `~/gimnasio/sala`.
+3. `gim check` verifica · `gim pista` ayuda sin costo · `gim solucion` muestra la solución · `gim siguiente` pasa al próximo.
+4. Al terminar, en Claude: **`/gimnasio revisar`**: qué salió limpio, dónde te trabaste y la bandera que te ahorraba un paso.
+
+No cambia tu repaso espaciado. 10 a 20 minutos alcanzan; buen momento: después de la kata en la que algo se trabó.
+
 ## Modos extra (cuando te sobra un rato)
 
 | Le decís a Claude | Qué es | Para qué |
@@ -151,4 +162,4 @@ No cambian tu repaso: son práctica libre. Buen momento: después de la bitácor
 | Creés que un check se equivoca | decilo: Claude lo revisa y, si es un falso negativo, corrige el verificador |
 | Después de actualizar el lab en Windows | en la VM: `cd ~/lab-linux-bidimension && git pull` |
 | `auditor` dice "no pude crear el servidor" | falta espacio: `df -h /`. Si el disco tiene lugar sin asignar en el LVM: `sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv` |
-| `auditor: command not found` | corré otra vez `bash install.sh` en el repo de la VM (crea el lanzador) y abrí una terminal nueva |
+| `auditor: command not found` o `gim: command not found` | corré otra vez `bash install.sh` en el repo de la VM (crea los lanzadores) y abrí una terminal nueva |

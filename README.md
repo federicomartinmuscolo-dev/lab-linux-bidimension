@@ -25,7 +25,7 @@ bash install.sh
 
 Después **abrí una terminal nueva** (para que cargue el registro de comandos) y probá `aula mapa`.
 
-El instalador crea `~/.local/bin/aula`, `~/.local/bin/rogue` y `~/.local/bin/auditor`, las carpetas `~/aula/sandbox`, `~/rogue/sala` y `~/auditoria`, y una línea en tu `~/.bashrc`. Esa línea guarda los comandos que tipeás **solo mientras hay una lección o una kata activa**, en `~/.rogue/historial.log`, dentro de tu Linux: no se sube a ningún lado.
+El instalador crea `~/.local/bin/aula`, `rogue`, `auditor` y `gim`, las carpetas `~/aula/sandbox`, `~/rogue/sala`, `~/auditoria` y `~/gimnasio/sala`, y una línea en tu `~/.bashrc`. Esa línea guarda los comandos que tipeás **solo mientras hay una lección, una kata o una rutina del Gimnasio activa**, en `~/.rogue/historial.log`, dentro de tu Linux: no se sube a ningún lado.
 
 ## El Aula · estudio y práctica guiada
 
@@ -103,6 +103,19 @@ Cuando un tema ya salió del Aula y se fijó en los Desafíos, el Despacho lo po
 
 Necesita LXD en la VM (`snap list lxd`) y unos GB libres de disco. La primera vez, cada servidor tarda 1 o 2 minutos en armarse; después, segundos.
 
+## El Gimnasio · práctica a pedido
+
+¿Algo no te sale de memoria (el `-Rl` de grep, comparar huellas)? Pedíselo a Claude: "quiero practicar esto". Claude escribe ejercicios nuevos que se generan al azar, como las salas de la kata, pero enfocados en lo que pediste, y vos los jugás en tu VM:
+
+```bash
+gim empezar grep-lista sha-iguales     # 3 rondas: cada una con otra semilla y un nivel más difícil
+gim check                              # verifica · gim pista (sin costo) · gim solucion · gim siguiente
+```
+
+- Trabajás en `~/gimnasio/sala`. `gim lista` muestra los ejercicios que hay y cuántas veces los hiciste; `-r N` cambia las rondas y `-n N` el nivel de arranque.
+- No toca tu repaso espaciado: es volumen sobre lo que elegís. Al terminar, pedile a Claude que revise cómo te fue (`/gimnasio revisar`).
+- Ejercicios por ahora: `grep-lista` (en qué archivos está un texto: `-r`, `-l`, `-L`, `-i`, contar archivos) y `sha-iguales` (qué copias son idénticas a un original, con huellas). Cada pedido suma uno a la biblioteca.
+
 ## Rutina diaria (más de 1 hora)
 
 | Bloque | Tiempo | Qué |
@@ -111,6 +124,7 @@ Necesita LXD en la VM (`snap list lxd`) y unos GB libres de disco. La primera ve
 | 2 · **Aula** | 20–40 min | `/aula`: una o dos cápsulas nuevas (o terminar la de ayer) |
 | 3 · **Bitácora** | 5–10 min | `aula bitacora` en la VM: respondé sin mirar las preguntas de lo que hiciste hoy |
 | + · **Despacho** | 45–75 min, una vez por semana | `/auditor`: un encargo de auditoría (guiado la primera vez, de campo después) |
+| + · **Gimnasio** | 10–20 min, cuando algo no sale | `/gimnasio <tema>`: Claude arma ejercicios de eso y los jugás con `gim` |
 
 La guía completa, con el arranque paso a paso y qué hacer si algo falla, está en [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md).
 

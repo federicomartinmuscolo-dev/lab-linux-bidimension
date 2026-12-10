@@ -1,15 +1,15 @@
-# hook.bash — registra los comandos que tipeás MIENTRAS hay una kata o una lección activa.
+# hook.bash — registra los comandos que tipeás MIENTRAS hay una kata, una lección o una rutina del Gimnasio activa.
 # install.sh agrega a tu ~/.bashrc una línea que carga este archivo.
 # Formato de ~/.rogue/historial.log: epoch<TAB>código de salida<TAB>directorio<TAB>comando
 # Fuera de eso no se registra nada: ~/.rogue/activo marca la kata en curso y
-# ~/.rogue/aula-activa la lección del Aula en curso.
+# ~/.rogue/aula-activa la lección del Aula en curso y ~/.rogue/gim-activo la rutina del Gimnasio.
 
 [ -n "${__ROGUE_HOOK:-}" ] && return
 __ROGUE_HOOK=1
 
 __rogue_log() {
     local rc=$?
-    if [ -e "$HOME/.rogue/activo" ] || [ -e "$HOME/.rogue/aula-activa" ]; then
+    if [ -e "$HOME/.rogue/activo" ] || [ -e "$HOME/.rogue/aula-activa" ] || [ -e "$HOME/.rogue/gim-activo" ]; then
         local h num cmd
         h=$(HISTTIMEFORMAT='' builtin history 1)
         if [[ "$h" =~ ^[[:space:]]*([0-9]+)[*]?[[:space:]]+(.*)$ ]]; then

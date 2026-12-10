@@ -13,6 +13,7 @@ export TZ=${ROGUE_TZ:-America/Argentina/Buenos_Aires}
 ESTADO=$ROGUE_DATA/estado.json
 LOG=$ROGUE_HOME/historial.log
 ACTIVO=$ROGUE_HOME/activo
+ATOMOS_DIR=${ROGUE_ATOMOS:-$ROGUE_ROOT/desafios/atomos}   # el Gimnasio (bin/gim) apunta a gimnasio/ejercicios
 AULA_PROG=$ROGUE_DATA/aula.json   # lo escribe bin/aula: qué lecciones aprobaste
 LIBRE=${ROGUE_LIBRE:-0}           # 1 = sin candado del Aula (solo para pruebas)
 KATA_N=${ROGUE_KATA:-5}        # salas por kata
@@ -53,7 +54,7 @@ hoy() { date +%F; }
 mas_dias() { date -d "$1 + $2 days" +%F; }
 ahora() { date +%s; }
 
-atomos_orden() { grep -v -E '^\s*(#|$)' "$ROGUE_ROOT/desafios/atomos/orden.txt"; }
+atomos_orden() { grep -v -E '^\s*(#|$)' "$ATOMOS_DIR/orden.txt"; }
 
 # El candado del Aula: un átomo NUEVO solo entra en la kata cuando aprobaste su lección.
 # Los átomos que ya jugaste siguen en el repaso aunque no tengan lección aprobada.
@@ -78,7 +79,7 @@ leccion_de_atomo() {
     l=$(basename "${f:-$1}" .sh); printf '%s' "$l"
 }
 atomo_archivo() {
-    local f="$ROGUE_ROOT/desafios/atomos/$1.sh"
+    local f="$ATOMOS_DIR/$1.sh"
     [ -f "$f" ] || die "no existe el átomo $1 ($f)"
     printf '%s' "$f"
 }

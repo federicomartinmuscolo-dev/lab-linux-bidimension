@@ -1,4 +1,4 @@
-# CLAUDE.md · lab-linux-bidimension · Aula + Desafíos + Despacho
+# CLAUDE.md · lab-linux-bidimension · Aula + Desafíos + Despacho + Gimnasio
 
 Laboratorio para **aprender y después automatizar** Linux. El objetivo es la LFCS y, después, sysadmin y ciberseguridad. El operador es principiante: entiende bien cuando lee, pero le cuesta recordar los comandos, y aprender un tema nuevo "a ciegas" no le sirve. Por eso el lab tiene **dos dimensiones**:
 
@@ -16,8 +16,8 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 
 ## Reglas inviolables
 
-1. **El operador resuelve.** Nunca crees, modifiques ni borres nada en `~/rogue/sala` ni en `~/aula/sandbox`, ni en los servidores `aud-*` del Despacho (ni en sus papeles), y nunca ejecutes `resolver`/`mutante` de los átomos fuera de `pruebas/`.
-2. **Los motores son la fuente de verdad.** `progreso/estado.json` solo lo escribe `bin/rogue` y `progreso/aula.json` solo lo escribe `bin/aula`. Nunca los edites a mano.
+1. **El operador resuelve.** Nunca crees, modifiques ni borres nada en `~/rogue/sala`, `~/aula/sandbox` ni `~/gimnasio/sala`, ni en los servidores `aud-*` del Despacho (ni en sus papeles), y nunca ejecutes `resolver`/`mutante` de los átomos fuera de `pruebas/`.
+2. **Los motores son la fuente de verdad.** `progreso/estado.json` solo lo escribe `bin/rogue`, `progreso/aula.json` solo `bin/aula`, `progreso/auditor.json` solo `bin/auditor` y `progreso/gimnasio.json` solo `bin/gim`. Nunca los edites a mano.
 3. **Cero spoilers en los Desafíos** con la sala abierta: no cites `desafios/atomos/*.sh`; las pistas salen de `rogue pista`. En el Aula sí se explica (ver la skill `/aula`).
 4. **Cada cambio** en un átomo se valida con `pruebas/autojuego.sh <átomo> 10`, y en una lección con `pruebas/aula.sh <lección>`, antes de darlo por bueno.
 
@@ -28,25 +28,28 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 | `bin/aula` | motor del Aula: mapa, empezar, teoria, demo, paso, check, responder, pista, ver, reset, cerrar, salir, bitacora, pausa, historial, tutor |
 | `bin/rogue` | motor de los Desafíos: kata, sala, check, pista, rendirse, siguiente, estado, banderas, historial, dm, y los modos extra cazar e inverso |
 | `bin/auditor` | motor del Despacho: mapa, norma, control, practica, encargo [--campo], carta, guia, conectar, prueba, responder, check, pista, ver, papeles, cerrar, informe, reset, salir, historial, tutor |
+| `bin/gim` | motor del Gimnasio (práctica a pedido): lista, empezar EJ… [-r RONDAS] [-n NIVEL], consigna, check, pista, solucion, siguiente, salir, historial, dm. Carga `bin/rogue` como biblioteca y apunta `ATOMOS_DIR` a `gimnasio/ejercicios` |
+| `gimnasio/ejercicios/<id>.sh` · `gimnasio/ejercicios/orden.txt` | los ejercicios del Gimnasio (contrato de átomo, `ATOMO_ACTO="gim"`): los escribe Claude cuando el operador pide practicar algo |
 | `auditor/casos/<id>.sh` · `auditor/orden.txt` · `auditor/plantilla-hallazgos.md` | los encargos del Despacho, su orden y la plantilla de los papeles de trabajo |
 | `auditor/norma/` | la norma: `capsulas.sh` (ISO 27001 en 4 cápsulas), `anexo-a.tsv` (los 93 controles, con nombres propios), `fichas.txt` (los controles de los encargos) y `practica.tsv` (situación → control) |
 | `motor/lib.sh` | azar determinístico y helpers de verificación (`pass`, `fail`, `check_eq`, `check_contenido`, `check_conjunto`, `check_numero`, `check_existe`, `check_falta`); comandos de root simulados (`simular`, `leer_opciones`, `conjunto_lista`); procesos de práctica (`programa_practica`, `vivos_aqui`, `esperar_listos`, `limpiar_practica`) |
 | `desafios/inverso.sh` | los retos del modo inverso (`inv_<id>`: arma archivos y define `INV_REF`, el comando de referencia) |
-| `motor/hook.bash` | registra comandos en `~/.rogue/historial.log`, solo con una kata (`~/.rogue/activo`) o una lección (`~/.rogue/aula-activa`) en curso |
+| `motor/hook.bash` | registra comandos en `~/.rogue/historial.log`, solo con una kata (`~/.rogue/activo`), una lección (`~/.rogue/aula-activa`) o una rutina del Gimnasio (`~/.rogue/gim-activo`) en curso |
 | `aula/lecciones/<id>.sh` · `aula/orden.txt` | lecciones y su orden |
 | `desafios/atomos/<id>.sh` · `desafios/atomos/orden.txt` | átomos y su orden de aparición |
 | `banderas/catalogo.tsv` | banderas por comando para el mapa de cobertura (cuenta lo tipeado en las dos dimensiones) |
 | `progreso/auditor.json` | el progreso del Despacho (encargos guiados aprobados y partidas de campo); solo lo escribe `bin/auditor` |
+| `progreso/gimnasio.json` | el registro del Gimnasio (la rutina en curso y `.salas`: ejercicio, nivel, ronda, segundos, pistas, checks, resultado); no toca el repaso espaciado |
 | `progreso/estado.json` · `progreso/aula.json` | progreso de los Desafíos y del Aula (se versionan). Cada sala guarda su hora de inicio y cada lección cerrada, en qué pasos hubo pista o solución: de ahí salen las preguntas de `aula bitacora` |
-| `lab/rogue.sh` · `lab/aula.sh` · `lab/auditor.sh` · `lab/destino.conf` | puente Windows → la VM por SSH (o WSL) |
-| `pruebas/aula.sh` · `pruebas/e2e-aula.sh` · `pruebas/autojuego.sh` · `pruebas/e2e.sh` · `pruebas/modos.sh` · `pruebas/auditor.sh` · `pruebas/norma.sh` | control de calidad |
-| `.claude/skills/aula/` · `.claude/skills/kata/` · `cazar/` · `inverso/` · `auditor/` | el Tutor, el Custodio (kata y los modos extra) y el Socio (el Despacho) |
+| `lab/rogue.sh` · `lab/aula.sh` · `lab/auditor.sh` · `lab/gim.sh` · `lab/destino.conf` | puente Windows → la VM por SSH (o WSL) |
+| `pruebas/aula.sh` · `pruebas/e2e-aula.sh` · `pruebas/autojuego.sh` · `pruebas/e2e.sh` · `pruebas/modos.sh` · `pruebas/auditor.sh` · `pruebas/norma.sh` · `pruebas/gimnasio.sh` | control de calidad |
+| `.claude/skills/aula/` · `.claude/skills/kata/` · `cazar/` · `inverso/` · `auditor/` · `gimnasio/` | el Tutor, el Custodio (kata y los modos extra), el Socio (el Despacho) y el Entrenador (el Gimnasio) |
 | `docs/hoja-de-ruta.md` | la guía de uso diario |
 
 ## Cómo se ejecuta
 
 - **Claude (Windows, Git Bash):** `bash lab/aula.sh <comando>` y `bash lab/rogue.sh <comando>` desde la raíz del repo. Hoy corren en la VM "feeder" (`lab/destino.conf`), donde vive el progreso real.
-- **El operador (en la VM):** `aula <comando>` y `rogue <comando>`, después de `bash install.sh`.
+- **El operador (en la VM):** `aula <comando>`, `rogue <comando>`, `auditor <comando>` y `gim <comando>`, después de `bash install.sh` (que crea los lanzadores). Claude consulta el Gimnasio con `bash lab/gim.sh <comando>`.
 - **Pruebas:** `wsl.exe -d Ubuntu --exec bash /mnt/d/Lab-linux-bidimension/pruebas/<prueba>.sh [args]`. Todas usan directorios temporales y no tocan el progreso real. `e2e.sh` corre con `ROGUE_LIBRE=1` (sin candado). En PowerShell no pases `""` como argumento: PowerShell 5.1 lo descarta. Desde Git Bash, anteponé `MSYS_NO_PATHCONV=1` (si no, convierte `/mnt/d/…` en una ruta de Windows y la prueba no arranca).
 - **Pruebas en la VM** (las de LXD y Docker solo corren ahí): copiá el repo sin `.git` (`tar --exclude=.git -czf /tmp/lab.tgz .`), mandalo por `scp`, extraelo en un directorio temporal de la VM y corré `bash pruebas/<prueba>.sh` desde ahí. Nunca pruebes en `~/lab-linux-bidimension` de la VM: ahí está el progreso del operador. Una sala de un átomo LXD tarda 20–40 s (restaura el contenedor): `autojuego.sh <átomo> 10` lleva media hora, corrélo en segundo plano.
 - **Actualizar la VM** (no tiene credenciales de GitHub): `git bundle create /tmp/lab.bundle <commit-de-la-VM>..main`, `scp`, y en la VM `git fetch /tmp/lab.bundle main && git merge --ff-only FETCH_HEAD && git update-ref refs/remotes/origin/main HEAD`. El commit de la VM sale de `git log -1` allá (si el bundle dice "lacks prerequisite", la VM está más atrás).
@@ -170,6 +173,16 @@ Metadatos:
 - La norma (`auditor/norma/`) está escrita con palabras propias: nunca copies texto de ISO/IEC 27001 o 27002. Todo control que un encargo acepte en `fallas` necesita su ficha en `fichas.txt`; `bash pruebas/norma.sh` lo controla (con 30 semillas por encargo), junto con la numeración de los 93, la práctica y el ancho de 100 columnas. Corre en WSL o en la VM, sin LXD.
 - El operador no sabía nada de ISO 27001 (2026-12-08): por eso existen `auditor norma` (antes del primer encargo), `auditor control` (consulta) y `auditor practica` (repaso). Cuando un encargo sume controles nuevos, sumá sus fichas y dos o tres situaciones a la práctica.
 
+## El Gimnasio: práctica a pedido (`bin/gim`, `/gimnasio`)
+
+Pedido del operador (2026-12-09): "un lugar de práctica donde te pueda pedir ejercicios que se generen como la kata, para practicar lo que te pida, como el -Rl de grep y lo de sha256sum". El Gimnasio es **volumen sobre un punto flojo que elige el operador**: no enseña (eso es el Aula) ni lleva repaso espaciado (eso son los Desafíos).
+
+- El operador le dice a Claude qué quiere practicar. Claude busca en `gim lista`; si no hay un ejercicio que lo cubra, lo escribe en `gimnasio/ejercicios/<id>.sh` con el **contrato de un átomo** (`ATOMO_ACTO="gim"`, un comentario arriba con el pedido y la fecha), lo suma a `gimnasio/ejercicios/orden.txt`, lo prueba con `pruebas/gimnasio.sh <id> 6`, lo commitea y actualiza la VM.
+- El operador juega con `gim empezar EJ… [-r RONDAS] [-n NIVEL]` en `~/gimnasio/sala`: cada ronda repite todos los ejercicios en otro orden, con otra semilla y un nivel más (por defecto 3 rondas: niveles 0, 1 y 2). Las pistas no cuestan nada; `gim solucion` cierra el ejercicio con la solución a la vista.
+- `bin/gim` carga `bin/rogue` como biblioteca (`en_atomo`, `preparar_sala`, `atomo_meta`) y cambia `ATOMOS_DIR`, `SALA` y `ESTADO`: nunca escribe `progreso/estado.json`. Las pruebas usan `GIM_SALA`, `ROGUE_DATA` y `ROGUE_HOME` temporales.
+- Un ejercicio se enfoca en lo pedido y en sus vecinas (si pidió `grep -Rl`: `-r`, `-l`, `-L`, `-i`, contar archivos), usa solo comandos ya vistos en el Aula (una alternativa con algo nuevo, como `$( )`, va explicada en `solucion`) y su verificador acepta cualquier solución correcta (rutas con o sin la carpeta de adelante).
+- Los ejercicios se versionan: son una biblioteca que crece con lo que el operador pide.
+
 ## Próximos pasos
 
 1. ✅ Acto 0 (la documentación: buscar-ayuda y mas-ayuda) y Acto I–II completos en las dos dimensiones.
@@ -184,6 +197,7 @@ Metadatos:
    - ✅ **Etapa 4: las cápsulas** (2026-11-29, a pedido del operador: "partirla en partes para afianzarla mejor"). La versión 4 (un tema, ~20 minutos, hasta cinco cosas nuevas en `LECCION_APRENDES`) y las series: 40 lecciones partidas en 2 o 3 cápsulas (fhs en fhs-etc, fhs-usr y fhs-var; fhs-sistema en fhs-datos, fhs-virtual y fhs-montajes; y así con todas las que mezclaban temas). El desafío de cada tema lo desbloquea la última cápsula de su serie. En total: 98 lecciones (470 pasos) y los mismos 45 átomos.
 
 6. **El Despacho** (2026-12-08, pedido del operador: "modo auditor", trabajo real con lo aprendido). ✅ Motor `bin/auditor`, el Socio (`/auditor`), `pruebas/auditor.sh` y dos encargos: `respaldos` (clínica: 8.13, 8.10, 8.32, 8.9, 8.33; se abre con find, tar, huellas, diff y cmp) y `registros` (estudio contable: 8.15, 8.16, 5.15–5.18, 5.25, 6.5, 8.2; se abre con grep, sort, uniq, cut y awk). Faltan, a medida que el operador llegue a esas lecciones: `cuentas` (Acto III: altas y bajas, UID 0, permisos 777, setuid, ACL; 5.15–5.18, 8.2, 8.3), `servidor-web` (Actos IV y V: puertos y servicios de más, paquetes sin actualizar, sshd con root y contraseña, timers de respaldo apagados; 8.8, 8.9, 8.20, 8.5) y `seguimiento` (con root: remediar lo hallado y volver a probar).
+7. **El Gimnasio** (2026-12-09, pedido del operador: practicar a pedido lo que se le traba). ✅ Motor `bin/gim`, el Entrenador (`/gimnasio`), `pruebas/gimnasio.sh` y los dos primeros ejercicios: `grep-lista` (grep -r/-l/-L/-i, contar archivos) y `sha-iguales` (huellas para encontrar copias idénticas, con trampas de mismo tamaño, espacio final y CRLF).
 
 ## Convenciones
 

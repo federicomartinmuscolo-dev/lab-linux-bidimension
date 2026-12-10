@@ -1,0 +1,308 @@
+#!/usr/bin/env bash
+# gim — el Gimnasio de lab-linux-bidimension: práctica a pedido.
+# Le decís a Claude "hoy quiero practicar X" y Claude escribe ejercicios procedurales en
+# gimnasio/ejercicios/ (el mismo contrato que los átomos de los Desafíos). Acá los jugás:
+# cada ronda repite los ejercicios con otra semilla y un nivel más difícil.
+# No toca tu repaso espaciado: el registro va aparte, en progreso/gimnasio.json.
+set -uo pipefail
+
+GIM_ROOT=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)
+# shellcheck source=rogue
+source "$GIM_ROOT/bin/rogue"   # en_atomo, preparar_sala, atomo_meta, tiempo_obj, mmss, colores…
+
+ATOMOS_DIR=${GIM_EJERCICIOS:-$GIM_ROOT/gimnasio/ejercicios}
+SALA=${GIM_SALA:-$HOME/gimnasio/sala}
+ESTADO=$ROGUE_DATA/gimnasio.json
+GIM_ACTIVO=$ROGUE_HOME/gim-activo   # mientras exista, motor/hook.bash registra tus comandos
+RONDAS=3
+
+die() { echo "gim: $*" >&2; exit 1; }
+
+estado_init() {
+    command -v jq >/dev/null || die "falta jq (sudo apt install jq)"
+    mkdir -p "$ROGUE_DATA" "$ROGUE_HOME"
+    [ -s "$ESTADO" ] || echo '{"version":1,"rutina":null,"salas":[]}' > "$ESTADO"
+}
+
+rutina_activa() { [ "$(jqr '.rutina != null and (.rutina.fin | not)')" = true ]; }
+sala_campo() { jqr ".rutina.sala.$1"; }
+requiere_sala() {
+    estado_init
+    rutina_activa && [ "$(jqr '.rutina.sala != null')" = true ] \
+        || die "no hay un ejercicio abierto. Qué hay: gim lista · para empezar: gim empezar <ejercicio>…"
+}
+existe_ejercicio() { [ -f "$ATOMOS_DIR/$1.sh" ]; }
+
+# ── la sala ─────────────────────────────────────────────────────────────────
+generar_sala_gim() {
+    local pos id nivel semilla variante
+    pos=$(jqr '.rutina.pos')
+    id=$(jqr ".rutina.cola[$pos].ej"); nivel=$(jqr ".rutina.cola[$pos].nivel")
+    semilla=$(( ${SRANDOM:-$RANDOM$$} % 1000000000 ))
+    preparar_sala
+    en_atomo "$id" "$nivel" "$semilla" generar || die "falló la generación de $id"
+    variante=$(en_atomo "$id" "$nivel" "$semilla" _variante)
+    jqw --arg id "$id" --argjson n "$nivel" --argjson s "$semilla" --arg v "$variante" \
+        --argjson t "$(ahora)" \
+        '.rutina.sala = {ej:$id, nivel:$n, semilla:$s, variante:$v, inicio:$t,
+                         estado:"abierta", pista:0, checks:0, segundos:null}'
+    : > "$GIM_ACTIVO"
+}
+
+cmd_consigna() {
+    requiere_sala
+    local id nivel semilla pos total ronda rondas titulo estado
+    id=$(sala_campo ej); nivel=$(sala_campo nivel); semilla=$(sala_campo semilla)
+    estado=$(sala_campo estado)
+    pos=$(jqr '.rutina.pos'); total=$(jqr '.rutina.cola | length')
+    ronda=$(jqr ".rutina.cola[$pos].ronda"); rondas=$(jqr '[.rutina.cola[].ronda] | max')
+    titulo=$(atomo_meta "$id" ATOMO_TITULO)
+    echo "${B}${C}══ Gimnasio · sala $((pos + 1))/$total · ronda $ronda/$rondas · $titulo${N}"
+    echo "${D}ejercicio: $id · nivel $nivel · tiempo de referencia $(mmss "$(tiempo_obj "$id" "$nivel")") · trabajás en: ${SALA/#$HOME/\~}${N}"
+    [ "$estado" != abierta ] && echo "${A}(este ejercicio ya está cerrado: seguí con 'gim siguiente')${N}"
+    echo
+    en_atomo "$id" "$nivel" "$semilla" consigna
+    echo
+    echo "${D}Cuando termines: gim check · ayuda: gim pista · ver la solución: gim solucion${N}"
+}
+
+# registrar superada|vista → anota el resultado en .salas (el historial del gimnasio)
+registrar_gim() {
+    local tipo=$1 seg pista res pos reg
+    seg=$(( $(ahora) - $(sala_campo inicio) )); pista=$(sala_campo pista)
+    if [ "$tipo" = vista ]; then res=solucion
+    elif (( pista == 0 )); then res=limpio
+    else res=pista$pista
+    fi
+    pos=$(jqr '.rutina.pos')
+    reg=$(jq -n --arg f "$(hoy)" --arg e "$(sala_campo ej)" --argjson n "$(sala_campo nivel)" \
+        --argjson r "$(jqr ".rutina.cola[$pos].ronda")" --arg v "$(sala_campo variante)" \
+        --argjson i "$(sala_campo inicio)" --argjson s "$seg" --argjson p "$pista" \
+        --argjson k "$(sala_campo checks)" --arg res "$res" \
+        '{fecha:$f, ej:$e, nivel:$n, ronda:$r, variante:$v, inicio:$i, segundos:$s, pista:$p, checks:$k, resultado:$res}')
+    jqw --argjson reg "$reg" --arg est "$tipo" --argjson s "$seg" \
+        '.rutina.sala.estado = $est | .rutina.sala.segundos = $s
+         | .rutina.resultados += [$reg] | .salas += [$reg]'
+    REG_RES=$res; REG_SEG=$seg
+}
+
+# ── comandos ────────────────────────────────────────────────────────────────
+cmd_empezar() {
+    estado_init
+    local rondas=$RONDAS desde=0 id
+    local -a ids=()
+    while (( $# )); do
+        case $1 in
+            -r|--rondas) (( $# >= 2 )) || die "falta el número después de $1"; rondas=$2; shift 2 ;;
+            -n|--nivel)  (( $# >= 2 )) || die "falta el número después de $1"; desde=$2; shift 2 ;;
+            -*) die "opción desconocida: $1 (uso: gim empezar EJERCICIO… [-r RONDAS] [-n NIVEL])" ;;
+            *) ids+=("$1"); shift ;;
+        esac
+    done
+    (( ${#ids[@]} )) || { cmd_lista; echo; die "decime qué ejercicios: gim empezar EJERCICIO…"; }
+    [[ "$rondas" =~ ^[0-9]+$ ]] && (( rondas >= 1 && rondas <= 10 )) || die "las rondas van de 1 a 10"
+    [[ "$desde" =~ ^[0-5]$ ]] || die "el nivel va de 0 a 5"
+    for id in "${ids[@]}"; do existe_ejercicio "$id" || die "no existe el ejercicio '$id' (mirá: gim lista)"; done
+
+    if rutina_activa; then
+        echo "${A}Dejo la rutina anterior (lo que cerraste ya quedó anotado) y armo la nueva.${N}"
+        jqw '.rutina.fin = true'
+    fi
+    # cada ronda: todos los ejercicios, en otro orden, un nivel más arriba (tope 5)
+    local json="[" prev="" r n
+    local -a orden
+    for (( r = 0; r < rondas; r++ )); do
+        n=$(( desde + r > 5 ? 5 : desde + r ))
+        orden=("${ids[@]}"); barajar orden
+        if (( ${#orden[@]} > 1 )) && [ "${orden[0]}" = "$prev" ]; then orden=("${orden[@]:1}" "${orden[0]}"); fi
+        for id in "${orden[@]}"; do json+="{\"ej\":\"$id\",\"nivel\":$n,\"ronda\":$((r + 1))},"; prev=$id; done
+    done
+    json="${json%,}]"
+    jqw --argjson cola "$json" --arg f "$(hoy)" --argjson t "$(ahora)" \
+        '.rutina = {fecha:$f, inicio:$t, cola:$cola, pos:0, fin:false, resultados:[], sala:null}'
+    local total; total=$(jqr '.rutina.cola | length')
+    echo "${B}Rutina: ${#ids[@]} ejercicio(s) × $rondas ronda(s) = $total salas${N} ${D}(nivel $desde → $(( desde + rondas - 1 > 5 ? 5 : desde + rondas - 1 )); no toca tu repaso)${N}"
+    jqr '.rutina.cola | to_entries[] | "  \(.key + 1). \(.value.ej)  (ronda \(.value.ronda), nivel \(.value.nivel))"'
+    echo
+    generar_sala_gim
+    cmd_consigna
+}
+
+cmd_check() {
+    requiere_sala
+    local id nivel semilla estado out fails np
+    id=$(sala_campo ej); nivel=$(sala_campo nivel); semilla=$(sala_campo semilla); estado=$(sala_campo estado)
+    out=$(en_atomo "$id" "$nivel" "$semilla" _verificar 2>&1)
+    echo "$out" | grep -v '^\[RESUMEN\]' | sed -e "s/^\[PASS\]/${V}[PASS]${N}/" -e "s/^\[FAIL\]/${RJ}[FAIL]${N}/"
+    fails=$(echo "$out" | sed -n 's/^\[RESUMEN\] pass=[0-9]* fail=\([0-9]*\)$/\1/p')
+    [ -n "$fails" ] || { echo "${RJ}El verificador del ejercicio terminó con error.${N}"; return 2; }
+    np=$(echo "$out" | sed -n 's/^\[RESUMEN\] pass=\([0-9]*\) .*/\1/p')
+    if [ "$estado" != abierta ]; then
+        echo; echo "${D}($np/$((np + fails)) · el ejercicio ya estaba cerrado)${N}"
+        [ "$fails" -eq 0 ]; return
+    fi
+    jqw '.rutina.sala.checks += 1'
+    echo
+    if [ "$fails" -gt 0 ]; then
+        echo "${A}$np/$((np + fails)) criterios OK.${N} Seguí intentando; pista con: gim pista"
+        return 1
+    fi
+    registrar_gim superada
+    local etiqueta
+    case $REG_RES in
+        limpio) etiqueta="${V}LIMPIO${N} (sin pistas)" ;;
+        *)      etiqueta="${A}con pista ${REG_RES#pista}${N}" ;;
+    esac
+    echo "${B}✔ Ejercicio resuelto en $(mmss "$REG_SEG")${N} · $etiqueta"
+    echo "  Siguiente: gim siguiente"
+}
+
+cmd_pista() {
+    requiere_sala
+    [ "$(sala_campo estado)" = abierta ] || die "el ejercicio ya está cerrado: las pistas no hacen falta"
+    local actual n
+    actual=$(sala_campo pista)
+    n=${1:-$(( actual + 1 ))}
+    [[ "$n" =~ ^[1-3]$ ]] || { [ "$n" -gt 3 ] 2>/dev/null && die "no hay más pistas: la última salida es 'gim solucion'"; die "uso: gim pista [1-3]"; }
+    (( n > actual )) && jqw --argjson n "$n" '.rutina.sala.pista = $n'
+    echo "${B}Pista $n/3${N} ${D}(en el gimnasio no cuesta nada: solo queda anotada)${N}"
+    echo
+    en_atomo "$(sala_campo ej)" "$(sala_campo nivel)" "$(sala_campo semilla)" "pista$n"
+}
+
+cmd_solucion() {
+    requiere_sala
+    if [ "$(sala_campo estado)" = abierta ]; then
+        registrar_gim vista
+        echo "${A}Cerré el ejercicio con la solución a la vista.${N} Tipeala igual en la sala: gim check te la confirma."
+        echo
+    fi
+    en_atomo "$(sala_campo ej)" "$(sala_campo nivel)" "$(sala_campo semilla)" solucion
+    echo
+    echo "${D}Después: gim siguiente${N}"
+}
+
+cmd_siguiente() {
+    requiere_sala
+    [ "$(sala_campo estado)" = abierta ] && die "este ejercicio sigue abierto: resolvelo (gim check) o mirá la solución (gim solucion)"
+    local pos total
+    pos=$(jqr '.rutina.pos'); total=$(jqr '.rutina.cola | length')
+    if (( pos + 1 >= total )); then
+        jqw '.rutina.fin = true'
+        rm -f "$GIM_ACTIVO"
+        echo "${B}${V}🏁 Rutina completa.${N}"
+        jqr '.rutina.resultados[] | "  ronda \(.ronda) · \(.ej) (nivel \(.nivel)): \(.resultado) en \(.segundos / 60 | floor):\(.segundos % 60 | tostring | if length < 2 then "0" + . else . end)\(if .checks > 1 then " · \(.checks) checks" else "" end)"'
+        local limpios; limpios=$(jqr '[.rutina.resultados[] | select(.resultado == "limpio")] | length')
+        echo
+        echo "Limpios: $limpios/$total. ${D}Contale a Claude cómo te fue: revisa tus comandos con 'gim historial --rutina'.${N}"
+        return
+    fi
+    jqw '.rutina.pos += 1'
+    generar_sala_gim
+    cmd_consigna
+}
+
+cmd_salir() {
+    estado_init
+    rutina_activa || die "no hay una rutina en curso"
+    jqw '.rutina.fin = true'
+    rm -f "$GIM_ACTIVO"
+    echo "Rutina cerrada. Lo que resolviste quedó anotado (gim lista)."
+}
+
+# historial [--sala|--rutina|--todo] → los comandos que tipeaste (los registra motor/hook.bash)
+cmd_historial() {
+    estado_init
+    [ -s "$LOG" ] || { echo "Todavía no hay comandos registrados en $LOG (¿corriste install.sh y abriste una terminal nueva?)"; return; }
+    local desde=0
+    case ${1:---sala} in
+        --sala)   desde=$(jqr '.rutina.sala.inicio // 0') ;;
+        --rutina) desde=$(jqr '.rutina.inicio // 0') ;;
+        --todo)   desde=0 ;;
+        *) die "uso: gim historial [--sala|--rutina|--todo]" ;;
+    esac
+    local t rc cwd cmd
+    while IFS=$'\t' read -r t rc cwd cmd; do
+        [[ "$t" =~ ^[0-9]+$ ]] && (( t >= desde )) || continue
+        printf '%(%H:%M:%S)T  rc=%-3s %s$ %s\n' "$t" "$rc" "${cwd/#$HOME/\~}" "$cmd"
+    done < "$LOG"
+}
+
+cmd_dm() {
+    requiere_sala
+    [ "$(sala_campo estado)" = abierta ] && die "gim dm es material para DESPUÉS de cerrar el ejercicio (antes sería spoiler)"
+    local id nivel semilla
+    id=$(sala_campo ej); nivel=$(sala_campo nivel); semilla=$(sala_campo semilla)
+    echo "## Ejercicio"
+    jqr '.rutina.resultados[-1] | "\(.ej) · ronda \(.ronda) · nivel \(.nivel) · \(.resultado) · \(.segundos)s · pista máx: \(.pista) · checks: \(.checks)\nvariante: \(.variante)"'
+    echo
+    echo "## Comandos que tipeó"
+    cmd_historial --sala
+    echo
+    echo "## Conceptos, banderas y trampas"
+    en_atomo "$id" "$nivel" "$semilla" despues
+    echo
+    echo "## Preguntas de \"por qué\""
+    en_atomo "$id" "$nivel" "$semilla" preguntas
+}
+
+cmd_lista() {
+    estado_init
+    echo "${B}El Gimnasio · ejercicios${N} ${D}(Claude los escribe cuando le pedís practicar algo)${N}"
+    local id titulo cmds veces limpios
+    while read -r id; do
+        existe_ejercicio "$id" || continue
+        titulo=$(atomo_meta "$id" ATOMO_TITULO); cmds=$(atomo_meta "$id" ATOMO_COMANDOS)
+        veces=$(jqr --arg id "$id" '[.salas[] | select(.ej == $id)] | length')
+        limpios=$(jqr --arg id "$id" '[.salas[] | select(.ej == $id and .resultado == "limpio")] | length')
+        printf '  %-14s %s %s\n' "$id" "$titulo" "${D}($cmds · $veces salas, $limpios limpias)${N}"
+    done < <(atomos_orden)
+    if rutina_activa; then
+        echo
+        echo "Rutina en curso: sala $(( $(jqr '.rutina.pos') + 1 ))/$(jqr '.rutina.cola | length') · seguí con: gim"
+    fi
+}
+
+cmd_ayuda() {
+    cat <<EOF
+${B}gim${N} — el Gimnasio: práctica a pedido (no toca tu repaso espaciado)
+
+  gim lista                         los ejercicios que hay y cuántas veces los hiciste
+  gim empezar EJ… [-r N] [-n NIVEL] arma una rutina: N rondas (3), cada una un nivel más difícil
+  gim                               muestra el ejercicio en curso
+  gim check                         verifica
+  gim pista [1-3]                   ayuda escalonada (sin costo)
+  gim solucion                      cierra el ejercicio mostrando la solución
+  gim siguiente                     pasa al próximo
+  gim salir                         deja la rutina
+  gim historial [--sala|--rutina]   los comandos que tipeaste
+  gim dm                            el después (conceptos y preguntas), con el ejercicio cerrado
+
+Trabajás en ${SALA/#$HOME/\~}. ¿Querés practicar algo que no está? Pedíselo a Claude.
+EOF
+}
+
+main() {
+    local cmd=${1:-}; shift || true
+    if [ -z "$cmd" ]; then
+        estado_init
+        if rutina_activa && [ "$(jqr '.rutina.sala != null')" = true ]; then cmd_consigna; else cmd_ayuda; echo; cmd_lista; fi
+        return
+    fi
+    case $cmd in
+        empezar|rutina) cmd_empezar "$@" ;;
+        consigna|sala) cmd_consigna ;;
+        check|verificar) cmd_check ;;
+        pista) cmd_pista "$@" ;;
+        solucion|solución|rendirse) cmd_solucion ;;
+        siguiente) cmd_siguiente ;;
+        salir|abandonar) cmd_salir ;;
+        lista|ejercicios) cmd_lista ;;
+        historial) cmd_historial "$@" ;;
+        dm) cmd_dm ;;
+        ayuda|help|-h|--help) cmd_ayuda ;;
+        *) die "comando desconocido: $cmd (probá: gim ayuda)" ;;
+    esac
+}
+
+[[ "${BASH_SOURCE[0]}" == "$0" ]] && main "$@"

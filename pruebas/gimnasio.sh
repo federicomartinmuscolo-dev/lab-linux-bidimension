@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# gimnasio.sh — control de calidad del Gimnasio (no lo necesitás para practicar).
+#   1) autojuego sobre gimnasio/ejercicios: cada ejercicio, niveles 0–5, varias semillas
+#      (la sala nueva falla, la referencia pasa, el mutante falla, las pistas traen el manual)
+#   2) el motor bin/gim de punta a punta, en carpetas temporales: empezar, check, pista,
+#      solución, siguiente, dm, historial, lista y los errores de uso
+# Uso: bash pruebas/gimnasio.sh [ejercicio] [semillas]
+set -uo pipefail
+RAIZ=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+mal=0
+reportar() { echo "  ✘ $*"; mal=$(( mal + 1 )); }
+
+echo "════ 1. Los ejercicios"
+ROGUE_ATOMOS=$RAIZ/gimnasio/ejercicios bash "$RAIZ/pruebas/autojuego.sh" "${1:-}" "${2:-4}" || mal=$(( mal + 1 ))
+
+echo
+echo "════ 2. El motor (bin/gim)"
+TMP=$(mktemp -d /tmp/gim-qa.XXXXXX)
+trap 'chmod -R u+rwX "$TMP" 2>/dev/null; rm -rf "$TMP"' EXIT
+export GIM_SALA=$TMP/sala ROGUE_DATA=$TMP/datos ROGUE_HOME=$TMP/home
+G() { bash "$RAIZ/bin/gim" "$@" 2>&1; }
+J() { jq -r "$1" "$ROGUE_DATA/gimnasio.json"; }
+# resolver la sala actual con la referencia del ejercicio (solo en pruebas)
+resolver_sala() {
+    ( source "$RAIZ/bin/gim"
+      en_atomo "$(sala_campo ej)" "$(sala_campo nivel)" "$(sala_campo semilla)" resolver ) >/dev/null 2>&1
+}
+
+out=$(G empezar); [[ $out == *"decime qué ejercicios"* ]] || reportar "empezar sin ejercicios no pide cuáles"
+out=$(G empezar noexiste); [[ $out == *"no existe el ejercicio"* ]] || reportar "empezar con un ejercicio inexistente no avisa"
+out=$(G empezar grep-lista -r 0); [[ $out == *"de 1 a 10"* ]] || reportar "rondas inválidas no avisan"
+out=$(G check); [[ $out == *"no hay un ejercicio abierto"* ]] || reportar "check sin rutina no avisa"
+
+out=$(G empezar grep-lista sha-iguales -r 2)
+[[ $out == *"= 4 salas"* ]] || reportar "la rutina no tiene 4 salas: $(head -n 1 <<< "$out")"
+[ "$(J '[.rutina.cola[].nivel] | join(",")')" = "0,0,1,1" ] || reportar "los niveles por ronda no son 0,0,1,1"
+[ -e "$ROGUE_HOME/gim-activo" ] || reportar "no marcó la rutina activa para el registro de comandos"
+[ -n "$(ls -A "$GIM_SALA")" ] || reportar "la sala quedó vacía"
+[[ $out == *"Cuando termines: gim check"* ]] || reportar "no mostró la consigna"
+
+G check >/dev/null; [ $? -eq 1 ] || reportar "check de una sala recién generada no falla"
+out=$(G siguiente); [[ $out == *"sigue abierto"* ]] || reportar "siguiente con la sala abierta no avisa"
+out=$(G dm); [[ $out == *"DESPUÉS"* ]] || reportar "dm con la sala abierta no se niega"
+out=$(G pista 2); [[ $out == *"Pista 2/3"* ]] || reportar "pista 2 no responde"
+resolver_sala
+out=$(G check); [ $? -eq 0 ] || reportar "check después de resolver no pasa: $out"
+[ "$(J '.salas[-1].resultado')" = pista2 ] || reportar "no anotó la pista 2 (anotó $(J '.salas[-1].resultado'))"
+out=$(G dm); [[ $out == *"Preguntas"* ]] || reportar "dm no da el después"
+
+G siguiente >/dev/null
+resolver_sala
+G check >/dev/null || reportar "segunda sala: check no pasa"
+[ "$(J '.salas[-1].resultado')" = limpio ] || reportar "segunda sala: no quedó limpia"
+
+G siguiente >/dev/null
+out=$(G solucion); [[ $out == *"Una solución"* ]] || reportar "solucion no muestra la solución"
+[ "$(J '.salas[-1].resultado')" = solucion ] || reportar "solucion no quedó anotada"
+
+G siguiente >/dev/null
+resolver_sala; G check >/dev/null || reportar "cuarta sala: check no pasa"
+out=$(G siguiente); [[ $out == *"Rutina completa"* ]] || reportar "no cerró la rutina"
+[[ $out == *"Limpios: 2/4"* ]] || reportar "el resumen no da 2/4 limpios: $(grep Limpios <<< "$out")"
+[ -e "$ROGUE_HOME/gim-activo" ] && reportar "la marca de rutina activa quedó puesta"
+[ "$(J '.salas | length')" = 4 ] || reportar "no quedaron 4 salas en el historial"
+out=$(G lista); [[ $out == *"grep-lista"*"2 salas"* ]] || reportar "lista no cuenta las salas"
+out=$(G); [[ $out == *"gim empezar"* ]] || reportar "gim sin argumentos (sin rutina) no muestra la ayuda"
+out=$(G salir); [[ $out == *"no hay una rutina"* ]] || reportar "salir sin rutina no avisa"
+[ -e "$TMP/datos/estado.json" ] && reportar "el gimnasio creó estado.json (el repaso de los Desafíos)"
+
+echo
+if [ "$mal" -eq 0 ]; then echo "Gimnasio: sin problemas"; else echo "Gimnasio: $mal problema(s)"; fi
+[ "$mal" -eq 0 ]

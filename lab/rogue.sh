@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Puente Windows → Linux: ejecuta un motor (rogue, aula o auditor) en el destino de lab/destino.conf.
+# Puente Windows → Linux: ejecuta un motor (rogue, aula, auditor o gim) en el destino de lab/destino.conf.
 # Lo usa Claude (Git Bash). Uso, desde la raíz del repo:
 #   bash lab/rogue.sh <comando> [args]          → bin/rogue (los Desafíos)
 #   bash lab/aula.sh  <comando> [args]          → bin/aula  (el Aula)
 #   bash lab/auditor.sh <comando> [args]        → bin/auditor (el Despacho)
+#   bash lab/gim.sh <comando> [args]            → bin/gim (el Gimnasio)
 set -uo pipefail
 DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 MOTOR=rogue
 if [ "${1:-}" = --motor ]; then MOTOR=$2; shift 2; fi
-case $MOTOR in rogue|aula|auditor) ;; *) echo "lab/rogue.sh: motor desconocido: $MOTOR" >&2; exit 2 ;; esac
+case $MOTOR in rogue|aula|auditor|gim) ;; *) echo "lab/rogue.sh: motor desconocido: $MOTOR" >&2; exit 2 ;; esac
 # shellcheck disable=SC1090
 source <(tr -d '\r' < "$DIR/destino.conf")
 
