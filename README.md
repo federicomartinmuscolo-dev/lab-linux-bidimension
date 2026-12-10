@@ -114,7 +114,7 @@ gim check                              # verifica · gim pista (sin costo) · gi
 
 - Trabajás en `~/gimnasio/sala`. `gim lista` muestra los ejercicios que hay y cuántas veces los hiciste; `-r N` cambia las rondas y `-n N` el nivel de arranque.
 - No toca tu repaso espaciado: es volumen sobre lo que elegís. Al terminar, pedile a Claude que revise cómo te fue (`/gimnasio revisar`).
-- Ejercicios por ahora: `grep-lista` (en qué archivos está un texto: `-r`, `-l`, `-L`, `-i`, contar archivos) y `sha-iguales` (qué copias son idénticas a un original, con huellas). Cada pedido suma uno a la biblioteca.
+- Ejercicios por ahora: `grep-lista` (en qué archivos está un texto: `-r`, `-l`, `-L`, `-i`, contar archivos), `sha-iguales` (qué copias son idénticas a un original, con huellas) y `regex-grupos` (grupos en las regex: emails con dominios largos, IPs y "esto o aquello"). Cada pedido suma uno a la biblioteca.
 
 ## Rutina diaria (más de 1 hora)
 
