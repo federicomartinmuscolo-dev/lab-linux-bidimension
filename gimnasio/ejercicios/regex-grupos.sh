@@ -8,7 +8,12 @@ ATOMO_ACTO="gim"
 ATOMO_COMANDOS="grep"
 ATOMO_TIEMPO_BASE=420
 
-_USUARIOS=(ana luis sofi marta juan.perez soporte_tecnico ventas-2 rrhh caja mesa.entradas)
+_USUARIOS=(ana luis sofi marta rrhh caja pedro lucia)
+# siempre hay un usuario con cada signo que nombra la consigna: si no, una regex que se lo olvida
+# (o que pone el guion en el medio, [.-_], que es un rango) aprobaba por suerte
+_USR_GUION=(ventas-2 mesa-1 guardia-3)
+_USR_BAJO=(soporte_tecnico alta_medica juan_p)
+_USR_PUNTO=(juan.perez mesa.entradas ana.diaz)
 _DOMINIOS=(empresa.com empresa.com.ar estudio.gob.ar correo.org mail.empresa.com.ar clinica.net unlp.edu.ar)
 _DOMINIOS_3=(empresa-2.com.ar mail.estudio3.com sede-norte.org.ar)
 _INVALIDOS=("ana@" "@soporte.com" "luis@intranet" "x@y.c" "marta@@empresa.com")
@@ -26,10 +31,16 @@ plan() {
     local -a doms=("${_DOMINIOS[@]}") usrs=("${_USUARIOS[@]}") toks=() inval=()
     (( NIVEL >= 3 )) && doms+=("${_DOMINIOS_3[@]}")
     barajar doms; barajar usrs
+    local ug ub up
+    elegir "${_USR_GUION[@]}"; ug=$E; elegir "${_USR_BAJO[@]}"; ub=$E; elegir "${_USR_PUNTO[@]}"; up=$E
+    usrs=("$ug" "$ub" "$up" "${usrs[@]}")
     local nv i; rnd_entre 4 6; nv=$R
     for (( i = 0; i < nv; i++ )); do toks+=("${usrs[i]}@${doms[i % ${#doms[@]}]}"); done
     toks[0]="${usrs[0]}@mail.empresa.com.ar"          # el que necesita el grupo repetido
-    (( NIVEL >= 3 )) && toks[1]="${usrs[1]}@${_DOMINIOS_3[0]}"   # una parte con guion y número
+    if (( NIVEL >= 3 )); then
+        toks[1]="${usrs[1]}@${_DOMINIOS_3[0]}"     # la primera parte con guion y número
+        toks[2]="${usrs[2]}@${_DOMINIOS_3[1]}"     # un número en una parte del medio
+    fi
     if (( NIVEL >= 1 )); then inval=("${_INVALIDOS[@]}"); barajar inval; toks+=("${inval[@]:0:3}"); fi
     barajar toks
     local -a una=("Escribile a %s por el presupuesto." "Firma: %s (área de sistemas)" "Nota: el viejo era %s, ya no se usa."
@@ -128,11 +139,20 @@ verificar() {
         "$([ "$(cat contactos.txt; printf x)" = "${CONTACTOS}x" ] && [ "$(cat acceso.log; printf x)" = "${LOG}x" ] && echo si || echo no)"
 }
 
+# los errores típicos con los emails; la semilla elige cuál prueba el mutante
+_emails_mal() {
+    case $(( SEMILLA % 3 )) in
+        0) grep -oE '[A-Za-z0-9._-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}' contactos.txt ;;          # sin el grupo
+        1) grep -oE '[A-Za-z0-9.-_]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}' contactos.txt ;;       # el guion en el medio
+        2) grep -oE '[A-Za-z0-9.-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}' contactos.txt ;;        # sin el guion bajo
+    esac
+}
+
 _resolver_impl() {
     local roto=$1 t
     for t in "${TAREAS[@]}"; do
         case $t in
-            emails) if [ "$roto" = emails ]; then grep -oE '[A-Za-z0-9._-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}' contactos.txt > emails.txt
+            emails) if [ "$roto" = emails ]; then _emails_mal > emails.txt
                     else grep -oE '[A-Za-z0-9._-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}' contactos.txt > emails.txt; fi ;;
             ips)    if [ "$roto" = ips ]; then grep -oE '[0-9]+(\.[0-9]+)+' acceso.log > ips.txt
                     else grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' acceso.log > ips.txt; fi ;;
@@ -199,6 +219,8 @@ despues() {
 - Un patrón repetido "pieza + separador" se escribe (pieza\.)+ o (pieza\.){3}, y el último pedazo va aparte.
 - (a|b) es "a o b" solo adentro del grupo; sin paréntesis, GET|DELETE /api/ es "GET" o "DELETE /api/".
 - -o imprime cada coincidencia en su línea: dos IPs en una línea son dos líneas de salida.
+- El guion adentro de [ ] va al final (o al principio): [A-Za-z0-9._-]. En el medio arma un rango: [0-9-_] da
+  "Invalid range end", y [.-_] no avisa pero va del punto al guion bajo: incluye @ y deja afuera el guion.
 - Anclá a la estructura (la comilla antes del método, la barra después de /api) para no levantar señuelos.
 Para explorar: man grep → /-w (palabra entera) y /-c; y en REGULAR EXPRESSIONS → /Back-references.
 Variante: $VARIANTE
@@ -211,5 +233,6 @@ preguntas() {
 ¿Por qué ([0-9]{1,3}\.){3}[0-9]{1,3} no encuentra 7.81.0 ni 1.500.000?
 ¿Qué levanta 'grep -E "GET|DELETE /api/"' y por qué no es lo mismo que '"(GET|DELETE) /api/'?
 ¿Por qué hace falta -o para sacar los emails, y qué pasa con dos emails en la misma línea?
+¿Por qué [A-Za-z0-9.-_] corta ventas-2@empresa.com en 2@empresa.com, y cómo se arregla?
 EOF
 }
