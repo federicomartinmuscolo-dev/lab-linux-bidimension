@@ -28,6 +28,16 @@ Desde Windows, el motor se consulta con `bash lab/gim.sh <comando>` (corre en la
    ```
    (3 rondas por defecto: niveles 0, 1 y 2; `-r N` cambia las rondas y `-n N` el nivel de arranque). Decile que trabaja en `~/gimnasio/sala` y que `gim check` verifica. Terminá el turno.
 
+## "Sumá las aulas nuevas"
+
+Si el operador pide pasar al Gimnasio lo último que vio en el Aula:
+
+1. Mirá en `progreso/aula.json` de la VM qué lecciones aprobó desde el último ejercicio, y en `progreso/estado.json` qué átomos ya tienen nivel 4 o más. Lo que los Desafíos ya afianzaron no necesita un ejercicio.
+2. Un ejercicio por **tema**, no por lección (sort + uniq + cut → `ranking`). Se parece más al trabajo real.
+3. Mirá sus comandos en esas lecciones (`~/.rogue/historial.log`): lo que salió de casualidad o con vueltas va como trampa del nivel 0. Así nació `ranking`: en la lección uniq, un ranking sin el segundo `sort` aprobaba porque el orden alfabético coincidía con el de cantidad.
+4. Antes de subirlo, probá a mano los errores típicos de **todas** las tareas, no solo el mutante: ninguno puede aprobar por suerte con 20 semillas.
+5. Agregalo a la tabla de ejercicios del README con sus lecciones.
+
 ## Mientras practica
 
 - **Pistas:** las da el motor (`gim pista`), sin costo. Si te pide ayuda a vos, empezá por la pregunta de la pista 1; no le des el comando antes de que lo intente.

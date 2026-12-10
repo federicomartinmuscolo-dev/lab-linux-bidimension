@@ -114,7 +114,16 @@ gim check                              # verifica · gim pista (sin costo) · gi
 
 - Trabajás en `~/gimnasio/sala`. `gim lista` muestra los ejercicios que hay y cuántas veces los hiciste; `-r N` cambia las rondas y `-n N` el nivel de arranque.
 - No toca tu repaso espaciado: es volumen sobre lo que elegís. Al terminar, pedile a Claude que revise cómo te fue (`/gimnasio revisar`).
-- Ejercicios por ahora: `grep-lista` (en qué archivos está un texto: `-r`, `-l`, `-L`, `-i`, contar archivos), `sha-iguales` (qué copias son idénticas a un original, con huellas) y `regex-grupos` (grupos en las regex: emails con dominios largos, IPs y "esto o aquello"). Cada pedido suma uno a la biblioteca.
+- Ejercicios por ahora (cada pedido suma a la biblioteca):
+
+  | Ejercicio | Qué practicás | Lecciones |
+  | :-- | :-- | :-- |
+  | `grep-lista` | en qué archivos está un texto: `-r`, `-l`, `-L`, `-i`, contar archivos | grep |
+  | `sha-iguales` | qué copias son idénticas a un original, con huellas | integridad-sha256, integridad-leer |
+  | `regex-grupos` | grupos en las regex: emails con dominios largos, IPs y "esto o aquello" | grep-regex |
+  | `ranking` | quién aparece más: `sort`, `uniq -c`, `sort -rn`, `head`; repetidas (`-d`) y únicas (`-u`) | sort, uniq, cut |
+  | `sort-claves` | ordenar por columnas: `-t`, `-k2,2`, `-n`, `-r`, dos claves, en el mismo archivo (`-o`) | sort, sort-columnas |
+  | `cortar-limpiar` | elegir columnas con `cut` y limpiar con `tr` (`-s`, `-d`, `-c`, coma a renglón) | cut, tr |
 
 ## Rutina diaria (más de 1 hora)
 

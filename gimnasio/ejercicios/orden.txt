@@ -2,3 +2,6 @@
 grep-lista
 sha-iguales
 regex-grupos
+ranking
+sort-claves
+cortar-limpiar
