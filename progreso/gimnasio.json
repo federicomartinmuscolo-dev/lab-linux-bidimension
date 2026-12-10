@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "rutina": {
+    "fecha": "2026-12-09",
+    "inicio": 1796867652,
+    "cola": [
+      {
+        "ej": "sha-iguales",
+        "nivel": 0,
+        "ronda": 1
+      },
+      {
+        "ej": "grep-lista",
+        "nivel": 0,
+        "ronda": 1
+      },
+      {
+        "ej": "sha-iguales",
+        "nivel": 1,
+        "ronda": 2
+      },
+      {
+        "ej": "grep-lista",
+        "nivel": 1,
+        "ronda": 2
+      },
+      {
+        "ej": "sha-iguales",
+        "nivel": 2,
+        "ronda": 3
+      },
+      {
+        "ej": "grep-lista",
+        "nivel": 2,
+        "ronda": 3
+      }
+    ],
+    "pos": 5,
+    "fin": true,
+    "resultados": [
+      {
+        "fecha": "2026-12-09",
+        "ej": "sha-iguales",
+        "nivel": 0,
+        "ronda": 1,
+        "variante": "tareas: huella iguales · 5 versiones: otra otra igual igual igual",
+        "inicio": 1796867652,
+        "segundos": 343,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio"
+      },
+      {
+        "fecha": "2026-12-09",
+        "ej": "grep-lista",
+        "nivel": 0,
+        "ronda": 1,
+        "variante": "tareas: lista · 9 archivos, 3 con 'UseDNS yes'",
+        "inicio": 1796868001,
+        "segundos": 61,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio"
+      },
+      {
+        "fecha": "2026-12-09",
+        "ej": "sha-iguales",
+        "nivel": 1,
+        "ronda": 2,
+        "variante": "tareas: iguales distintos · 7 versiones: mismo igual igual otra igual espacio otra",
+        "inicio": 1796868067,
+        "segundos": 107,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio"
+      },
+      {
+        "fecha": "2026-12-09",
+        "ej": "grep-lista",
+        "nivel": 1,
+        "ronda": 2,
+        "variante": "tareas: lista cuantos · 9 archivos, 6 con 'PermitRootLogin yes'",
+        "inicio": 1796868205,
+        "segundos": 75,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio"
+      },
+      {
+        "fecha": "2026-12-09",
+        "ej": "sha-iguales",
+        "nivel": 2,
+        "ronda": 3,
+        "variante": "tareas: iguales distintos · 10 versiones: otra otra espacio mismo otra sinsalto igual igual crlf igual · en 2025/ y 2026/",
+        "inicio": 1796868285,
+        "segundos": 219,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio"
+      },
+      {
+        "fecha": "2026-12-09",
+        "ej": "grep-lista",
+        "nivel": 2,
+        "ronda": 3,
+        "variante": "tareas: lista sin · 11 archivos, 5 con 'UseDNS yes' · con oculto y subcarpetas hondas",
+        "inicio": 1796868511,
+        "segundos": 241,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio"
+      }
+    ],
+    "sala": {
+      "ej": "grep-lista",
+      "nivel": 2,
+      "semilla": 763533282,
+      "variante": "tareas: lista sin · 11 archivos, 5 con 'UseDNS yes' · con oculto y subcarpetas hondas",
+      "inicio": 1796868511,
+      "estado": "superada",
+      "pista": 0,
+      "checks": 1,
+      "segundos": 241
+    }
+  },
+  "salas": [
+    {
+      "fecha": "2026-12-09",
+      "ej": "sha-iguales",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: huella iguales · 5 versiones: otra otra igual igual igual",
+      "inicio": 1796867652,
+      "segundos": 343,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-09",
+      "ej": "grep-lista",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: lista · 9 archivos, 3 con 'UseDNS yes'",
+      "inicio": 1796868001,
+      "segundos": 61,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-09",
+      "ej": "sha-iguales",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: iguales distintos · 7 versiones: mismo igual igual otra igual espacio otra",
+      "inicio": 1796868067,
+      "segundos": 107,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-09",
+      "ej": "grep-lista",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: lista cuantos · 9 archivos, 6 con 'PermitRootLogin yes'",
+      "inicio": 1796868205,
+      "segundos": 75,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-09",
+      "ej": "sha-iguales",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: iguales distintos · 10 versiones: otra otra espacio mismo otra sinsalto igual igual crlf igual · en 2025/ y 2026/",
+      "inicio": 1796868285,
+      "segundos": 219,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-09",
+      "ej": "grep-lista",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: lista sin · 11 archivos, 5 con 'UseDNS yes' · con oculto y subcarpetas hondas",
+      "inicio": 1796868511,
+      "segundos": 241,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    }
+  ]
+}
