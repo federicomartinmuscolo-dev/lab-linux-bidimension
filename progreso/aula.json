@@ -369,6 +369,30 @@
       ],
       "con_solucion": [],
       "minutos": 21
+    },
+    "sort": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-09",
+      "desbloquea": "",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 11
+    },
+    "sort-columnas": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-09",
+      "desbloquea": "",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 8
     }
   },
   "actual": null
