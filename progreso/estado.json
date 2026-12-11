@@ -1688,8 +1688,8 @@
       "ultimo": "2026-12-08"
     },
     "mas-ayuda": {
-      "nivel": 1,
-      "repeticiones": 21,
+      "nivel": 2,
+      "repeticiones": 22,
       "registros": [
         {
           "fecha": "2026-11-27",
@@ -1942,10 +1942,22 @@
           "nivel_antes": 1,
           "nivel_despues": 1,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: tipo builtin · tipo: find · builtin: echo -n",
+          "inicio": 1796933104,
+          "segundos": 108,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-10",
-      "ultimo": "2026-12-09"
+      "proximo": "2026-12-13",
+      "ultimo": "2026-12-10"
     },
     "fhs": {
       "nivel": 4,
@@ -2232,8 +2244,8 @@
       "ultimo": "2026-12-09"
     },
     "primeros-pasos": {
-      "nivel": 3,
-      "repeticiones": 14,
+      "nivel": 4,
+      "repeticiones": 15,
       "registros": [
         {
           "fecha": "2026-11-29",
@@ -2402,14 +2414,26 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: ruta tamano relativa · tesoro en galpon/fondo/fondo-2/llave.txt · 2 ocultos en taller · 29 líneas · 'para revisar' en galpon",
+          "inicio": 1796933216,
+          "segundos": 88,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-10",
-      "ultimo": "2026-12-03"
+      "proximo": "2026-12-31",
+      "ultimo": "2026-12-10"
     },
     "ver-archivos": {
-      "nivel": 3,
-      "repeticiones": 11,
+      "nivel": 4,
+      "repeticiones": 12,
       "registros": [
         {
           "fecha": "2026-11-29",
@@ -2542,10 +2566,22 @@
           "nivel_antes": 2,
           "nivel_despues": 3,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: lineas desde sinfinal · acceso.log con 184 líneas · primeras 7 · últimas 9 · línea 173 · desde 160 · sin final: 10",
+          "inicio": 1796933307,
+          "segundos": 120,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-10",
-      "ultimo": "2026-12-03"
+      "proximo": "2026-12-31",
+      "ultimo": "2026-12-10"
     },
     "diff-parche": {
       "nivel": 2,
@@ -2708,8 +2744,8 @@
       "ultimo": "2026-12-09"
     },
     "grep-regex": {
-      "nivel": 1,
-      "repeticiones": 6,
+      "nivel": 2,
+      "repeticiones": 8,
       "registros": [
         {
           "fecha": "2026-12-08",
@@ -2782,34 +2818,58 @@
           "nivel_antes": 1,
           "nivel_despues": 1,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: emails limpio · 32 líneas de log · 6 con 404",
+          "inicio": 1796932820,
+          "segundos": 273,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: contar ips emails · 30 líneas de log · 6 con 404",
+          "inicio": 1796933431,
+          "segundos": 125,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-12-10",
-      "ultimo": "2026-12-09"
+      "proximo": "2026-12-13",
+      "ultimo": "2026-12-10"
     }
   },
   "kata": {
-    "fecha": "2026-12-09",
-    "inicio": 1796865142,
+    "fecha": "2026-12-10",
+    "inicio": 1796932819,
     "cola": [
       {
         "atomo": "grep-regex",
-        "cuenta": false
+        "cuenta": true
       },
       {
         "atomo": "mas-ayuda",
-        "cuenta": false
+        "cuenta": true
       },
       {
-        "atomo": "diff-parche",
-        "cuenta": false
+        "atomo": "primeros-pasos",
+        "cuenta": true
       },
       {
-        "atomo": "grep",
-        "cuenta": false
+        "atomo": "ver-archivos",
+        "cuenta": true
       },
       {
-        "atomo": "find-tamano",
+        "atomo": "grep-regex",
         "cuenta": false
       }
     ],
@@ -2817,82 +2877,82 @@
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-09",
-        "variante": "tareas: emails limpio · 30 líneas de log · 6 con 404",
-        "inicio": 1796865143,
-        "segundos": 115,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio",
-        "nivel_antes": 1,
-        "nivel_despues": 1,
-        "cuenta": false,
-        "atomo": "grep-regex"
-      },
-      {
-        "fecha": "2026-12-09",
-        "variante": "tareas: tipo builtin · tipo: xargs · builtin: hash -r",
-        "inicio": 1796865261,
-        "segundos": 74,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio",
-        "nivel_antes": 1,
-        "nivel_despues": 1,
-        "cuenta": false,
-        "atomo": "mas-ayuda"
-      },
-      {
-        "fecha": "2026-12-09",
-        "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
-        "inicio": 1796865338,
-        "segundos": 118,
+        "fecha": "2026-12-10",
+        "variante": "tareas: emails limpio · 32 líneas de log · 6 con 404",
+        "inicio": 1796932820,
+        "segundos": 273,
         "pista": 0,
         "checks": 2,
         "resultado": "limpio",
-        "nivel_antes": 2,
+        "nivel_antes": 1,
         "nivel_despues": 2,
-        "cuenta": false,
-        "atomo": "diff-parche"
+        "cuenta": true,
+        "atomo": "grep-regex"
       },
       {
-        "fecha": "2026-12-09",
-        "variante": "tareas: contar palabra archivos · 32 líneas de log, 7 con 404 · /admin en la línea 7 · 'X11Forwarding yes' en 2 archivos",
-        "inicio": 1796865463,
-        "segundos": 120,
+        "fecha": "2026-12-10",
+        "variante": "tareas: tipo builtin · tipo: find · builtin: echo -n",
+        "inicio": 1796933104,
+        "segundos": 108,
         "pista": 0,
-        "checks": 1,
+        "checks": 2,
         "resultado": "limpio",
-        "nivel_antes": 2,
+        "nivel_antes": 1,
         "nivel_despues": 2,
-        "cuenta": false,
-        "atomo": "grep"
+        "cuenta": true,
+        "atomo": "mas-ayuda"
       },
       {
-        "fecha": "2026-12-09",
-        "variante": "menos 43754 bytes · solo .csv · 18 archivos · bordes · enlace",
-        "inicio": 1796865586,
-        "segundos": 34,
+        "fecha": "2026-12-10",
+        "variante": "tareas: ruta tamano relativa · tesoro en galpon/fondo/fondo-2/llave.txt · 2 ocultos en taller · 29 líneas · 'para revisar' en galpon",
+        "inicio": 1796933216,
+        "segundos": 88,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio",
         "nivel_antes": 3,
-        "nivel_despues": 3,
+        "nivel_despues": 4,
+        "cuenta": true,
+        "atomo": "primeros-pasos"
+      },
+      {
+        "fecha": "2026-12-10",
+        "variante": "tareas: lineas desde sinfinal · acceso.log con 184 líneas · primeras 7 · últimas 9 · línea 173 · desde 160 · sin final: 10",
+        "inicio": 1796933307,
+        "segundos": 120,
+        "pista": 0,
+        "checks": 2,
+        "resultado": "limpio",
+        "nivel_antes": 3,
+        "nivel_despues": 4,
+        "cuenta": true,
+        "atomo": "ver-archivos"
+      },
+      {
+        "fecha": "2026-12-10",
+        "variante": "tareas: contar ips emails · 30 líneas de log · 6 con 404",
+        "inicio": 1796933431,
+        "segundos": 125,
+        "pista": 0,
+        "checks": 1,
+        "resultado": "limpio",
+        "nivel_antes": 2,
+        "nivel_despues": 2,
         "cuenta": false,
-        "atomo": "find-tamano"
+        "atomo": "grep-regex"
       }
     ],
     "sala": {
-      "atomo": "find-tamano",
-      "nivel": 3,
-      "semilla": 392564237,
-      "variante": "menos 43754 bytes · solo .csv · 18 archivos · bordes · enlace",
+      "atomo": "grep-regex",
+      "nivel": 2,
+      "semilla": 284336865,
+      "variante": "tareas: contar ips emails · 30 líneas de log · 6 con 404",
       "cuenta": false,
-      "inicio": 1796865586,
+      "inicio": 1796933431,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 34
+      "segundos": 125
     }
   },
   "katas": [
@@ -6039,6 +6099,77 @@
           "nivel_despues": 3,
           "cuenta": false,
           "atomo": "find-tamano"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-10",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: emails limpio · 32 líneas de log · 6 con 404",
+          "inicio": 1796932820,
+          "segundos": 273,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "grep-regex"
+        },
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: tipo builtin · tipo: find · builtin: echo -n",
+          "inicio": 1796933104,
+          "segundos": 108,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: ruta tamano relativa · tesoro en galpon/fondo/fondo-2/llave.txt · 2 ocultos en taller · 29 líneas · 'para revisar' en galpon",
+          "inicio": 1796933216,
+          "segundos": 88,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "primeros-pasos"
+        },
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: lineas desde sinfinal · acceso.log con 184 líneas · primeras 7 · últimas 9 · línea 173 · desde 160 · sin final: 10",
+          "inicio": 1796933307,
+          "segundos": 120,
+          "pista": 0,
+          "checks": 2,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "ver-archivos"
+        },
+        {
+          "fecha": "2026-12-10",
+          "variante": "tareas: contar ips emails · 30 líneas de log · 6 con 404",
+          "inicio": 1796933431,
+          "segundos": 125,
+          "pista": 0,
+          "checks": 1,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "grep-regex"
         }
       ]
     }

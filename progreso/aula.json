@@ -393,6 +393,42 @@
       "con_pista": [],
       "con_solucion": [],
       "minutos": 8
+    },
+    "uniq": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-10",
+      "desbloquea": "sort-uniq",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 10
+    },
+    "cut": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-10",
+      "desbloquea": "",
+      "pasos": 5,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 7
+    },
+    "tr": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-10",
+      "desbloquea": "",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 7
     }
   },
   "actual": null

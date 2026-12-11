@@ -1,126 +1,75 @@
 {
   "version": 1,
   "rutina": {
-    "fecha": "2026-12-09",
-    "inicio": 1796867652,
+    "fecha": "2026-12-10",
+    "inicio": 1796947328,
     "cola": [
       {
-        "ej": "sha-iguales",
+        "ej": "sort-claves",
         "nivel": 0,
         "ronda": 1
       },
       {
-        "ej": "grep-lista",
-        "nivel": 0,
-        "ronda": 1
-      },
-      {
-        "ej": "sha-iguales",
+        "ej": "sort-claves",
         "nivel": 1,
         "ronda": 2
       },
       {
-        "ej": "grep-lista",
-        "nivel": 1,
-        "ronda": 2
-      },
-      {
-        "ej": "sha-iguales",
-        "nivel": 2,
-        "ronda": 3
-      },
-      {
-        "ej": "grep-lista",
+        "ej": "sort-claves",
         "nivel": 2,
         "ronda": 3
       }
     ],
-    "pos": 5,
+    "pos": 2,
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-09",
-        "ej": "sha-iguales",
+        "fecha": "2026-12-10",
+        "ej": "sort-claves",
         "nivel": 0,
         "ronda": 1,
-        "variante": "tareas: huella iguales · 5 versiones: otra otra igual igual igual",
-        "inicio": 1796867652,
-        "segundos": 343,
-        "pista": 0,
+        "variante": "tareas: numero · 12 riesgos en rrhh finanzas sistemas",
+        "inicio": 1796947328,
+        "segundos": 238,
+        "pista": 3,
         "checks": 1,
-        "resultado": "limpio"
+        "resultado": "pista3"
       },
       {
-        "fecha": "2026-12-09",
-        "ej": "grep-lista",
-        "nivel": 0,
-        "ronda": 1,
-        "variante": "tareas: lista · 9 archivos, 3 con 'UseDNS yes'",
-        "inicio": 1796868001,
-        "segundos": 61,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio"
-      },
-      {
-        "fecha": "2026-12-09",
-        "ej": "sha-iguales",
+        "fecha": "2026-12-10",
+        "ej": "sort-claves",
         "nivel": 1,
         "ronda": 2,
-        "variante": "tareas: iguales distintos · 7 versiones: mismo igual igual otra igual espacio otra",
-        "inicio": 1796868067,
-        "segundos": 107,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio"
+        "variante": "tareas: dos primeros · 12 riesgos en compras rrhh sistemas",
+        "inicio": 1796947571,
+        "segundos": 314,
+        "pista": 3,
+        "checks": 2,
+        "resultado": "pista3"
       },
       {
-        "fecha": "2026-12-09",
-        "ej": "grep-lista",
-        "nivel": 1,
-        "ronda": 2,
-        "variante": "tareas: lista cuantos · 9 archivos, 6 con 'PermitRootLogin yes'",
-        "inicio": 1796868205,
-        "segundos": 75,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio"
-      },
-      {
-        "fecha": "2026-12-09",
-        "ej": "sha-iguales",
+        "fecha": "2026-12-10",
+        "ej": "sort-claves",
         "nivel": 2,
         "ronda": 3,
-        "variante": "tareas: iguales distintos · 10 versiones: otra otra espacio mismo otra sinsalto igual igual crlf igual · en 2025/ y 2026/",
-        "inicio": 1796868285,
-        "segundos": 219,
-        "pista": 0,
-        "checks": 1,
-        "resultado": "limpio"
-      },
-      {
-        "fecha": "2026-12-09",
-        "ej": "grep-lista",
-        "nivel": 2,
-        "ronda": 3,
-        "variante": "tareas: lista sin · 11 archivos, 5 con 'UseDNS yes' · con oculto y subcarpetas hondas",
-        "inicio": 1796868511,
-        "segundos": 241,
+        "variante": "tareas: dos fecha mismo · 12 riesgos en legales finanzas compras",
+        "inicio": 1796947889,
+        "segundos": 146,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       }
     ],
     "sala": {
-      "ej": "grep-lista",
+      "ej": "sort-claves",
       "nivel": 2,
-      "semilla": 763533282,
-      "variante": "tareas: lista sin · 11 archivos, 5 con 'UseDNS yes' · con oculto y subcarpetas hondas",
-      "inicio": 1796868511,
+      "semilla": 517232892,
+      "variante": "tareas: dos fecha mismo · 12 riesgos en legales finanzas compras",
+      "inicio": 1796947889,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 241
+      "segundos": 146
     }
   },
   "salas": [
@@ -192,6 +141,222 @@
       "variante": "tareas: lista sin · 11 archivos, 5 con 'UseDNS yes' · con oculto y subcarpetas hondas",
       "inicio": 1796868511,
       "segundos": 241,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "regex-grupos",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: emails · 6 emails válidos · métodos POST|PUT · 11 líneas de log",
+      "inicio": 1796933618,
+      "segundos": 173,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "regex-grupos",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: emails ips · 4 emails válidos · métodos GET|DELETE · 9 líneas de log",
+      "inicio": 1796933957,
+      "segundos": 293,
+      "pista": 0,
+      "checks": 2,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "regex-grupos",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: ips metodo · 6 emails válidos · métodos POST|PUT · 9 líneas de log",
+      "inicio": 1796934254,
+      "segundos": 173,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "grep-lista",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: lista · 6 archivos, 4 con 'UseDNS yes'",
+      "inicio": 1796943185,
+      "segundos": 55,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "grep-lista",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: lista cuantos · 7 archivos, 4 con 'PermitRootLogin yes'",
+      "inicio": 1796943243,
+      "segundos": 61,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "grep-lista",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: lista sin · 11 archivos, 4 con 'X11Forwarding yes' · con oculto y subcarpetas hondas",
+      "inicio": 1796943307,
+      "segundos": 46,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "sha-iguales",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: huella iguales · 4 versiones: otra igual otra otra",
+      "inicio": 1796943368,
+      "segundos": 185,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "sha-iguales",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: iguales distintos · 7 versiones: igual igual otra espacio mismo igual otra",
+      "inicio": 1796943557,
+      "segundos": 71,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "sha-iguales",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: iguales distintos · 9 versiones: sinsalto igual crlf igual mismo espacio igual otra otra · en 2025/ y 2026/",
+      "inicio": 1796943632,
+      "segundos": 185,
+      "pista": 0,
+      "checks": 2,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "ranking",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: top · 34 accesos, 6 usuarios",
+      "inicio": 1796946511,
+      "segundos": 106,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "ranking",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: top unicas · 35 accesos, 6 usuarios",
+      "inicio": 1796946682,
+      "segundos": 104,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "ranking",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: fallos repetidas · 35 accesos, 6 usuarios",
+      "inicio": 1796946790,
+      "segundos": 147,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "ranking",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: top · 35 accesos, 6 usuarios",
+      "inicio": 1796947025,
+      "segundos": 50,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "ranking",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: top unicas · 34 accesos, 6 usuarios",
+      "inicio": 1796947078,
+      "segundos": 114,
+      "pista": 0,
+      "checks": 2,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "ranking",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: fallos repetidas · 33 accesos, 6 usuarios",
+      "inicio": 1796947196,
+      "segundos": 114,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "sort-claves",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: numero · 12 riesgos en rrhh finanzas sistemas",
+      "inicio": 1796947328,
+      "segundos": 238,
+      "pista": 3,
+      "checks": 1,
+      "resultado": "pista3"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "sort-claves",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: dos primeros · 12 riesgos en compras rrhh sistemas",
+      "inicio": 1796947571,
+      "segundos": 314,
+      "pista": 3,
+      "checks": 2,
+      "resultado": "pista3"
+    },
+    {
+      "fecha": "2026-12-10",
+      "ej": "sort-claves",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: dos fecha mismo · 12 riesgos en legales finanzas compras",
+      "inicio": 1796947889,
+      "segundos": 146,
       "pista": 0,
       "checks": 1,
       "resultado": "limpio"
