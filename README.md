@@ -124,6 +124,7 @@ gim check                              # verifica · gim pista (sin costo) · gi
   | `ranking` | quién aparece más: `sort`, `uniq -c`, `sort -rn`, `head`; repetidas (`-d`) y únicas (`-u`) | sort, uniq, cut |
   | `sort-claves` | ordenar por columnas: `-t`, `-k2,2`, `-n`, `-r`, dos claves, en el mismo archivo (`-o`) | sort, sort-columnas |
   | `cortar-limpiar` | elegir columnas con `cut` y limpiar con `tr` (`-s`, `-d`, `-c`, coma a renglón) | cut, tr |
+  | `finales-linea` | archivos de Windows: encontrar el `\r` (`file`, `cat -A`, `od -c`), sacarlo con `tr -d`, sin vaciar el archivo, y el `\r` escondido en un CSV | finales-linea |
 
 ## Rutina diaria (más de 1 hora)
 
