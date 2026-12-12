@@ -6,3 +6,4 @@ ranking
 sort-claves
 cortar-limpiar
 finales-linea
+sed-sustituir
