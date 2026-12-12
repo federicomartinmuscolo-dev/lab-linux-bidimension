@@ -429,6 +429,18 @@
       "con_pista": [],
       "con_solucion": [],
       "minutos": 7
+    },
+    "finales-linea": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-11",
+      "desbloquea": "cut-tr",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 7
     }
   },
   "actual": null
