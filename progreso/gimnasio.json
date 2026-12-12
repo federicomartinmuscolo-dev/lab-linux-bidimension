@@ -2,20 +2,20 @@
   "version": 1,
   "rutina": {
     "fecha": "2026-12-11",
-    "inicio": 1797036111,
+    "inicio": 1797039611,
     "cola": [
       {
-        "ej": "regex-grupos",
+        "ej": "finales-linea",
         "nivel": 0,
         "ronda": 1
       },
       {
-        "ej": "regex-grupos",
+        "ej": "finales-linea",
         "nivel": 1,
         "ronda": 2
       },
       {
-        "ej": "regex-grupos",
+        "ej": "finales-linea",
         "nivel": 2,
         "ronda": 3
       }
@@ -25,51 +25,51 @@
     "resultados": [
       {
         "fecha": "2026-12-11",
-        "ej": "regex-grupos",
+        "ej": "finales-linea",
         "nivel": 0,
         "ronda": 1,
-        "variante": "tareas: emails · 5 emails válidos · métodos GET|DELETE · 10 líneas de log",
-        "inicio": 1797036111,
-        "segundos": 96,
+        "variante": "tareas: convertir cuales · 5 documentos, 3 con \\r",
+        "inicio": 1797039611,
+        "segundos": 92,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       },
       {
         "fecha": "2026-12-11",
-        "ej": "regex-grupos",
+        "ej": "finales-linea",
         "nivel": 1,
         "ronda": 2,
-        "variante": "tareas: emails ips · 5 emails válidos · métodos POST|PUT · 11 líneas de log",
-        "inicio": 1797036210,
-        "segundos": 150,
+        "variante": "tareas: script cuales · 8 documentos, 4 con \\r · señuelo guia-CRLF.txt",
+        "inicio": 1797039706,
+        "segundos": 67,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       },
       {
         "fecha": "2026-12-11",
-        "ej": "regex-grupos",
+        "ej": "finales-linea",
         "nivel": 2,
         "ronda": 3,
-        "variante": "tareas: ips metodo · 4 emails válidos · métodos GET|POST · 8 líneas de log",
-        "inicio": 1797036363,
-        "segundos": 108,
+        "variante": "tareas: contar lugar · 8 documentos, 4 con \\r · señuelo guia-CRLF.txt",
+        "inicio": 1797039777,
+        "segundos": 116,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       }
     ],
     "sala": {
-      "ej": "regex-grupos",
+      "ej": "finales-linea",
       "nivel": 2,
-      "semilla": 559841670,
-      "variante": "tareas: ips metodo · 4 emails válidos · métodos GET|POST · 8 líneas de log",
-      "inicio": 1797036363,
+      "semilla": 748407068,
+      "variante": "tareas: contar lugar · 8 documentos, 4 con \\r · señuelo guia-CRLF.txt",
+      "inicio": 1797039777,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 108
+      "segundos": 116
     }
   },
   "salas": [
@@ -717,6 +717,78 @@
       "variante": "tareas: ips metodo · 4 emails válidos · métodos GET|POST · 8 líneas de log",
       "inicio": 1797036363,
       "segundos": 108,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-11",
+      "ej": "finales-linea",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: convertir cuales · 5 documentos, 3 con \\r",
+      "inicio": 1797038839,
+      "segundos": 152,
+      "pista": 3,
+      "checks": 0,
+      "resultado": "solucion"
+    },
+    {
+      "fecha": "2026-12-11",
+      "ej": "finales-linea",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: script cuales · 8 documentos, 4 con \\r · señuelo guia-CRLF.txt",
+      "inicio": 1797039157,
+      "segundos": 67,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-11",
+      "ej": "finales-linea",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: contar lugar · 8 documentos, 4 con \\r · señuelo guia-CRLF.txt",
+      "inicio": 1797039230,
+      "segundos": 259,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-11",
+      "ej": "finales-linea",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: convertir cuales · 5 documentos, 3 con \\r",
+      "inicio": 1797039611,
+      "segundos": 92,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-11",
+      "ej": "finales-linea",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: script cuales · 8 documentos, 4 con \\r · señuelo guia-CRLF.txt",
+      "inicio": 1797039706,
+      "segundos": 67,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-11",
+      "ej": "finales-linea",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: contar lugar · 8 documentos, 4 con \\r · señuelo guia-CRLF.txt",
+      "inicio": 1797039777,
+      "segundos": 116,
       "pista": 0,
       "checks": 1,
       "resultado": "limpio"
