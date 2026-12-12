@@ -6565,6 +6565,30 @@
       "cazada": true,
       "segundos": 73,
       "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-12",
+      "cmd": "find",
+      "bandera": "-xdev",
+      "cazada": true,
+      "segundos": 89,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-12",
+      "cmd": "find",
+      "bandera": "-mindepth",
+      "cazada": true,
+      "segundos": 35,
+      "a_tiempo": true
+    },
+    {
+      "fecha": "2026-12-12",
+      "cmd": "dpkg",
+      "bandera": "-s",
+      "cazada": true,
+      "segundos": 176,
+      "a_tiempo": true
     }
   ],
   "inverso": null,
@@ -6694,6 +6718,30 @@
       "id": "diferencias",
       "resuelto": true,
       "segundos": 17
+    },
+    {
+      "fecha": "2026-12-12",
+      "id": "frecuentes",
+      "resuelto": true,
+      "segundos": 58
+    },
+    {
+      "fecha": "2026-12-12",
+      "id": "top-ventas",
+      "resuelto": true,
+      "segundos": 44
+    },
+    {
+      "fecha": "2026-12-12",
+      "id": "diferencias",
+      "resuelto": true,
+      "segundos": 18
+    },
+    {
+      "fecha": "2026-12-12",
+      "id": "campos",
+      "resuelto": true,
+      "segundos": 66
     }
   ]
 }
