@@ -2,7 +2,7 @@
   "version": 1,
   "rutina": {
     "fecha": "2026-12-12",
-    "inicio": 1797118429,
+    "inicio": 1797118641,
     "cola": [
       {
         "ej": "regex-grupos",
@@ -28,9 +28,9 @@
         "ej": "regex-grupos",
         "nivel": 0,
         "ronda": 1,
-        "variante": "tareas: emails · 6 emails válidos · métodos POST|PUT · 8 líneas de log",
-        "inicio": 1797118429,
-        "segundos": 61,
+        "variante": "tareas: emails · 4 emails válidos · métodos POST|PUT · 11 líneas de log",
+        "inicio": 1797118641,
+        "segundos": 45,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
@@ -40,9 +40,9 @@
         "ej": "regex-grupos",
         "nivel": 1,
         "ronda": 2,
-        "variante": "tareas: emails ips · 5 emails válidos · métodos POST|PUT · 9 líneas de log",
-        "inicio": 1797118493,
-        "segundos": 72,
+        "variante": "tareas: emails ips · 6 emails válidos · métodos GET|DELETE · 11 líneas de log",
+        "inicio": 1797118690,
+        "segundos": 69,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
@@ -52,9 +52,9 @@
         "ej": "regex-grupos",
         "nivel": 2,
         "ronda": 3,
-        "variante": "tareas: ips metodo · 6 emails válidos · métodos POST|PUT · 11 líneas de log",
-        "inicio": 1797118569,
-        "segundos": 56,
+        "variante": "tareas: ips metodo · 5 emails válidos · métodos GET|POST · 8 líneas de log",
+        "inicio": 1797118762,
+        "segundos": 53,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
@@ -63,13 +63,13 @@
     "sala": {
       "ej": "regex-grupos",
       "nivel": 2,
-      "semilla": 805699550,
-      "variante": "tareas: ips metodo · 6 emails válidos · métodos POST|PUT · 11 líneas de log",
-      "inicio": 1797118569,
+      "semilla": 4490427,
+      "variante": "tareas: ips metodo · 5 emails válidos · métodos GET|POST · 8 líneas de log",
+      "inicio": 1797118762,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 56
+      "segundos": 53
     }
   },
   "salas": [
@@ -1113,6 +1113,42 @@
       "variante": "tareas: ips metodo · 6 emails válidos · métodos POST|PUT · 11 líneas de log",
       "inicio": 1797118569,
       "segundos": 56,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "regex-grupos",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: emails · 4 emails válidos · métodos POST|PUT · 11 líneas de log",
+      "inicio": 1797118641,
+      "segundos": 45,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "regex-grupos",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: emails ips · 6 emails válidos · métodos GET|DELETE · 11 líneas de log",
+      "inicio": 1797118690,
+      "segundos": 69,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "regex-grupos",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: ips metodo · 5 emails válidos · métodos GET|POST · 8 líneas de log",
+      "inicio": 1797118762,
+      "segundos": 53,
       "pista": 0,
       "checks": 1,
       "resultado": "limpio"
