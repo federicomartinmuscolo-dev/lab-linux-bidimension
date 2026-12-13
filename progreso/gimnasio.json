@@ -2,7 +2,7 @@
   "version": 1,
   "rutina": {
     "fecha": "2026-12-12",
-    "inicio": 1797121199,
+    "inicio": 1797121419,
     "cola": [
       {
         "ej": "sed-sustituir",
@@ -28,9 +28,9 @@
         "ej": "sed-sustituir",
         "nivel": 0,
         "ronda": 1,
-        "variante": "tareas: protocolo · puerto nuevo 9167",
-        "inicio": 1797121199,
-        "segundos": 36,
+        "variante": "tareas: protocolo · puerto nuevo 9414",
+        "inicio": 1797121420,
+        "segundos": 26,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
@@ -40,9 +40,9 @@
         "ej": "sed-sustituir",
         "nivel": 1,
         "ronda": 2,
-        "variante": "tareas: protocolo puerto · puerto nuevo 9378",
-        "inicio": 1797121238,
-        "segundos": 64,
+        "variante": "tareas: protocolo puerto · puerto nuevo 9747",
+        "inicio": 1797121449,
+        "segundos": 53,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
@@ -52,9 +52,9 @@
         "ej": "sed-sustituir",
         "nivel": 2,
         "ronda": 3,
-        "variante": "tareas: rutas invertir · puerto nuevo 9231",
-        "inicio": 1797121305,
-        "segundos": 88,
+        "variante": "tareas: rutas invertir · puerto nuevo 9515",
+        "inicio": 1797121505,
+        "segundos": 72,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
@@ -63,13 +63,13 @@
     "sala": {
       "ej": "sed-sustituir",
       "nivel": 2,
-      "semilla": 44061163,
-      "variante": "tareas: rutas invertir · puerto nuevo 9231",
-      "inicio": 1797121305,
+      "semilla": 821289161,
+      "variante": "tareas: rutas invertir · puerto nuevo 9515",
+      "inicio": 1797121505,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 88
+      "segundos": 72
     }
   },
   "salas": [
@@ -1221,6 +1221,42 @@
       "variante": "tareas: rutas invertir · puerto nuevo 9231",
       "inicio": 1797121305,
       "segundos": 88,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-sustituir",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: protocolo · puerto nuevo 9414",
+      "inicio": 1797121420,
+      "segundos": 26,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-sustituir",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: protocolo puerto · puerto nuevo 9747",
+      "inicio": 1797121449,
+      "segundos": 53,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-sustituir",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: rutas invertir · puerto nuevo 9515",
+      "inicio": 1797121505,
+      "segundos": 72,
       "pista": 0,
       "checks": 1,
       "resultado": "limpio"
