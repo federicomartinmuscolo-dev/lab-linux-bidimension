@@ -24,6 +24,7 @@ resolver_sala() {   # aplica la solución de referencia a la sala actual
 }
 
 echo "══ kata"
+espera "reiniciar sin kata avisa" bash -c "! bash '$R' reiniciar >/dev/null 2>&1"
 out=$(bash "$R" kata 2>&1)
 espera "kata arma 5 salas" [ "$(jq '.kata.cola | length' "$E")" = 5 ]
 espera "3 salas cuentan (átomos nuevos) y 2 son práctica" [ "$(jq '[.kata.cola[] | select(.cuenta)] | length' "$E")" = 3 ]
@@ -57,8 +58,16 @@ out=$(bash "$R" pista 2 2>&1)
 espera "pista 2 se muestra" grep -q "Pista 2/3" <<< "$out"
 espera "pista 1 después no baja el máximo" bash -c "bash '$R' pista 1 >/dev/null 2>&1; [ \"\$(jq .kata.sala.pista '$E')\" = 2 ]"
 espera "pista 4 no existe" bash -c "! bash '$R' pista 4 >/dev/null 2>&1"
+huella() { ( cd "$ROGUE_SALA" && find . -type f -exec sha256sum {} + | sort ); }
+antes=$(huella)
+find "$ROGUE_SALA" -mindepth 1 -maxdepth 1 -print -quit | xargs -r rm -rf; : > "$ROGUE_SALA/basura.txt"
+out=$(bash "$R" reiniciar 2>&1)
+espera "reiniciar responde" grep -q "Sala reiniciada" <<< "$out"
+espera "reiniciar deja la sala igual que al empezar" [ "$(huella)" = "$antes" ]
+espera "reiniciar queda anotado y conserva la pista" [ "$(jq -r '.kata.sala | "\(.reinicios) \(.pista)"' "$E")" = "1 2" ]
 resolver_sala; bash "$R" check >/dev/null 2>&1
 espera "resultado pista2 en nivel 0 → 1" [ "$(jq -r '.kata.resultados[1] | "\(.resultado) \(.nivel_despues)"' "$E")" = "pista2 1" ]
+espera "el registro guarda el reinicio" [ "$(jq -r '.kata.resultados[1].reinicios' "$E")" = 1 ]
 
 echo "══ sala 3: rendirse"
 bash "$R" siguiente >/dev/null 2>&1

@@ -82,7 +82,7 @@ Si querés dejar una lección sin terminarla (para cambiar de tema, o porque la 
 | 4 | Claude | si pasa, el **después**: tus comandos, una pregunta de "por qué", banderas nuevas |
 | 5 | Claude | yo paso a la sala siguiente. **Vos nunca corras `rogue siguiente`** |
 
-¿Trabado más de 5 minutos? `/kata pista`: 1 es una pregunta, 2 te dice dónde leer en `man`, 3 te muestra el párrafo. Cuesta nivel, pero mucho menos que rendirse. Y si una sala te muestra que no entendiste el tema, volvé a su lección: `aula empezar <tema>`.
+¿Trabado más de 5 minutos? `/kata pista`: 1 es una pregunta, 2 te dice dónde leer en `man`, 3 te muestra el párrafo. Cuesta nivel, pero mucho menos que rendirse. ¿Rompiste los archivos con un `-i` o un `>`? `/kata reiniciar` (o `rogue reiniciar`) te devuelve la misma sala desde cero, sin costo de nivel. Y si una sala te muestra que no entendiste el tema, volvé a su lección: `aula empezar <tema>`.
 
 ## Qué significa tu progreso
 

@@ -178,7 +178,7 @@ cmd_consigna() {
     echo
     en_atomo "$id" "$nivel" "$semilla" consigna
     echo
-    echo "${D}Cuando termines: rogue check · ayuda: rogue pista · te rendís: rogue rendirse${N}"
+    echo "${D}Cuando termines: rogue check · ayuda: rogue pista · si rompiste los archivos: rogue reiniciar · te rendís: rogue rendirse${N}"
 }
 
 # ── kata ────────────────────────────────────────────────────────────────────
@@ -304,8 +304,8 @@ registrar() {
     local reg
     reg=$(jq -n --arg f "$h" --arg v "$(sala_campo variante)" --argjson s "$seg" --argjson p "$pista" \
         --arg r "$res" --argjson a "$nivel" --argjson d "$nuevo" --argjson c "$cuenta" \
-        --argjson k "$(sala_campo checks)" --argjson i "$(sala_campo inicio)" \
-        '{fecha:$f, variante:$v, inicio:$i, segundos:$s, pista:$p, checks:$k, resultado:$r, nivel_antes:$a, nivel_despues:$d, cuenta:$c}')
+        --argjson k "$(sala_campo checks)" --argjson i "$(sala_campo inicio)" --argjson z "$(jqr ".kata.sala.reinicios // 0")" \
+        '{fecha:$f, variante:$v, inicio:$i, segundos:$s, pista:$p, checks:$k, reinicios:$z, resultado:$r, nivel_antes:$a, nivel_despues:$d, cuenta:$c}')
     jqw --arg id "$id" --argjson reg "$reg" --arg prox "$prox" --argjson n "$nuevo" --arg h "$h" \
         --arg est "$tipo" --argjson s "$seg" '
         .atomos[$id] = ((.atomos[$id] // {nivel:0, repeticiones:0, registros:[]})
@@ -376,6 +376,21 @@ cmd_rendirse() {
     en_atomo "$(sala_campo atomo)" "$(sala_campo nivel)" "$(sala_campo semilla)" solucion
     echo
     echo "${D}Probá la solución en la sala para verla funcionar (rogue check te lo confirma), y después: rogue siguiente${N}"
+}
+
+# reiniciar → vuelve a armar la MISMA sala (mismo átomo, nivel y semilla) desde cero, para deshacer
+# un -i, un > o un rm que rompió los archivos. El reloj, las pistas y los checks siguen corriendo:
+# el reinicio queda anotado en el registro, no borra el intento.
+cmd_reiniciar() {
+    requiere_sala
+    local id nivel semilla
+    id=$(sala_campo atomo); nivel=$(sala_campo nivel); semilla=$(sala_campo semilla)
+    limpiar_sala_anterior
+    preparar_sala
+    en_atomo "$id" "$nivel" "$semilla" generar || die "falló la generación de $id"
+    [ "$(sala_campo estado)" = abierta ] && jqw '.kata.sala.reinicios = ((.kata.sala.reinicios // 0) + 1)'
+    echo "${V}Sala reiniciada:${N} los archivos volvieron a como estaban al empezar (la misma consigna)."
+    echo "${D}El reloj y las pistas siguen como estaban. Si estabas en una subcarpeta de la sala, volvé con: cd ${SALA/#$HOME/\~}${N}"
 }
 
 cmd_siguiente() {
@@ -552,7 +567,7 @@ cmd_dm() {
     local id nivel semilla
     id=$(sala_campo atomo); nivel=$(sala_campo nivel); semilla=$(sala_campo semilla)
     echo "## Sala"
-    jqr '.kata.resultados[-1] | "átomo: \(.atomo) · resultado: \(.resultado) · \(.segundos)s · pista máx: \(.pista) · checks: \(.checks) · nivel \(.nivel_antes)→\(.nivel_despues)\(if .cuenta then "" else " (práctica)" end)\nvariante: \(.variante)"'
+    jqr '.kata.resultados[-1] | "átomo: \(.atomo) · resultado: \(.resultado) · \(.segundos)s · pista máx: \(.pista) · checks: \(.checks)\(if (.reinicios // 0) > 0 then " · reinicios: \(.reinicios)" else "" end) · nivel \(.nivel_antes)→\(.nivel_despues)\(if .cuenta then "" else " (práctica)" end)\nvariante: \(.variante)"'
     echo "objetivo: $(mmss "$(tiempo_obj "$id" "$nivel")")"
     echo
     echo "## Comandos que tipeó en esta sala"
@@ -741,6 +756,7 @@ ${B}rogue${N} — mazmorra procedural para automatizar Linux
   rogue consigna        vuelve a mostrar la consigna de la sala actual
   rogue check           verifica la sala
   rogue pista [1-3]     ayuda escalonada (1 pregunta · 2 dónde leer en man · 3 el párrafo de man)
+  rogue reiniciar       vuelve a armar la sala desde cero (si rompiste los archivos)
   rogue rendirse        muestra la solución; el átomo vuelve a nivel 0
   rogue siguiente       pasa a la próxima sala (cuando la actual está cerrada)
   rogue abandonar       cierra la kata de hoy sin terminarla
@@ -763,6 +779,7 @@ main() {
         consigna|sala) cmd_consigna ;;
         check|verificar) cmd_check ;;
         pista) cmd_pista "$@" ;;
+        reiniciar|reset|restaurar) cmd_reiniciar ;;
         rendirse) cmd_rendirse ;;
         siguiente) cmd_siguiente ;;
         abandonar) cmd_abandonar ;;

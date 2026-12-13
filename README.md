@@ -66,6 +66,7 @@ nuevo ○○○○○ → resuelto ●○○○○ → sin ayuda ●●○○○
 | `/kata` | arma la kata de hoy y te presenta la sala |
 | "listo" | verifica. Si pasa: tus comandos, una pregunta de por qué y banderas nuevas |
 | `/kata pista` | pista 1 (pregunta) → 2 (dónde leer en `man`) → 3 (el párrafo de `man`) |
+| `/kata reiniciar` | si rompiste los archivos: la misma sala desde cero (no cuesta nivel; el reloj sigue) |
 | `/kata rendirse` | la solución; el átomo vuelve a nivel 0 |
 | `/kata estado` · `/kata banderas find` | tu mapa de átomos · qué banderas de `find` usaste de verdad |
 

@@ -26,7 +26,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 | Ruta | Qué es |
 | :-- | :-- |
 | `bin/aula` | motor del Aula: mapa, empezar, teoria, demo, paso, check, responder, pista, ver, reset, cerrar, salir, bitacora, pausa, historial, tutor |
-| `bin/rogue` | motor de los Desafíos: kata, sala, check, pista, rendirse, siguiente, estado, banderas, historial, dm, y los modos extra cazar e inverso |
+| `bin/rogue` | motor de los Desafíos: kata, sala, check, pista, reiniciar, rendirse, siguiente, estado, banderas, historial, dm, y los modos extra cazar e inverso |
 | `bin/auditor` | motor del Despacho: mapa, norma, control, practica, encargo [--campo], carta, guia, conectar, prueba, responder, check, pista, ver, papeles, cerrar, informe, reset, salir, historial, tutor |
 | `bin/gim` | motor del Gimnasio (práctica a pedido): lista, empezar EJ… [-r RONDAS] [-n NIVEL], consigna, check, pista, solucion, siguiente, salir, historial, dm. Carga `bin/rogue` como biblioteca y apunta `ATOMOS_DIR` a `gimnasio/ejercicios` |
 | `gimnasio/ejercicios/<id>.sh` · `gimnasio/ejercicios/orden.txt` | los ejercicios del Gimnasio (contrato de átomo, `ATOMO_ACTO="gim"`): los escribe Claude cuando el operador pide practicar algo |
