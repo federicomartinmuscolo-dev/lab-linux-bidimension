@@ -40,8 +40,11 @@ plan() {
     if (( NIVEL >= 3 )); then
         toks[1]="${usrs[1]}@${_DOMINIOS_3[0]}"     # la primera parte con guion y número
         toks[2]="${usrs[2]}@${_DOMINIOS_3[1]}"     # un número en una parte del medio
+        toks[3]="${usrs[3]}@mail.${_DOMINIOS_3[2]}"     # un guion en una parte del medio (no en la primera)
     fi
     if (( NIVEL >= 1 )); then inval=("${_INVALIDOS[@]}"); barajar inval; toks+=("${inval[@]:0:3}"); fi
+    # nivel 3+: terminaciones con números (no son emails: la última parte lleva solo letras)
+    (( NIVEL >= 3 )) && toks+=("soporte@servidor.123" "pagos@banco.c0m")
     barajar toks
     local -a una=("Escribile a %s por el presupuesto." "Firma: %s (área de sistemas)" "Nota: el viejo era %s, ya no se usa."
                   "Pedidos a %s." "Responder a: %s")
@@ -141,10 +144,13 @@ verificar() {
 
 # los errores típicos con los emails; la semilla elige cuál prueba el mutante
 _emails_mal() {
-    case $(( SEMILLA % 3 )) in
+    local m=$(( SEMILLA % 3 ))
+    (( NIVEL >= 3 && SEMILLA % 2 == 0 )) && m=3
+    case $m in
         0) grep -oE '[A-Za-z0-9._-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}' contactos.txt ;;          # sin el grupo
         1) grep -oE '[A-Za-z0-9.-_]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}' contactos.txt ;;       # el guion en el medio
         2) grep -oE '[A-Za-z0-9.-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}' contactos.txt ;;        # sin el guion bajo
+        3) grep -oE '[A-Za-z0-9._-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9]{2,})+' contactos.txt ;;     # el punto adelante y la misma regla para la terminación
     esac
 }
 
@@ -171,6 +177,7 @@ pista1() {
     tiene ips && echo "En 192.168.1.20, ¿qué pedazo aparece exactamente tres veces, y qué queda al final? ¿Por qué 7.81.0 no es una IP?"
     tiene metodo && echo "¿Cómo se dice \"esto O aquello\" en una regex extendida? ¿Y cómo te asegurás de que sea el MÉTODO y no otra parte de la línea?"
     tiene emails && echo "Antes de guardar, mirá lo que sale: ¿están enteros los dominios largos? ¿Se coló alguno inválido?"
+    tiene emails && (( NIVEL >= 3 )) && echo "¿La terminación (com, ar) tiene la misma regla que las partes del medio? Si el punto va pegado a la parte de ANTES, la última queda sola y le podés poner su propia regla."
     return 0
 }
 
@@ -217,6 +224,9 @@ despues() {
     cat <<EOF
 - ( ) agrupa: el cuantificador que sigue se aplica al grupo entero. (ab)+ es ab, abab, ababab.
 - Un patrón repetido "pieza + separador" se escribe (pieza\.)+ o (pieza\.){3}, y el último pedazo va aparte.
+  En un email: ([A-Za-z0-9-]+\.)+ son las partes del medio (letras, números, guion) y [A-Za-z]{2,} la
+  terminación, con su propia regla. Con el punto adelante, (\.parte)+, la terminación queda con la regla
+  de las demás: entran servidor.123 y banco.c0m, y si te olvidás el guion, mail.sede-norte se corta.
 - (a|b) es "a o b" solo adentro del grupo; sin paréntesis, GET|DELETE /api/ es "GET" o "DELETE /api/".
 - -o imprime cada coincidencia en su línea: dos IPs en una línea son dos líneas de salida.
 - El guion adentro de [ ] va al final (o al principio): [A-Za-z0-9._-]. En el medio arma un rango: [0-9-_] da
