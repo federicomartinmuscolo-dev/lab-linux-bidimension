@@ -126,6 +126,7 @@ gim check                              # verifica · gim pista (sin costo) · gi
   | `cortar-limpiar` | elegir columnas con `cut` y limpiar con `tr` (`-s`, `-d`, `-c`, coma a renglón) | cut, tr |
   | `finales-linea` | archivos de Windows: encontrar el `\r` (`file`, `cat -A`, `od -c`), sacarlo con `tr -d`, sin vaciar el archivo, y el `\r` escondido en un CSV | finales-linea |
   | `sed-sustituir` | `sed s///` sin `-i`: la primera o todas (`g`), otro separador, anclar, la trampa del "adentro de" (httpss) y grupos `\1 \2` (invertir nombres, fechas a ISO, enmascarar IPs) | sed |
+  | `sed-direcciones` | elegir líneas con sed: `-n` y `p`, `d`, rangos por número, patrones anclados y con `\[ \]`, el bloque de un `.ini` (`/a/,/b/`), de un patrón hasta el final (`$`) y `s` solo dentro de una sección | sed-direcciones |
 
 ## Rutina diaria (más de 1 hora)
 
