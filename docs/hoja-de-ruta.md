@@ -117,6 +117,10 @@ Las etapas 0 a 5 tienen 98 lecciones y 45 desafíos. Casi todas son cápsulas de
 
 **Antes del Acto III**, en la VM: `sudo apt install acl` (la lección de ACL lo pide). En WSL, si querés usar `sg` en la lección de grupos: `sudo apt install util-linux-extra`.
 
+## lab-server (antes del Despacho)
+
+Para sentirte cómodo **adentro** de un servidor antes de auditar uno, está `D:\lab-server`. Es otro repo, en la misma VM: entrás por `ssh srv` a un servidor de práctica con sudo, y vas reto por reto, primero guiado y después solo. Se usa abriendo una conversación nueva en `D:\lab-server` con **`/mentor`**, uno o dos retos por sesión, los días que no hay lección nueva. Los módulos 0 a 2 están abiertos. Los siguientes se escriben cuando apruebes en el Aula las lecciones de cada tema.
+
 ## El Despacho (una vez por semana)
 
 Cuando `auditor mapa` muestra un encargo abierto (sin 🔒), reservá una sesión de 45 a 75 minutos, **después** de la kata:
