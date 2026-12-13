@@ -2,20 +2,20 @@
   "version": 1,
   "rutina": {
     "fecha": "2026-12-12",
-    "inicio": 1797121419,
+    "inicio": 1797124453,
     "cola": [
       {
-        "ej": "sed-sustituir",
+        "ej": "sed-direcciones",
         "nivel": 0,
         "ronda": 1
       },
       {
-        "ej": "sed-sustituir",
+        "ej": "sed-direcciones",
         "nivel": 1,
         "ronda": 2
       },
       {
-        "ej": "sed-sustituir",
+        "ej": "sed-direcciones",
         "nivel": 2,
         "ronda": 3
       }
@@ -25,51 +25,51 @@
     "resultados": [
       {
         "fecha": "2026-12-12",
-        "ej": "sed-sustituir",
+        "ej": "sed-direcciones",
         "nivel": 0,
         "ronda": 1,
-        "variante": "tareas: protocolo · puerto nuevo 9414",
-        "inicio": 1797121420,
-        "segundos": 26,
+        "variante": "tareas: lineas comentarios · líneas 2-4 · borrar [WARN] · sección [smtp] (sigue [cache]) · desde 2026-12-04",
+        "inicio": 1797124453,
+        "segundos": 33,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       },
       {
         "fecha": "2026-12-12",
-        "ej": "sed-sustituir",
+        "ej": "sed-direcciones",
         "nivel": 1,
         "ronda": 2,
-        "variante": "tareas: protocolo puerto · puerto nuevo 9747",
-        "inicio": 1797121449,
-        "segundos": 53,
+        "variante": "tareas: nivel lineas · líneas 3-6 · borrar [WARN] · sección [smtp] (sigue [log]) · desde 2026-12-05",
+        "inicio": 1797124490,
+        "segundos": 49,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       },
       {
         "fecha": "2026-12-12",
-        "ej": "sed-sustituir",
+        "ej": "sed-direcciones",
         "nivel": 2,
         "ronda": 3,
-        "variante": "tareas: rutas invertir · puerto nuevo 9515",
-        "inicio": 1797121505,
-        "segundos": 72,
+        "variante": "tareas: bloque nivel · líneas 5-8 · borrar [WARN] · sección [smtp] (sigue [log]) · desde 2026-12-06",
+        "inicio": 1797124542,
+        "segundos": 62,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       }
     ],
     "sala": {
-      "ej": "sed-sustituir",
+      "ej": "sed-direcciones",
       "nivel": 2,
-      "semilla": 821289161,
-      "variante": "tareas: rutas invertir · puerto nuevo 9515",
-      "inicio": 1797121505,
+      "semilla": 112257141,
+      "variante": "tareas: bloque nivel · líneas 5-8 · borrar [WARN] · sección [smtp] (sigue [log]) · desde 2026-12-06",
+      "inicio": 1797124542,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 72
+      "segundos": 62
     }
   },
   "salas": [
@@ -1257,6 +1257,114 @@
       "variante": "tareas: rutas invertir · puerto nuevo 9515",
       "inicio": 1797121505,
       "segundos": 72,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-direcciones",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: lineas comentarios · líneas 5-8 · borrar [WARN] · sección [smtp] (sigue [db]) · desde 2026-12-05",
+      "inicio": 1797123855,
+      "segundos": 192,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-direcciones",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: nivel lineas · líneas 5-9 · borrar [WARN] · sección [smtp] (sigue [log]) · desde 2026-12-06",
+      "inicio": 1797124050,
+      "segundos": 54,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-direcciones",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: bloque nivel · líneas 4-7 · dejar [WARN] · sección [db] (sigue [smtp]) · desde 2026-12-06",
+      "inicio": 1797124107,
+      "segundos": 81,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-direcciones",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: lineas comentarios · líneas 3-6 · borrar [DEBUG] · sección [smtp] (sigue [db]) · desde 2026-12-06",
+      "inicio": 1797124206,
+      "segundos": 46,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-direcciones",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: nivel lineas · líneas 5-7 · borrar [DEBUG] · sección [db] (sigue [smtp]) · desde 2026-12-04",
+      "inicio": 1797124255,
+      "segundos": 44,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-direcciones",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: bloque nivel · líneas 4-6 · dejar [ERROR] · sección [smtp] (sigue [cache]) · desde 2026-12-07",
+      "inicio": 1797124302,
+      "segundos": 139,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-direcciones",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: lineas comentarios · líneas 2-4 · borrar [WARN] · sección [smtp] (sigue [cache]) · desde 2026-12-04",
+      "inicio": 1797124453,
+      "segundos": 33,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-direcciones",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: nivel lineas · líneas 3-6 · borrar [WARN] · sección [smtp] (sigue [log]) · desde 2026-12-05",
+      "inicio": 1797124490,
+      "segundos": 49,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-direcciones",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: bloque nivel · líneas 5-8 · borrar [WARN] · sección [smtp] (sigue [log]) · desde 2026-12-06",
+      "inicio": 1797124542,
+      "segundos": 62,
       "pista": 0,
       "checks": 1,
       "resultado": "limpio"
