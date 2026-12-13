@@ -136,7 +136,7 @@ Si en una kata o en el Aula notás que un comando no te sale de memoria, no espe
 
 1. En Claude: **`/gimnasio grep -Rl`** (o "quiero practicar comparar archivos con sha256sum"). Claude busca si ya hay un ejercicio de eso; si no, lo escribe, lo prueba y lo sube a tu VM. También podés pedirle que sume las lecciones que cerraste ("sumá las aulas nuevas al gim").
 2. En la VM: **`gim empezar <ejercicio>…`** (Claude te dice cuál). Son 3 rondas: la misma práctica con otro escenario y un nivel más difícil cada vez. Trabajás en `~/gimnasio/sala`.
-3. `gim check` verifica · `gim pista` ayuda sin costo · `gim solucion` muestra la solución · `gim siguiente` pasa al próximo.
+3. `gim check` verifica · `gim pista` ayuda sin costo · `gim reiniciar` vuelve a armar la sala si rompiste los archivos · `gim solucion` muestra la solución · `gim siguiente` pasa al próximo.
 4. Al terminar, en Claude: **`/gimnasio revisar`**: qué salió limpio, dónde te trabaste y la bandera que te ahorraba un paso.
 
 No cambia tu repaso espaciado. 10 a 20 minutos alcanzan; buen momento: después de la kata en la que algo se trabó.

@@ -41,11 +41,12 @@ Si el operador pide pasar al Gimnasio lo último que vio en el Aula:
 ## Mientras practica
 
 - **Pistas:** las da el motor (`gim pista`), sin costo. Si te pide ayuda a vos, empezá por la pregunta de la pista 1; no le des el comando antes de que lo intente.
+- **Si rompió los archivos** (un `-i` o un `> f` que salió mal): que corra `gim reiniciar`, que arma la misma sala desde cero (misma semilla; el reloj y las pistas siguen, y el reinicio queda anotado). Vos nunca tocás la sala.
 - **Con el ejercicio cerrado** (`gim check` pasó o pidió `gim solucion`) sí se explica todo: `bash lab/gim.sh dm` trae sus comandos, los conceptos y las preguntas.
 
 ## `/gimnasio revisar` o "¿cómo me fue?"
 
-1. `bash lab/gim.sh historial --rutina` (sus comandos) y `bash lab/gim.sh lista`; el detalle de cada sala está en `progreso/gimnasio.json` de la VM (`.salas`: ejercicio, nivel, segundos, pistas, checks, resultado).
+1. `bash lab/gim.sh historial --rutina` (sus comandos) y `bash lab/gim.sh lista`; el detalle de cada sala está en `progreso/gimnasio.json` de la VM (`.salas`: ejercicio, nivel, segundos, pistas, checks, reinicios, resultado).
 2. Devolvé: qué salió limpio, dónde se trabó (checks de más, pistas, solución vista) y **una** mejora concreta por ejercicio (la bandera que le ahorraba un paso, la trampa en la que cayó), con el comando explicado.
 3. Si algo quedó flojo, proponé la próxima rutina (`gim empezar <id> -n <nivel>`) o un ejercicio nuevo.
 

@@ -42,9 +42,18 @@ G check >/dev/null; [ $? -eq 1 ] || reportar "check de una sala recién generada
 out=$(G siguiente); [[ $out == *"sigue abierto"* ]] || reportar "siguiente con la sala abierta no avisa"
 out=$(G dm); [[ $out == *"DESPUÉS"* ]] || reportar "dm con la sala abierta no se niega"
 out=$(G pista 2); [[ $out == *"Pista 2/3"* ]] || reportar "pista 2 no responde"
+huella() { ( cd "$GIM_SALA" && find . -type f -exec sha256sum {} + | sort ); }
+antes=$(huella)
+find "$GIM_SALA" -mindepth 1 -maxdepth 1 -print -quit | xargs -r rm -rf; : > "$GIM_SALA/basura.txt"
+[ "$(huella)" != "$antes" ] || reportar "la prueba no llegó a romper la sala"
+out=$(G reiniciar); [[ $out == *"Sala reiniciada"* ]] || reportar "reiniciar no responde: $out"
+[ "$(huella)" = "$antes" ] || reportar "reiniciar no dejó la sala igual que al empezar"
+[ "$(J '.rutina.sala.reinicios')" = 1 ] || reportar "reiniciar no quedó anotado en la sala"
+[ "$(J '.rutina.sala.pista')" = 2 ] || reportar "reiniciar borró la pista pedida"
 resolver_sala
 out=$(G check); [ $? -eq 0 ] || reportar "check después de resolver no pasa: $out"
 [ "$(J '.salas[-1].resultado')" = pista2 ] || reportar "no anotó la pista 2 (anotó $(J '.salas[-1].resultado'))"
+[ "$(J '.salas[-1].reinicios')" = 1 ] || reportar "el historial no guardó el reinicio"
 out=$(G dm); [[ $out == *"Preguntas"* ]] || reportar "dm no da el después"
 
 G siguiente >/dev/null
@@ -65,6 +74,7 @@ out=$(G siguiente); [[ $out == *"Rutina completa"* ]] || reportar "no cerró la 
 out=$(G lista); [[ $out == *"grep-lista"*"2 salas"* ]] || reportar "lista no cuenta las salas"
 out=$(G); [[ $out == *"gim empezar"* ]] || reportar "gim sin argumentos (sin rutina) no muestra la ayuda"
 out=$(G salir); [[ $out == *"no hay una rutina"* ]] || reportar "salir sin rutina no avisa"
+out=$(G reiniciar); [[ $out == *"no hay un ejercicio abierto"* ]] || reportar "reiniciar sin rutina no avisa"
 [ -e "$TMP/datos/estado.json" ] && reportar "el gimnasio creó estado.json (el repaso de los Desafíos)"
 
 echo

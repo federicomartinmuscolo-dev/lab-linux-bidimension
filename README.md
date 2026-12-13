@@ -109,7 +109,7 @@ Necesita LXD en la VM (`snap list lxd`) y unos GB libres de disco. La primera ve
 
 ```bash
 gim empezar grep-lista sha-iguales     # 3 rondas: cada una con otra semilla y un nivel más difícil
-gim check                              # verifica · gim pista (sin costo) · gim solucion · gim siguiente
+gim check                              # verifica · gim pista (sin costo) · gim reiniciar (si rompiste los archivos) · gim solucion · gim siguiente
 ```
 
 - Trabajás en `~/gimnasio/sala`. `gim lista` muestra los ejercicios que hay y cuántas veces los hiciste; `-r N` cambia las rondas y `-n N` el nivel de arranque.

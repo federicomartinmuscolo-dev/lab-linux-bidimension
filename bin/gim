@@ -63,7 +63,7 @@ cmd_consigna() {
     echo
     en_atomo "$id" "$nivel" "$semilla" consigna
     echo
-    echo "${D}Cuando termines: gim check · ayuda: gim pista · ver la solución: gim solucion${N}"
+    echo "${D}Cuando termines: gim check · ayuda: gim pista · si rompiste los archivos: gim reiniciar · ver la solución: gim solucion${N}"
 }
 
 # registrar superada|vista → anota el resultado en .salas (el historial del gimnasio)
@@ -78,8 +78,8 @@ registrar_gim() {
     reg=$(jq -n --arg f "$(hoy)" --arg e "$(sala_campo ej)" --argjson n "$(sala_campo nivel)" \
         --argjson r "$(jqr ".rutina.cola[$pos].ronda")" --arg v "$(sala_campo variante)" \
         --argjson i "$(sala_campo inicio)" --argjson s "$seg" --argjson p "$pista" \
-        --argjson k "$(sala_campo checks)" --arg res "$res" \
-        '{fecha:$f, ej:$e, nivel:$n, ronda:$r, variante:$v, inicio:$i, segundos:$s, pista:$p, checks:$k, resultado:$res}')
+        --argjson k "$(sala_campo checks)" --arg res "$res" --argjson z "$(jqr ".rutina.sala.reinicios // 0")" \
+        '{fecha:$f, ej:$e, nivel:$n, ronda:$r, variante:$v, inicio:$i, segundos:$s, pista:$p, checks:$k, reinicios:$z, resultado:$res}')
     jqw --argjson reg "$reg" --arg est "$tipo" --argjson s "$seg" \
         '.rutina.sala.estado = $est | .rutina.sala.segundos = $s
          | .rutina.resultados += [$reg] | .salas += [$reg]'
@@ -182,6 +182,20 @@ cmd_solucion() {
     echo "${D}Después: gim siguiente${N}"
 }
 
+# reiniciar → vuelve a armar la MISMA sala (mismo ejercicio, nivel y semilla) desde cero, para
+# deshacer un -i o un > que rompió los archivos. El reloj, las pistas y los checks siguen
+# corriendo: el reinicio queda anotado, no borra el intento.
+cmd_reiniciar() {
+    requiere_sala
+    local id nivel semilla
+    id=$(sala_campo ej); nivel=$(sala_campo nivel); semilla=$(sala_campo semilla)
+    preparar_sala
+    en_atomo "$id" "$nivel" "$semilla" generar || die "falló la generación de $id"
+    [ "$(sala_campo estado)" = abierta ] && jqw '.rutina.sala.reinicios = ((.rutina.sala.reinicios // 0) + 1)'
+    echo "${V}Sala reiniciada:${N} los archivos volvieron a como estaban al empezar (la misma consigna)."
+    echo "${D}El reloj y las pistas siguen como estaban. Si estabas en una subcarpeta de la sala, volvé con: cd ${SALA/#$HOME/\~}${N}"
+}
+
 cmd_siguiente() {
     requiere_sala
     [ "$(sala_campo estado)" = abierta ] && die "este ejercicio sigue abierto: resolvelo (gim check) o mirá la solución (gim solucion)"
@@ -234,7 +248,7 @@ cmd_dm() {
     local id nivel semilla
     id=$(sala_campo ej); nivel=$(sala_campo nivel); semilla=$(sala_campo semilla)
     echo "## Ejercicio"
-    jqr '.rutina.resultados[-1] | "\(.ej) · ronda \(.ronda) · nivel \(.nivel) · \(.resultado) · \(.segundos)s · pista máx: \(.pista) · checks: \(.checks)\nvariante: \(.variante)"'
+    jqr '.rutina.resultados[-1] | "\(.ej) · ronda \(.ronda) · nivel \(.nivel) · \(.resultado) · \(.segundos)s · pista máx: \(.pista) · checks: \(.checks)\(if (.reinicios // 0) > 0 then " · reinicios: \(.reinicios)" else "" end)\nvariante: \(.variante)"'
     echo
     echo "## Comandos que tipeó"
     cmd_historial --sala
@@ -272,6 +286,7 @@ ${B}gim${N} — el Gimnasio: práctica a pedido (no toca tu repaso espaciado)
   gim                               muestra el ejercicio en curso
   gim check                         verifica
   gim pista [1-3]                   ayuda escalonada (sin costo)
+  gim reiniciar                     vuelve a armar la sala desde cero (si rompiste los archivos)
   gim solucion                      cierra el ejercicio mostrando la solución
   gim siguiente                     pasa al próximo
   gim salir                         deja la rutina
@@ -294,6 +309,7 @@ main() {
         consigna|sala) cmd_consigna ;;
         check|verificar) cmd_check ;;
         pista) cmd_pista "$@" ;;
+        reiniciar|reset|restaurar) cmd_reiniciar ;;
         solucion|solución|rendirse) cmd_solucion ;;
         siguiente) cmd_siguiente ;;
         salir|abandonar) cmd_salir ;;
