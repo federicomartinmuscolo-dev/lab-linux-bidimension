@@ -2,20 +2,20 @@
   "version": 1,
   "rutina": {
     "fecha": "2026-12-12",
-    "inicio": 1797118641,
+    "inicio": 1797121199,
     "cola": [
       {
-        "ej": "regex-grupos",
+        "ej": "sed-sustituir",
         "nivel": 0,
         "ronda": 1
       },
       {
-        "ej": "regex-grupos",
+        "ej": "sed-sustituir",
         "nivel": 1,
         "ronda": 2
       },
       {
-        "ej": "regex-grupos",
+        "ej": "sed-sustituir",
         "nivel": 2,
         "ronda": 3
       }
@@ -25,51 +25,51 @@
     "resultados": [
       {
         "fecha": "2026-12-12",
-        "ej": "regex-grupos",
+        "ej": "sed-sustituir",
         "nivel": 0,
         "ronda": 1,
-        "variante": "tareas: emails · 4 emails válidos · métodos POST|PUT · 11 líneas de log",
-        "inicio": 1797118641,
-        "segundos": 45,
+        "variante": "tareas: protocolo · puerto nuevo 9167",
+        "inicio": 1797121199,
+        "segundos": 36,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       },
       {
         "fecha": "2026-12-12",
-        "ej": "regex-grupos",
+        "ej": "sed-sustituir",
         "nivel": 1,
         "ronda": 2,
-        "variante": "tareas: emails ips · 6 emails válidos · métodos GET|DELETE · 11 líneas de log",
-        "inicio": 1797118690,
-        "segundos": 69,
+        "variante": "tareas: protocolo puerto · puerto nuevo 9378",
+        "inicio": 1797121238,
+        "segundos": 64,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       },
       {
         "fecha": "2026-12-12",
-        "ej": "regex-grupos",
+        "ej": "sed-sustituir",
         "nivel": 2,
         "ronda": 3,
-        "variante": "tareas: ips metodo · 5 emails válidos · métodos GET|POST · 8 líneas de log",
-        "inicio": 1797118762,
-        "segundos": 53,
+        "variante": "tareas: rutas invertir · puerto nuevo 9231",
+        "inicio": 1797121305,
+        "segundos": 88,
         "pista": 0,
         "checks": 1,
         "resultado": "limpio"
       }
     ],
     "sala": {
-      "ej": "regex-grupos",
+      "ej": "sed-sustituir",
       "nivel": 2,
-      "semilla": 4490427,
-      "variante": "tareas: ips metodo · 5 emails válidos · métodos GET|POST · 8 líneas de log",
-      "inicio": 1797118762,
+      "semilla": 44061163,
+      "variante": "tareas: rutas invertir · puerto nuevo 9231",
+      "inicio": 1797121305,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 53
+      "segundos": 88
     }
   },
   "salas": [
@@ -1149,6 +1149,78 @@
       "variante": "tareas: ips metodo · 5 emails válidos · métodos GET|POST · 8 líneas de log",
       "inicio": 1797118762,
       "segundos": 53,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-sustituir",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: protocolo · puerto nuevo 9738",
+      "inicio": 1797120381,
+      "segundos": 54,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-sustituir",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: protocolo puerto · puerto nuevo 9115",
+      "inicio": 1797120439,
+      "segundos": 297,
+      "pista": 3,
+      "checks": 0,
+      "resultado": "solucion"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-sustituir",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: rutas invertir · puerto nuevo 9737",
+      "inicio": 1797120772,
+      "segundos": 410,
+      "pista": 0,
+      "checks": 2,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-sustituir",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: protocolo · puerto nuevo 9167",
+      "inicio": 1797121199,
+      "segundos": 36,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-sustituir",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: protocolo puerto · puerto nuevo 9378",
+      "inicio": 1797121238,
+      "segundos": 64,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-12",
+      "ej": "sed-sustituir",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: rutas invertir · puerto nuevo 9231",
+      "inicio": 1797121305,
+      "segundos": 88,
       "pista": 0,
       "checks": 1,
       "resultado": "limpio"
