@@ -2,7 +2,7 @@
   "version": 1,
   "rutina": {
     "fecha": "2026-12-13",
-    "inicio": 1797133227,
+    "inicio": 1797134432,
     "cola": [
       {
         "ej": "sed-en-el-lugar",
@@ -28,11 +28,12 @@
         "ej": "sed-en-el-lugar",
         "nivel": 0,
         "ronda": 1,
-        "variante": "tareas: editar respaldo · PasswordAuthentication · TRACE · baja srv-1 · 3 sitios → intra.sur.local · puerto de [cache] · nivel=debug",
-        "inicio": 1797133227,
-        "segundos": 165,
+        "variante": "tareas: editar respaldo · PermitEmptyPasswords · DEBUG · baja srv-2 · 4 sitios → intra.sur.local · puerto de [db] · nivel=warn",
+        "inicio": 1797134432,
+        "segundos": 87,
         "pista": 0,
         "checks": 1,
+        "reinicios": 0,
         "resultado": "limpio"
       },
       {
@@ -40,11 +41,12 @@
         "ej": "sed-en-el-lugar",
         "nivel": 1,
         "ronda": 2,
-        "variante": "tareas: borrar respaldo · X11Forwarding · MODO_PRUEBA · baja srv-3 · 3 sitios → portal.empresa.local · puerto de [cache] · nivel=debug",
-        "inicio": 1797133395,
-        "segundos": 152,
+        "variante": "tareas: borrar respaldo · PasswordAuthentication · MODO_PRUEBA · baja srv-1 · 3 sitios → web.central.local · puerto de [cache] · nivel=error",
+        "inicio": 1797134523,
+        "segundos": 77,
         "pista": 0,
         "checks": 1,
+        "reinicios": 0,
         "resultado": "limpio"
       },
       {
@@ -52,24 +54,25 @@
         "ej": "sed-en-el-lugar",
         "nivel": 2,
         "ronda": 3,
-        "variante": "tareas: varios bloque · PermitEmptyPasswords · DEBUG · baja srv-3 · 3 sitios → web.central.local · puerto de [cache] · nivel=debug",
-        "inicio": 1797133549,
-        "segundos": 334,
+        "variante": "tareas: varios bloque · PasswordAuthentication · DEBUG · baja srv-2 · 4 sitios → web.central.local · puerto de [smtp] · nivel=debug",
+        "inicio": 1797134604,
+        "segundos": 121,
         "pista": 0,
-        "checks": 0,
-        "resultado": "solucion"
+        "checks": 1,
+        "reinicios": 0,
+        "resultado": "limpio"
       }
     ],
     "sala": {
       "ej": "sed-en-el-lugar",
       "nivel": 2,
-      "semilla": 183892765,
-      "variante": "tareas: varios bloque · PermitEmptyPasswords · DEBUG · baja srv-3 · 3 sitios → web.central.local · puerto de [cache] · nivel=debug",
-      "inicio": 1797133549,
-      "estado": "vista",
+      "semilla": 844113810,
+      "variante": "tareas: varios bloque · PasswordAuthentication · DEBUG · baja srv-2 · 4 sitios → web.central.local · puerto de [smtp] · nivel=debug",
+      "inicio": 1797134604,
+      "estado": "superada",
       "pista": 0,
-      "checks": 0,
-      "segundos": 334
+      "checks": 1,
+      "segundos": 121
     }
   },
   "salas": [
@@ -1404,6 +1407,83 @@
       "pista": 0,
       "checks": 0,
       "resultado": "solucion"
+    },
+    {
+      "fecha": "2026-12-13",
+      "ej": "sed-en-el-lugar",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: editar respaldo · X11Forwarding · TRACE · baja srv-3 · 3 sitios → intra.sur.local · puerto de [smtp] · nivel=error",
+      "inicio": 1797134076,
+      "segundos": 92,
+      "pista": 0,
+      "checks": 1,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-13",
+      "ej": "sed-en-el-lugar",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: borrar respaldo · X11Forwarding · MODO_PRUEBA · baja srv-2 · 3 sitios → web.central.local · puerto de [cache] · nivel=error",
+      "inicio": 1797134171,
+      "segundos": 83,
+      "pista": 0,
+      "checks": 1,
+      "reinicios": 0,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-13",
+      "ej": "sed-en-el-lugar",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: varios bloque · PermitRootLogin · DEBUG · baja srv-3 · 3 sitios → intra.sur.local · puerto de [cache] · nivel=debug",
+      "inicio": 1797134257,
+      "segundos": 120,
+      "pista": 0,
+      "checks": 1,
+      "reinicios": 0,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-13",
+      "ej": "sed-en-el-lugar",
+      "nivel": 0,
+      "ronda": 1,
+      "variante": "tareas: editar respaldo · PermitEmptyPasswords · DEBUG · baja srv-2 · 4 sitios → intra.sur.local · puerto de [db] · nivel=warn",
+      "inicio": 1797134432,
+      "segundos": 87,
+      "pista": 0,
+      "checks": 1,
+      "reinicios": 0,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-13",
+      "ej": "sed-en-el-lugar",
+      "nivel": 1,
+      "ronda": 2,
+      "variante": "tareas: borrar respaldo · PasswordAuthentication · MODO_PRUEBA · baja srv-1 · 3 sitios → web.central.local · puerto de [cache] · nivel=error",
+      "inicio": 1797134523,
+      "segundos": 77,
+      "pista": 0,
+      "checks": 1,
+      "reinicios": 0,
+      "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-13",
+      "ej": "sed-en-el-lugar",
+      "nivel": 2,
+      "ronda": 3,
+      "variante": "tareas: varios bloque · PasswordAuthentication · DEBUG · baja srv-2 · 4 sitios → web.central.local · puerto de [smtp] · nivel=debug",
+      "inicio": 1797134604,
+      "segundos": 121,
+      "pista": 0,
+      "checks": 1,
+      "reinicios": 0,
+      "resultado": "limpio"
     }
   ]
 }
