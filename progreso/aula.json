@@ -465,6 +465,18 @@
       "con_pista": [],
       "con_solucion": [],
       "minutos": 10
+    },
+    "sed-en-el-lugar": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-12",
+      "desbloquea": "sed-edicion",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 10
     }
   },
   "actual": null
