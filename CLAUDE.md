@@ -28,7 +28,7 @@ Idioma: español rioplatense, voseo. Predecesores: `D:\Linux-lab-v3` (la mazmorr
 | `bin/aula` | motor del Aula: mapa, empezar, teoria, demo, paso, check, responder, pista, ver, reset, cerrar, salir, bitacora, pausa, historial, tutor |
 | `bin/rogue` | motor de los Desafíos: kata, sala, check, pista, reiniciar, rendirse, siguiente, estado, banderas, historial, dm, y los modos extra cazar e inverso |
 | `bin/auditor` | motor del Despacho: mapa, norma, control, practica, encargo [--campo], carta, guia, conectar, prueba, responder, check, pista, ver, papeles, cerrar, informe, reset, salir, historial, tutor |
-| `bin/gim` | motor del Gimnasio (práctica a pedido): lista, empezar EJ… [-r RONDAS] [-n NIVEL], consigna, check, pista, solucion, siguiente, salir, historial, dm. Carga `bin/rogue` como biblioteca y apunta `ATOMOS_DIR` a `gimnasio/ejercicios` |
+| `bin/gim` | motor del Gimnasio (práctica a pedido): lista, empezar EJ… [-r RONDAS] [-n NIVEL], consigna, check, pista, reiniciar, solucion, siguiente, salir, historial, dm. Carga `bin/rogue` como biblioteca y apunta `ATOMOS_DIR` a `gimnasio/ejercicios` |
 | `gimnasio/ejercicios/<id>.sh` · `gimnasio/ejercicios/orden.txt` | los ejercicios del Gimnasio (contrato de átomo, `ATOMO_ACTO="gim"`): los escribe Claude cuando el operador pide practicar algo |
 | `auditor/casos/<id>.sh` · `auditor/orden.txt` · `auditor/plantilla-hallazgos.md` | los encargos del Despacho, su orden y la plantilla de los papeles de trabajo |
 | `auditor/norma/` | la norma: `capsulas.sh` (ISO 27001 en 4 cápsulas), `anexo-a.tsv` (los 93 controles, con nombres propios), `fichas.txt` (los controles de los encargos) y `practica.tsv` (situación → control) |

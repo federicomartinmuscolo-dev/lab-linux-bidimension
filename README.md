@@ -1,6 +1,6 @@
-# lab-linux-bidimension · Aula + Desafíos + Despacho
+# lab-linux-bidimension · Aula + Desafíos + Gimnasio + Despacho
 
-Un laboratorio de terminal para aprender Linux **y** que los comandos te salgan sin pensar, rumbo a la LFCS. Tiene dos dimensiones que trabajan juntas:
+Un laboratorio de terminal para aprender Linux **y** que los comandos te salgan sin pensar, rumbo a la LFCS y a auditar servidores sabiendo lo que mirás. Nació con dos dimensiones, el Aula y los Desafíos, que siguen siendo el corazón:
 
 ```
         AULA  (estudiar)                           DESAFÍOS  (formalizar)
@@ -14,9 +14,28 @@ Un laboratorio de terminal para aprender Linux **y** que los comandos te salgan 
 
 **¿Por qué dos?** Para un tema nuevo, lo que más rinde es ver ejemplos resueltos y practicar con ayuda inmediata. Una vez que el tema se entiende, lo que lo fija es recuperarlo sin ayuda, en variantes distintas y espaciado en el tiempo. El Aula hace lo primero y los Desafíos lo segundo. Y el candado garantiza que nunca te toque en un desafío algo que no estudiaste.
 
+Después se sumaron dos partes más. Cada una responde a una pregunta distinta:
+
+| Parte | Para qué | En la terminal | En Claude |
+| :-- | :-- | :-- | :-- |
+| [El Aula](#el-aula--estudio-y-práctica-guiada) | **aprender** un tema nuevo, con guía | `aula` | `/aula` (el Tutor) |
+| [Los Desafíos](#los-desafíos--la-mazmorra-procedural) | **que no se te olvide**: repaso espaciado, sin ayuda | `rogue` | `/kata` (el Custodio), `/cazar`, `/inverso` |
+| [El Gimnasio](#el-gimnasio--práctica-a-pedido) | **repetir lo que no te sale**, cuando vos quieras | `gim` | `/gimnasio` (el Entrenador) |
+| [El Despacho](#el-despacho--auditar-con-lo-que-sabés) | **aplicarlo** a una auditoría de verdad | `auditor` | `/auditor` (el Socio) |
+
+¿Es tu primera vez? Instalalo, corré `aula mapa` y seguí la [hoja de ruta](docs/hoja-de-ruta.md).
+
 ## Instalación (una vez)
 
-En tu VM (o WSL2), con el repo clonado:
+Hace falta un Linux: una VM con Ubuntu o WSL2. Para casi todo alcanza con `jq` y las páginas de `man`:
+
+```bash
+sudo apt install jq man-db manpages xz-utils
+```
+
+El Acto V del Aula y el Despacho necesitan además **LXD** (`snap list lxd` te dice si está) y unos GB libres de disco. No hace falta para empezar.
+
+Con el repo clonado:
 
 ```bash
 cd ~/lab-linux-bidimension
@@ -81,7 +100,9 @@ nuevo ○○○○○ → resuelto ●○○○○ → sin ayuda ●●○○○
 
 Cada kata tiene 5 salas: primero lo que vence hoy y hasta 3 átomos nuevos (desbloqueados) por día; el resto es **práctica** intercalada, que no sube tu nivel. Sin internet durante la sala: `man`, `--help` y `apropos`, como en el examen LFCS.
 
-## El Despacho · auditar con lo que sabés (la tercera dimensión)
+Sin Claude, directo en la terminal: `rogue kata`, `rogue consigna`, `rogue check`, `rogue pista [1-3]`, `rogue reiniciar`, `rogue rendirse`, `rogue siguiente`, `rogue abandonar`, `rogue estado`, `rogue banderas [cmd]`, `rogue historial`.
+
+## El Despacho · auditar con lo que sabés
 
 Cuando un tema ya salió del Aula y se fijó en los Desafíos, el Despacho lo pone a trabajar: **encargos de auditoría** a clientes ficticios, sobre servidores de verdad.
 
@@ -102,7 +123,7 @@ Cuando un tema ya salió del Aula y se fijó en los Desafíos, el Despacho lo po
 | `respaldos` | una clínica odontológica (datos de salud) | respaldos completos, íntegros y restaurables; cambios contra la línea base; datos fuera de lugar (8.13, 8.10, 8.32, 8.9, 8.33 · Ley 25.326) | find, tar, huellas, diff y cmp |
 | `registros` | un estudio contable | registros de acceso: huecos, fuerza bruta, ingresos indebidos, horario, cuentas compartidas, bajas y root (8.15, 8.16, 5.15–5.18, 5.25, 6.5, 8.2) | grep, sort, uniq, cut y awk |
 
-Necesita LXD en la VM (`snap list lxd`) y unos GB libres de disco. La primera vez, cada servidor tarda 1 o 2 minutos en armarse; después, segundos.
+Todos los comandos: `auditor ayuda`. Necesita LXD en la VM (`snap list lxd`) y unos GB libres de disco. La primera vez, cada servidor tarda 1 o 2 minutos en armarse; después, segundos.
 
 ## El Gimnasio · práctica a pedido
 
@@ -115,13 +136,14 @@ gim check                              # verifica · gim pista (sin costo) · gi
 
 - Trabajás en `~/gimnasio/sala`. `gim lista` muestra los ejercicios que hay y cuántas veces los hiciste; `-r N` cambia las rondas y `-n N` el nivel de arranque.
 - No toca tu repaso espaciado: es volumen sobre lo que elegís. Al terminar, pedile a Claude que revise cómo te fue (`/gimnasio revisar`).
+- `gim reiniciar` arma la misma sala desde cero. El reloj y las pistas siguen.
 - Ejercicios por ahora (cada pedido suma a la biblioteca):
 
   | Ejercicio | Qué practicás | Lecciones |
   | :-- | :-- | :-- |
   | `grep-lista` | en qué archivos está un texto: `-r`, `-l`, `-L`, `-i`, contar archivos | grep |
   | `sha-iguales` | qué copias son idénticas a un original, con huellas | integridad-sha256, integridad-leer |
-  | `regex-grupos` | grupos en las regex: emails con dominios largos, IPs y "esto o aquello" | grep-regex |
+  | `regex-grupos` | grupos en las regex: emails ("parte y punto", y la terminación con su propia regla), IPs y "esto o aquello"; desde el nivel 3, dominios con guion o número en el medio y terminaciones falsas | grep-regex |
   | `ranking` | quién aparece más: `sort`, `uniq -c`, `sort -rn`, `head`; repetidas (`-d`) y únicas (`-u`) | sort, uniq, cut |
   | `sort-claves` | ordenar por columnas: `-t`, `-k2,2`, `-n`, `-r`, dos claves, en el mismo archivo (`-o`) | sort, sort-columnas |
   | `cortar-limpiar` | elegir columnas con `cut` y limpiar con `tr` (`-s`, `-d`, `-c`, coma a renglón) | cut, tr |
@@ -137,10 +159,26 @@ gim check                              # verifica · gim pista (sin costo) · gi
 | 1 · **Kata** | 20–30 min | `/kata`: los repasos que vencen hoy, sin ayuda |
 | 2 · **Aula** | 20–40 min | `/aula`: una o dos cápsulas nuevas (o terminar la de ayer) |
 | 3 · **Bitácora** | 5–10 min | `aula bitacora` en la VM: respondé sin mirar las preguntas de lo que hiciste hoy |
-| + · **Despacho** | 45–75 min, una vez por semana | `/auditor`: un encargo de auditoría (guiado la primera vez, de campo después) |
+| 4 · **Respaldo** | 1 min | commit y push de `progreso/` y `bitacora/`, desde el repo de la VM |
 | + · **Gimnasio** | 10–20 min, cuando algo no sale | `/gimnasio <tema>`: Claude arma ejercicios de eso y los jugás con `gim` |
+| + · **lab-server** | 20–30 min, los días sin lección nueva | un reto adentro de un servidor, con `/mentor` (es otro repo: ver abajo) |
+| + · **Despacho** | 45–75 min, una vez por semana | `/auditor`: un encargo de auditoría (guiado la primera vez, de campo después) |
 
 La guía completa, con el arranque paso a paso y qué hacer si algo falla, está en [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md).
+
+## El camino completo
+
+Este repo es el tronco. Para trabajar **adentro** de un servidor hay otros dos laboratorios, en repos aparte, que usan lo que aprendés acá:
+
+```
+Aula + Desafíos + Gimnasio     →  lab-server           →  La guardia            →  Despacho
+aprender y automatizar            soltura en un           incidentes: algo se       auditar un
+cada comando                      servidor: ssh, logs,    rompió y hay que          servidor y escribir
+                                  sudo, respaldos, scp    encontrar por qué         los hallazgos
+(este repo)                       (repo lab-server)       (repo lab-linux-on)       (este repo)
+```
+
+El Despacho se abre solo, cuando aprobás las lecciones que usa cada encargo. Pero si todavía no te sentís cómodo entrando a un servidor, hacé antes los primeros módulos de `lab-server`: auditar es mucho más fácil cuando moverte ya no te cuesta.
 
 ## Contenido
 
@@ -211,11 +249,25 @@ El **Acto V** es con root de verdad, adentro de un contenedor LXD llamado `lab` 
 
 ## Para desarrolladores
 
-- `bash pruebas/aula.sh [lección]`: cada paso tiene que fallar antes de su solución y pasar después; los demos y la teoría corren sin errores.
-- `bash pruebas/e2e-aula.sh`: estudia una lección completa con el motor real y prueba el candado.
-- `bash pruebas/autojuego.sh [átomo] [semillas]`: juega cada átomo en los 6 niveles (la sala nueva falla, la referencia pasa, el error típico se detecta).
-- `bash pruebas/e2e.sh`: juega una kata completa.
-- `bash pruebas/modos.sh`: los modos cazar e inverso (cada reto se resuelve con su referencia y una respuesta mala falla).
-- `bash pruebas/auditor.sh [encargo] [semillas]` (en la VM, con LXD): cada encargo se levanta, las respuestas de las pruebas coinciden con lo que hay en el servidor, los papeles perfectos pasan y el mutante (una falla sin reportar y un falso positivo) no.
+| Prueba | Qué controla |
+| :-- | :-- |
+| `bash pruebas/aula.sh [lección]` | cada paso falla antes de su solución y pasa después; los demos y la teoría corren sin errores |
+| `bash pruebas/e2e-aula.sh` | estudia una lección completa con el motor real y prueba el candado |
+| `bash pruebas/autojuego.sh [átomo] [semillas]` | juega cada átomo en los 6 niveles: la sala nueva falla, la referencia pasa, el error típico se detecta |
+| `bash pruebas/e2e.sh` | juega una kata completa, con su reinicio |
+| `bash pruebas/modos.sh` | los modos cazar e inverso: cada reto se resuelve con su referencia y una respuesta mala falla |
+| `bash pruebas/gimnasio.sh [ejercicio] [semillas]` | los ejercicios del Gimnasio, en los 6 niveles, y el motor `gim` de punta a punta |
+| `bash pruebas/norma.sh` | la norma del Despacho: los 93 controles, sus fichas y la práctica |
+| `bash pruebas/auditor.sh [encargo] [semillas]` | en la VM, con LXD: cada encargo se levanta, las respuestas coinciden con el servidor, los papeles perfectos pasan y el mutante (una falla sin reportar y un falso positivo) no |
 
-Los contratos de las lecciones, de los átomos y de los encargos están en [CLAUDE.md](CLAUDE.md).
+Todas usan carpetas temporales: no tocan tu progreso.
+
+| Carpeta | Qué hay |
+| :-- | :-- |
+| `bin/` · `motor/` | los cuatro motores (bash + jq) y sus funciones comunes |
+| `aula/` · `desafios/` · `gimnasio/` · `auditor/` | las lecciones, los átomos, los ejercicios y los encargos |
+| `progreso/` · `bitacora/` | tu avance (lo escriben los motores, no se edita a mano) y tus bitácoras |
+| `.claude/skills/` · `lab/` | las skills de Claude y el puente desde Windows a la VM |
+| `pruebas/` · `docs/` | el control de calidad y la hoja de ruta |
+
+Los contratos de las lecciones, de los átomos, de los ejercicios y de los encargos están en [CLAUDE.md](CLAUDE.md).
