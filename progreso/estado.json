@@ -2636,7 +2636,7 @@
     },
     "diff-parche": {
       "nivel": 3,
-      "repeticiones": 8,
+      "repeticiones": 9,
       "registros": [
         {
           "fecha": "2026-12-08",
@@ -2733,10 +2733,23 @@
           "nivel_antes": 2,
           "nivel_despues": 3,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+          "inicio": 1797367715,
+          "segundos": 83,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-19",
-      "ultimo": "2026-12-12"
+      "ultimo": "2026-12-15"
     },
     "grep": {
       "nivel": 3,
@@ -2972,8 +2985,8 @@
       "ultimo": "2026-12-13"
     },
     "sort-uniq": {
-      "nivel": 2,
-      "repeticiones": 4,
+      "nivel": 3,
+      "repeticiones": 6,
       "registros": [
         {
           "fecha": "2026-12-11",
@@ -3023,14 +3036,40 @@
           "nivel_antes": 2,
           "nivel_despues": 2,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: numerico columna unicos · 19 ventas",
+          "inicio": 1797366868,
+          "segundos": 93,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: top columna repetidos · 19 ventas",
+          "inicio": 1797367593,
+          "segundos": 118,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-12-15",
-      "ultimo": "2026-12-14"
+      "proximo": "2026-12-22",
+      "ultimo": "2026-12-15"
     },
     "cut-tr": {
       "nivel": 2,
-      "repeticiones": 4,
+      "repeticiones": 5,
       "registros": [
         {
           "fecha": "2026-12-12",
@@ -3082,14 +3121,27 @@
           "nivel_antes": 2,
           "nivel_despues": 2,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: caracteres borrar crlf",
+          "inicio": 1797366964,
+          "segundos": 76,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-16",
-      "ultimo": "2026-12-14"
+      "ultimo": "2026-12-15"
     },
     "sed-edicion": {
       "nivel": 2,
-      "repeticiones": 2,
+      "repeticiones": 3,
       "registros": [
         {
           "fecha": "2026-12-13",
@@ -3116,22 +3168,31 @@
           "nivel_antes": 1,
           "nivel_despues": 2,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: http rango grupos",
+          "inicio": 1797367043,
+          "segundos": 546,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-17",
-      "ultimo": "2026-12-14"
+      "ultimo": "2026-12-15"
     }
   },
   "kata": {
-    "fecha": "2026-12-14",
-    "inicio": 1797291835,
+    "fecha": "2026-12-15",
+    "inicio": 1797366866,
     "cola": [
       {
-        "atomo": "mas-ayuda",
-        "cuenta": true
-      },
-      {
-        "atomo": "sed-edicion",
+        "atomo": "sort-uniq",
         "cuenta": true
       },
       {
@@ -3139,11 +3200,15 @@
         "cuenta": false
       },
       {
-        "atomo": "mas-ayuda",
+        "atomo": "sed-edicion",
         "cuenta": false
       },
       {
         "atomo": "sort-uniq",
+        "cuenta": false
+      },
+      {
+        "atomo": "diff-parche",
         "cuenta": false
       }
     ],
@@ -3151,10 +3216,10 @@
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-14",
-        "variante": "tareas: builtin info paquete · builtin: type -t · info: expand -t · paquete de: grep",
-        "inicio": 1797291836,
-        "segundos": 149,
+        "fecha": "2026-12-15",
+        "variante": "tareas: numerico columna unicos · 19 ventas",
+        "inicio": 1797366868,
+        "segundos": 93,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -3162,27 +3227,13 @@
         "nivel_antes": 2,
         "nivel_despues": 3,
         "cuenta": true,
-        "atomo": "mas-ayuda"
+        "atomo": "sort-uniq"
       },
       {
-        "fecha": "2026-12-14",
-        "variante": "tareas: http rango",
-        "inicio": 1797291989,
-        "segundos": 82,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 1,
-        "nivel_despues": 2,
-        "cuenta": true,
-        "atomo": "sed-edicion"
-      },
-      {
-        "fecha": "2026-12-14",
-        "variante": "tareas: campos borrar crlf",
-        "inicio": 1797292074,
-        "segundos": 104,
+        "fecha": "2026-12-15",
+        "variante": "tareas: caracteres borrar crlf",
+        "inicio": 1797366964,
+        "segundos": 76,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -3193,45 +3244,59 @@
         "atomo": "cut-tr"
       },
       {
-        "fecha": "2026-12-14",
-        "variante": "tareas: tipo info news · tipo: case · info: expand -t · news: findutils/option",
-        "inicio": 1797292182,
-        "segundos": 114,
+        "fecha": "2026-12-15",
+        "variante": "tareas: http rango grupos",
+        "inicio": 1797367043,
+        "segundos": 546,
         "pista": 0,
-        "checks": 2,
+        "checks": 1,
+        "reinicios": 0,
+        "resultado": "lento",
+        "nivel_antes": 2,
+        "nivel_despues": 2,
+        "cuenta": false,
+        "atomo": "sed-edicion"
+      },
+      {
+        "fecha": "2026-12-15",
+        "variante": "tareas: top columna repetidos · 19 ventas",
+        "inicio": 1797367593,
+        "segundos": 118,
+        "pista": 0,
+        "checks": 1,
         "reinicios": 0,
         "resultado": "limpio",
         "nivel_antes": 3,
         "nivel_despues": 3,
         "cuenta": false,
-        "atomo": "mas-ayuda"
+        "atomo": "sort-uniq"
       },
       {
-        "fecha": "2026-12-14",
-        "variante": "tareas: columna unicos repetidos · 19 ventas",
-        "inicio": 1797292299,
-        "segundos": 139,
+        "fecha": "2026-12-15",
+        "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+        "inicio": 1797367715,
+        "segundos": 83,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
         "resultado": "limpio",
-        "nivel_antes": 2,
-        "nivel_despues": 2,
+        "nivel_antes": 3,
+        "nivel_despues": 3,
         "cuenta": false,
-        "atomo": "sort-uniq"
+        "atomo": "diff-parche"
       }
     ],
     "sala": {
-      "atomo": "sort-uniq",
-      "nivel": 2,
-      "semilla": 996998459,
-      "variante": "tareas: columna unicos repetidos · 19 ventas",
+      "atomo": "diff-parche",
+      "nivel": 3,
+      "semilla": 149775780,
+      "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
       "cuenta": false,
-      "inicio": 1797292299,
+      "inicio": 1797367715,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 139
+      "segundos": 83
     }
   },
   "katas": [
@@ -6743,6 +6808,82 @@
           "nivel_despues": 2,
           "cuenta": false,
           "atomo": "sort-uniq"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-15",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: numerico columna unicos · 19 ventas",
+          "inicio": 1797366868,
+          "segundos": 93,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "sort-uniq"
+        },
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: caracteres borrar crlf",
+          "inicio": 1797366964,
+          "segundos": 76,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "cut-tr"
+        },
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: http rango grupos",
+          "inicio": 1797367043,
+          "segundos": 546,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "sed-edicion"
+        },
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: top columna repetidos · 19 ventas",
+          "inicio": 1797367593,
+          "segundos": 118,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "sort-uniq"
+        },
+        {
+          "fecha": "2026-12-15",
+          "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+          "inicio": 1797367715,
+          "segundos": 83,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "diff-parche"
         }
       ]
     }
