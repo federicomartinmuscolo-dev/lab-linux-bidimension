@@ -1701,7 +1701,7 @@
     },
     "mas-ayuda": {
       "nivel": 3,
-      "repeticiones": 25,
+      "repeticiones": 26,
       "registros": [
         {
           "fecha": "2026-11-27",
@@ -2005,10 +2005,23 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: info paquete news · info: split -d · paquete de: man · news: tar/option",
+          "inicio": 1797625125,
+          "segundos": 181,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-21",
-      "ultimo": "2026-12-14"
+      "ultimo": "2026-12-18"
     },
     "fhs": {
       "nivel": 4,
@@ -2636,7 +2649,7 @@
     },
     "diff-parche": {
       "nivel": 3,
-      "repeticiones": 9,
+      "repeticiones": 12,
       "registros": [
         {
           "fecha": "2026-12-08",
@@ -2746,14 +2759,53 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: crear aplicar iguales · 4 versiones iguales · con línea borrada",
+          "inicio": 1797447185,
+          "segundos": 62,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+          "inicio": 1797533237,
+          "segundos": 56,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: crear aplicar iguales · 1 versiones iguales · con línea borrada",
+          "inicio": 1797624784,
+          "segundos": 55,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-19",
-      "ultimo": "2026-12-15"
+      "ultimo": "2026-12-18"
     },
     "grep": {
       "nivel": 3,
-      "repeticiones": 8,
+      "repeticiones": 11,
       "registros": [
         {
           "fecha": "2026-12-08",
@@ -2850,14 +2902,53 @@
           "nivel_antes": 2,
           "nivel_despues": 3,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: invertir linea archivos · 37 líneas de log, 2 con 404 · /admin en la línea 15 · 'ListenAddress 0.0.0.0' en 2 archivos",
+          "inicio": 1797447251,
+          "segundos": 160,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: contar palabra archivos · 34 líneas de log, 7 con 404 · /admin en la línea 19 · 'X11Forwarding yes' en 2 archivos",
+          "inicio": 1797533297,
+          "segundos": 104,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: contar linea archivos · 29 líneas de log, 6 con 404 · /admin en la línea 27 · 'PermitRootLogin yes' en 2 archivos",
+          "inicio": 1797624842,
+          "segundos": 69,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-19",
-      "ultimo": "2026-12-12"
+      "ultimo": "2026-12-18"
     },
     "grep-regex": {
       "nivel": 3,
-      "repeticiones": 10,
+      "repeticiones": 13,
       "registros": [
         {
           "fecha": "2026-12-08",
@@ -2979,10 +3070,49 @@
           "nivel_antes": 2,
           "nivel_despues": 3,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: ips emails limpio · 37 líneas de log · 8 con 404",
+          "inicio": 1797447414,
+          "segundos": 260,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: contar ips emails · 31 líneas de log · 8 con 404",
+          "inicio": 1797533405,
+          "segundos": 135,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: ips emails limpio · 34 líneas de log · 5 con 404",
+          "inicio": 1797624914,
+          "segundos": 208,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-20",
-      "ultimo": "2026-12-13"
+      "ultimo": "2026-12-18"
     },
     "sort-uniq": {
       "nivel": 3,
@@ -3068,8 +3198,8 @@
       "ultimo": "2026-12-15"
     },
     "cut-tr": {
-      "nivel": 2,
-      "repeticiones": 5,
+      "nivel": 3,
+      "repeticiones": 8,
       "registros": [
         {
           "fecha": "2026-12-12",
@@ -3134,14 +3264,53 @@
           "nivel_antes": 2,
           "nivel_despues": 2,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: campos mayus borrar",
+          "inicio": 1797446995,
+          "segundos": 61,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: campos apretar crlf",
+          "inicio": 1797533176,
+          "segundos": 58,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: caracteres apretar crlf",
+          "inicio": 1797624691,
+          "segundos": 91,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-12-16",
-      "ultimo": "2026-12-15"
+      "proximo": "2026-12-23",
+      "ultimo": "2026-12-18"
     },
     "sed-edicion": {
-      "nivel": 2,
-      "repeticiones": 3,
+      "nivel": 3,
+      "repeticiones": 5,
       "registros": [
         {
           "fecha": "2026-12-13",
@@ -3181,34 +3350,60 @@
           "nivel_antes": 2,
           "nivel_despues": 2,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: http puerto rango",
+          "inicio": 1797447061,
+          "segundos": 121,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: http puerto borrar",
+          "inicio": 1797533051,
+          "segundos": 121,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-17",
-      "ultimo": "2026-12-15"
+      "proximo": "2026-12-24",
+      "ultimo": "2026-12-17"
     }
   },
   "kata": {
-    "fecha": "2026-12-15",
-    "inicio": 1797366866,
+    "fecha": "2026-12-18",
+    "inicio": 1797624691,
     "cola": [
-      {
-        "atomo": "sort-uniq",
-        "cuenta": true
-      },
       {
         "atomo": "cut-tr",
         "cuenta": false
       },
       {
-        "atomo": "sed-edicion",
-        "cuenta": false
-      },
-      {
-        "atomo": "sort-uniq",
-        "cuenta": false
-      },
-      {
         "atomo": "diff-parche",
+        "cuenta": false
+      },
+      {
+        "atomo": "grep",
+        "cuenta": false
+      },
+      {
+        "atomo": "grep-regex",
+        "cuenta": false
+      },
+      {
+        "atomo": "mas-ayuda",
         "cuenta": false
       }
     ],
@@ -3216,52 +3411,10 @@
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-15",
-        "variante": "tareas: numerico columna unicos · 19 ventas",
-        "inicio": 1797366868,
-        "segundos": 93,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 2,
-        "nivel_despues": 3,
-        "cuenta": true,
-        "atomo": "sort-uniq"
-      },
-      {
-        "fecha": "2026-12-15",
-        "variante": "tareas: caracteres borrar crlf",
-        "inicio": 1797366964,
-        "segundos": 76,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 2,
-        "nivel_despues": 2,
-        "cuenta": false,
-        "atomo": "cut-tr"
-      },
-      {
-        "fecha": "2026-12-15",
-        "variante": "tareas: http rango grupos",
-        "inicio": 1797367043,
-        "segundos": 546,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "lento",
-        "nivel_antes": 2,
-        "nivel_despues": 2,
-        "cuenta": false,
-        "atomo": "sed-edicion"
-      },
-      {
-        "fecha": "2026-12-15",
-        "variante": "tareas: top columna repetidos · 19 ventas",
-        "inicio": 1797367593,
-        "segundos": 118,
+        "fecha": "2026-12-18",
+        "variante": "tareas: caracteres apretar crlf",
+        "inicio": 1797624691,
+        "segundos": 91,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -3269,13 +3422,13 @@
         "nivel_antes": 3,
         "nivel_despues": 3,
         "cuenta": false,
-        "atomo": "sort-uniq"
+        "atomo": "cut-tr"
       },
       {
-        "fecha": "2026-12-15",
-        "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
-        "inicio": 1797367715,
-        "segundos": 83,
+        "fecha": "2026-12-18",
+        "variante": "tareas: crear aplicar iguales · 1 versiones iguales · con línea borrada",
+        "inicio": 1797624784,
+        "segundos": 55,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -3284,19 +3437,61 @@
         "nivel_despues": 3,
         "cuenta": false,
         "atomo": "diff-parche"
+      },
+      {
+        "fecha": "2026-12-18",
+        "variante": "tareas: contar linea archivos · 29 líneas de log, 6 con 404 · /admin en la línea 27 · 'PermitRootLogin yes' en 2 archivos",
+        "inicio": 1797624842,
+        "segundos": 69,
+        "pista": 0,
+        "checks": 1,
+        "reinicios": 0,
+        "resultado": "limpio",
+        "nivel_antes": 3,
+        "nivel_despues": 3,
+        "cuenta": false,
+        "atomo": "grep"
+      },
+      {
+        "fecha": "2026-12-18",
+        "variante": "tareas: ips emails limpio · 34 líneas de log · 5 con 404",
+        "inicio": 1797624914,
+        "segundos": 208,
+        "pista": 0,
+        "checks": 1,
+        "reinicios": 0,
+        "resultado": "limpio",
+        "nivel_antes": 3,
+        "nivel_despues": 3,
+        "cuenta": false,
+        "atomo": "grep-regex"
+      },
+      {
+        "fecha": "2026-12-18",
+        "variante": "tareas: info paquete news · info: split -d · paquete de: man · news: tar/option",
+        "inicio": 1797625125,
+        "segundos": 181,
+        "pista": 0,
+        "checks": 2,
+        "reinicios": 0,
+        "resultado": "limpio",
+        "nivel_antes": 3,
+        "nivel_despues": 3,
+        "cuenta": false,
+        "atomo": "mas-ayuda"
       }
     ],
     "sala": {
-      "atomo": "diff-parche",
+      "atomo": "mas-ayuda",
       "nivel": 3,
-      "semilla": 149775780,
-      "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+      "semilla": 985280521,
+      "variante": "tareas: info paquete news · info: split -d · paquete de: man · news: tar/option",
       "cuenta": false,
-      "inicio": 1797367715,
+      "inicio": 1797625125,
       "estado": "superada",
       "pista": 0,
-      "checks": 1,
-      "segundos": 83
+      "checks": 2,
+      "segundos": 181
     }
   },
   "katas": [
@@ -6884,6 +7079,234 @@
           "nivel_despues": 3,
           "cuenta": false,
           "atomo": "diff-parche"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-16",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: campos mayus borrar",
+          "inicio": 1797446995,
+          "segundos": 61,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "cut-tr"
+        },
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: http puerto rango",
+          "inicio": 1797447061,
+          "segundos": 121,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 2,
+          "cuenta": false,
+          "atomo": "sed-edicion"
+        },
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: crear aplicar iguales · 4 versiones iguales · con línea borrada",
+          "inicio": 1797447185,
+          "segundos": 62,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "diff-parche"
+        },
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: invertir linea archivos · 37 líneas de log, 2 con 404 · /admin en la línea 15 · 'ListenAddress 0.0.0.0' en 2 archivos",
+          "inicio": 1797447251,
+          "segundos": 160,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "grep"
+        },
+        {
+          "fecha": "2026-12-16",
+          "variante": "tareas: ips emails limpio · 37 líneas de log · 8 con 404",
+          "inicio": 1797447414,
+          "segundos": 260,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "grep-regex"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-17",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: http puerto borrar",
+          "inicio": 1797533051,
+          "segundos": 121,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 2,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "sed-edicion"
+        },
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: campos apretar crlf",
+          "inicio": 1797533176,
+          "segundos": 58,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "cut-tr"
+        },
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+          "inicio": 1797533237,
+          "segundos": 56,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "diff-parche"
+        },
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: contar palabra archivos · 34 líneas de log, 7 con 404 · /admin en la línea 19 · 'X11Forwarding yes' en 2 archivos",
+          "inicio": 1797533297,
+          "segundos": 104,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "grep"
+        },
+        {
+          "fecha": "2026-12-17",
+          "variante": "tareas: contar ips emails · 31 líneas de log · 8 con 404",
+          "inicio": 1797533405,
+          "segundos": 135,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "grep-regex"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-18",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: caracteres apretar crlf",
+          "inicio": 1797624691,
+          "segundos": 91,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "cut-tr"
+        },
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: crear aplicar iguales · 1 versiones iguales · con línea borrada",
+          "inicio": 1797624784,
+          "segundos": 55,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "diff-parche"
+        },
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: contar linea archivos · 29 líneas de log, 6 con 404 · /admin en la línea 27 · 'PermitRootLogin yes' en 2 archivos",
+          "inicio": 1797624842,
+          "segundos": 69,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "grep"
+        },
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: ips emails limpio · 34 líneas de log · 5 con 404",
+          "inicio": 1797624914,
+          "segundos": 208,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "grep-regex"
+        },
+        {
+          "fecha": "2026-12-18",
+          "variante": "tareas: info paquete news · info: split -d · paquete de: man · news: tar/option",
+          "inicio": 1797625125,
+          "segundos": 181,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
         }
       ]
     }
