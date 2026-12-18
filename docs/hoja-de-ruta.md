@@ -117,6 +117,26 @@ Las etapas 0 a 5 tienen 98 lecciones y 45 desafíos. Casi todas son cápsulas de
 
 **Antes del Acto III**, en la VM: `sudo apt install acl` (la lección de ACL lo pide). En WSL, si querés usar `sg` en la lección de grupos: `sudo apt install util-linux-extra`.
 
+## La ruta SOC (mientras estudiás Cisco CyberOps y Security+)
+
+Desde diciembre de 2026 tu foco está en SOC y en Security+. La kata sigue todos los días (15 a 20 minutos), porque mantiene lo que ya sabés. Pero en el Aula **no hace falta seguir el orden del mapa**: con `aula empezar <tema>` tomás la lección que quieras. Esta es la que más te sirve para lo que estás estudiando, en este orden:
+
+| # | Lecciones (en orden) | Lo que te da para SOC y Security+ | Además abre |
+| :-- | :-- | :-- | :-- |
+| 1 | `awk` · `awk-filtros` · `awk-cuentas` | **análisis de logs**: contar por IP, por usuario o por hora; filtrar por un campo; quedarte con el máximo. Lo que hace un analista todo el día | los desafíos `awk-campos` y `awk-cuentas`, y el encargo **registros** del Despacho (auditar los registros de acceso de un estudio contable) |
+| 2 | `bytes` · `base64` · `cifrar` | codificar no es cifrar; los números mágicos (la extensión miente); base64 en payloads y adjuntos; hash frente a cifrado | el desafío `binarios` |
+| 3 | `permisos` · `permisos-carpetas` · `chmod-letras` | rwx y octal: leer un `ls -l` y decir quién puede qué. La base del mínimo privilegio | el desafío `permisos` |
+| 4 | `identidad` · `umask` · `setuid` · `setgid-sticky` | con qué identidad corre cada proceso; SUID como camino de escalada de privilegios; las carpetas compartidas | `umask-grupos` y `bits-especiales` |
+| 5 | `usuarios` · `usuarios-cambios` | `/etc/passwd`, `/etc/shadow` y `/etc/group`: revisar cuentas (UID 0 de más, cuentas sin contraseña, bajas que siguen activas) | `usuarios-grupos` |
+| 6 | `procesos` · `trabajos` · `senales` · `fhs-virtual` | qué corre, quién lo lanzó y desde dónde (`ps`, `/proc/PID`); cómo frenarlo | `procesos` (`fhs-sistema` se abre después, con `fhs-montajes`) |
+| 7 | `red` · `nombres` · `puertos` | qué escucha y hacia dónde habla la máquina (`ip`, `ss -tln`, DNS, `curl`): lo primero que se mira en un equipo comprometido | `red` |
+| 8 | `cron` · `cron-entorno` · `systemd` · `servicio` · `timers` | **persistencia**: dónde se esconde algo que vuelve a arrancar (cron, servicios, timers) y dónde quedan sus huellas (el journal) | `cron` y `systemd` |
+
+- **Una lección por día alcanza.** Si un día hay poco tiempo, la kata sola está bien.
+- Cada lección supone las anteriores del mapa. Si al saltar aparece algo que no viste (una variable, un `if`), pedile al Tutor que te lo explique antes de seguir.
+- Lo que queda afuera por ahora (scripts, git, vim, ACL, discos, el Acto V) no se pierde: lo retomás después de Security+.
+- **En lab-server**, los retos que acompañan esta ruta son `quien-entro` (fuerza bruta contra root en `auth.log`) y `leer-logs`. Son trabajo de SOC adentro de un servidor.
+
 ## lab-server (antes del Despacho)
 
 Para sentirte cómodo **adentro** de un servidor antes de auditar uno, está `D:\lab-server`. Es otro repo, en la misma VM: entrás por `ssh srv` a un servidor de práctica con sudo, y vas reto por reto, primero guiado y después solo. Se usa abriendo una conversación nueva en `D:\lab-server` con **`/mentor`**, uno o dos retos por sesión, los días que no hay lección nueva. Los módulos 0 a 2 están abiertos. Los siguientes se escriben cuando apruebes en el Aula las lecciones de cada tema.
