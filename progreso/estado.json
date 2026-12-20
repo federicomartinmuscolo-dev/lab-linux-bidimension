@@ -2648,8 +2648,8 @@
       "ultimo": "2026-12-10"
     },
     "diff-parche": {
-      "nivel": 3,
-      "repeticiones": 12,
+      "nivel": 4,
+      "repeticiones": 14,
       "registros": [
         {
           "fecha": "2026-12-08",
@@ -2798,14 +2798,40 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+          "inicio": 1797723694,
+          "segundos": 55,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+          "inicio": 1797723869,
+          "segundos": 68,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-12-19",
-      "ultimo": "2026-12-18"
+      "proximo": "2027-01-09",
+      "ultimo": "2026-12-19"
     },
     "grep": {
-      "nivel": 3,
-      "repeticiones": 11,
+      "nivel": 4,
+      "repeticiones": 13,
       "registros": [
         {
           "fecha": "2026-12-08",
@@ -2941,10 +2967,36 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: contar palabra invertir · 34 líneas de log, 9 con 404 · /admin en la línea 18 · 'PasswordAuthentication yes' en 3 archivos",
+          "inicio": 1797723752,
+          "segundos": 62,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: contar palabra archivos · 30 líneas de log, 6 con 404 · /admin en la línea 25 · 'PermitRootLogin yes' en 1 archivos",
+          "inicio": 1797723941,
+          "segundos": 50,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-12-19",
-      "ultimo": "2026-12-18"
+      "proximo": "2027-01-09",
+      "ultimo": "2026-12-19"
     },
     "grep-regex": {
       "nivel": 3,
@@ -3199,7 +3251,7 @@
     },
     "cut-tr": {
       "nivel": 3,
-      "repeticiones": 8,
+      "repeticiones": 9,
       "registros": [
         {
           "fecha": "2026-12-12",
@@ -3303,10 +3355,23 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: caracteres apretar crlf",
+          "inicio": 1797723818,
+          "segundos": 48,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-23",
-      "ultimo": "2026-12-18"
+      "ultimo": "2026-12-19"
     },
     "sed-edicion": {
       "nivel": 3,
@@ -3383,9 +3448,17 @@
     }
   },
   "kata": {
-    "fecha": "2026-12-18",
-    "inicio": 1797624691,
+    "fecha": "2026-12-19",
+    "inicio": 1797723694,
     "cola": [
+      {
+        "atomo": "diff-parche",
+        "cuenta": true
+      },
+      {
+        "atomo": "grep",
+        "cuenta": true
+      },
       {
         "atomo": "cut-tr",
         "cuenta": false
@@ -3397,24 +3470,44 @@
       {
         "atomo": "grep",
         "cuenta": false
-      },
-      {
-        "atomo": "grep-regex",
-        "cuenta": false
-      },
-      {
-        "atomo": "mas-ayuda",
-        "cuenta": false
       }
     ],
     "pos": 4,
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-18",
+        "fecha": "2026-12-19",
+        "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+        "inicio": 1797723694,
+        "segundos": 55,
+        "pista": 0,
+        "checks": 1,
+        "reinicios": 0,
+        "resultado": "limpio",
+        "nivel_antes": 3,
+        "nivel_despues": 4,
+        "cuenta": true,
+        "atomo": "diff-parche"
+      },
+      {
+        "fecha": "2026-12-19",
+        "variante": "tareas: contar palabra invertir · 34 líneas de log, 9 con 404 · /admin en la línea 18 · 'PasswordAuthentication yes' en 3 archivos",
+        "inicio": 1797723752,
+        "segundos": 62,
+        "pista": 0,
+        "checks": 1,
+        "reinicios": 0,
+        "resultado": "limpio",
+        "nivel_antes": 3,
+        "nivel_despues": 4,
+        "cuenta": true,
+        "atomo": "grep"
+      },
+      {
+        "fecha": "2026-12-19",
         "variante": "tareas: caracteres apretar crlf",
-        "inicio": 1797624691,
-        "segundos": 91,
+        "inicio": 1797723818,
+        "segundos": 48,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -3425,73 +3518,45 @@
         "atomo": "cut-tr"
       },
       {
-        "fecha": "2026-12-18",
-        "variante": "tareas: crear aplicar iguales · 1 versiones iguales · con línea borrada",
-        "inicio": 1797624784,
-        "segundos": 55,
+        "fecha": "2026-12-19",
+        "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+        "inicio": 1797723869,
+        "segundos": 68,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
         "resultado": "limpio",
-        "nivel_antes": 3,
-        "nivel_despues": 3,
+        "nivel_antes": 4,
+        "nivel_despues": 4,
         "cuenta": false,
         "atomo": "diff-parche"
       },
       {
-        "fecha": "2026-12-18",
-        "variante": "tareas: contar linea archivos · 29 líneas de log, 6 con 404 · /admin en la línea 27 · 'PermitRootLogin yes' en 2 archivos",
-        "inicio": 1797624842,
-        "segundos": 69,
+        "fecha": "2026-12-19",
+        "variante": "tareas: contar palabra archivos · 30 líneas de log, 6 con 404 · /admin en la línea 25 · 'PermitRootLogin yes' en 1 archivos",
+        "inicio": 1797723941,
+        "segundos": 50,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
         "resultado": "limpio",
-        "nivel_antes": 3,
-        "nivel_despues": 3,
+        "nivel_antes": 4,
+        "nivel_despues": 4,
         "cuenta": false,
         "atomo": "grep"
-      },
-      {
-        "fecha": "2026-12-18",
-        "variante": "tareas: ips emails limpio · 34 líneas de log · 5 con 404",
-        "inicio": 1797624914,
-        "segundos": 208,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 3,
-        "nivel_despues": 3,
-        "cuenta": false,
-        "atomo": "grep-regex"
-      },
-      {
-        "fecha": "2026-12-18",
-        "variante": "tareas: info paquete news · info: split -d · paquete de: man · news: tar/option",
-        "inicio": 1797625125,
-        "segundos": 181,
-        "pista": 0,
-        "checks": 2,
-        "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 3,
-        "nivel_despues": 3,
-        "cuenta": false,
-        "atomo": "mas-ayuda"
       }
     ],
     "sala": {
-      "atomo": "mas-ayuda",
-      "nivel": 3,
-      "semilla": 985280521,
-      "variante": "tareas: info paquete news · info: split -d · paquete de: man · news: tar/option",
+      "atomo": "grep",
+      "nivel": 4,
+      "semilla": 136210309,
+      "variante": "tareas: contar palabra archivos · 30 líneas de log, 6 con 404 · /admin en la línea 25 · 'PermitRootLogin yes' en 1 archivos",
       "cuenta": false,
-      "inicio": 1797625125,
+      "inicio": 1797723941,
       "estado": "superada",
       "pista": 0,
-      "checks": 2,
-      "segundos": 181
+      "checks": 1,
+      "segundos": 50
     }
   },
   "katas": [
@@ -7307,6 +7372,82 @@
           "nivel_despues": 3,
           "cuenta": false,
           "atomo": "mas-ayuda"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+          "inicio": 1797723694,
+          "segundos": 55,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "diff-parche"
+        },
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: contar palabra invertir · 34 líneas de log, 9 con 404 · /admin en la línea 18 · 'PasswordAuthentication yes' en 3 archivos",
+          "inicio": 1797723752,
+          "segundos": 62,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "grep"
+        },
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: caracteres apretar crlf",
+          "inicio": 1797723818,
+          "segundos": 48,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "cut-tr"
+        },
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: crear aplicar iguales · 2 versiones iguales · con línea borrada",
+          "inicio": 1797723869,
+          "segundos": 68,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false,
+          "atomo": "diff-parche"
+        },
+        {
+          "fecha": "2026-12-19",
+          "variante": "tareas: contar palabra archivos · 30 líneas de log, 6 con 404 · /admin en la línea 25 · 'PermitRootLogin yes' en 1 archivos",
+          "inicio": 1797723941,
+          "segundos": 50,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false,
+          "atomo": "grep"
         }
       ]
     }
