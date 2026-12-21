@@ -1701,7 +1701,7 @@
     },
     "mas-ayuda": {
       "nivel": 3,
-      "repeticiones": 27,
+      "repeticiones": 29,
       "registros": [
         {
           "fecha": "2026-11-27",
@@ -2031,10 +2031,36 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: tipo builtin info · tipo: read · builtin: cd -P · info: nl -i",
+          "inicio": 1797882679,
+          "segundos": 225,
+          "pista": 0,
+          "checks": 3,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: tipo builtin paquete · tipo: read · builtin: type -t · paquete de: find",
+          "inicio": 1797883059,
+          "segundos": 119,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-12-21",
-      "ultimo": "2026-12-20"
+      "proximo": "2026-12-22",
+      "ultimo": "2026-12-21"
     },
     "fhs": {
       "nivel": 4,
@@ -3012,8 +3038,8 @@
       "ultimo": "2026-12-19"
     },
     "grep-regex": {
-      "nivel": 3,
-      "repeticiones": 15,
+      "nivel": 4,
+      "repeticiones": 17,
       "registros": [
         {
           "fecha": "2026-12-08",
@@ -3200,10 +3226,36 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: ips emails limpio · 37 líneas de log · 3 con 404",
+          "inicio": 1797882534,
+          "segundos": 142,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: contar emails limpio · 37 líneas de log · 5 con 404",
+          "inicio": 1797882958,
+          "segundos": 98,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-12-21",
-      "ultimo": "2026-12-20"
+      "proximo": "2027-01-11",
+      "ultimo": "2026-12-21"
     },
     "sort-uniq": {
       "nivel": 3,
@@ -3290,7 +3342,7 @@
     },
     "cut-tr": {
       "nivel": 3,
-      "repeticiones": 10,
+      "repeticiones": 11,
       "registros": [
         {
           "fecha": "2026-12-12",
@@ -3420,10 +3472,23 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: campos caracteres apretar",
+          "inicio": 1797882908,
+          "segundos": 47,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-23",
-      "ultimo": "2026-12-20"
+      "ultimo": "2026-12-21"
     },
     "sed-edicion": {
       "nivel": 3,
@@ -3513,11 +3578,15 @@
     }
   },
   "kata": {
-    "fecha": "2026-12-20",
-    "inicio": 1797769100,
+    "fecha": "2026-12-21",
+    "inicio": 1797882534,
     "cola": [
       {
         "atomo": "grep-regex",
+        "cuenta": true
+      },
+      {
+        "atomo": "mas-ayuda",
         "cuenta": true
       },
       {
@@ -3531,34 +3600,44 @@
       {
         "atomo": "mas-ayuda",
         "cuenta": false
-      },
-      {
-        "atomo": "sed-edicion",
-        "cuenta": false
       }
     ],
     "pos": 4,
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-20",
-        "variante": "tareas: contar emails limpio · 28 líneas de log · 6 con 404",
-        "inicio": 1797769100,
-        "segundos": 289,
+        "fecha": "2026-12-21",
+        "variante": "tareas: ips emails limpio · 37 líneas de log · 3 con 404",
+        "inicio": 1797882534,
+        "segundos": 142,
         "pista": 0,
         "checks": 1,
+        "reinicios": 0,
+        "resultado": "limpio",
+        "nivel_antes": 3,
+        "nivel_despues": 4,
+        "cuenta": true,
+        "atomo": "grep-regex"
+      },
+      {
+        "fecha": "2026-12-21",
+        "variante": "tareas: tipo builtin info · tipo: read · builtin: cd -P · info: nl -i",
+        "inicio": 1797882679,
+        "segundos": 225,
+        "pista": 0,
+        "checks": 3,
         "reinicios": 0,
         "resultado": "lento",
         "nivel_antes": 3,
         "nivel_despues": 3,
         "cuenta": true,
-        "atomo": "grep-regex"
+        "atomo": "mas-ayuda"
       },
       {
-        "fecha": "2026-12-20",
-        "variante": "tareas: caracteres apretar crlf",
-        "inicio": 1797769395,
-        "segundos": 52,
+        "fecha": "2026-12-21",
+        "variante": "tareas: campos caracteres apretar",
+        "inicio": 1797882908,
+        "segundos": 47,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -3569,23 +3648,23 @@
         "atomo": "cut-tr"
       },
       {
-        "fecha": "2026-12-20",
-        "variante": "tareas: contar emails limpio · 28 líneas de log · 4 con 404",
-        "inicio": 1797769454,
-        "segundos": 167,
+        "fecha": "2026-12-21",
+        "variante": "tareas: contar emails limpio · 37 líneas de log · 5 con 404",
+        "inicio": 1797882958,
+        "segundos": 98,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
         "resultado": "limpio",
-        "nivel_antes": 3,
-        "nivel_despues": 3,
+        "nivel_antes": 4,
+        "nivel_despues": 4,
         "cuenta": false,
         "atomo": "grep-regex"
       },
       {
-        "fecha": "2026-12-20",
-        "variante": "tareas: tipo builtin info · tipo: pwd · builtin: kill -l · info: seq -s",
-        "inicio": 1797769625,
+        "fecha": "2026-12-21",
+        "variante": "tareas: tipo builtin paquete · tipo: read · builtin: type -t · paquete de: find",
+        "inicio": 1797883059,
         "segundos": 119,
         "pista": 0,
         "checks": 1,
@@ -3595,33 +3674,19 @@
         "nivel_despues": 3,
         "cuenta": false,
         "atomo": "mas-ayuda"
-      },
-      {
-        "fecha": "2026-12-20",
-        "variante": "tareas: http rango grupos · rango por sección",
-        "inicio": 1797769747,
-        "segundos": 465,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "lento",
-        "nivel_antes": 3,
-        "nivel_despues": 3,
-        "cuenta": false,
-        "atomo": "sed-edicion"
       }
     ],
     "sala": {
-      "atomo": "sed-edicion",
+      "atomo": "mas-ayuda",
       "nivel": 3,
-      "semilla": 14189638,
-      "variante": "tareas: http rango grupos · rango por sección",
+      "semilla": 19498155,
+      "variante": "tareas: tipo builtin paquete · tipo: read · builtin: type -t · paquete de: find",
       "cuenta": false,
-      "inicio": 1797769747,
+      "inicio": 1797883059,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 465
+      "segundos": 119
     }
   },
   "katas": [
@@ -7589,6 +7654,82 @@
           "nivel_despues": 3,
           "cuenta": false,
           "atomo": "sed-edicion"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: ips emails limpio · 37 líneas de log · 3 con 404",
+          "inicio": 1797882534,
+          "segundos": 142,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "grep-regex"
+        },
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: tipo builtin info · tipo: read · builtin: cd -P · info: nl -i",
+          "inicio": 1797882679,
+          "segundos": 225,
+          "pista": 0,
+          "checks": 3,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: campos caracteres apretar",
+          "inicio": 1797882908,
+          "segundos": 47,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "cut-tr"
+        },
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: contar emails limpio · 37 líneas de log · 5 con 404",
+          "inicio": 1797882958,
+          "segundos": 98,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false,
+          "atomo": "grep-regex"
+        },
+        {
+          "fecha": "2026-12-21",
+          "variante": "tareas: tipo builtin paquete · tipo: read · builtin: type -t · paquete de: find",
+          "inicio": 1797883059,
+          "segundos": 119,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
         }
       ]
     }
