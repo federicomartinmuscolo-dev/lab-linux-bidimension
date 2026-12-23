@@ -1700,8 +1700,8 @@
       "ultimo": "2026-12-08"
     },
     "mas-ayuda": {
-      "nivel": 3,
-      "repeticiones": 29,
+      "nivel": 4,
+      "repeticiones": 31,
       "registros": [
         {
           "fecha": "2026-11-27",
@@ -2057,10 +2057,36 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: info paquete news · info: expand -t · paquete de: less · news: findutils/bug",
+          "inicio": 1798055933,
+          "segundos": 161,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: builtin info paquete · builtin: cd -P · info: seq -s · paquete de: gzip",
+          "inicio": 1798056354,
+          "segundos": 85,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-12-22",
-      "ultimo": "2026-12-21"
+      "proximo": "2027-01-13",
+      "ultimo": "2026-12-23"
     },
     "fhs": {
       "nivel": 4,
@@ -3258,8 +3284,8 @@
       "ultimo": "2026-12-21"
     },
     "sort-uniq": {
-      "nivel": 3,
-      "repeticiones": 6,
+      "nivel": 4,
+      "repeticiones": 7,
       "registros": [
         {
           "fecha": "2026-12-11",
@@ -3335,14 +3361,27 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: top columna repetidos · 19 ventas",
+          "inicio": 1798056097,
+          "segundos": 196,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-22",
-      "ultimo": "2026-12-15"
+      "proximo": "2027-01-13",
+      "ultimo": "2026-12-23"
     },
     "cut-tr": {
-      "nivel": 3,
-      "repeticiones": 11,
+      "nivel": 4,
+      "repeticiones": 12,
       "registros": [
         {
           "fecha": "2026-12-12",
@@ -3485,14 +3524,27 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: campos apretar crlf",
+          "inicio": 1798056297,
+          "segundos": 54,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-23",
-      "ultimo": "2026-12-21"
+      "proximo": "2027-01-13",
+      "ultimo": "2026-12-23"
     },
     "sed-edicion": {
       "nivel": 3,
-      "repeticiones": 6,
+      "repeticiones": 7,
       "registros": [
         {
           "fecha": "2026-12-13",
@@ -3571,34 +3623,47 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: http rango grupos · rango por sección",
+          "inicio": 1798056443,
+          "segundos": 249,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-24",
-      "ultimo": "2026-12-20"
+      "ultimo": "2026-12-23"
     }
   },
   "kata": {
-    "fecha": "2026-12-21",
-    "inicio": 1797882534,
+    "fecha": "2026-12-23",
+    "inicio": 1798055932,
     "cola": [
       {
-        "atomo": "grep-regex",
+        "atomo": "mas-ayuda",
         "cuenta": true
       },
       {
-        "atomo": "mas-ayuda",
+        "atomo": "sort-uniq",
         "cuenta": true
       },
       {
         "atomo": "cut-tr",
-        "cuenta": false
-      },
-      {
-        "atomo": "grep-regex",
-        "cuenta": false
+        "cuenta": true
       },
       {
         "atomo": "mas-ayuda",
+        "cuenta": false
+      },
+      {
+        "atomo": "sed-edicion",
         "cuenta": false
       }
     ],
@@ -3606,10 +3671,24 @@
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-21",
-        "variante": "tareas: ips emails limpio · 37 líneas de log · 3 con 404",
-        "inicio": 1797882534,
-        "segundos": 142,
+        "fecha": "2026-12-23",
+        "variante": "tareas: info paquete news · info: expand -t · paquete de: less · news: findutils/bug",
+        "inicio": 1798055933,
+        "segundos": 161,
+        "pista": 0,
+        "checks": 2,
+        "reinicios": 0,
+        "resultado": "limpio",
+        "nivel_antes": 3,
+        "nivel_despues": 4,
+        "cuenta": true,
+        "atomo": "mas-ayuda"
+      },
+      {
+        "fecha": "2026-12-23",
+        "variante": "tareas: top columna repetidos · 19 ventas",
+        "inicio": 1798056097,
+        "segundos": 196,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -3617,41 +3696,27 @@
         "nivel_antes": 3,
         "nivel_despues": 4,
         "cuenta": true,
-        "atomo": "grep-regex"
+        "atomo": "sort-uniq"
       },
       {
-        "fecha": "2026-12-21",
-        "variante": "tareas: tipo builtin info · tipo: read · builtin: cd -P · info: nl -i",
-        "inicio": 1797882679,
-        "segundos": 225,
-        "pista": 0,
-        "checks": 3,
-        "reinicios": 0,
-        "resultado": "lento",
-        "nivel_antes": 3,
-        "nivel_despues": 3,
-        "cuenta": true,
-        "atomo": "mas-ayuda"
-      },
-      {
-        "fecha": "2026-12-21",
-        "variante": "tareas: campos caracteres apretar",
-        "inicio": 1797882908,
-        "segundos": 47,
+        "fecha": "2026-12-23",
+        "variante": "tareas: campos apretar crlf",
+        "inicio": 1798056297,
+        "segundos": 54,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
         "resultado": "limpio",
         "nivel_antes": 3,
-        "nivel_despues": 3,
-        "cuenta": false,
+        "nivel_despues": 4,
+        "cuenta": true,
         "atomo": "cut-tr"
       },
       {
-        "fecha": "2026-12-21",
-        "variante": "tareas: contar emails limpio · 37 líneas de log · 5 con 404",
-        "inicio": 1797882958,
-        "segundos": 98,
+        "fecha": "2026-12-23",
+        "variante": "tareas: builtin info paquete · builtin: cd -P · info: seq -s · paquete de: gzip",
+        "inicio": 1798056354,
+        "segundos": 85,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -3659,34 +3724,34 @@
         "nivel_antes": 4,
         "nivel_despues": 4,
         "cuenta": false,
-        "atomo": "grep-regex"
+        "atomo": "mas-ayuda"
       },
       {
-        "fecha": "2026-12-21",
-        "variante": "tareas: tipo builtin paquete · tipo: read · builtin: type -t · paquete de: find",
-        "inicio": 1797883059,
-        "segundos": 119,
+        "fecha": "2026-12-23",
+        "variante": "tareas: http rango grupos · rango por sección",
+        "inicio": 1798056443,
+        "segundos": 249,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
-        "resultado": "limpio",
+        "resultado": "lento",
         "nivel_antes": 3,
         "nivel_despues": 3,
         "cuenta": false,
-        "atomo": "mas-ayuda"
+        "atomo": "sed-edicion"
       }
     ],
     "sala": {
-      "atomo": "mas-ayuda",
+      "atomo": "sed-edicion",
       "nivel": 3,
-      "semilla": 19498155,
-      "variante": "tareas: tipo builtin paquete · tipo: read · builtin: type -t · paquete de: find",
+      "semilla": 499985227,
+      "variante": "tareas: http rango grupos · rango por sección",
       "cuenta": false,
-      "inicio": 1797883059,
+      "inicio": 1798056443,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 119
+      "segundos": 249
     }
   },
   "katas": [
@@ -7730,6 +7795,82 @@
           "nivel_despues": 3,
           "cuenta": false,
           "atomo": "mas-ayuda"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: info paquete news · info: expand -t · paquete de: less · news: findutils/bug",
+          "inicio": 1798055933,
+          "segundos": 161,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: top columna repetidos · 19 ventas",
+          "inicio": 1798056097,
+          "segundos": 196,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "sort-uniq"
+        },
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: campos apretar crlf",
+          "inicio": 1798056297,
+          "segundos": 54,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "cut-tr"
+        },
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: builtin info paquete · builtin: cd -P · info: seq -s · paquete de: gzip",
+          "inicio": 1798056354,
+          "segundos": 85,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false,
+          "atomo": "mas-ayuda"
+        },
+        {
+          "fecha": "2026-12-23",
+          "variante": "tareas: http rango grupos · rango por sección",
+          "inicio": 1798056443,
+          "segundos": 249,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": false,
+          "atomo": "sed-edicion"
         }
       ]
     }

@@ -1,78 +1,38 @@
 {
   "version": 1,
   "rutina": {
-    "fecha": "2026-12-13",
-    "inicio": 1797195637,
+    "fecha": "2026-12-21",
+    "inicio": 1797894374,
     "cola": [
       {
-        "ej": "ranking",
-        "nivel": 2,
+        "ej": "regex-grupos",
+        "nivel": 3,
         "ronda": 1
       },
       {
-        "ej": "ranking",
-        "nivel": 3,
+        "ej": "regex-grupos",
+        "nivel": 4,
         "ronda": 2
       },
       {
-        "ej": "ranking",
-        "nivel": 4,
+        "ej": "regex-grupos",
+        "nivel": 5,
         "ronda": 3
       }
     ],
-    "pos": 2,
-    "fin": true,
-    "resultados": [
-      {
-        "fecha": "2026-12-13",
-        "ej": "ranking",
-        "nivel": 2,
-        "ronda": 1,
-        "variante": "tareas: fallos repetidas · 34 accesos, 6 usuarios",
-        "inicio": 1797195638,
-        "segundos": 94,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio"
-      },
-      {
-        "fecha": "2026-12-13",
-        "ej": "ranking",
-        "nivel": 3,
-        "ronda": 2,
-        "variante": "tareas: fallos unicas cuantos · 34 accesos, 6 usuarios · con el usuario señuelo qa-fallos",
-        "inicio": 1797195736,
-        "segundos": 346,
-        "pista": 0,
-        "checks": 5,
-        "reinicios": 0,
-        "resultado": "limpio"
-      },
-      {
-        "fecha": "2026-12-13",
-        "ej": "ranking",
-        "nivel": 4,
-        "ronda": 3,
-        "variante": "tareas: fallos unicas cuantos · 33 accesos, 6 usuarios · con el usuario señuelo qa-fallos",
-        "inicio": 1797196085,
-        "segundos": 126,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio"
-      }
-    ],
+    "pos": 0,
+    "fin": false,
+    "resultados": [],
     "sala": {
-      "ej": "ranking",
-      "nivel": 4,
-      "semilla": 45920598,
-      "variante": "tareas: fallos unicas cuantos · 33 accesos, 6 usuarios · con el usuario señuelo qa-fallos",
-      "inicio": 1797196085,
-      "estado": "superada",
+      "ej": "regex-grupos",
+      "nivel": 3,
+      "semilla": 300525891,
+      "variante": "tareas: emails ips metodo · 6 emails válidos · métodos GET|DELETE · 8 líneas de log",
+      "inicio": 1797894375,
+      "estado": "abierta",
       "pista": 0,
-      "checks": 1,
-      "segundos": 126
+      "checks": 0,
+      "segundos": null
     }
   },
   "salas": [
