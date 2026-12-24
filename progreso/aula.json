@@ -477,6 +477,18 @@
       "con_pista": [],
       "con_solucion": [],
       "minutos": 10
+    },
+    "awk": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-23",
+      "desbloquea": "",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 16
     }
   },
   "actual": null
