@@ -9,3 +9,6 @@ finales-linea
 sed-sustituir
 sed-direcciones
 sed-en-el-lugar
+awk-columnas
+awk-condiciones
+awk-agrupar

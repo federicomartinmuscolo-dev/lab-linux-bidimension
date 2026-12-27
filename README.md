@@ -151,6 +151,9 @@ gim check                              # verifica · gim pista (sin costo) · gi
   | `sed-sustituir` | `sed s///` sin `-i`: la primera o todas (`g`), otro separador, anclar, la trampa del "adentro de" (httpss) y grupos `\1 \2` (invertir nombres, fechas a ISO, enmascarar IPs) | sed |
   | `sed-direcciones` | elegir líneas con sed: `-n` y `p`, `d`, rangos por número, patrones anclados y con `\[ \]`, el bloque de un `.ini` (`/a/,/b/`), de un patrón hasta el final (`$`) y `s` solo dentro de una sección | sed-direcciones |
   | `sed-en-el-lugar` | editar en el lugar con `sed -i`: anclar antes, `-i.bak` (y la trampa de correrlo dos veces), borrar líneas, varios archivos de una, una sección con un rango, y el enlace duro que `-i` separa | sed-en-el-lugar |
+  | `awk-columnas` | awk por columnas: el separador (`-F,`, `-F:` o los espacios), saltear la cabecera, reordenar, `$NF` frente a `NF`, líneas rotas y sumar | awk |
+  | `awk-condiciones` | filtrar el registro de un firewall: un texto exacto en una columna, números con la trampa de N/A, `&&`, una regex sobre un campo (`~`) y `-v` | awk-filtros |
+  | `awk-agrupar` | contar y sumar por IP, el ranking de bloqueadas, el promedio sin los datos que faltan y el máximo | awk-cuentas |
 
 ## Rutina diaria (más de 1 hora)
 
