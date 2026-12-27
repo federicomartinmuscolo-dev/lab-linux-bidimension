@@ -2,8 +2,8 @@
   "version": 1,
   "atomos": {
     "comodines": {
-      "nivel": 4,
-      "repeticiones": 12,
+      "nivel": 5,
+      "repeticiones": 13,
       "registros": [
         {
           "fecha": "2026-11-24",
@@ -144,10 +144,23 @@
           "nivel_antes": 4,
           "nivel_despues": 4,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: uno rango neg · .gif · trimestre 1",
+          "inicio": 1798383694,
+          "segundos": 115,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 5,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-27",
-      "ultimo": "2026-12-26"
+      "proximo": "2027-02-25",
+      "ultimo": "2026-12-27"
     },
     "crear-copiar": {
       "nivel": 4,
@@ -3595,8 +3608,8 @@
       "ultimo": "2026-12-23"
     },
     "sed-edicion": {
-      "nivel": 3,
-      "repeticiones": 8,
+      "nivel": 4,
+      "repeticiones": 9,
       "registros": [
         {
           "fecha": "2026-12-13",
@@ -3701,15 +3714,91 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: http rango grupos · rango por sección",
+          "inicio": 1798383812,
+          "segundos": 125,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-27",
-      "ultimo": "2026-12-26"
+      "proximo": "2027-01-17",
+      "ultimo": "2026-12-27"
+    },
+    "awk-campos": {
+      "nivel": 0,
+      "repeticiones": 1,
+      "registros": [
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: total columna · 14 gastos · umbral 5000",
+          "inicio": 1798383941,
+          "segundos": 350,
+          "pista": 3,
+          "checks": 0,
+          "reinicios": 0,
+          "resultado": "rendido",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-28",
+      "ultimo": "2026-12-27"
+    },
+    "awk-cuentas": {
+      "nivel": 0,
+      "repeticiones": 1,
+      "registros": [
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: categorias contar · 12 gastos · umbral 3000",
+          "inicio": 1798384317,
+          "segundos": 21,
+          "pista": 0,
+          "checks": 0,
+          "reinicios": 0,
+          "resultado": "rendido",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-28",
+      "ultimo": "2026-12-27"
+    },
+    "binarios": {
+      "nivel": 1,
+      "repeticiones": 1,
+      "registros": [
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: tipo base64 · PNG real: notas.txt",
+          "inicio": 1798384353,
+          "segundos": 85,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true
+        }
+      ],
+      "proximo": "2026-12-28",
+      "ultimo": "2026-12-27"
     }
   },
   "kata": {
-    "fecha": "2026-12-26",
-    "inicio": 1798309597,
+    "fecha": "2026-12-27",
+    "inicio": 1798383693,
     "cola": [
       {
         "atomo": "comodines",
@@ -3720,103 +3809,103 @@
         "cuenta": true
       },
       {
-        "atomo": "buscar-ayuda",
-        "cuenta": false
+        "atomo": "awk-campos",
+        "cuenta": true
       },
       {
-        "atomo": "comodines",
-        "cuenta": false
+        "atomo": "awk-cuentas",
+        "cuenta": true
       },
       {
-        "atomo": "crear-copiar",
-        "cuenta": false
+        "atomo": "binarios",
+        "cuenta": true
       }
     ],
     "pos": 4,
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-26",
-        "variante": "tareas: uno rango neg · .jpg · trimestre 1",
-        "inicio": 1798309599,
-        "segundos": 217,
+        "fecha": "2026-12-27",
+        "variante": "tareas: uno rango neg · .gif · trimestre 1",
+        "inicio": 1798383694,
+        "segundos": 115,
         "pista": 0,
-        "checks": 2,
+        "checks": 1,
         "reinicios": 0,
-        "resultado": "lento",
+        "resultado": "limpio",
         "nivel_antes": 4,
-        "nivel_despues": 4,
+        "nivel_despues": 5,
         "cuenta": true,
         "atomo": "comodines"
       },
       {
-        "fecha": "2026-12-26",
+        "fecha": "2026-12-27",
         "variante": "tareas: http rango grupos · rango por sección",
-        "inicio": 1798309821,
-        "segundos": 260,
+        "inicio": 1798383812,
+        "segundos": 125,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
-        "resultado": "lento",
+        "resultado": "limpio",
         "nivel_antes": 3,
-        "nivel_despues": 3,
+        "nivel_despues": 4,
         "cuenta": true,
         "atomo": "sed-edicion"
       },
       {
-        "fecha": "2026-12-26",
-        "variante": "tareas: comando opcion seccion · comando: fold · opción: mkdir -m · sección: group(5)",
-        "inicio": 1798310086,
-        "segundos": 348,
-        "pista": 0,
-        "checks": 2,
+        "fecha": "2026-12-27",
+        "variante": "tareas: total columna · 14 gastos · umbral 5000",
+        "inicio": 1798383941,
+        "segundos": 350,
+        "pista": 3,
+        "checks": 0,
         "reinicios": 0,
-        "resultado": "lento",
-        "nivel_antes": 4,
-        "nivel_despues": 4,
-        "cuenta": false,
-        "atomo": "buscar-ayuda"
+        "resultado": "rendido",
+        "nivel_antes": 0,
+        "nivel_despues": 0,
+        "cuenta": true,
+        "atomo": "awk-campos"
       },
       {
-        "fecha": "2026-12-26",
-        "variante": "tareas: uno rango neg · .gif · trimestre 1",
-        "inicio": 1798310438,
-        "segundos": 135,
+        "fecha": "2026-12-27",
+        "variante": "tareas: categorias contar · 12 gastos · umbral 3000",
+        "inicio": 1798384317,
+        "segundos": 21,
+        "pista": 0,
+        "checks": 0,
+        "reinicios": 0,
+        "resultado": "rendido",
+        "nivel_antes": 0,
+        "nivel_despues": 0,
+        "cuenta": true,
+        "atomo": "awk-cuentas"
+      },
+      {
+        "fecha": "2026-12-27",
+        "variante": "tareas: tipo base64 · PNG real: notas.txt",
+        "inicio": 1798384353,
+        "segundos": 85,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
         "resultado": "limpio",
-        "nivel_antes": 4,
-        "nivel_despues": 4,
-        "cuenta": false,
-        "atomo": "comodines"
-      },
-      {
-        "fecha": "2026-12-26",
-        "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
-        "inicio": 1798310581,
-        "segundos": 71,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 4,
-        "nivel_despues": 4,
-        "cuenta": false,
-        "atomo": "crear-copiar"
+        "nivel_antes": 0,
+        "nivel_despues": 1,
+        "cuenta": true,
+        "atomo": "binarios"
       }
     ],
     "sala": {
-      "atomo": "crear-copiar",
-      "nivel": 4,
-      "semilla": 243332926,
-      "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
-      "cuenta": false,
-      "inicio": 1798310581,
+      "atomo": "binarios",
+      "nivel": 0,
+      "semilla": 656978244,
+      "variante": "tareas: tipo base64 · PNG real: notas.txt",
+      "cuenta": true,
+      "inicio": 1798384353,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 71
+      "segundos": 85
     }
   },
   "katas": [
@@ -8012,6 +8101,82 @@
           "nivel_despues": 4,
           "cuenta": false,
           "atomo": "crear-copiar"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-27",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: uno rango neg · .gif · trimestre 1",
+          "inicio": 1798383694,
+          "segundos": 115,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 5,
+          "cuenta": true,
+          "atomo": "comodines"
+        },
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: http rango grupos · rango por sección",
+          "inicio": 1798383812,
+          "segundos": 125,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 3,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "sed-edicion"
+        },
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: total columna · 14 gastos · umbral 5000",
+          "inicio": 1798383941,
+          "segundos": 350,
+          "pista": 3,
+          "checks": 0,
+          "reinicios": 0,
+          "resultado": "rendido",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": true,
+          "atomo": "awk-campos"
+        },
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: categorias contar · 12 gastos · umbral 3000",
+          "inicio": 1798384317,
+          "segundos": 21,
+          "pista": 0,
+          "checks": 0,
+          "reinicios": 0,
+          "resultado": "rendido",
+          "nivel_antes": 0,
+          "nivel_despues": 0,
+          "cuenta": true,
+          "atomo": "awk-cuentas"
+        },
+        {
+          "fecha": "2026-12-27",
+          "variante": "tareas: tipo base64 · PNG real: notas.txt",
+          "inicio": 1798384353,
+          "segundos": 85,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 0,
+          "nivel_despues": 1,
+          "cuenta": true,
+          "atomo": "binarios"
         }
       ]
     }
