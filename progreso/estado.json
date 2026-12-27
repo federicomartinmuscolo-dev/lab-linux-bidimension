@@ -3,7 +3,7 @@
   "atomos": {
     "comodines": {
       "nivel": 4,
-      "repeticiones": 10,
+      "repeticiones": 12,
       "registros": [
         {
           "fecha": "2026-11-24",
@@ -118,14 +118,40 @@
           "nivel_antes": 3,
           "nivel_despues": 4,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: uno rango neg · .jpg · trimestre 1",
+          "inicio": 1798309599,
+          "segundos": 217,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true
+        },
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: uno rango neg · .gif · trimestre 1",
+          "inicio": 1798310438,
+          "segundos": 135,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false
         }
       ],
-      "proximo": "2026-12-24",
-      "ultimo": "2026-12-03"
+      "proximo": "2026-12-27",
+      "ultimo": "2026-12-26"
     },
     "crear-copiar": {
       "nivel": 4,
-      "repeticiones": 17,
+      "repeticiones": 18,
       "registros": [
         {
           "fecha": "2026-11-24",
@@ -323,10 +349,23 @@
           "nivel_antes": 3,
           "nivel_despues": 4,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1798310581,
+          "segundos": 71,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-28",
-      "ultimo": "2026-12-07"
+      "ultimo": "2026-12-26"
     },
     "enlaces": {
       "nivel": 4,
@@ -1369,7 +1408,7 @@
     },
     "buscar-ayuda": {
       "nivel": 4,
-      "repeticiones": 27,
+      "repeticiones": 28,
       "registros": [
         {
           "fecha": "2026-11-27",
@@ -1694,10 +1733,23 @@
           "nivel_antes": 3,
           "nivel_despues": 4,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: comando opcion seccion · comando: fold · opción: mkdir -m · sección: group(5)",
+          "inicio": 1798310086,
+          "segundos": 348,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false
         }
       ],
       "proximo": "2026-12-29",
-      "ultimo": "2026-12-08"
+      "ultimo": "2026-12-26"
     },
     "mas-ayuda": {
       "nivel": 4,
@@ -3544,7 +3596,7 @@
     },
     "sed-edicion": {
       "nivel": 3,
-      "repeticiones": 7,
+      "repeticiones": 8,
       "registros": [
         {
           "fecha": "2026-12-13",
@@ -3636,34 +3688,47 @@
           "nivel_antes": 3,
           "nivel_despues": 3,
           "cuenta": false
+        },
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: http rango grupos · rango por sección",
+          "inicio": 1798309821,
+          "segundos": 260,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-24",
-      "ultimo": "2026-12-23"
+      "proximo": "2026-12-27",
+      "ultimo": "2026-12-26"
     }
   },
   "kata": {
-    "fecha": "2026-12-23",
-    "inicio": 1798055932,
+    "fecha": "2026-12-26",
+    "inicio": 1798309597,
     "cola": [
       {
-        "atomo": "mas-ayuda",
+        "atomo": "comodines",
         "cuenta": true
-      },
-      {
-        "atomo": "sort-uniq",
-        "cuenta": true
-      },
-      {
-        "atomo": "cut-tr",
-        "cuenta": true
-      },
-      {
-        "atomo": "mas-ayuda",
-        "cuenta": false
       },
       {
         "atomo": "sed-edicion",
+        "cuenta": true
+      },
+      {
+        "atomo": "buscar-ayuda",
+        "cuenta": false
+      },
+      {
+        "atomo": "comodines",
+        "cuenta": false
+      },
+      {
+        "atomo": "crear-copiar",
         "cuenta": false
       }
     ],
@@ -3671,52 +3736,52 @@
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-23",
-        "variante": "tareas: info paquete news · info: expand -t · paquete de: less · news: findutils/bug",
-        "inicio": 1798055933,
-        "segundos": 161,
+        "fecha": "2026-12-26",
+        "variante": "tareas: uno rango neg · .jpg · trimestre 1",
+        "inicio": 1798309599,
+        "segundos": 217,
         "pista": 0,
         "checks": 2,
         "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 3,
+        "resultado": "lento",
+        "nivel_antes": 4,
         "nivel_despues": 4,
         "cuenta": true,
-        "atomo": "mas-ayuda"
+        "atomo": "comodines"
       },
       {
-        "fecha": "2026-12-23",
-        "variante": "tareas: top columna repetidos · 19 ventas",
-        "inicio": 1798056097,
-        "segundos": 196,
+        "fecha": "2026-12-26",
+        "variante": "tareas: http rango grupos · rango por sección",
+        "inicio": 1798309821,
+        "segundos": 260,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
-        "resultado": "limpio",
+        "resultado": "lento",
         "nivel_antes": 3,
-        "nivel_despues": 4,
+        "nivel_despues": 3,
         "cuenta": true,
-        "atomo": "sort-uniq"
+        "atomo": "sed-edicion"
       },
       {
-        "fecha": "2026-12-23",
-        "variante": "tareas: campos apretar crlf",
-        "inicio": 1798056297,
-        "segundos": 54,
+        "fecha": "2026-12-26",
+        "variante": "tareas: comando opcion seccion · comando: fold · opción: mkdir -m · sección: group(5)",
+        "inicio": 1798310086,
+        "segundos": 348,
         "pista": 0,
-        "checks": 1,
+        "checks": 2,
         "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 3,
+        "resultado": "lento",
+        "nivel_antes": 4,
         "nivel_despues": 4,
-        "cuenta": true,
-        "atomo": "cut-tr"
+        "cuenta": false,
+        "atomo": "buscar-ayuda"
       },
       {
-        "fecha": "2026-12-23",
-        "variante": "tareas: builtin info paquete · builtin: cd -P · info: seq -s · paquete de: gzip",
-        "inicio": 1798056354,
-        "segundos": 85,
+        "fecha": "2026-12-26",
+        "variante": "tareas: uno rango neg · .gif · trimestre 1",
+        "inicio": 1798310438,
+        "segundos": 135,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -3724,34 +3789,34 @@
         "nivel_antes": 4,
         "nivel_despues": 4,
         "cuenta": false,
-        "atomo": "mas-ayuda"
+        "atomo": "comodines"
       },
       {
-        "fecha": "2026-12-23",
-        "variante": "tareas: http rango grupos · rango por sección",
-        "inicio": 1798056443,
-        "segundos": 249,
+        "fecha": "2026-12-26",
+        "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+        "inicio": 1798310581,
+        "segundos": 71,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
-        "resultado": "lento",
-        "nivel_antes": 3,
-        "nivel_despues": 3,
+        "resultado": "limpio",
+        "nivel_antes": 4,
+        "nivel_despues": 4,
         "cuenta": false,
-        "atomo": "sed-edicion"
+        "atomo": "crear-copiar"
       }
     ],
     "sala": {
-      "atomo": "sed-edicion",
-      "nivel": 3,
-      "semilla": 499985227,
-      "variante": "tareas: http rango grupos · rango por sección",
+      "atomo": "crear-copiar",
+      "nivel": 4,
+      "semilla": 243332926,
+      "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
       "cuenta": false,
-      "inicio": 1798056443,
+      "inicio": 1798310581,
       "estado": "superada",
       "pista": 0,
       "checks": 1,
-      "segundos": 249
+      "segundos": 71
     }
   },
   "katas": [
@@ -7871,6 +7936,82 @@
           "nivel_despues": 3,
           "cuenta": false,
           "atomo": "sed-edicion"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-26",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: uno rango neg · .jpg · trimestre 1",
+          "inicio": 1798309599,
+          "segundos": 217,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "comodines"
+        },
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: http rango grupos · rango por sección",
+          "inicio": 1798309821,
+          "segundos": 260,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 3,
+          "nivel_despues": 3,
+          "cuenta": true,
+          "atomo": "sed-edicion"
+        },
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: comando opcion seccion · comando: fold · opción: mkdir -m · sección: group(5)",
+          "inicio": 1798310086,
+          "segundos": 348,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: uno rango neg · .gif · trimestre 1",
+          "inicio": 1798310438,
+          "segundos": 135,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false,
+          "atomo": "comodines"
+        },
+        {
+          "fecha": "2026-12-26",
+          "variante": "tareas: copia_rec preservar borrar · nueva/ ya existe",
+          "inicio": 1798310581,
+          "segundos": 71,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": false,
+          "atomo": "crear-copiar"
         }
       ]
     }

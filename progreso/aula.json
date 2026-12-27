@@ -489,6 +489,37 @@
       "con_pista": [],
       "con_solucion": [],
       "minutos": 16
+    },
+    "awk-filtros": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-26",
+      "desbloquea": "awk-campos",
+      "pasos": 4,
+      "pistas": 1,
+      "vistos": 1,
+      "con_pista": [
+        4
+      ],
+      "con_solucion": [
+        4
+      ],
+      "minutos": 22
+    },
+    "awk-cuentas": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-26",
+      "desbloquea": "awk-cuentas",
+      "pasos": 6,
+      "pistas": 2,
+      "vistos": 0,
+      "con_pista": [
+        1,
+        6
+      ],
+      "con_solucion": [],
+      "minutos": 25
     }
   },
   "actual": null
