@@ -520,6 +520,42 @@
       ],
       "con_solucion": [],
       "minutos": 25
+    },
+    "bytes": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-27",
+      "desbloquea": "",
+      "pasos": 5,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 16
+    },
+    "base64": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-27",
+      "desbloquea": "",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 9
+    },
+    "cifrar": {
+      "veces": 1,
+      "estado": "aprobada",
+      "fecha": "2026-12-27",
+      "desbloquea": "binarios",
+      "pasos": 4,
+      "pistas": 0,
+      "vistos": 0,
+      "con_pista": [],
+      "con_solucion": [],
+      "minutos": 6
     }
   },
   "actual": null
