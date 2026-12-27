@@ -154,6 +154,9 @@ gim check                              # verifica · gim pista (sin costo) · gi
   | `awk-columnas` | awk por columnas: el separador (`-F,`, `-F:` o los espacios), saltear la cabecera, reordenar, `$NF` frente a `NF`, líneas rotas y sumar | awk |
   | `awk-condiciones` | filtrar el registro de un firewall: un texto exacto en una columna, números con la trampa de N/A, `&&`, una regex sobre un campo (`~`) y `-v` | awk-filtros |
   | `awk-agrupar` | contar y sumar por IP, el ranking de bloqueadas, el promedio sin los datos que faltan y el máximo | awk-cuentas |
+  | `bytes-firmas` | qué es de verdad un archivo: `file`, la firma con `xxd -p -l 4`, el texto escondido con `strings`, la posición (la primera columna de `xxd` y `-s`) y volver de hexadecimal a bytes (`xxd -r -p`) | bytes |
+  | `base64-ida-vuelta` | decodificar, codificar un texto exacto (el `\n` de más de `echo`), una sola línea (`-w0`), un adjunto binario, el byte de más que no se ve y una orden escondida en un log (con awk) | base64 |
+  | `codificar-cifrar` | ROT13 y otros corrimientos con `tr`, la credencial de una cabecera Basic, dos capas en el orden correcto y cuál es el único archivo cifrado de verdad | cifrar |
 
 ## Rutina diaria (más de 1 hora)
 

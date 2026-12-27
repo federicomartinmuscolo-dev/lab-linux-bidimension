@@ -12,3 +12,6 @@ sed-en-el-lugar
 awk-columnas
 awk-condiciones
 awk-agrupar
+bytes-firmas
+base64-ida-vuelta
+codificar-cifrar
