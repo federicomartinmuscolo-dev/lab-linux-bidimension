@@ -15,3 +15,9 @@ awk-agrupar
 bytes-firmas
 base64-ida-vuelta
 codificar-cifrar
+patrones
+find-preguntas
+find-actuar
+enlaces-arreglar
+tar-sacar
+parches

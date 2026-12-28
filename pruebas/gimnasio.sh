@@ -77,6 +77,34 @@ out=$(G salir); [[ $out == *"no hay una rutina"* ]] || reportar "salir sin rutin
 out=$(G reiniciar); [[ $out == *"no hay un ejercicio abierto"* ]] || reportar "reiniciar sin rutina no avisa"
 [ -e "$TMP/datos/estado.json" ] && reportar "el gimnasio creó estado.json (el repaso de los Desafíos)"
 
+# los temas de los Desafíos: cerrados sin la lección, abiertos con ella, y el repaso solo se lee
+out=$(G empezar enlaces -r 1); [[ $out == *"todavía está cerrado"*"enlaces-simbolicos"* ]] || reportar "un tema sin lección aprobada no avisa: $out"
+out=$(G lista); [[ $out == *"Temas del Aula"* ]] && reportar "lista muestra temas del Aula sin lecciones aprobadas"
+printf '%s' '{"lecciones":{"enlaces-simbolicos":{"estado":"aprobada","desbloquea":"enlaces"},"cmp":{"estado":"aprobada","desbloquea":"diff-parche"},"diff":{"estado":"aprobada","desbloquea":""},"tar-extraer":{"estado":"abierta","desbloquea":"tar-empaquetar"}}}' > "$ROGUE_DATA/aula.json"
+VIEJA=$(date -d '-20 days' +%F); HOY=$(TZ=America/Argentina/Buenos_Aires date +%F)
+printf '{"atomos":{"enlaces":{"nivel":4,"ultimo":"%s"},"diff-parche":{"nivel":4,"ultimo":"%s"}}}' "$VIEJA" "$HOY" > "$ROGUE_DATA/estado.json"
+kata_antes=$(sha256sum < "$ROGUE_DATA/estado.json")
+out=$(G lista); [[ $out == *"Temas del Aula"*"enlaces "*"última vez: hace "*"diff-parche"* ]] || reportar "lista no muestra los temas aprobados con su última vez"
+[[ $out == *tar-empaquetar* ]] && reportar "lista muestra un tema con la lección sin aprobar"
+out=$(G empezar tar-empaquetar); [[ $out == *"todavía está cerrado"* ]] || reportar "se abrió un tema con la lección a medias"
+out=$(G empezar enlaces -r 1); [[ $out == *"= 1 salas"* ]] || reportar "un tema aprobado no arranca: $out"
+G check >/dev/null; [ $? -eq 1 ] || reportar "tema de los Desafíos: check de la sala nueva no falla"
+resolver_sala; G check >/dev/null || reportar "tema de los Desafíos: check no pasa con la referencia"
+[ "$(J '.salas[-1].ej')" = enlaces ] || reportar "la sala de un tema no quedó en el historial"
+G siguiente >/dev/null
+# repaso: lo nunca hecho y lo más viejo primero; diff-parche y enlaces (hechos hoy) quedan al final
+out=$(G repaso 4); [[ $out == *"= 4 salas"* ]] || reportar "repaso 4 no arma 4 salas: $out"
+[ "$(J '[.rutina.cola[].ej] | unique | length')" = 4 ] || reportar "repaso repite temas"
+[ "$(J '[.rutina.cola[].nivel] | unique | join(",")')" = 2 ] || reportar "repaso no usa el nivel 2"
+[ "$(J '[.rutina.cola[].ej | select(. == "enlaces" or . == "diff-parche" or . == "grep-lista")] | length')" = 0 ] || reportar "repaso eligió algo hecho hoy habiendo temas nunca hechos"
+out=$(G repaso 1 -n 4); [ "$(J '.rutina.cola[0].nivel')" = 4 ] || reportar "repaso -n no cambia el nivel"
+out=$(G repaso 0); [[ $out == *"uso: gim repaso"* ]] || reportar "repaso 0 no avisa"
+out=$(G repaso hola); [[ $out == *"uso: gim repaso"* ]] || reportar "repaso con texto no avisa"
+[ "$(sha256sum < "$ROGUE_DATA/estado.json")" = "$kata_antes" ] || reportar "el gimnasio modificó estado.json (el repaso de los Desafíos)"
+G salir >/dev/null
+# todo tema propio tiene un nombre distinto de los átomos (si no, taparía al del Desafío)
+for f in "$RAIZ"/gimnasio/ejercicios/*.sh; do [ -e "$RAIZ/desafios/atomos/${f##*/}" ] && reportar "nombre repetido con un átomo: ${f##*/}"; done
+
 echo
 if [ "$mal" -eq 0 ]; then echo "Gimnasio: sin problemas"; else echo "Gimnasio: $mal problema(s)"; fi
 [ "$mal" -eq 0 ]

@@ -163,6 +163,8 @@ Si en una kata o en el Aula notás que un comando no te sale de memoria, no espe
 3. `gim check` verifica · `gim pista` ayuda sin costo · `gim reiniciar` vuelve a armar la sala si rompiste los archivos · `gim solucion` muestra la solución · `gim siguiente` pasa al próximo.
 4. Al terminar, en Claude: **`/gimnasio revisar`**: qué salió limpio, dónde te trabaste y la bandera que te ahorraba un paso.
 
+**Para lo que se va olvidando:** `gim repaso` elige solo los 5 temas que hace más tiempo que no tocás (en el Gimnasio o en una kata) y arma una sala de cada uno. Una o dos veces por semana, en lugar de una rutina, alcanza. `gim lista` muestra todos los temas aprobados del Aula con la última vez que los hiciste, y cualquiera se abre con `gim empezar <tema>`.
+
 No cambia tu repaso espaciado. 10 a 20 minutos alcanzan; buen momento: después de la kata en la que algo se trabó.
 
 ## Modos extra (cuando te sobra un rato)

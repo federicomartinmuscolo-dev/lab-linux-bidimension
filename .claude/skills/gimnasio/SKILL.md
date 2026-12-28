@@ -32,11 +32,15 @@ Desde Windows, el motor se consulta con `bash lab/gim.sh <comando>` (corre en la
 
 Si el operador pide pasar al Gimnasio lo último que vio en el Aula:
 
-1. Mirá en `progreso/aula.json` de la VM qué lecciones aprobó desde el último ejercicio, y en `progreso/estado.json` qué átomos ya tienen nivel 4 o más. Lo que los Desafíos ya afianzaron no necesita un ejercicio.
+1. Mirá en `progreso/aula.json` de la VM qué lecciones aprobó desde el último ejercicio, y en `progreso/estado.json` qué átomos ya tienen nivel 4 o más. Lo que ya practica un átomo no necesita un ejercicio: se abre directo en `gim`.
 2. Un ejercicio por **tema**, no por lección (sort + uniq + cut → `ranking`). Se parece más al trabajo real.
 3. Mirá sus comandos en esas lecciones (`~/.rogue/historial.log`): lo que salió de casualidad o con vueltas va como trampa del nivel 0. Así nació `ranking`: en la lección uniq, un ranking sin el segundo `sort` aprobaba porque el orden alfabético coincidía con el de cantidad.
 4. Antes de subirlo, probá a mano los errores típicos de **todas** las tareas, no solo el mutante: ninguno puede aprobar por suerte con 20 semillas.
 5. Agregalo a la tabla de ejercicios del README con sus lecciones.
+
+## Lo que se olvida
+
+`gim empezar` también abre los temas de los Desafíos con la lección aprobada (`enlaces`, `tee-entrada`, `fhs`…), y `gim repaso [CUÁNTOS] [-n NIVEL]` arma una ronda con lo que hace más tiempo que no practica. Si dice que se olvida de algo viejo, empezá por ahí: `bash lab/gim.sh lista` muestra la última vez de cada tema. Escribí un ejercicio nuevo solo si hay algo de la lección que ninguna sala practica, y con un nombre que no use ningún átomo.
 
 ## Mientras practica
 

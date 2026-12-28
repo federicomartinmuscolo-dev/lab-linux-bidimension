@@ -3,6 +3,8 @@
 # Le decís a Claude "hoy quiero practicar X" y Claude escribe ejercicios procedurales en
 # gimnasio/ejercicios/ (el mismo contrato que los átomos de los Desafíos). Acá los jugás:
 # cada ronda repite los ejercicios con otra semilla y un nivel más difícil.
+# También abre los temas de los Desafíos (desafios/atomos) cuya lección ya aprobaste en el
+# Aula, y con "gim repaso" elige solo lo que hace más tiempo que no tocás.
 # No toca tu repaso espaciado: el registro va aparte, en progreso/gimnasio.json.
 set -uo pipefail
 
@@ -15,6 +17,10 @@ SALA=${GIM_SALA:-$HOME/gimnasio/sala}
 ESTADO=$ROGUE_DATA/gimnasio.json
 GIM_ACTIVO=$ROGUE_HOME/gim-activo   # mientras exista, motor/hook.bash registra tus comandos
 RONDAS=3
+REPASO_N=5        # temas por repaso
+REPASO_NIVEL=2    # con las trampas típicas, sin llegar a lo más difícil
+DESAFIOS_DIR=$GIM_ROOT/desafios/atomos
+ESTADO_KATA=$ROGUE_DATA/estado.json   # el repaso de los Desafíos: acá solo se LEE
 
 die() { echo "gim: $*" >&2; exit 1; }
 
@@ -31,7 +37,43 @@ requiere_sala() {
     rutina_activa && [ "$(jqr '.rutina.sala != null')" = true ] \
         || die "no hay un ejercicio abierto. Qué hay: gim lista · para empezar: gim empezar <ejercicio>…"
 }
-existe_ejercicio() { [ -f "$ATOMOS_DIR/$1.sh" ]; }
+# Un tema es un ejercicio propio (gimnasio/ejercicios) o uno de los Desafíos, si aprobaste su lección.
+# atomo_archivo reemplaza a la de bin/rogue: así en_atomo, atomo_meta y compañía encuentran los dos.
+es_propio() { [ -f "$ATOMOS_DIR/$1.sh" ]; }
+es_desafio() { ! es_propio "$1" && [ -f "$DESAFIOS_DIR/$1.sh" ]; }
+atomo_archivo() {
+    if es_propio "$1"; then printf '%s' "$ATOMOS_DIR/$1.sh"
+    elif es_desafio "$1"; then printf '%s' "$DESAFIOS_DIR/$1.sh"
+    else die "no existe el ejercicio $1"
+    fi
+}
+# desafios_abiertos → los temas de los Desafíos con la lección aprobada, en su orden
+desafios_abiertos() {
+    local id abiertos; abiertos=" $(desbloqueados | tr '\n' ' ') "
+    while read -r id; do
+        es_desafio "$id" || continue
+        if [ "$LIBRE" = 1 ] || [[ $abiertos == *" $id "* ]]; then echo "$id"; fi
+    done < <(grep -v -E '^\s*(#|$)' "$DESAFIOS_DIR/orden.txt")
+}
+# puede_jugar ID → corta con un mensaje claro si el tema no existe, no está aprobado o le falta algo
+puede_jugar() {
+    local falta
+    if ! es_propio "$1"; then
+        es_desafio "$1" || die "no existe el ejercicio '$1' (mirá: gim lista)"
+        desbloqueado "$1" || die "'$1' todavía está cerrado: se abre al aprobar su lección (aula empezar $(leccion_de_atomo "$1"))"
+    fi
+    falta=$(atomo_faltan "$1" 2>/dev/null)
+    [ -z "$falta" ] || die "'$1' necesita algo que no está en esta máquina: $falta"
+}
+# limpiar_gim → si el tema de la sala que se cierra dejó algo afuera (procesos, unidades, cron), lo saca
+limpiar_gim() {
+    local id; id=$(jqr '.rutina.sala.ej // ""')
+    [ -n "$id" ] || return 0
+    es_propio "$id" || es_desafio "$id" || return 0
+    ( source "$(atomo_archivo "$id")"; declare -F limpiar >/dev/null || exit 0
+      cd "$SALA" 2>/dev/null || exit 0; limpiar ) >/dev/null 2>&1
+    return 0
+}
 
 # ── la sala ─────────────────────────────────────────────────────────────────
 generar_sala_gim() {
@@ -39,6 +81,7 @@ generar_sala_gim() {
     pos=$(jqr '.rutina.pos')
     id=$(jqr ".rutina.cola[$pos].ej"); nivel=$(jqr ".rutina.cola[$pos].nivel")
     semilla=$(( ${SRANDOM:-$RANDOM$$} % 1000000000 ))
+    limpiar_gim
     preparar_sala
     en_atomo "$id" "$nivel" "$semilla" generar || die "falló la generación de $id"
     variante=$(en_atomo "$id" "$nivel" "$semilla" _variante)
@@ -102,8 +145,9 @@ cmd_empezar() {
     (( ${#ids[@]} )) || { cmd_lista; echo; die "decime qué ejercicios: gim empezar EJERCICIO…"; }
     [[ "$rondas" =~ ^[0-9]+$ ]] && (( rondas >= 1 && rondas <= 10 )) || die "las rondas van de 1 a 10"
     [[ "$desde" =~ ^[0-5]$ ]] || die "el nivel va de 0 a 5"
-    for id in "${ids[@]}"; do existe_ejercicio "$id" || die "no existe el ejercicio '$id' (mirá: gim lista)"; done
+    for id in "${ids[@]}"; do puede_jugar "$id"; done
 
+    limpiar_gim
     if rutina_activa; then
         echo "${A}Dejo la rutina anterior (lo que cerraste ya quedó anotado) y armo la nueva.${N}"
         jqw '.rutina.fin = true'
@@ -189,6 +233,7 @@ cmd_reiniciar() {
     requiere_sala
     local id nivel semilla
     id=$(sala_campo ej); nivel=$(sala_campo nivel); semilla=$(sala_campo semilla)
+    limpiar_gim
     preparar_sala
     en_atomo "$id" "$nivel" "$semilla" generar || die "falló la generación de $id"
     [ "$(sala_campo estado)" = abierta ] && jqw '.rutina.sala.reinicios = ((.rutina.sala.reinicios // 0) + 1)'
@@ -202,6 +247,7 @@ cmd_siguiente() {
     local pos total
     pos=$(jqr '.rutina.pos'); total=$(jqr '.rutina.cola | length')
     if (( pos + 1 >= total )); then
+        limpiar_gim
         jqw '.rutina.fin = true'
         rm -f "$GIM_ACTIVO"
         echo "${B}${V}🏁 Rutina completa.${N}"
@@ -219,6 +265,7 @@ cmd_siguiente() {
 cmd_salir() {
     estado_init
     rutina_activa || die "no hay una rutina en curso"
+    limpiar_gim
     jqw '.rutina.fin = true'
     rm -f "$GIM_ACTIVO"
     echo "Rutina cerrada. Lo que resolviste quedó anotado (gim lista)."
@@ -260,17 +307,70 @@ cmd_dm() {
     en_atomo "$id" "$nivel" "$semilla" preguntas
 }
 
+# cargar_practica → ULTIMA[tema] = última fecha en que lo practicaste (acá o en una kata),
+# VECES[tema] y LIMPIAS[tema] = salas en el Gimnasio
+declare -A ULTIMA=() VECES=() LIMPIAS=()
+cargar_practica() {
+    local id f v l
+    while IFS=$'\t' read -r id f v l; do
+        ULTIMA[$id]=$f; VECES[$id]=$v; LIMPIAS[$id]=$l
+    done < <(jqr '.salas | group_by(.ej)[] | [.[0].ej, (map(.fecha) | max), length, (map(select(.resultado == "limpio")) | length)] | @tsv')
+    [ -s "$ESTADO_KATA" ] || return 0
+    while IFS=$'\t' read -r id f; do
+        [[ -n "$f" && "$f" > "${ULTIMA[$id]:-}" ]] && ULTIMA[$id]=$f
+    done < <(jq -r '.atomos | to_entries[] | [.key, (.value.ultimo // "")] | @tsv' "$ESTADO_KATA" 2>/dev/null)
+    return 0
+}
+# hace_txt FECHA → "hoy", "ayer", "hace 12 días" o "nunca"
+hace_txt() {
+    [ -n "${1:-}" ] || { printf 'nunca'; return; }
+    local d=$(( ( $(date -d "$(hoy) 12:00" +%s) - $(date -d "$1 12:00" +%s) + 43200 ) / 86400 ))
+    case $d in 0) printf 'hoy' ;; 1) printf 'ayer' ;; *) printf 'hace %d días' "$d" ;; esac
+}
+
+# repaso [CUÁNTOS] [-n NIVEL] → una ronda con los temas que hace más tiempo que no practicás
+cmd_repaso() {
+    estado_init
+    local n=$REPASO_N nivel=$REPASO_NIVEL id
+    while (( $# )); do
+        case $1 in
+            -n|--nivel) (( $# >= 2 )) || die "falta el número después de $1"; nivel=$2; shift 2 ;;
+            *) n=$1; shift ;;
+        esac
+    done
+    [[ "$n" =~ ^[0-9]+$ ]] && (( n >= 1 && n <= 12 )) || die "uso: gim repaso [CUÁNTOS (1 a 12)] [-n NIVEL]"
+    [[ "$nivel" =~ ^[0-5]$ ]] || die "el nivel va de 0 a 5"
+    cargar_practica
+    local -a todos=() elegidos=()
+    while read -r id; do
+        [ -n "$id" ] && [ -z "$(atomo_faltan "$id" 2>/dev/null)" ] && todos+=("$id")
+    done < <(atomos_orden; desafios_abiertos)
+    barajar todos    # entre los de la misma fecha, al azar
+    mapfile -t elegidos < <(for id in "${todos[@]}"; do printf '%s\t%s\n' "${ULTIMA[$id]:-0}" "$id"; done | LC_ALL=C sort -s -k1,1 | cut -f2 | sed -n "1,${n}p")
+    echo "${B}Repaso: lo que hace más tiempo que no practicás${N} ${D}(en el Gimnasio o en una kata)${N}"
+    for id in "${elegidos[@]}"; do printf '  %-20s %s\n' "$id" "${D}$(hace_txt "${ULTIMA[$id]:-}")${N}"; done
+    echo
+    cmd_empezar "${elegidos[@]}" -r 1 -n "$nivel"
+}
+
+_renglon_lista() {
+    ( source "$(atomo_archivo "$1")"
+      printf '  %-20s %s %s\n' "$1" "$ATOMO_TITULO" "${D}(${VECES[$1]:-0} salas, ${LIMPIAS[$1]:-0} limpias · última vez: $(hace_txt "${ULTIMA[$1]:-}"))${N}" )
+}
 cmd_lista() {
     estado_init
-    echo "${B}El Gimnasio · ejercicios${N} ${D}(Claude los escribe cuando le pedís practicar algo)${N}"
-    local id titulo cmds veces limpios
-    while read -r id; do
-        existe_ejercicio "$id" || continue
-        titulo=$(atomo_meta "$id" ATOMO_TITULO); cmds=$(atomo_meta "$id" ATOMO_COMANDOS)
-        veces=$(jqr --arg id "$id" '[.salas[] | select(.ej == $id)] | length')
-        limpios=$(jqr --arg id "$id" '[.salas[] | select(.ej == $id and .resultado == "limpio")] | length')
-        printf '  %-14s %s %s\n' "$id" "$titulo" "${D}($cmds · $veces salas, $limpios limpias)${N}"
-    done < <(atomos_orden)
+    cargar_practica
+    local id abiertos
+    echo "${B}El Gimnasio · ejercicios propios${N} ${D}(Claude los escribe cuando le pedís practicar algo)${N}"
+    while read -r id; do es_propio "$id" && _renglon_lista "$id"; done < <(atomos_orden)
+    abiertos=$(desafios_abiertos)
+    if [ -n "$abiertos" ]; then
+        echo
+        echo "${B}Temas del Aula que ya aprobaste${N} ${D}(las salas de los Desafíos, sin mover tu repaso)${N}"
+        while read -r id; do _renglon_lista "$id"; done <<< "$abiertos"
+    fi
+    echo
+    echo "${D}Para empezar: gim empezar TEMA… · o que elija solo lo más olvidado: gim repaso${N}"
     if rutina_activa; then
         echo
         echo "Rutina en curso: sala $(( $(jqr '.rutina.pos') + 1 ))/$(jqr '.rutina.cola | length') · seguí con: gim"
@@ -281,7 +381,8 @@ cmd_ayuda() {
     cat <<EOF
 ${B}gim${N} — el Gimnasio: práctica a pedido (no toca tu repaso espaciado)
 
-  gim lista                         los ejercicios que hay y cuántas veces los hiciste
+  gim lista                         los temas que hay, cuántas veces los hiciste y cuándo fue la última
+  gim repaso [CUÁNTOS] [-n NIVEL]   una ronda con lo que hace más tiempo que no practicás (5 temas, nivel 2)
   gim empezar EJ… [-r N] [-n NIVEL] arma una rutina: N rondas (3), cada una un nivel más difícil
   gim                               muestra el ejercicio en curso
   gim check                         verifica
@@ -306,6 +407,7 @@ main() {
     fi
     case $cmd in
         empezar|rutina) cmd_empezar "$@" ;;
+        repaso|repasar) cmd_repaso "$@" ;;
         consigna|sala) cmd_consigna ;;
         check|verificar) cmd_check ;;
         pista) cmd_pista "$@" ;;

@@ -134,7 +134,9 @@ gim empezar grep-lista sha-iguales     # 3 rondas: cada una con otra semilla y u
 gim check                              # verifica · gim pista (sin costo) · gim reiniciar (si rompiste los archivos) · gim solucion · gim siguiente
 ```
 
-- Trabajás en `~/gimnasio/sala`. `gim lista` muestra los ejercicios que hay y cuántas veces los hiciste; `-r N` cambia las rondas y `-n N` el nivel de arranque.
+- **¿Se te olvida lo viejo?** `gim repaso` arma una ronda de 5 salas con lo que hace más tiempo que no practicás, en el Gimnasio o en una kata (`gim repaso 3` = tres temas; `-n 1` = más fácil; por defecto, nivel 2).
+- **Todos los temas del Aula están acá.** Además de los ejercicios de la tabla, `gim empezar` abre las salas de los Desafíos cuya lección ya aprobaste (`gim empezar enlaces tee-entrada fhs`), y los que vayas aprobando se suman solos.
+- Trabajás en `~/gimnasio/sala`. `gim lista` muestra los temas que hay, cuántas veces los hiciste y cuándo fue la última; `-r N` cambia las rondas y `-n N` el nivel de arranque.
 - No toca tu repaso espaciado: es volumen sobre lo que elegís. Al terminar, pedile a Claude que revise cómo te fue (`/gimnasio revisar`).
 - `gim reiniciar` arma la misma sala desde cero. El reloj y las pistas siguen.
 - Ejercicios por ahora (cada pedido suma a la biblioteca):
@@ -157,6 +159,12 @@ gim check                              # verifica · gim pista (sin costo) · gi
   | `bytes-firmas` | qué es de verdad un archivo: `file`, la firma con `xxd -p -l 4`, el texto escondido con `strings`, la posición (la primera columna de `xxd` y `-s`) y volver de hexadecimal a bytes (`xxd -r -p`) | bytes |
   | `base64-ida-vuelta` | decodificar, codificar un texto exacto (el `\n` de más de `echo`), una sola línea (`-w0`), un adjunto binario, el byte de más que no se ve y una orden escondida en un log (con awk) | base64 |
   | `codificar-cifrar` | ROT13 y otros corrimientos con `tr`, la credencial de una cabecera Basic, dos capas en el orden correcto y cuál es el único archivo cifrado de verdad | cifrar |
+  | `patrones` | comodines y llaves: generar nombres con `{a,b}-{1,2}`, mayúsculas y minúsculas (`[pP]`), ocultos, dos terminaciones de una, rangos que cruzan de 09 a 10 y un nombre con corchetes de verdad | comodines, comodines-reglas |
+  | `find-preguntas` | `find` por nombre, `-iname`, fecha (`-mtime`), tamaño exacto (`-size +Nc`), carpetas vacías, todo menos algo (`!`) y tres condiciones juntas | find-tamano |
+  | `find-actuar` | que `find` haga algo: mover, copiar, borrar con la lista probada antes, `xargs -0` con espacios en los nombres y "esto o aquello" con paréntesis | find-acciones |
+  | `enlaces-arreglar` | adónde lleva un enlace, crearlo desde otra carpeta, listar los rotos, reparar uno, contar los nombres de un archivo y cambiar la versión activa | enlaces, enlaces-simbolicos |
+  | `tar-sacar` | extraer con cuidado: aparte (`-C`), un solo archivo, contar, leer sin extraer (`-O`), sin la carpeta de adelante (`--strip-components`) y recuperar sin pisar | tar-empaquetar, tar-extraer |
+  | `parches` | deshacer un parche (`-R`), probarlo sin tocar (`--dry-run`), contar lo que entra, el primer byte distinto (`cmp`) y comparar carpetas (`diff -rq`) | diff, patch, cmp |
 
 ## Rutina diaria (más de 1 hora)
 
