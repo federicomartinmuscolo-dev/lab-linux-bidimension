@@ -1,78 +1,75 @@
 {
   "version": 1,
   "rutina": {
-    "fecha": "2026-12-27",
-    "inicio": 1798414699,
+    "fecha": "2026-12-28",
+    "inicio": 1798496428,
     "cola": [
       {
-        "ej": "awk-condiciones",
-        "nivel": 0,
+        "ej": "enlaces-arreglar",
+        "nivel": 2,
         "ronda": 1
       },
       {
-        "ej": "awk-condiciones",
-        "nivel": 1,
-        "ronda": 2
+        "ej": "base64-ida-vuelta",
+        "nivel": 2,
+        "ronda": 1
       },
       {
-        "ej": "awk-condiciones",
+        "ej": "awk-agrupar",
         "nivel": 2,
-        "ronda": 3
+        "ronda": 1
+      },
+      {
+        "ej": "find-preguntas",
+        "nivel": 2,
+        "ronda": 1
+      },
+      {
+        "ej": "find-actuar",
+        "nivel": 2,
+        "ronda": 1
       }
     ],
-    "pos": 2,
+    "pos": 1,
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-27",
-        "ej": "awk-condiciones",
-        "nivel": 0,
-        "ronda": 1,
-        "variante": "tareas: texto numero · más de 6000 · al menos 11000 · 14 conexiones",
-        "inicio": 1798414699,
-        "segundos": 84,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio"
-      },
-      {
-        "fecha": "2026-12-27",
-        "ej": "awk-condiciones",
-        "nivel": 1,
-        "ronda": 2,
-        "variante": "tareas: dos numero · más de 6000 · al menos 16000 · 14 conexiones · con N/A",
-        "inicio": 1798414786,
-        "segundos": 104,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio"
-      },
-      {
-        "fecha": "2026-12-27",
-        "ej": "awk-condiciones",
+        "fecha": "2026-12-28",
+        "ej": "enlaces-arreglar",
         "nivel": 2,
-        "ronda": 3,
-        "variante": "tareas: regex umbral · más de 7000 · al menos 16000 · 14 conexiones · con N/A",
-        "inicio": 1798414893,
-        "segundos": 99,
-        "pista": 0,
-        "checks": 1,
+        "ronda": 1,
+        "variante": "tareas: nombres version · config-76.ini · balance-76.txt en accesos/ · 3 rotos · 5 nombres · api v3 → v4",
+        "inicio": 1798496428,
+        "segundos": 474,
+        "pista": 2,
+        "checks": 2,
         "reinicios": 0,
-        "resultado": "limpio"
+        "resultado": "solucion"
+      },
+      {
+        "fecha": "2026-12-28",
+        "ej": "base64-ida-vuelta",
+        "nivel": 2,
+        "ronda": 1,
+        "variante": "tareas: binario demas · el adjunto es un png",
+        "inicio": 1798496950,
+        "segundos": 220,
+        "pista": 3,
+        "checks": 0,
+        "reinicios": 0,
+        "resultado": "solucion"
       }
     ],
     "sala": {
-      "ej": "awk-condiciones",
+      "ej": "base64-ida-vuelta",
       "nivel": 2,
-      "semilla": 267925833,
-      "variante": "tareas: regex umbral · más de 7000 · al menos 16000 · 14 conexiones · con N/A",
-      "inicio": 1798414893,
-      "estado": "superada",
-      "pista": 0,
-      "checks": 1,
-      "segundos": 99
+      "semilla": 325632264,
+      "variante": "tareas: binario demas · el adjunto es un png",
+      "inicio": 1798496950,
+      "estado": "vista",
+      "pista": 3,
+      "checks": 0,
+      "segundos": 220
     }
   },
   "salas": [
@@ -2134,6 +2131,32 @@
       "checks": 1,
       "reinicios": 0,
       "resultado": "limpio"
+    },
+    {
+      "fecha": "2026-12-28",
+      "ej": "enlaces-arreglar",
+      "nivel": 2,
+      "ronda": 1,
+      "variante": "tareas: nombres version · config-76.ini · balance-76.txt en accesos/ · 3 rotos · 5 nombres · api v3 → v4",
+      "inicio": 1798496428,
+      "segundos": 474,
+      "pista": 2,
+      "checks": 2,
+      "reinicios": 0,
+      "resultado": "solucion"
+    },
+    {
+      "fecha": "2026-12-28",
+      "ej": "base64-ida-vuelta",
+      "nivel": 2,
+      "ronda": 1,
+      "variante": "tareas: binario demas · el adjunto es un png",
+      "inicio": 1798496950,
+      "segundos": 220,
+      "pista": 3,
+      "checks": 0,
+      "reinicios": 0,
+      "resultado": "solucion"
     }
   ]
 }
