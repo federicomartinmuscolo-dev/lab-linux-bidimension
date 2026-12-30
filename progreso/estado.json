@@ -1198,7 +1198,7 @@
     },
     "tar-empaquetar": {
       "nivel": 4,
-      "repeticiones": 12,
+      "repeticiones": 13,
       "registros": [
         {
           "fecha": "2026-11-26",
@@ -1341,14 +1341,27 @@
           "nivel_antes": 4,
           "nivel_despues": 4,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: excluir listar extraer_uno · señuelos .conf · subcarpetas",
+          "inicio": 1798649747,
+          "segundos": 428,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-30",
-      "ultimo": "2026-12-29"
+      "proximo": "2026-12-31",
+      "ultimo": "2026-12-30"
     },
     "integridad-sha256": {
       "nivel": 4,
-      "repeticiones": 13,
+      "repeticiones": 14,
       "registros": [
         {
           "fecha": "2026-11-27",
@@ -1505,14 +1518,27 @@
           "nivel_antes": 3,
           "nivel_despues": 4,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+          "inicio": 1798649522,
+          "segundos": 220,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-30",
-      "ultimo": "2026-12-09"
+      "proximo": "2026-12-31",
+      "ultimo": "2026-12-30"
     },
     "buscar-ayuda": {
       "nivel": 4,
-      "repeticiones": 29,
+      "repeticiones": 30,
       "registros": [
         {
           "fecha": "2026-11-27",
@@ -1863,10 +1889,23 @@
           "nivel_antes": 4,
           "nivel_despues": 4,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: comando seccion opcion2 · comando: rev · opción: tail -f · opción2: uniq -i · sección: glob(7)",
+          "inicio": 1798649057,
+          "segundos": 128,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-30",
-      "ultimo": "2026-12-29"
+      "proximo": "2026-12-31",
+      "ultimo": "2026-12-30"
     },
     "mas-ayuda": {
       "nivel": 4,
@@ -2259,7 +2298,7 @@
     },
     "fhs": {
       "nivel": 4,
-      "repeticiones": 23,
+      "repeticiones": 24,
       "registros": [
         {
           "fecha": "2026-11-28",
@@ -2536,10 +2575,23 @@
           "nivel_antes": 3,
           "nivel_despues": 4,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /usr/share/doc; /home/ana; /usr/sbin /sbin; /var/log; /var/tmp; /usr/bin /bin; buscar /etc/passwd y /etc/ssh/ssh_config",
+          "inicio": 1798649189,
+          "segundos": 327,
+          "pista": 0,
+          "checks": 3,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-30",
-      "ultimo": "2026-12-09"
+      "proximo": "2026-12-31",
+      "ultimo": "2026-12-30"
     },
     "primeros-pasos": {
       "nivel": 4,
@@ -3884,8 +3936,8 @@
       "ultimo": "2026-12-29"
     },
     "awk-cuentas": {
-      "nivel": 1,
-      "repeticiones": 3,
+      "nivel": 2,
+      "repeticiones": 4,
       "registros": [
         {
           "fecha": "2026-12-27",
@@ -3925,10 +3977,23 @@
           "nivel_antes": 0,
           "nivel_despues": 1,
           "cuenta": true
+        },
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: categorias promedio · 16 gastos · umbral 5000",
+          "inicio": 1798648876,
+          "segundos": 177,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true
         }
       ],
-      "proximo": "2026-12-30",
-      "ultimo": "2026-12-29"
+      "proximo": "2027-01-02",
+      "ultimo": "2026-12-30"
     },
     "binarios": {
       "nivel": 2,
@@ -3966,13 +4031,9 @@
     }
   },
   "kata": {
-    "fecha": "2026-12-29",
-    "inicio": 1798554146,
+    "fecha": "2026-12-30",
+    "inicio": 1798648875,
     "cola": [
-      {
-        "atomo": "awk-campos",
-        "cuenta": true
-      },
       {
         "atomo": "awk-cuentas",
         "cuenta": true
@@ -3982,26 +4043,26 @@
         "cuenta": true
       },
       {
-        "atomo": "enlaces",
+        "atomo": "fhs",
+        "cuenta": true
+      },
+      {
+        "atomo": "integridad-sha256",
         "cuenta": true
       },
       {
         "atomo": "tar-empaquetar",
         "cuenta": true
-      },
-      {
-        "atomo": "tee-entrada",
-        "cuenta": true
       }
     ],
-    "pos": 5,
+    "pos": 4,
     "fin": true,
     "resultados": [
       {
-        "fecha": "2026-12-29",
-        "variante": "tareas: columna filtro · 14 gastos · umbral 3000",
-        "inicio": 1798554147,
-        "segundos": 133,
+        "fecha": "2026-12-30",
+        "variante": "tareas: categorias promedio · 16 gastos · umbral 5000",
+        "inicio": 1798648876,
+        "segundos": 177,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -4009,27 +4070,13 @@
         "nivel_antes": 1,
         "nivel_despues": 2,
         "cuenta": true,
-        "atomo": "awk-campos"
-      },
-      {
-        "fecha": "2026-12-29",
-        "variante": "tareas: categorias contar · 17 gastos · umbral 3000",
-        "inicio": 1798554284,
-        "segundos": 163,
-        "pista": 0,
-        "checks": 2,
-        "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 0,
-        "nivel_despues": 1,
-        "cuenta": true,
         "atomo": "awk-cuentas"
       },
       {
-        "fecha": "2026-12-29",
-        "variante": "tareas: opcion seccion opcion2 · comando: rev · opción: wc -L · opción2: uniq -i · sección: hosts(5)",
-        "inicio": 1798554451,
-        "segundos": 204,
+        "fecha": "2026-12-30",
+        "variante": "tareas: comando seccion opcion2 · comando: rev · opción: tail -f · opción2: uniq -i · sección: glob(7)",
+        "inicio": 1798649057,
+        "segundos": 128,
         "pista": 0,
         "checks": 1,
         "reinicios": 0,
@@ -4040,24 +4087,10 @@
         "atomo": "buscar-ayuda"
       },
       {
-        "fecha": "2026-12-29",
-        "variante": "tareas: simbolico duros rotos · 3 duros escondidos · 3 rotos",
-        "inicio": 1798554660,
-        "segundos": 139,
-        "pista": 0,
-        "checks": 1,
-        "reinicios": 0,
-        "resultado": "limpio",
-        "nivel_antes": 4,
-        "nivel_despues": 5,
-        "cuenta": true,
-        "atomo": "enlaces"
-      },
-      {
-        "fecha": "2026-12-29",
-        "variante": "tareas: excluir listar extraer_uno · señuelos .conf · subcarpetas",
-        "inicio": 1798554803,
-        "segundos": 284,
+        "fecha": "2026-12-30",
+        "variante": "tareas: donde encontrar encontrar2 · casos: /usr/share/doc; /home/ana; /usr/sbin /sbin; /var/log; /var/tmp; /usr/bin /bin; buscar /etc/passwd y /etc/ssh/ssh_config",
+        "inicio": 1798649189,
+        "segundos": 327,
         "pista": 0,
         "checks": 3,
         "reinicios": 0,
@@ -4065,34 +4098,48 @@
         "nivel_antes": 4,
         "nivel_despues": 4,
         "cuenta": true,
-        "atomo": "tar-empaquetar"
+        "atomo": "fhs"
       },
       {
-        "fecha": "2026-12-29",
-        "variante": "tareas: tee_a tubo herestring · 8 lecturas",
-        "inicio": 1798555091,
-        "segundos": 100,
+        "fecha": "2026-12-30",
+        "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+        "inicio": 1798649522,
+        "segundos": 220,
         "pista": 0,
-        "checks": 1,
+        "checks": 2,
         "reinicios": 0,
-        "resultado": "limpio",
+        "resultado": "lento",
         "nivel_antes": 4,
-        "nivel_despues": 5,
+        "nivel_despues": 4,
         "cuenta": true,
-        "atomo": "tee-entrada"
+        "atomo": "integridad-sha256"
+      },
+      {
+        "fecha": "2026-12-30",
+        "variante": "tareas: excluir listar extraer_uno · señuelos .conf · subcarpetas",
+        "inicio": 1798649747,
+        "segundos": 428,
+        "pista": 0,
+        "checks": 2,
+        "reinicios": 0,
+        "resultado": "lento",
+        "nivel_antes": 4,
+        "nivel_despues": 4,
+        "cuenta": true,
+        "atomo": "tar-empaquetar"
       }
     ],
     "sala": {
-      "atomo": "tee-entrada",
+      "atomo": "tar-empaquetar",
       "nivel": 4,
-      "semilla": 640058580,
-      "variante": "tareas: tee_a tubo herestring · 8 lecturas",
+      "semilla": 227883889,
+      "variante": "tareas: excluir listar extraer_uno · señuelos .conf · subcarpetas",
       "cuenta": true,
-      "inicio": 1798555091,
+      "inicio": 1798649747,
       "estado": "superada",
       "pista": 0,
-      "checks": 1,
-      "segundos": 100
+      "checks": 2,
+      "segundos": 428
     }
   },
   "katas": [
@@ -8558,6 +8605,82 @@
           "nivel_despues": 5,
           "cuenta": true,
           "atomo": "tee-entrada"
+        }
+      ]
+    },
+    {
+      "fecha": "2026-12-30",
+      "salas": 5,
+      "resultados": [
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: categorias promedio · 16 gastos · umbral 5000",
+          "inicio": 1798648876,
+          "segundos": 177,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "limpio",
+          "nivel_antes": 1,
+          "nivel_despues": 2,
+          "cuenta": true,
+          "atomo": "awk-cuentas"
+        },
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: comando seccion opcion2 · comando: rev · opción: tail -f · opción2: uniq -i · sección: glob(7)",
+          "inicio": 1798649057,
+          "segundos": 128,
+          "pista": 0,
+          "checks": 1,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "buscar-ayuda"
+        },
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: donde encontrar encontrar2 · casos: /usr/share/doc; /home/ana; /usr/sbin /sbin; /var/log; /var/tmp; /usr/bin /bin; buscar /etc/passwd y /etc/ssh/ssh_config",
+          "inicio": 1798649189,
+          "segundos": 327,
+          "pista": 0,
+          "checks": 3,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "fhs"
+        },
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: generar verificar md5 · 2 corruptos · 1 faltante",
+          "inicio": 1798649522,
+          "segundos": 220,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "integridad-sha256"
+        },
+        {
+          "fecha": "2026-12-30",
+          "variante": "tareas: excluir listar extraer_uno · señuelos .conf · subcarpetas",
+          "inicio": 1798649747,
+          "segundos": 428,
+          "pista": 0,
+          "checks": 2,
+          "reinicios": 0,
+          "resultado": "lento",
+          "nivel_antes": 4,
+          "nivel_despues": 4,
+          "cuenta": true,
+          "atomo": "tar-empaquetar"
         }
       ]
     }
